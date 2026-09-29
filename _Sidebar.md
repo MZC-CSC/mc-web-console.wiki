@@ -9,5 +9,6 @@
   * [Test Guide](Test-Guide)
   * [Test Scenarios](Test-Scenarios)
   * [Test Results](Test-Results)
+    * [Install SW (AM 연동)](Test-Report-Install-SW)
   * [API Coverage](API-Coverage)
   * [Test History (Legacy)](Test-History-Legacy)
