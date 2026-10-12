@@ -41,7 +41,7 @@ IV1~IV8은 한 번의 실행(run) 안에서 순서대로 수행한다. IV3이 �
 |---|---|---|
 | [IV1](Test-Scenarios-Journeys#iv1) | 로그인 & RBAC 초기 설정 | ✅ 27 · ❌ 4 · 🚧 0 · ⏭️ 0 · ⬜ 0 · [상세](Test-Scenarios-IV1) |
 | [IV2](Test-Scenarios-Journeys#iv2) | Cloud Resources 제어 | ✅ 41 · ❌ 0 · 🚧 0 · ⏭️ 0 · ⬜ 0 · [상세](Test-Scenarios-IV2) |
-| [IV3](Test-Scenarios-Journeys#iv3) | Workflows로 Infra/K8s 제어 | ✅ 38 · ❌ 2 · 🚧 0 · ⏭️ 2 · ⬜ 151 · [상세](Test-Scenarios-IV3) |
+| [IV3](Test-Scenarios-Journeys#iv3) | Workflows로 Infra/K8s 제어 | ✅ 44 · ❌ 2 · 🚧 0 · ⏭️ 2 · ⬜ 137 · [상세](Test-Scenarios-IV3) |
 | [IV4](Test-Scenarios-Journeys#iv4) | Infra/K8s 제어 | ✅ 15 · ❌ 1 · 🚧 1 · ⏭️ 5 · ⬜ 114 · [상세](Test-Scenarios-IV4) |
 | [IV5](Test-Scenarios-Journeys#iv5) | SW Catalogs 제어 (인프라가 있는 상태에서) | ✅ 8 · ❌ 4 · 🚧 1 · ⏭️ 0 · ⬜ 59 · [상세](Test-Scenarios-IV5) |
 | [IV6](Test-Scenarios-Journeys#iv6) | Cost Analysis 제어 (인프라가 있는 상태에서) | ✅ 7 · ❌ 0 · 🚧 0 · ⏭️ 21 · ⬜ 2 · [상세](Test-Scenarios-IV6) |
@@ -50,3 +50,6 @@ IV1~IV8은 한 번의 실행(run) 안에서 순서대로 수행한다. IV3이 �
 
 <!-- IV-LINKS -->
 > 결과는 v07 실행의 CSP별 행 합계(✅ PASS · ❌ FAIL · 🚧 BLOCKED · ⏭️ SKIP · ⬜ 미실행)입니다. 시나리오·spec 은 [IV 허브](Test-Scenarios-IV), 공용 코드는 [Test Specs — Common](Test-Specs-Common).
+
+<!-- TC-LINKS -->
+> v0.7 기능 TC 체계(TC-{FW}-nnn: 기능 → 테스트 시나리오(IV) → Provider 커버리지)는 [기능 TC 허브](Test-Cases)에서 Framework 별로 볼 수 있습니다.

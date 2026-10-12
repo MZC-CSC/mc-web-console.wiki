@@ -1,20 +1,20 @@
 # Test Scenarios — IV5 SW 설치 (SW Catalog / App Status)
 
 > 생성: 2026-10-12 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
-> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV)
+> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
 
-| 시나리오 | 제목 | 유형 | 결과 (CSP별) | spec |
-|---|---|---|---|---|
-| [IV5_S01](#iv5_s01) | SW Catalogs: Infra에 SW 설치 | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV5_S01](Test-Specs-IV5#iv5_s01) |
-| [IV5_S02](#iv5_s02) | SW Catalogs: K8s에 SW/workload 배포 | 정상 | ✅ AWS · ⬜ 8건 | [IV5_S02](Test-Specs-IV5#iv5_s02) |
-| [IV5_S03](#iv5_s03) | Infra 상세 Install SW 버튼으로 SW 설치 | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV5_S03](Test-Specs-IV5#iv5_s03) |
-| [IV5_S04](#iv5_s04) | Terminal 로 VM 접속·Docker 확인 (SW 설치 후) | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV5_S04](Test-Specs-IV5#iv5_s04) |
-| [IV5_S05](#iv5_s05) | [Infra] 설치된 SW 호출 확인: Apache(8081)·Nginx(8082) HTTP 응답 | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV5_S05](Test-Specs-IV5#iv5_s05) |
-| [IV5_S06](#iv5_s06) | [K8s] 설치된 Nginx(Helm) 동작 확인: 상태·Health Check·Pod | 정상 | ✅ AWS · ⬜ 8건 | [IV5_S06](Test-Specs-IV5#iv5_s06) |
-| [IV5_S07](#iv5_s07) | [Infra] 설치 SW Uninstall → 삭제 확인: Apache·Nginx | 정상 | ✅ AWS · 🚧 KT · ⬜ 7건 | [IV5_S07](Test-Specs-IV5#iv5_s07) |
-| [IV5_S08](#iv5_s08) | [K8s] Nginx(Helm) Uninstall → 삭제 확인 | 정상 | ✅ AWS · ⬜ 8건 | [IV5_S08](Test-Specs-IV5#iv5_s08) |
+| 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
+|---|---|---|---|---|---|
+| [IV5_S01](#iv5_s01) | [TC-APP-013](Test-Cases-APP#tc-app-013) | SW Catalogs: Infra에 SW 설치 | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV5_S01](Test-Specs-IV5#iv5_s01) |
+| [IV5_S02](#iv5_s02) | [TC-APP-016](Test-Cases-APP#tc-app-016) | SW Catalogs: K8s에 SW/workload 배포 | 정상 | ✅ AWS · ⬜ 8건 | [IV5_S02](Test-Specs-IV5#iv5_s02) |
+| [IV5_S03](#iv5_s03) | [TC-APP-014](Test-Cases-APP#tc-app-014) | Infra 상세 Install SW 버튼으로 SW 설치 | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV5_S03](Test-Specs-IV5#iv5_s03) |
+| [IV5_S04](#iv5_s04) | [TC-APP-019](Test-Cases-APP#tc-app-019) | Terminal 로 VM 접속·Docker 확인 (SW 설치 후) | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV5_S04](Test-Specs-IV5#iv5_s04) |
+| [IV5_S05](#iv5_s05) | [TC-APP-020](Test-Cases-APP#tc-app-020) | [Infra] 설치된 SW 호출 확인: Apache(8081)·Nginx(8082) HTTP 응답 | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV5_S05](Test-Specs-IV5#iv5_s05) |
+| [IV5_S06](#iv5_s06) | [TC-APP-022](Test-Cases-APP#tc-app-022) | [K8s] 설치된 Nginx(Helm) 동작 확인: 상태·Health Check·Pod | 정상 | ✅ AWS · ⬜ 8건 | [IV5_S06](Test-Specs-IV5#iv5_s06) |
+| [IV5_S07](#iv5_s07) | [TC-APP-021](Test-Cases-APP#tc-app-021) | [Infra] 설치 SW Uninstall → 삭제 확인: Apache·Nginx | 정상 | ✅ AWS · 🚧 KT · ⬜ 7건 | [IV5_S07](Test-Specs-IV5#iv5_s07) |
+| [IV5_S08](#iv5_s08) | [TC-APP-023](Test-Cases-APP#tc-app-023) | [K8s] Nginx(Helm) Uninstall → 삭제 확인 | 정상 | ✅ AWS · ⬜ 8건 | [IV5_S08](Test-Specs-IV5#iv5_s08) |
 
 ## 상세
 
@@ -24,6 +24,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-APP-013](Test-Cases-APP#tc-app-013) SW Catalogs 에서 Infra 에 SW 설치 |
 | 화면 | Applications > SW Catalogs(iframe: Software Catalog 목록, Register/Deploy 버튼) → SW 선택 → Deploy → 설치 대상 선택 팝업 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra Running |
@@ -48,6 +49,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-APP-016](Test-Cases-APP#tc-app-016) SW Catalogs 에서 K8s 에 SW/workload 배포 (Helm) |
 | 화면 | Applications > SW Catalogs(iframe) → SW 선택 → 배포 대상 선택 팝업 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=p1 선택 상태에서 시작. IV3 K8s Ready |
@@ -71,6 +73,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-APP-014](Test-Cases-APP#tc-app-014) Infra 상세 Install SW 버튼으로 SW 설치 |
 | 화면 | Workloads > Infra Workloads > Infra 선택 > Default 탭 Node List 에서 node 선택 > Node Info 상단 Install SW → 'Install SW — Node [g / node]' 모달(대상 고정 설치 폼) → Application 선택 → Spec Check → Deploy → Applications > App Status |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra Running |
@@ -95,6 +98,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-APP-019](Test-Cases-APP#tc-app-019) Terminal 로 VM 접속·Docker 확인 (SW 설치 후) |
 | 화면 | Workloads > Infra Workloads > Infra 선택 > Default 탭 Node List 에서 node 선택 > Node Info Public IP 옆 Terminal → Would you like to connect? Confirm → Remote Terminal(Command, xterm) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default. IV3 Infra mc1 의 node g1-1 Running(Public IP 있음), IV5_S03 SW 설치 완료(App Status Running) |
@@ -119,6 +123,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-APP-020](Test-Cases-APP#tc-app-020) 설치된 SW 호출 확인: Apache·Nginx HTTP 응답 |
 | 화면 | Infra Workloads > mc 선택 > node > Node Info Terminal(Remote Terminal) + Applications > App Status |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | IV5_S01(Apache 8081)·IV5_S03(Nginx 8082) 설치 완료, Infra mc1 node g1-1 Running(Suspend 상태면 Resume 후) |
@@ -143,6 +148,7 @@ Apache(8081)·Nginx(8082) 가 HTTP 200 과 기본 페이지 본문으로 응답�
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-APP-022](Test-Cases-APP#tc-app-022) 설치된 Nginx(Helm) 동작 확인: 상태·Health Check·Pod |
 | 화면 | Applications > App Status(Project p) > K8S 행 선택 > Application Detail(Status, Health Check, Network & Service Information) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | IV5_S02(Nginx Helm 배포) 완료, K8s k1d Active (Project p1) |
@@ -166,6 +172,7 @@ Nginx(Helm)가 Running / Health Check Healthy 이고 Pod 가 모두 running 이�
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-APP-021](Test-Cases-APP#tc-app-021) 설치 SW Uninstall → 삭제 확인 (Apache·Nginx) |
 | 화면 | Applications > App Status > VM 행 Uninstall → 확인 / Infra Terminal 로 삭제 확인 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | IV5_S05 완료(설치된 SW 동작 확인 후). 대상 node Running |
@@ -190,6 +197,7 @@ Uninstall 후 App Status 에서 제거되고, 해당 SW 호출이 되지 않으�
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-APP-023](Test-Cases-APP#tc-app-023) Nginx(Helm) Uninstall → 삭제 확인 |
 | 화면 | Applications > App Status(Project p) > K8S 행 Uninstall → 확인 / K8s 에서 삭제 확인 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | IV5_S06 완료. K8s k1d Active |

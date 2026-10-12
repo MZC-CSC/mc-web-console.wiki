@@ -1,7 +1,7 @@
 # Test Specs — IV3 Infra / K8s 생성
 
 > 생성: 2026-10-12 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
-> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV)
+> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리오번호>` 섹션이 있고 앵커는 `#<시나리오번호 소문자>` 입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
 
@@ -18,7 +18,7 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV3_S09](#iv3_s09) | `tests/iv3/IV3_S09.spec.ts` | 50 | cd4aef28 |
 | [IV3_S10](#iv3_s10) | `tests/iv3/IV3_S10.spec.ts` | 59 | 78dd8aaf |
 | [IV3_S11](#iv3_s11) | `tests/iv3/IV3_S11.spec.ts` | 13 | f533641e |
-| [IV3_S12](#iv3_s12) | `tests/iv3/IV3_S12.spec.ts` | 50 | 91226ef2 |
+| [IV3_S12](#iv3_s12) | `tests/iv3/IV3_S12.spec.ts` | 49 | 3c3db986 |
 | [IV3_S13](#iv3_s13) | `tests/iv3/IV3_S13.spec.ts` | 59 | ad159171 |
 | [IV3_S14](#iv3_s14) | `tests/iv3/IV3_S14.spec.ts` | 22 | c06a830c |
 | [IV3_S15](#iv3_s15) | `tests/iv3/IV3_S15.spec.ts` | 36 | 64ad8fcf |
@@ -688,58 +688,57 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV3_S12
 
-`tests/iv3/IV3_S12.spec.ts` · 50줄 · 해시 `91226ef2` · [시나리오 보기](Test-Scenarios-IV3#iv3_s12)
+`tests/iv3/IV3_S12.spec.ts` · 49줄 · 해시 `3c3db986` · [시나리오 보기](Test-Scenarios-IV3#iv3_s12)
 
 ````ts
-// IV3_S12: Project 생성 → Workspace(ws01) 할당 [정상, CSP별]
-// 화면: Workspaces > Projects(/webconsole/operations/manage/workspaces/projects) — 목록(ID, Name, Description, NsId, Workspaces, Created), Add Project 팝업(#modal-project-add:
-//   #add-project-name, #add-project-description, #add-project-initial-workspace(ws01)), 행 클릭 → 상세(Assigned Workspaces 'ws01 (id: 1) Unassign', 'Assign to Workspace…' + Assign)
-// 절차: 1.Projects 진입 2.p{n} 이 없으면 Add Project(Name=p{n}, Initial Workspace=ws01) → Save 3.목록에 p{n}(Workspaces 1) 4.행 클릭 → Assigned Workspaces 에 ws01 5.상단 Project 선택 목록에 p{n}
-// AWS: p1 은 사전점검(2026-10-01)으로 이미 존재 → 사용자 결정(2026-10-05) '존재 확인으로 대체'(생성 생략, 녹화명 IV3_S12_Projects_ViewProject-CheckWorkspace_AWS)
+// IV3_S12: Project 생성 → Workspace(ws01) 할당 [정상, 공통 — CSP 무관 기능]
+// 화면: Workspaces > Projects(/webconsole/operations/manage/workspaces/projects) → 목록(ID, Name, Description, NsId, Workspaces, Created), Add Project 팝업(#modal-project-add:
+//   #add-project-name, #add-project-description, #add-project-initial-workspace(ws01)), 행 클릭 → 상세(Assigned Workspaces 'ws01 (id: 1) Unassign', 'Assign to Workspace...' + Assign)
+// 절차: 1.Projects 진입 2.p1 이 없으면 Add Project(Name=p1, Initial Workspace=ws01) → Save 3.목록에 p1(Workspaces 1) 4.행 클릭 → Assigned Workspaces 에 ws01 5.상단 Project 선택 목록에 p1
+// 2026-10-12 사용자 결정: 프로젝트는 CSP 와 무관한 공통 기능 → CSP 별 9행을 공통 1행으로 합침(녹화번호 IV3_S12).
+// p1: 사전점검(2026-10-01)으로 이미 존재 → 사용자 결정(2026-10-05) '존재 확인으로 대체'(생성 생략, 특화명 IV3_S12_Projects_ViewProject-CheckWorkspace)
 
 import { test, expect } from '../../lib/fixtures';
-import { activeCsps, tid, k8sProject, WORKSPACE } from '../../lib/data';
+import { WORKSPACE } from '../../lib/data';
 import { loginAsAdmin, selectWorkspaceProject } from '../../lib/ui';
 
 const URL_PROJECTS = '/webconsole/operations/manage/workspaces/projects';
+const PRJ = 'p1';
 
-for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("IV3_S12", c)} ` + "Project 생성 → Workspace(ws01) 할당", async ({ page, dialogs }) => {
-    const prj = k8sProject(c);
-    await loginAsAdmin(page);
+test('IV3_S12 Project 생성 → Workspace(ws01) 할당', async ({ page, dialogs }) => {
+  await loginAsAdmin(page);
+  await page.goto(URL_PROJECTS);
+  await page.getByRole('gridcell', { name: 'default', exact: true }).first().waitFor({ timeout: 60_000 });
+  const cell = page.getByRole('gridcell', { name: PRJ, exact: true });
+  if (await cell.count()) {
+    test.info().annotations.push({ type: 'preexisting', description: `${PRJ} 이미 존재 → 생성 생략(존재 확인으로 대체)` });
+  } else {
+    await page.getByRole('button', { name: /Add Project/ }).or(page.getByRole('link', { name: /Add Project/ })).first().click();
+    const m = page.locator('#modal-project-add');
+    await expect(m).toBeVisible();
+    await m.locator('#add-project-name').fill(PRJ);
+    await m.locator('#add-project-description').fill('IV3_S12 공통');
+    await m.getByRole('button', { name: 'Save' }).click();
+    await expect(m).toBeHidden({ timeout: 30_000 });
+    const t = (await page.locator('[class*="toast"], [role="alert"]').allInnerTexts()).map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    test.info().annotations.push({ type: 'create', description: [...t, ...dialogs].join(' | ').slice(0, 300) || '(메시지 없음)' });
     await page.goto(URL_PROJECTS);
-    await page.getByRole('gridcell', { name: 'default', exact: true }).first().waitFor({ timeout: 60_000 });
-    const cell = page.getByRole('gridcell', { name: prj, exact: true });
-    if (await cell.count()) {
-      test.info().annotations.push({ type: 'preexisting', description: `${prj} 이미 존재 → 생성 생략(존재 확인으로 대체)` });
-    } else {
-      await page.getByRole('button', { name: /Add Project/ }).or(page.getByRole('link', { name: /Add Project/ })).first().click();
-      const m = page.locator('#modal-project-add');
-      await expect(m).toBeVisible();
-      await m.locator('#add-project-name').fill(prj);
-      await m.locator('#add-project-description').fill(`IV3_S12 ${c.name}`);
-      await m.getByRole('button', { name: 'Save' }).click();
-      await expect(m).toBeHidden({ timeout: 30_000 });
-      const t = (await page.locator('[class*="toast"], [role="alert"]').allInnerTexts()).map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
-      test.info().annotations.push({ type: 'create', description: [...t, ...dialogs].join(' | ').slice(0, 300) || '(메시지 없음)' });
-      await page.goto(URL_PROJECTS);
-      await expect(cell.first(), `목록에 ${prj}`).toBeVisible({ timeout: 60_000 });
-    }
-    // 목록 행: Workspaces 수
-    const row = page.getByRole('row').filter({ has: cell.first() }).first();
-    const ws = (await row.locator('[tabulator-field="workspaceCount"]').innerText()).trim();
-    test.info().annotations.push({ type: 'row', description: (await row.innerText()).replace(/\s+/g, ' ') });
-    expect(Number(ws), 'Workspaces 1 이상').toBeGreaterThanOrEqual(1);
-    // 상세: Assigned Workspaces 에 ws01
-    await cell.first().click();
-    await expect(page.getByText(new RegExp(`${WORKSPACE} \\(id: \\d+\\)`)).first(), `Assigned Workspaces 에 ${WORKSPACE}`).toBeVisible({ timeout: 30_000 });
-    // 상단 Project 선택 목록에 표시(새 프로젝트는 즉시 반영 안 될 수 있어 Workspace 재선택 후 확인)
-    await selectWorkspaceProject(page, WORKSPACE, null, true);
-    await expect(page.locator('#select-current-project option', { hasText: new RegExp(`^${prj}$`) }), `상단 Project 목록에 ${prj}`).toHaveCount(1, { timeout: 30_000 });
-    await page.locator('#select-current-project').selectOption({ label: prj });
-    test.info().annotations.push({ type: 'header', description: `Project 선택: ${prj}` });
-  });
-}
+    await expect(cell.first(), `목록에 ${PRJ}`).toBeVisible({ timeout: 60_000 });
+  }
+  // 목록 행: Workspaces 수
+  const row = page.getByRole('row').filter({ has: cell.first() }).first();
+  const ws = (await row.locator('[tabulator-field="workspaceCount"]').innerText()).trim();
+  test.info().annotations.push({ type: 'row', description: (await row.innerText()).replace(/\s+/g, ' ') });
+  expect(Number(ws), 'Workspaces 1 이상').toBeGreaterThanOrEqual(1);
+  // 상세: Assigned Workspaces 에 ws01
+  await cell.first().click();
+  await expect(page.getByText(new RegExp(`${WORKSPACE} \\(id: \\d+\\)`)).first(), `Assigned Workspaces 에 ${WORKSPACE}`).toBeVisible({ timeout: 30_000 });
+  // 상단 Project 선택 목록에 표시(새 프로젝트는 즉시 반영 안 될 수 있어 Workspace 재선택 후 확인)
+  await selectWorkspaceProject(page, WORKSPACE, null, true);
+  await expect(page.locator('#select-current-project option', { hasText: new RegExp(`^${PRJ}$`) }), `상단 Project 목록에 ${PRJ}`).toHaveCount(1, { timeout: 30_000 });
+  await page.locator('#select-current-project').selectOption({ label: PRJ });
+  test.info().annotations.push({ type: 'header', description: `Project 선택: ${PRJ}` });
+});
 ````
 
 ## IV3_S13

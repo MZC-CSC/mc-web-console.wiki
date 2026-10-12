@@ -1,18 +1,18 @@
 # Test Scenarios — IV6 Cost Analysis
 
 > 생성: 2026-10-12 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
-> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV)
+> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
 
-| 시나리오 | 제목 | 유형 | 결과 (CSP별) | spec |
-|---|---|---|---|---|
-| [IV6_S01](#iv6_s01) | Cost Analysis: Infra/K8s 비용 항목 확인 | 정상 | ⏭️ 7건 · ⬜ AWS, GCP | [IV6_S01](Test-Specs-IV6#iv6_s01) (stub) |
-| [IV6_S02](#iv6_s02) | Cost Setup: CSP 탭 설정 상태 확인(설정 전/후 화면) | 정상 | ✅ AWS, GCP · ⏭️ 7건 | [IV6_S02](Test-Specs-IV6#iv6_s02) |
-| [IV6_S03](#iv6_s03) | Billing Report: 설정 CSP 기준 Base Info·Monthly Overview·Invoices 표시 확인 | 정상 | ✅ AWS, GCP · ⏭️ 7건 | [IV6_S03](Test-Specs-IV6#iv6_s03) |
-| [IV6_S04](#iv6_s04) | Dash Board(Home): Billing Summary·Top 5 Services 표시 확인 | 정상 | ✅ 공통 | [IV6_S04](Test-Specs-IV6#iv6_s04) |
-| [IV6_S05](#iv6_s05) | Budget: 연간 예산 대비 사용·CSP 예산 설정 표 표시 확인 | 정상 | ✅ 공통 | [IV6_S05](Test-Specs-IV6#iv6_s05) |
-| [IV6_S06](#iv6_s06) | Alarm: Resource Recommendation 인스턴스 목록 표시 확인 | 정상 | ✅ 공통 | [IV6_S06](Test-Specs-IV6#iv6_s06) |
+| 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
+|---|---|---|---|---|---|
+| [IV6_S01](#iv6_s01) | [TC-COST-007](Test-Cases-COST#tc-cost-007) | Cost Analysis: Infra/K8s 비용 항목 확인 | 정상 | ⏭️ 7건 · ⬜ AWS, GCP | [IV6_S01](Test-Specs-IV6#iv6_s01) (stub) |
+| [IV6_S02](#iv6_s02) | [TC-COST-001](Test-Cases-COST#tc-cost-001) | Cost Setup: CSP 탭 설정 상태 확인(설정 전/후 화면) | 정상 | ✅ AWS, GCP · ⏭️ 7건 | [IV6_S02](Test-Specs-IV6#iv6_s02) |
+| [IV6_S03](#iv6_s03) | [TC-COST-008](Test-Cases-COST#tc-cost-008) | Billing Report: 설정 CSP 기준 Base Info·Monthly Overview·Invoices 표시 확인 | 정상 | ✅ AWS, GCP · ⏭️ 7건 | [IV6_S03](Test-Specs-IV6#iv6_s03) |
+| [IV6_S04](#iv6_s04) | [TC-COST-009](Test-Cases-COST#tc-cost-009) | Dash Board(Home): Billing Summary·Top 5 Services 표시 확인 | 정상 | ✅ 공통 | [IV6_S04](Test-Specs-IV6#iv6_s04) |
+| [IV6_S05](#iv6_s05) | [TC-COST-010](Test-Cases-COST#tc-cost-010) | Budget: 연간 예산 대비 사용·CSP 예산 설정 표 표시 확인 | 정상 | ✅ 공통 | [IV6_S05](Test-Specs-IV6#iv6_s05) |
+| [IV6_S06](#iv6_s06) | [TC-COST-011](Test-Cases-COST#tc-cost-011) | Alarm: Resource Recommendation 인스턴스 목록 표시 확인 | 정상 | ✅ 공통 | [IV6_S06](Test-Specs-IV6#iv6_s06) |
 
 ## 상세
 
@@ -22,6 +22,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-COST-007](Test-Cases-COST#tc-cost-007) Cost Analysis: Infra/K8s 비용 항목 확인 |
 | 화면 | Cost Analysis(iframe) 조회 화면 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra+K8s 존재 (중지 상태 가능, 과금 시차 허용) |
@@ -51,6 +52,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-COST-001](Test-Cases-COST#tc-cost-001) Cost Setup: CSP 탭 설정 상태 확인 (설정 전/후) |
 | 화면 | Cost Analysis > Billing Report 메뉴 > Cost Setup 모달 > CSP 탭 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
@@ -82,6 +84,7 @@ AWS 탭에 설정 상태가 표시된다(완료: Configured, S3 Bucket, CUR Repo
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-COST-008](Test-Cases-COST#tc-cost-008) Billing Report: Base Info·Monthly Overview·Invoices 표시 |
 | 화면 | Cost Analysis > Billing Report 메뉴 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
@@ -113,6 +116,7 @@ AWS 탭에 설정 상태가 표시된다(완료: Configured, S3 Bucket, CUR Repo
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-COST-009](Test-Cases-COST#tc-cost-009) Dash Board(Home): Billing Summary·Top 5 Services 표시 |
 | 화면 | Cost Analysis > Dash Board 메뉴 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
@@ -136,6 +140,7 @@ Billing Summary 와 Top 5 서비스가 표시된다(데이터 없으면 0 표시
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-COST-010](Test-Cases-COST#tc-cost-010) Budget: 연간 예산 대비 사용·CSP 예산 설정 표 표시 |
 | 화면 | Cost Analysis > Budget |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
@@ -159,6 +164,7 @@ Billing Summary 와 Top 5 서비스가 표시된다(데이터 없으면 0 표시
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-COST-011](Test-Cases-COST#tc-cost-011) Alarm: Resource Recommendation 인스턴스 목록 표시 |
 | 화면 | Cost Analysis > Cost Alarm 메뉴 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |

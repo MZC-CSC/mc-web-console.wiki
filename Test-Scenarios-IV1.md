@@ -1,43 +1,43 @@
 # Test Scenarios — IV1 조직·사용자·역할 (IAM)
 
 > 생성: 2026-10-12 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
-> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV)
+> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
 
-| 시나리오 | 제목 | 유형 | 결과 (CSP별) | spec |
-|---|---|---|---|---|
-| [IV1_S01](#iv1_s01) | admin: 최상위 조직 생성 (녹화용 recorg) | 정상 | ✅ 공통 | [IV1_S01](Test-Specs-IV1#iv1_s01) |
-| [IV1_S02](#iv1_s02) | admin: 사용자 추가 (Add User) | 정상 | ✅ 공통 | [IV1_S02](Test-Specs-IV1#iv1_s02) |
-| [IV1_S03](#iv1_s03) | 신규 가입 (workflow01, app01, monitor01, cost01, cost02) | 정상 | ✅ 공통 | [IV1_S03](Test-Specs-IV1#iv1_s03) |
-| [IV1_S04](#iv1_s04) | admin: 가입 승인 (Approvals) | 정상 | ✅ 공통 | [IV1_S04](Test-Specs-IV1#iv1_s04) |
-| [IV1_S05](#iv1_s05) | 역할 admin: iam01 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [IV1_S05](Test-Specs-IV1#iv1_s05) |
-| [IV1_S06](#iv1_s06) | 역할 operator: workflow01 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [IV1_S06](Test-Specs-IV1#iv1_s06) |
-| [IV1_S07](#iv1_s07) | 역할 viewer: monitor01 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [IV1_S07](Test-Specs-IV1#iv1_s07) |
-| [IV1_S08](#iv1_s08) | 역할 billviewer: cost01 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [IV1_S08](Test-Specs-IV1#iv1_s08) |
-| [IV1_S09](#iv1_s09) | 역할 billadmin: cost02 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [IV1_S09](Test-Specs-IV1#iv1_s09) |
-| [IV1_S10](#iv1_s10) | 잘못된 비밀번호로 로그인 | 예상실패 | ✅ 공통 | [IV1_S10](Test-Specs-IV1#iv1_s10) |
-| [IV1_S11](#iv1_s11) | 미승인 유저 가입 후 로그인 | 예상실패 | ✅ 공통 | [IV1_S11](Test-Specs-IV1#iv1_s11) |
-| [IV1_S12](#iv1_s12) | 조직 이름 중복 생성 | 예상실패 | ✅ 공통 | [IV1_S12](Test-Specs-IV1#iv1_s12) |
-| [IV1_S13](#iv1_s13) | 역할 operator: workflow01 타 메뉴 URL 직접 접근 | 예상실패 | ❌ 공통 | [IV1_S13](Test-Specs-IV1#iv1_s13) |
-| [IV1_S14](#iv1_s14) | 역할 viewer: monitor01 타 메뉴 URL 직접 접근 | 예상실패 | ❌ 공통 | [IV1_S14](Test-Specs-IV1#iv1_s14) |
-| [IV1_S15](#iv1_s15) | 역할 billviewer: cost01 타 메뉴 URL 직접 접근 | 예상실패 | ❌ 공통 | [IV1_S15](Test-Specs-IV1#iv1_s15) |
-| [IV1_S16](#iv1_s16) | 역할 billadmin: cost02 타 메뉴 URL 직접 접근 | 예상실패 | ❌ 공통 | [IV1_S16](Test-Specs-IV1#iv1_s16) |
-| [IV1_S17](#iv1_s17) | admin: Groups 조직도 Export JSON | 정상 | ✅ 공통 | [IV1_S17](Test-Specs-IV1#iv1_s17) |
-| [IV1_S18](#iv1_s18) | admin: Groups 조직도 Import JSON (Export 파일 재적용) | 정상 | ✅ 공통 | [IV1_S18](Test-Specs-IV1#iv1_s18) |
-| [IV1_S19](#iv1_s19) | admin: Groups Import JSON 잘못된 파일 | 예상실패 | ✅ 공통 | [IV1_S19](Test-Specs-IV1#iv1_s19) |
-| [IV1_S20](#iv1_s20) | admin: 조직 수정 (Edit) | 정상 | ✅ 공통 | [IV1_S20](Test-Specs-IV1#iv1_s20) |
-| [IV1_S21](#iv1_s21) | admin: 조직 삭제 (Delete, 하위 → 상위) | 정상 | ✅ 공통 | [IV1_S21](Test-Specs-IV1#iv1_s21) |
-| [IV1_S22](#iv1_s22) | admin: 사용자 삭제 (녹화용 사용자) | 정상 | ✅ 공통 | [IV1_S22](Test-Specs-IV1#iv1_s22) |
-| [IV1_S23](#iv1_s23) | admin: 사용자 조직·역할 할당 | 정상 | ✅ 공통 | [IV1_S23](Test-Specs-IV1#iv1_s23) |
-| [IV1_S24](#iv1_s24) | admin: 사용자 비밀번호 설정 (Reset Password) | 정상 | ✅ 공통 | [IV1_S24](Test-Specs-IV1#iv1_s24) |
-| [IV1_S25](#iv1_s25) | admin: 하위 조직 생성 (녹화용 recteam) | 정상 | ✅ 공통 | [IV1_S25](Test-Specs-IV1#iv1_s25) |
-| [IV1_S26](#iv1_s26) | admin: 실제 조직 구성 확인 (mcmp + 하위 6개 팀) | 정상 | ✅ 공통 | [IV1_S26](Test-Specs-IV1#iv1_s26) |
-| [IV1_S27](#iv1_s27) | admin: 가입 사용자 조직 할당 (Invite Member / Add Group) | 정상 | ✅ 공통 | [IV1_S27](Test-Specs-IV1#iv1_s27) |
-| [IV1_S28](#iv1_s28) | admin: 가입 사용자 역할 부여 | 정상 | ✅ 공통 | [IV1_S28](Test-Specs-IV1#iv1_s28) |
-| [IV1_S29](#iv1_s29) | 조직 생성 필수값(Name) 누락 | 예상실패 | ✅ 공통 | [IV1_S29](Test-Specs-IV1#iv1_s29) |
-| [IV1_S30](#iv1_s30) | 하위 조직이 있는 조직 삭제 | 예상실패 | ✅ 공통 | [IV1_S30](Test-Specs-IV1#iv1_s30) |
-| [IV1_S31](#iv1_s31) | 승인된 사용자 로그인 | 정상 | ✅ 공통 | [IV1_S31](Test-Specs-IV1#iv1_s31) |
+| 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
+|---|---|---|---|---|---|
+| [IV1_S01](#iv1_s01) | [TC-IAM-021](Test-Cases-IAM#tc-iam-021) | admin: 최상위 조직 생성 (녹화용 recorg) | 정상 | ✅ 공통 | [IV1_S01](Test-Specs-IV1#iv1_s01) |
+| [IV1_S02](#iv1_s02) | [TC-IAM-013](Test-Cases-IAM#tc-iam-013) | admin: 사용자 추가 (Add User) | 정상 | ✅ 공통 | [IV1_S02](Test-Specs-IV1#iv1_s02) |
+| [IV1_S03](#iv1_s03) | [TC-IAM-005](Test-Cases-IAM#tc-iam-005) | 신규 가입 (workflow01, app01, monitor01, cost01, cost02) | 정상 | ✅ 공통 | [IV1_S03](Test-Specs-IV1#iv1_s03) |
+| [IV1_S04](#iv1_s04) | [TC-IAM-006](Test-Cases-IAM#tc-iam-006) | admin: 가입 승인 (Approvals) | 정상 | ✅ 공통 | [IV1_S04](Test-Specs-IV1#iv1_s04) |
+| [IV1_S05](#iv1_s05) | [TC-IAM-039](Test-Cases-IAM#tc-iam-039) | 역할 admin: iam01 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [IV1_S05](Test-Specs-IV1#iv1_s05) |
+| [IV1_S06](#iv1_s06) | [TC-IAM-040](Test-Cases-IAM#tc-iam-040) | 역할 operator: workflow01 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [IV1_S06](Test-Specs-IV1#iv1_s06) |
+| [IV1_S07](#iv1_s07) | [TC-IAM-041](Test-Cases-IAM#tc-iam-041) | 역할 viewer: monitor01 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [IV1_S07](Test-Specs-IV1#iv1_s07) |
+| [IV1_S08](#iv1_s08) | [TC-IAM-042](Test-Cases-IAM#tc-iam-042) | 역할 billviewer: cost01 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [IV1_S08](Test-Specs-IV1#iv1_s08) |
+| [IV1_S09](#iv1_s09) | [TC-IAM-043](Test-Cases-IAM#tc-iam-043) | 역할 billadmin: cost02 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [IV1_S09](Test-Specs-IV1#iv1_s09) |
+| [IV1_S10](#iv1_s10) | [TC-IAM-008](Test-Cases-IAM#tc-iam-008) | 잘못된 비밀번호로 로그인 | 예상실패 | ✅ 공통 | [IV1_S10](Test-Specs-IV1#iv1_s10) |
+| [IV1_S11](#iv1_s11) | [TC-IAM-009](Test-Cases-IAM#tc-iam-009) | 미승인 유저 가입 후 로그인 | 예상실패 | ✅ 공통 | [IV1_S11](Test-Specs-IV1#iv1_s11) |
+| [IV1_S12](#iv1_s12) | [TC-IAM-023](Test-Cases-IAM#tc-iam-023) | 조직 이름 중복 생성 | 예상실패 | ✅ 공통 | [IV1_S12](Test-Specs-IV1#iv1_s12) |
+| [IV1_S13](#iv1_s13) | [TC-IAM-044](Test-Cases-IAM#tc-iam-044) | 역할 operator: workflow01 타 메뉴 URL 직접 접근 | 예상실패 | ❌ 공통 | [IV1_S13](Test-Specs-IV1#iv1_s13) |
+| [IV1_S14](#iv1_s14) | [TC-IAM-045](Test-Cases-IAM#tc-iam-045) | 역할 viewer: monitor01 타 메뉴 URL 직접 접근 | 예상실패 | ❌ 공통 | [IV1_S14](Test-Specs-IV1#iv1_s14) |
+| [IV1_S15](#iv1_s15) | [TC-IAM-046](Test-Cases-IAM#tc-iam-046) | 역할 billviewer: cost01 타 메뉴 URL 직접 접근 | 예상실패 | ❌ 공통 | [IV1_S15](Test-Specs-IV1#iv1_s15) |
+| [IV1_S16](#iv1_s16) | [TC-IAM-047](Test-Cases-IAM#tc-iam-047) | 역할 billadmin: cost02 타 메뉴 URL 직접 접근 | 예상실패 | ❌ 공통 | [IV1_S16](Test-Specs-IV1#iv1_s16) |
+| [IV1_S17](#iv1_s17) | [TC-IAM-029](Test-Cases-IAM#tc-iam-029) | admin: Groups 조직도 Export JSON | 정상 | ✅ 공통 | [IV1_S17](Test-Specs-IV1#iv1_s17) |
+| [IV1_S18](#iv1_s18) | [TC-IAM-030](Test-Cases-IAM#tc-iam-030) | admin: Groups 조직도 Import JSON (Export 파일 재적용) | 정상 | ✅ 공통 | [IV1_S18](Test-Specs-IV1#iv1_s18) |
+| [IV1_S19](#iv1_s19) | [TC-IAM-031](Test-Cases-IAM#tc-iam-031) | admin: Groups Import JSON 잘못된 파일 | 예상실패 | ✅ 공통 | [IV1_S19](Test-Specs-IV1#iv1_s19) |
+| [IV1_S20](#iv1_s20) | [TC-IAM-026](Test-Cases-IAM#tc-iam-026) | admin: 조직 수정 (Edit) | 정상 | ✅ 공통 | [IV1_S20](Test-Specs-IV1#iv1_s20) |
+| [IV1_S21](#iv1_s21) | [TC-IAM-027](Test-Cases-IAM#tc-iam-027) | admin: 조직 삭제 (Delete, 하위 → 상위) | 정상 | ✅ 공통 | [IV1_S21](Test-Specs-IV1#iv1_s21) |
+| [IV1_S22](#iv1_s22) | [TC-IAM-017](Test-Cases-IAM#tc-iam-017) | admin: 사용자 삭제 (녹화용 사용자) | 정상 | ✅ 공통 | [IV1_S22](Test-Specs-IV1#iv1_s22) |
+| [IV1_S23](#iv1_s23) | [TC-IAM-037](Test-Cases-IAM#tc-iam-037) | admin: 사용자 조직·역할 할당 | 정상 | ✅ 공통 | [IV1_S23](Test-Specs-IV1#iv1_s23) |
+| [IV1_S24](#iv1_s24) | [TC-IAM-016](Test-Cases-IAM#tc-iam-016) | admin: 사용자 비밀번호 설정 (Reset Password) | 정상 | ✅ 공통 | [IV1_S24](Test-Specs-IV1#iv1_s24) |
+| [IV1_S25](#iv1_s25) | [TC-IAM-022](Test-Cases-IAM#tc-iam-022) | admin: 하위 조직 생성 (녹화용 recteam) | 정상 | ✅ 공통 | [IV1_S25](Test-Specs-IV1#iv1_s25) |
+| [IV1_S26](#iv1_s26) | [TC-IAM-025](Test-Cases-IAM#tc-iam-025) | admin: 실제 조직 구성 확인 (mcmp + 하위 6개 팀) | 정상 | ✅ 공통 | [IV1_S26](Test-Specs-IV1#iv1_s26) |
+| [IV1_S27](#iv1_s27) | [TC-IAM-032](Test-Cases-IAM#tc-iam-032) | admin: 가입 사용자 조직 할당 (Invite Member / Add Group) | 정상 | ✅ 공통 | [IV1_S27](Test-Specs-IV1#iv1_s27) |
+| [IV1_S28](#iv1_s28) | [TC-IAM-036](Test-Cases-IAM#tc-iam-036) | admin: 가입 사용자 역할 부여 | 정상 | ✅ 공통 | [IV1_S28](Test-Specs-IV1#iv1_s28) |
+| [IV1_S29](#iv1_s29) | [TC-IAM-024](Test-Cases-IAM#tc-iam-024) | 조직 생성 필수값(Name) 누락 | 예상실패 | ✅ 공통 | [IV1_S29](Test-Specs-IV1#iv1_s29) |
+| [IV1_S30](#iv1_s30) | [TC-IAM-028](Test-Cases-IAM#tc-iam-028) | 하위 조직이 있는 조직 삭제 | 예상실패 | ✅ 공통 | [IV1_S30](Test-Specs-IV1#iv1_s30) |
+| [IV1_S31](#iv1_s31) | [TC-IAM-007](Test-Cases-IAM#tc-iam-007) | 승인된 사용자 로그인 | 정상 | ✅ 공통 | [IV1_S31](Test-Specs-IV1#iv1_s31) |
 
 ## 상세
 
@@ -47,6 +47,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-021](Test-Cases-IAM#tc-iam-021) 최상위 조직 생성 |
 | 화면 | Organizations > Groups (Create Org 팝업) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. recorg 없음(IV1_S21 로 정리된 상태) |
@@ -70,6 +71,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-013](Test-Cases-IAM#tc-iam-013) 사용자 추가 (Add User) |
 | 화면 | Organizations > Users (Add User 폼) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. 녹화용 사용자 rec{MMDD}a 없음(IV1_S22 로 정리된 상태) |
@@ -93,6 +95,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-005](Test-Cases-IAM#tc-iam-005) 회원가입 신청 |
 | 화면 | 로그인 → Sign Up(/auth/signup) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
@@ -116,6 +119,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-006](Test-Cases-IAM#tc-iam-006) 가입 승인 (Approvals) |
 | 화면 | Organizations > Approvals |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S03 완료(rec{MMDD}b 승인 대기) |
@@ -139,6 +143,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-039](Test-Cases-IAM#tc-iam-039) 역할별 메뉴 노출 — admin |
 | 화면 | 로그인 → "Workspace Selection Check" 팝업(Confirm) → Workspace/Project 선택 → 사이드 메뉴 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
@@ -162,6 +167,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-040](Test-Cases-IAM#tc-iam-040) 역할별 메뉴 노출 — operator |
 | 화면 | 로그인 → "Workspace Selection Check" 팝업(Confirm) → Workspace/Project 선택 → 사이드 메뉴 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
@@ -185,6 +191,7 @@ Workloads(Infra/K8s), Workflows, Applications, Data Migrations, Monitorings, Clo
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-041](Test-Cases-IAM#tc-iam-041) 역할별 메뉴 노출 — viewer |
 | 화면 | 로그인 → "Workspace Selection Check" 팝업(Confirm) → Workspace/Project 선택 → 사이드 메뉴 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
@@ -208,6 +215,7 @@ Workloads(Infra/K8s), Workflows, Applications, Data Migrations, Monitorings, Clo
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-042](Test-Cases-IAM#tc-iam-042) 역할별 메뉴 노출 — billviewer |
 | 화면 | 로그인 → "Workspace Selection Check" 팝업(Confirm) → Workspace/Project 선택 → 사이드 메뉴 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
@@ -231,6 +239,7 @@ Cost Analysis 위주 조회 메뉴 노출 (사전점검 후 확정)
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-043](Test-Cases-IAM#tc-iam-043) 역할별 메뉴 노출 — billadmin |
 | 화면 | 로그인 → "Workspace Selection Check" 팝업(Confirm) → Workspace/Project 선택 → 사이드 메뉴 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
@@ -254,6 +263,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-008](Test-Cases-IAM#tc-iam-008) 잘못된 비밀번호로 로그인 거부 |
 | 화면 | 로그인 |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작. 승인된 사용자 존재 |
@@ -277,6 +287,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-009](Test-Cases-IAM#tc-iam-009) 미승인 사용자 로그인 거부 |
 | 화면 | 로그인 → Sign Up → 로그인 |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
@@ -300,6 +311,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-023](Test-Cases-IAM#tc-iam-023) 조직 이름 중복 생성 거부 |
 | 화면 | Organizations > Groups (Create Org / Add Child 팝업) |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S01 완료 |
@@ -323,6 +335,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-044](Test-Cases-IAM#tc-iam-044) 권한 없는 메뉴 URL 직접 접근 차단 — operator |
 | 화면 | 로그인 → 권한 없는 메뉴 URL 직접 입력 (Organizations > Groups/Users, Workspaces > Roles) |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
@@ -346,6 +359,7 @@ Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient pe
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-045](Test-Cases-IAM#tc-iam-045) 권한 없는 메뉴 URL 직접 접근 차단 — viewer |
 | 화면 | 로그인 → 권한 없는 메뉴 URL 직접 입력 (Organizations > Groups/Users, Workspaces > Roles) |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
@@ -369,6 +383,7 @@ Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient pe
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-046](Test-Cases-IAM#tc-iam-046) 권한 없는 메뉴 URL 직접 접근 차단 — billviewer |
 | 화면 | 로그인 → 권한 없는 메뉴 URL 직접 입력 (Organizations > Groups/Users, Workspaces > Roles) |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
@@ -392,6 +407,7 @@ Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient pe
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-047](Test-Cases-IAM#tc-iam-047) 권한 없는 메뉴 URL 직접 접근 차단 — billadmin |
 | 화면 | 로그인 → 권한 없는 메뉴 URL 직접 입력 (Organizations > Groups/Users, Workspaces > Roles) |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
@@ -415,6 +431,7 @@ Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient pe
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-029](Test-Cases-IAM#tc-iam-029) 조직도 Export (JSON) |
 | 화면 | Organizations > Groups (Import JSON / Export JSON 버튼) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S01 완료(mcmp + 하위 6개) |
@@ -438,6 +455,7 @@ Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient pe
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-030](Test-Cases-IAM#tc-iam-030) 조직도 Import (JSON, Export 파일 재적용) |
 | 화면 | Organizations > Groups (Import JSON / Export JSON 버튼) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S01 완료 |
@@ -461,6 +479,7 @@ Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient pe
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-031](Test-Cases-IAM#tc-iam-031) 조직도 Import 잘못된 파일 거부 |
 | 화면 | Organizations > Groups (Import JSON / Export JSON 버튼) |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작 |
@@ -484,6 +503,7 @@ Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient pe
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-026](Test-Cases-IAM#tc-iam-026) 조직 수정 (Edit) |
 | 화면 | Organizations > Groups > 조직 선택 > 상세 패널 Edit (Edit Group 팝업: Name, Description, Parent Organization, Organization Code) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S25 완료(recorg > recteam) |
@@ -507,6 +527,7 @@ Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient pe
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-027](Test-Cases-IAM#tc-iam-027) 조직 삭제 (하위 → 상위) |
 | 화면 | Organizations > Groups > 조직 선택 > 상세 패널 Delete (Delete Group 확인 팝업) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S20·IV1_S30 완료(recorg > recteam2) |
@@ -530,6 +551,7 @@ Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient pe
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-017](Test-Cases-IAM#tc-iam-017) 사용자 삭제 |
 | 화면 | Organizations > Users > 사용자 행 클릭(선택) > 목록 ⌄ 메뉴 Delete → 확인 모달('Would you like to delete this user ?') |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태. IV1_S02~S04 에서 만든 녹화용 사용자 rec{MMDD}{a,b…} 존재 |
@@ -553,6 +575,7 @@ Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient pe
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-037](Test-Cases-IAM#tc-iam-037) 사용자 조직·역할 동시 할당 |
 | 화면 | Organizations > Users (Add Group 팝업, Add platform role / Add Workspace role 팝업) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S02 완료(rec{MMDD}a) |
@@ -576,6 +599,7 @@ Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient pe
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-016](Test-Cases-IAM#tc-iam-016) 사용자 비밀번호 설정 (Reset Password) |
 | 화면 | Organizations > Users (Reset Password 팝업) → 로그인 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S02, IV1_S23 완료 |
@@ -599,6 +623,7 @@ Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient pe
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-022](Test-Cases-IAM#tc-iam-022) 하위 조직 생성 |
 | 화면 | Organizations > Groups (Create Org 팝업, Parent Organization 선택) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S01 완료(recorg) |
@@ -622,6 +647,7 @@ Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient pe
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-025](Test-Cases-IAM#tc-iam-025) 조직 구성(계층 트리)·목록 확인 |
 | 화면 | Organizations > Groups (조직 상세) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작 |
@@ -645,6 +671,7 @@ mcmp(Path /mcmp) 아래 6개 팀이 있고 각 상세 Path /mcmp/{team} 표시
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-032](Test-Cases-IAM#tc-iam-032) 가입 사용자 조직 할당 (Invite Member / Add Group) |
 | 화면 | Organizations > Groups (Invite Member 팝업) / Users (Add Group 팝업) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S04 완료(rec{MMDD}b 승인) |
@@ -668,6 +695,7 @@ mcmp(Path /mcmp) 아래 6개 팀이 있고 각 상세 Path /mcmp/{team} 표시
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-036](Test-Cases-IAM#tc-iam-036) 가입 사용자 역할 부여 |
 | 화면 | Organizations > Users (Add platform role / Add Workspace role 팝업) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S27 완료 |
@@ -691,6 +719,7 @@ mcmp(Path /mcmp) 아래 6개 팀이 있고 각 상세 Path /mcmp/{team} 표시
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-024](Test-Cases-IAM#tc-iam-024) 조직 생성 필수값(Name) 누락 거부 |
 | 화면 | Organizations > Groups (Create Org 팝업) |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작 |
@@ -714,6 +743,7 @@ mcmp(Path /mcmp) 아래 6개 팀이 있고 각 상세 Path /mcmp/{team} 표시
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-028](Test-Cases-IAM#tc-iam-028) 하위 조직이 있는 조직 삭제 거부 |
 | 화면 | Organizations > Groups (Delete 확인 팝업) |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S20 완료(recorg > recteam2) |
@@ -737,6 +767,7 @@ mcmp(Path /mcmp) 아래 6개 팀이 있고 각 상세 Path /mcmp/{team} 표시
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-IAM-007](Test-Cases-IAM#tc-iam-007) 승인된 사용자 로그인 |
 | 화면 | 로그인 → 첫 화면 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작. IV1_S03(가입)·IV1_S04(승인) 완료, 조직·역할은 아직 없음 |

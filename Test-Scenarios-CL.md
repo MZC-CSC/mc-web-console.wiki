@@ -1,14 +1,14 @@
 # Test Scenarios — CL 정리 (자원 삭제)
 
 > 생성: 2026-10-12 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
-> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV)
+> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
 
-| 시나리오 | 제목 | 유형 | 결과 (CSP별) | spec |
-|---|---|---|---|---|
-| [CL_S01](#cl_s01) | CSP 테스트 자원 전체 삭제 (비용 방지, 녹화 선택) | 정상 | ✅ Azure, Alibaba · ⬜ 7건 | [CL_S01](Test-Specs-CL#cl_s01) |
-| [CL_S02](#cl_s02) | 멀티 CSP Infra mc10 삭제 (비용 방지, 녹화 선택) | 정상 | ⬜ 공통 | [CL_S02](Test-Specs-CL#cl_s02) (stub) |
+| 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
+|---|---|---|---|---|---|
+| [CL_S01](#cl_s01) | [TC-INFRA-059](Test-Cases-INFRA#tc-infra-059) | CSP 테스트 자원 전체 삭제 (비용 방지, 녹화 선택) | 정상 | ✅ Azure, Alibaba · ⬜ 7건 | [CL_S01](Test-Specs-CL#cl_s01) |
+| [CL_S02](#cl_s02) | [TC-INFRA-056](Test-Cases-INFRA#tc-infra-056) | 멀티 CSP Infra mc10 삭제 (비용 방지, 녹화 선택) | 정상 | ⬜ 공통 | [CL_S02](Test-Specs-CL#cl_s02) (stub) |
 
 ## 상세
 
@@ -18,6 +18,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-059](Test-Cases-INFRA#tc-infra-059) K8s 클러스터 삭제 (테스트 자원 정리) |
 | 화면 | 각 목록(NLB, MyImages, Disks, Infra, K8s, Projects, SSH Keys, Security Groups, Networks) → 삭제 확인 팝업 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=default 선택 상태에서 시작. IV 종료 |
@@ -42,6 +43,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-056](Test-Cases-INFRA#tc-infra-056) 멀티 CSP Infra 삭제 (자원 잔존 없음 확인) |
 | 화면 | Infra 목록 → 삭제 확인 팝업 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV 종료 |

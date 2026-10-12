@@ -1,7 +1,7 @@
 # Test Specs — Common (lib · 헬퍼 · 설정)
 
 > 생성: 2026-10-12 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
-> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV)
+> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 여정별 spec 이 공통으로 쓰는 코드입니다. 실행 방법은 아래 요약을 참고하세요.
 
@@ -15,11 +15,11 @@
 | 파일 | 줄 | 해시 |
 |---|---|---|
 | [lib/cost.ts](#libcostts) | 50 | 1e274b2f |
-| [lib/data.ts](#libdatats) | 138 | b0a09e72 |
+| [lib/data.ts](#libdatats) | 138 | 2f346d65 |
 | [lib/fixtures.ts](#libfixturests) | 84 | a71f8f2b |
 | [lib/forms.ts](#libformsts) | 184 | 097a9dfb |
 | [lib/groups.ts](#libgroupsts) | 206 | 22dfda0e |
-| [lib/infra.ts](#libinfrats) | 420 | 2009c6f7 |
+| [lib/infra.ts](#libinfrats) | 467 | dd95fb38 |
 | [lib/iv3-k8s.ts](#libiv3-k8sts) | 297 | 1c1b9e3e |
 | [lib/iv4-infra.ts](#libiv4-infrats) | 442 | 5275ad39 |
 | [lib/iv4-k8s.ts](#libiv4-k8sts) | 70 | aac3d6e6 |
@@ -96,7 +96,7 @@ export async function closeModal(modal: import('@playwright/test').Locator) {
 
 ## lib/data.ts
 
-해시 `b0a09e72` · 138줄
+해시 `2f346d65` · 138줄
 
 ````ts
 // 테스트 데이터 정의. MCMP_IV_Test_Plan.xlsx 의 "조직도_사용자", "Infra_구성도", "K8s_구성도" 시트와 동일하게 유지할 것.
@@ -178,7 +178,7 @@ export const CSPS: Csp[] = [
     infra: { conn: 'ncp-kr', spec: 'ci2-g3', image: '23214590', note: 'g3 spec 필수(g2에는 Ubuntu 22.04 이미지 없음)' },
     k8s: { conn: 'ncp-kr', version: '1.34 (예정)', spec: 'c2-g3 (후보)', note: '계정 VM 쿼터 0(ERROR_VM_LIMIT) 실패 이력 → BLOCKED 가능' } },
   { n: 8, name: 'IBM', code: 'IBM',
-    infra: { conn: '(미검증)', spec: '(미검증)', image: '(미검증)', note: '6월 e2e 생성 실패 기록. 결과 그대로 기록' },
+    infra: { conn: 'ibm-jp-tok', spec: 'bx2-2x8', image: 'Ubuntu 22.04 Minimal(리전별 ID)', note: '6월 e2e 생성 실패 기록. 2026-10-12 사전점검으로 jp-tok/bx2-2x8 결정. 결과 그대로 기록' },
     k8s: { conn: 'ibm-jp-tok', version: '1.34.10', spec: 'bx2-4x16', note: 'Expert 생성만 가능(Simple은 항상 실패). Active까지 약 28분' } },
   // KT: Credential 등록됨(2026-10-08), 연결 kt-kr1. IV2(vNet/SG/SSH Key/Disk) 외 Infra·K8s 입력값(spec/image)은 아직 미검증
   { n: 9, name: 'KT', code: 'KT',
@@ -733,7 +733,7 @@ export const groupToasts = async (page: Page) =>
 
 ## lib/infra.ts
 
-해시 `2009c6f7` · 420줄
+해시 `dd95fb38` · 467줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -752,7 +752,9 @@ export const INFRA_URL = '/webconsole/operations/manage/workloads/infraworkloads
  */
 // priority: Node Recommendation 팝업의 'Priority Option / Limit (location)' 값(seoul/london/newyork). 지정하지 않으면 건드리지 않는다.
 //   clean 설치 후(v07) AWS 는 priority=seoul + Cloud Provider=aws 체크 조건에서 ap-northeast-2/t3.micro 가 추천된다(사용자 확인 2026-10-06).
-export interface InfraInput { provider: string; region: string; spec: string; mem: number; cpu: number; os: string; image?: string; priority?: string }
+// expert: 지정하면 Deployment Algorithm=Expert 로 기존 vNet/Subnet/SG/SSH Key 를 고른다(값은 옵션 value 접두어). NHN 은 신규 VPC 생성 금지라 필요(2026-10-12)
+export interface ExpertNet { vnet: string; subnet: string; sg: string; sshkey: string }
+export interface InfraInput { provider: string; region: string; spec: string; mem: number; cpu: number; os: string; image?: string; priority?: string; expert?: ExpertNet }
 export const INFRA_INPUT: Record<string, InfraInput | undefined> = {
   // 계획서 AMI ami-0afe1fd15675c3f15 는 stage 카탈로그에 없음(2026-10-05 SearchImage 재확인) → Ubuntu 22.04 기본 이미지 사용
   AWS: { provider: 'aws', region: 'ap-northeast-2', spec: 't3.micro', mem: 1, cpu: 2, os: 'ubuntu 22.04', image: 'ami-0efae34c528c68a9c', priority: 'seoul' },
@@ -763,6 +765,22 @@ export const INFRA_INPUT: Record<string, InfraInput | undefined> = {
   // KT: 사용자 지시(2026-10-08) region kt-kr1, spec 1x1.itl, image edbd8ef7-f120-4657-8be7-1b3f3bf4fccc (ubuntu). mem/cpu 는 이름(1x1)에서 추정(1 vCPU, 1GB) — 추천 결과에 없으면 조정
   // 2026-10-12: edbd8ef7-… 는 GPU 서버용(ubuntu-24.04-64bit-gpusvr-cu130-260618)이라 1 vCPU/1GB 일반형 spec 과 맞지 않아 VM 생성 후 상태 조회 실패 → GPU 가 아닌 Ubuntu 24.04 이미지 56e47487-… (os-ubuntu24.04-image-20260929)로 변경
   KT: { provider: 'kt', region: 'kr1', spec: '1x1.itl', mem: 1, cpu: 1, os: 'ubuntu', image: '56e47487-c6bb-4c7d-89f4-3bf4c294924c' },
+  // 2026-10-12 사전점검(Spec/Image 추천 팝업, Priority=Seoul + Provider 체크, 조회만) 결과로 추가 — mc2~mc8 (IV5 세션, 사용자 지시)
+  //   Azure: 계획 Standard_B1s 는 koreacentral 추천 결과에 없음 → Standard_B1ms(1 vCPU, 1.95GB)
+  Azure: { provider: 'azure', region: 'koreacentral', spec: 'Standard_B1ms', mem: 1.95, cpu: 1, os: 'ubuntu 22.04', image: 'Canonical:0001-com-ubuntu-server-jammy:22_04-lts-gen2', priority: 'seoul' },
+  Alibaba: { provider: 'alibaba', region: 'ap-northeast-2', spec: 'ecs.t6-c1m2.large', mem: 4, cpu: 2, os: 'ubuntu 22.04', image: 'ubuntu_22_04_x64_20G_alibase', priority: 'seoul' },
+  Tencent: { provider: 'tencent', region: 'ap-seoul', spec: 'S5.MEDIUM2', mem: 2, cpu: 2, os: 'ubuntu 22.04', image: 'img-487zeit5', priority: 'seoul' },
+  //   NHN: 기존 공용 vNet 사용 필수(신규 VPC 생성 금지) — Express 는 공용 vNet 이 없으면 만든다 → 실행 전 vNet 확인
+  //   → Expert 모드로 기존 vNet nhn-kr1-22c68100…(subnet-0), SG sg6, SSH Key key6 선택(2026-10-12 사전점검, 사용자 지시)
+  NHNCloud: { provider: 'nhn', region: 'kr1', spec: 'm2.c1m2', mem: 2, cpu: 1, os: 'ubuntu 22.04', image: '0f07c795-2a46-44fc-a61b-fa0d96763ce2', priority: 'seoul',
+    expert: { vnet: 'nhn-kr1-22c68100-6909-4091-8736-21d467389a63', subnet: 'tbndnafj64ik03nun2qn-subnet-0', sg: 'sg6', sshkey: 'key6' } },
+  //   NCP: Express 는 공용 vNet default-shared-ncp-kr 을 만들려다 VPC 한도로 실패(1015009 'You can no longer create a product', 2026-10-12)
+  //   → Expert 로 기존 vNet ncp-kr-142413, SG ncp-kr-365868, SSH Key key7 선택(사용자 지시)
+  //   subnet-0 은 'Invalid Subnet information. (Subnet type mismatch)'(1001023) 로 VM 생성 실패 → subnet-2 사용(사용자 지정 2026-10-12)
+  NCP: { provider: 'ncp', region: 'kr', spec: 'ci2-g3', mem: 4, cpu: 2, os: 'ubuntu 22.04', image: '23214590', priority: 'seoul',
+    expert: { vnet: 'ncp-kr-142413', subnet: 'tbr0u59a2lnobtpbef14-subnet-2', sg: 'ncp-kr-365868', sshkey: 'key7' } },
+  //   IBM: 계획서 Infra 연결 미검증 → K8s 와 같은 jp-tok. 이미지는 리전별 ID 라 고정하지 않음(BASIC 첫 행: Ubuntu 22.04 Minimal)
+  IBM: { provider: 'ibm', region: 'jp-tok', spec: 'bx2-2x8', mem: 8, cpu: 2, os: 'ubuntu 22.04', priority: 'seoul' },
 };
 export const infraInputBlocker = (c: Csp) =>
   INFRA_INPUT[c.code] ? undefined : `${c.name}: Add Infra Spec/Image 선택값 미확정(사전점검 필요) → AWS 확정 후 확장`;
@@ -777,7 +795,16 @@ export async function gotoInfraList(page: Page) {
     await page.getByText(/Showing \d+/).first().waitFor({ timeout: 30_000 }).catch(() => {});
     await page.waitForTimeout(2000);
     const sel = async (id: string) => page.locator(`${id} option:checked`).innerText().catch(() => '');
-    if ((await sel('#select-current-workspace')).trim() === WORKSPACE && (await sel('#select-current-project')).trim() === DEFAULT_PROJECT) return;
+    if ((await sel('#select-current-workspace')).trim() === WORKSPACE && (await sel('#select-current-project')).trim() === DEFAULT_PROJECT) {
+      // Infra 가 5개를 넘으면 기본 page size 5 에서 대상이 2페이지로 밀린다(2026-10-12) → 가장 큰 page size 로
+      const ps = listTable(page).locator('.tabulator-page-size');
+      if (await ps.count()) {
+        const last = await ps.locator('option').evaluateAll((os) => (os[os.length - 1] as HTMLOptionElement).value);
+        await ps.selectOption(last).catch(() => {});
+        await page.waitForTimeout(1000);
+      }
+      return;
+    }
     test.info().annotations.push({ type: 'selection-reset', description: `시도 ${attempt}: Workspace/Project 선택이 초기화됨 → 재선택` });
   }
 }
@@ -858,8 +885,12 @@ export async function addNodeGroup(page: Page, c: Csp, ngName: string, size = 1,
   const wanted = im.locator('.tabulator-row').filter({ has: page.locator('[tabulator-field="name"]', { hasText: inp.image ?? '\u0000' }) }).first();
   if (inp.image && (await wanted.waitFor({ state: 'visible', timeout: 30_000 }).then(() => true, () => false))) {
     await wanted.click();
+    // Expert 모드(NHN, 2026-10-12)에서는 행 클릭으로 선택되지 않아 Apply 시 'Please select an image first.' → 행 체크박스를 직접 선택
+    const cb = wanted.locator('input[type="checkbox"]').first();
+    if ((await cb.count()) && !(await cb.isChecked())) await cb.check();
     await im.getByRole('button', { name: 'Apply' }).click();
     expect(await page.locator('#ep_imageId').inputValue(), 'Image 선택(지정 이미지)').toContain(inp.image);
+    await applyExpertNet(page, inp);
     await page.locator('#ep_vm_add_cnt').fill(String(size));
     await page.locator('#express_done_btn').click();
     await confirmModal(page, 'NodeGroup Done');
@@ -882,6 +913,7 @@ export async function addNodeGroup(page: Page, c: Csp, ngName: string, size = 1,
   await im.getByRole('button', { name: 'Apply' }).click();
   const image = await page.locator('#ep_imageId').inputValue();
   expect(image, 'Image 선택').not.toBe('');
+  await applyExpertNet(page, inp);
 
   await page.locator('#ep_vm_add_cnt').fill(String(size));
   await page.locator('#express_done_btn').click();
@@ -889,6 +921,21 @@ export async function addNodeGroup(page: Page, c: Csp, ngName: string, size = 1,
   await expect(page.getByText(`${ngName}(${size})`).first(), `NodeGroup 카드 ${ngName}(${size})`).toBeVisible();
   test.info().annotations.push({ type: 'nodegroup', description: `${ngName}: conn=${conn}, spec=${inp.spec}, image=${image}, size=${size}` });
   return { conn, image };
+}
+
+/** Expert 모드: 기존 vNet → Subnet → Security Group → SSH Key 선택(옵션은 Spec/Image 선택 후, vNet 선택 후 비동기로 채워짐) */
+async function applyExpertNet(page: Page, inp: InfraInput) {
+  const x = inp.expert;
+  if (!x) return;
+  const pick = async (id: string, prefix: string) => {
+    const opt = page.locator(`${id} option`).filter({ hasText: prefix }).first();
+    await expect(opt, `${id} 에 ${prefix}`).toHaveCount(1, { timeout: 60_000 });
+    const v = await opt.getAttribute('value');
+    await page.locator(id).selectOption(v!);
+    return v;
+  };
+  const vals = [await pick('#ep_expert_vnet', x.vnet), await pick('#ep_expert_subnet', x.subnet), await pick('#ep_expert_sg', x.sg), await pick('#ep_expert_sshkey', x.sshkey)];
+  test.info().annotations.push({ type: 'expert-net', description: `vNet=${vals[0]} subnet=${vals[1]} SG=${vals[2]} SSHKey=${vals[3]} (기존 자원 선택, 신규 VPC 생성 없음)` });
 }
 
 /**
@@ -955,7 +1002,7 @@ export async function createInfra(page: Page, c: Csp, name: string, ngName: stri
   await page.getByText('Add Infra', { exact: true }).first().click();
   await page.locator('#mci_name').waitFor();
   await page.locator('#mci_name').fill(name);
-  await page.locator('#mci_deploy_algorithm').selectOption('express');
+  await page.locator('#mci_deploy_algorithm').selectOption(INFRA_INPUT[c.code]?.expert ? 'expert' : 'express');
   await page.locator('#mci_policy_on_partial_failure').selectOption('continue');
   await addNodeGroup(page, c, ngName, 1);
   await page.getByRole('button', { name: 'Deploy', exact: true }).click();

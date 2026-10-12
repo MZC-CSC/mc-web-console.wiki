@@ -1,20 +1,20 @@
 # Test Scenarios — IV2 Cloud Resources 제어 (vNet/SG/SSH Key/Disk/Resource Sync)
 
 > 생성: 2026-10-12 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
-> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV)
+> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
 
-| 시나리오 | 제목 | 유형 | 결과 (CSP별) | spec |
-|---|---|---|---|---|
-| [IV2_S01](#iv2_s01) | vNet 생성 → 목록 표시 → CSP 필터 | 정상 | ✅ 9건 | [IV2_S01](Test-Specs-IV2#iv2_s01) |
-| [IV2_S02](#iv2_s02) | Security Group 생성 → 목록 표시 → CSP 필터 | 정상 | ✅ 9건 | [IV2_S02](Test-Specs-IV2#iv2_s02) |
-| [IV2_S03](#iv2_s03) | SSH Key 생성 → 목록 표시 → CSP 필터 | 정상 | ✅ 9건 | [IV2_S03](Test-Specs-IV2#iv2_s03) |
-| [IV2_S04](#iv2_s04) | Data Disk 생성 → 목록 표시 → CSP 필터 | 정상 | ✅ 9건 | [IV2_S04](Test-Specs-IV2#iv2_s04) |
-| [IV2_S05](#iv2_s05) | 8종 목록 통합 조회 (멀티클라우드) → CSP 필터 | 정상 | ✅ 공통 | [IV2_S05](Test-Specs-IV2#iv2_s05) |
-| [IV2_S06](#iv2_s06) | Resource Sync: NHN vNet 동기화 → Networks 목록에 NHN vNet 표시 | 정상 | ✅ NHN Cloud | [IV2_S06](Test-Specs-IV2#iv2_s06) |
-| [IV2_S07](#iv2_s07) | Resource Sync: NCP vNet·Security Group 동기화 → Networks / Security Groups 목록에 NCP 표시 | 정상 | ✅ NCP | [IV2_S07](Test-Specs-IV2#iv2_s07) |
-| [IV2_S08](#iv2_s08) | Resource Sync 후 CSP Resource Sync Status 등록수 확인 (목록과 일치) | 정상 | ✅ NHN Cloud, NCP | [IV2_S08](Test-Specs-IV2#iv2_s08) |
+| 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
+|---|---|---|---|---|---|
+| [IV2_S01](#iv2_s01) | [TC-INFRA-007](Test-Cases-INFRA#tc-infra-007) | vNet 생성 → 목록 표시 → CSP 필터 | 정상 | ✅ 9건 | [IV2_S01](Test-Specs-IV2#iv2_s01) |
+| [IV2_S02](#iv2_s02) | [TC-INFRA-008](Test-Cases-INFRA#tc-infra-008) | Security Group 생성 → 목록 표시 → CSP 필터 | 정상 | ✅ 9건 | [IV2_S02](Test-Specs-IV2#iv2_s02) |
+| [IV2_S03](#iv2_s03) | [TC-INFRA-009](Test-Cases-INFRA#tc-infra-009) | SSH Key 생성 → 목록 표시 → CSP 필터 | 정상 | ✅ 9건 | [IV2_S03](Test-Specs-IV2#iv2_s03) |
+| [IV2_S04](#iv2_s04) | [TC-INFRA-010](Test-Cases-INFRA#tc-infra-010) | Data Disk 생성 → 목록 표시 → CSP 필터 | 정상 | ✅ 9건 | [IV2_S04](Test-Specs-IV2#iv2_s04) |
+| [IV2_S05](#iv2_s05) | [TC-INFRA-012](Test-Cases-INFRA#tc-infra-012) | 8종 목록 통합 조회 (멀티클라우드) → CSP 필터 | 정상 | ✅ 공통 | [IV2_S05](Test-Specs-IV2#iv2_s05) |
+| [IV2_S06](#iv2_s06) | [TC-INFRA-013](Test-Cases-INFRA#tc-infra-013) | Resource Sync: NHN vNet 동기화 → Networks 목록에 NHN vNet 표시 | 정상 | ✅ NHN Cloud | [IV2_S06](Test-Specs-IV2#iv2_s06) |
+| [IV2_S07](#iv2_s07) | [TC-INFRA-014](Test-Cases-INFRA#tc-infra-014) | Resource Sync: NCP vNet·Security Group 동기화 → Networks / Security Groups 목록에 NCP 표시 | 정상 | ✅ NCP | [IV2_S07](Test-Specs-IV2#iv2_s07) |
+| [IV2_S08](#iv2_s08) | [TC-INFRA-015](Test-Cases-INFRA#tc-infra-015) | Resource Sync 후 CSP Resource Sync Status 등록수 확인 (목록과 일치) | 정상 | ✅ NHN Cloud, NCP | [IV2_S08](Test-Specs-IV2#iv2_s08) |
 
 ## 상세
 
@@ -24,6 +24,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-007](Test-Cases-INFRA#tc-infra-007) vNet 생성 → 목록 표시 → CSP 필터 |
 | 화면 | Cloud Resources > Networks (Create VPC 팝업) → 목록 → 우상단 깔때기(필터) → Provider 선택 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
@@ -55,6 +56,7 @@ vNet v1 생성·목록 표시, CSP 필터 시 해당 CSP 자원만 표시
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-008](Test-Cases-INFRA#tc-infra-008) Security Group 생성 → 목록 표시 → CSP 필터 |
 | 화면 | Cloud Resources > Security Groups (Create SG 팝업) → 목록 → 우상단 깔때기(필터) → Provider 선택 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV2_S01 vNet v1 존재 |
@@ -86,6 +88,7 @@ SG sg1 생성·목록 표시, CSP 필터 시 해당 CSP 자원만 표시
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-009](Test-Cases-INFRA#tc-infra-009) SSH Key 생성 → 목록 표시 → CSP 필터 |
 | 화면 | Cloud Resources > SSH Keys (Create SSH Key 팝업) → 목록 → 우상단 깔때기(필터) → Provider 선택 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
@@ -117,6 +120,7 @@ SSH Key key1 생성·목록 표시, CSP 필터 시 해당 CSP 자원만 표시
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-010](Test-Cases-INFRA#tc-infra-010) Data Disk 생성 → 목록 표시 → CSP 필터 |
 | 화면 | Cloud Resources > Disks (Create Data Disk 팝업) → 목록 → 우상단 깔때기(필터) → Provider 선택 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
@@ -148,6 +152,7 @@ Disk disk1 생성·목록 표시, CSP 필터 시 해당 CSP 자원만 표시
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-012](Test-Cases-INFRA#tc-infra-012) 자원 8종 통합 목록 조회 (멀티클라우드) → CSP 필터 |
 | 화면 | Cloud Resources: Specs, Images, Networks, Security Groups, MyImages, SSH Keys, Disks, NLB (8개 화면) → Provider 필터 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 각 CSP 의 IV2_S01~S04 완료 |
@@ -171,6 +176,7 @@ Disk disk1 생성·목록 표시, CSP 필터 시 해당 CSP 자원만 표시
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-013](Test-Cases-INFRA#tc-infra-013) Resource Sync: vNet 동기화 → Networks 목록 표시 (NHN) |
 | 화면 | Cloud Resources > Resource Sync (Sync Status Resources 탭: Search Conditions / CSP Resource Sync Status / Run Sync) → Cloud Resources > Networks |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. NHN Credential·연결(nhn-kr1, nhn-kr2) 등록됨 |
@@ -194,6 +200,7 @@ Run Sync 가 수행되고, Cloud Resources > Networks 목록에 Provider nhn 의
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-014](Test-Cases-INFRA#tc-infra-014) Resource Sync: vNet·Security Group 동기화 → 목록 표시 (NCP) |
 | 화면 | Cloud Resources > Resource Sync (Search Conditions / CSP Resource Sync Status / Run Sync) → Cloud Resources > Networks, Security Groups |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. NCP Credential·연결(ncp-kr) 등록됨 |
@@ -217,6 +224,7 @@ Run Sync 가 수행되고, Networks 목록에 Provider ncp 의 vNet, Security Gr
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-015](Test-Cases-INFRA#tc-infra-015) Resource Sync Status 등록 수 확인 (목록과 일치) |
 | 화면 | Cloud Resources > Resource Sync (Search Conditions → Query → CSP Resource Sync Status 의 Connection / vNet 등록수/전체수) → Cloud Resources > Networks |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default. IV2_S06 으로 NHN vNet 을 동기화한 뒤 |

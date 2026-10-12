@@ -1,28 +1,28 @@
 # Test Scenarios — IV4 Infra / K8s 제어
 
 > 생성: 2026-10-12 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
-> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV)
+> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
 
-| 시나리오 | 제목 | 유형 | 결과 (CSP별) | spec |
-|---|---|---|---|---|
-| [IV4_S01](#iv4_s01) | Infra Node 라이프사이클 ①: 상세(nodegroup·node) 확인 → Node Reboot | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S01](Test-Specs-IV4#iv4_s01) |
-| [IV4_S02](#iv4_s02) | [K8s] K8s NodeGroup(K8s node) Scale out (1→2)  ※ Scale in 은 IV4_S16, Infra NodeGroup scale 은 IV4_S07 | 정상 | ✅ AWS, Alibaba · 🚧 Azure · ⏭️ KT · ⬜ 5건 | [IV4_S02](Test-Specs-IV4#iv4_s02) |
-| [IV4_S03](#iv4_s03) | 멀티 CSP Infra 제어: nodegroup별 CSP 확인 → Node reboot | 정상 | ⬜ 공통 | [IV4_S03](Test-Specs-IV4#iv4_s03) (stub) |
-| [IV4_S04](#iv4_s04) | [Infra] Infra Node 라이프사이클 ②-1: Suspend → Suspended 확인  (Resume 은 IV4_S15) | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S04](Test-Specs-IV4#iv4_s04) |
-| [IV4_S05](#iv4_s05) | CSP 테스트 종료: Infra 전체 중지 (비용 방지, 녹화 선택) | 정상 | ⬜ 9건 | [IV4_S05](Test-Specs-IV4#iv4_s05) (stub) |
-| [IV4_S06](#iv4_s06) | Infra Terminal 접속 (Infra/Node) | 정상 | ⬜ 9건 | [IV4_S06](Test-Specs-IV4#iv4_s06) (stub) |
-| [IV4_S07](#iv4_s07) | Infra NodeGroup Scale (Scale Group Size) out | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S07](Test-Specs-IV4#iv4_s07) |
-| [IV4_S08](#iv4_s08) | Scale Policy 등록 → 확인 | 정상 | ⬜ 9건 | [IV4_S08](Test-Specs-IV4#iv4_s08) (stub) |
-| [IV4_S09](#iv4_s09) | Infra Node 라이프사이클 ③: Node Terminate | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S09](Test-Specs-IV4#iv4_s09) |
-| [IV4_S10](#iv4_s10) | Infra Node 라이프사이클 ④: Terminated Node Delete | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S10](Test-Specs-IV4#iv4_s10) |
-| [IV4_S11](#iv4_s11) | NodeGroup 삭제 (nodegroup 내 node 전체 삭제) | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S11](Test-Specs-IV4#iv4_s11) |
-| [IV4_S12](#iv4_s12) | Terminal 파일 전송 (Public IP Terminal) | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S12](Test-Specs-IV4#iv4_s12) |
-| [IV4_S13](#iv4_s13) | K8s NodeGroup 삭제 요청 → Deleting 확인 | 정상 | ✅ AWS, Azure, Alibaba · ⏭️ KT · ⬜ 5건 | [IV4_S13](Test-Specs-IV4#iv4_s13) |
-| [IV4_S14](#iv4_s14) | K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) | 정상 | ✅ AWS · ❌ Alibaba · ⏭️ Azure, KT · ⬜ 5건 | [IV4_S14](Test-Specs-IV4#iv4_s14) |
-| [IV4_S15](#iv4_s15) | [Infra] Infra Node 라이프사이클 ②-2: Resume → Running 확인  (IV4_S04 Suspend 의 후속) | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S15](Test-Specs-IV4#iv4_s15) |
-| [IV4_S16](#iv4_s16) | [K8s] K8s NodeGroup(K8s node) Scale in (2→1)  (IV4_S02 Scale out 의 후속) | 정상 | ✅ AWS · ⏭️ KT · ⬜ 7건 | [IV4_S16](Test-Specs-IV4#iv4_s16) |
+| 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
+|---|---|---|---|---|---|
+| [IV4_S01](#iv4_s01) | [TC-INFRA-048](Test-Cases-INFRA#tc-infra-048) | Infra Node 라이프사이클 ①: 상세(nodegroup·node) 확인 → Node Reboot | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S01](Test-Specs-IV4#iv4_s01) |
+| [IV4_S02](#iv4_s02) | [TC-INFRA-035](Test-Cases-INFRA#tc-infra-035) | [K8s] K8s NodeGroup(K8s node) Scale out (1→2)  ※ Scale in 은 IV4_S16, Infra NodeGroup scale 은 IV4_S07 | 정상 | ✅ AWS, Alibaba · 🚧 Azure · ⏭️ KT · ⬜ 5건 | [IV4_S02](Test-Specs-IV4#iv4_s02) |
+| [IV4_S03](#iv4_s03) | [TC-INFRA-049](Test-Cases-INFRA#tc-infra-049) | 멀티 CSP Infra 제어: nodegroup별 CSP 확인 → Node reboot | 정상 | ⬜ 공통 | [IV4_S03](Test-Specs-IV4#iv4_s03) (stub) |
+| [IV4_S04](#iv4_s04) | [TC-INFRA-050](Test-Cases-INFRA#tc-infra-050) | [Infra] Infra Node 라이프사이클 ②-1: Suspend → Suspended 확인  (Resume 은 IV4_S15) | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S04](Test-Specs-IV4#iv4_s04) |
+| [IV4_S05](#iv4_s05) | [TC-INFRA-052](Test-Cases-INFRA#tc-infra-052) | CSP 테스트 종료: Infra 전체 중지 (비용 방지, 녹화 선택) | 정상 | ⬜ 9건 | [IV4_S05](Test-Specs-IV4#iv4_s05) (stub) |
+| [IV4_S06](#iv4_s06) | [TC-INFRA-028](Test-Cases-INFRA#tc-infra-028) | Infra Terminal 접속 (Infra/Node) | 정상 | ⬜ 9건 | [IV4_S06](Test-Specs-IV4#iv4_s06) (stub) |
+| [IV4_S07](#iv4_s07) | [TC-INFRA-031](Test-Cases-INFRA#tc-infra-031) | Infra NodeGroup Scale (Scale Group Size) out | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S07](Test-Specs-IV4#iv4_s07) |
+| [IV4_S08](#iv4_s08) | [TC-INFRA-032](Test-Cases-INFRA#tc-infra-032) | Scale Policy 등록 → 확인 | 정상 | ⬜ 9건 | [IV4_S08](Test-Specs-IV4#iv4_s08) (stub) |
+| [IV4_S09](#iv4_s09) | [TC-INFRA-053](Test-Cases-INFRA#tc-infra-053) | Infra Node 라이프사이클 ③: Node Terminate | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S09](Test-Specs-IV4#iv4_s09) |
+| [IV4_S10](#iv4_s10) | [TC-INFRA-054](Test-Cases-INFRA#tc-infra-054) | Infra Node 라이프사이클 ④: Terminated Node Delete | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S10](Test-Specs-IV4#iv4_s10) |
+| [IV4_S11](#iv4_s11) | [TC-INFRA-055](Test-Cases-INFRA#tc-infra-055) | NodeGroup 삭제 (nodegroup 내 node 전체 삭제) | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S11](Test-Specs-IV4#iv4_s11) |
+| [IV4_S12](#iv4_s12) | [TC-INFRA-029](Test-Cases-INFRA#tc-infra-029) | Terminal 파일 전송 (Public IP Terminal) | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S12](Test-Specs-IV4#iv4_s12) |
+| [IV4_S13](#iv4_s13) | [TC-INFRA-057](Test-Cases-INFRA#tc-infra-057) | K8s NodeGroup 삭제 요청 → Deleting 확인 | 정상 | ✅ AWS, Azure, Alibaba · ⏭️ KT · ⬜ 5건 | [IV4_S13](Test-Specs-IV4#iv4_s13) |
+| [IV4_S14](#iv4_s14) | [TC-INFRA-058](Test-Cases-INFRA#tc-infra-058) | K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) | 정상 | ✅ AWS · ❌ Alibaba · ⏭️ Azure, KT · ⬜ 5건 | [IV4_S14](Test-Specs-IV4#iv4_s14) |
+| [IV4_S15](#iv4_s15) | [TC-INFRA-051](Test-Cases-INFRA#tc-infra-051) | [Infra] Infra Node 라이프사이클 ②-2: Resume → Running 확인  (IV4_S04 Suspend 의 후속) | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S15](Test-Specs-IV4#iv4_s15) |
+| [IV4_S16](#iv4_s16) | [TC-INFRA-036](Test-Cases-INFRA#tc-infra-036) | [K8s] K8s NodeGroup(K8s node) Scale in (2→1)  (IV4_S02 Scale out 의 후속) | 정상 | ✅ AWS · ⏭️ KT · ⬜ 7건 | [IV4_S16](Test-Specs-IV4#iv4_s16) |
 
 ## 상세
 
@@ -32,6 +32,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-048](Test-Cases-INFRA#tc-infra-048) Infra 상세(nodegroup·node) 확인 → Node Reboot |
 | 화면 | Infra 목록 → Infra 선택 → Infra Info / Group 탭 / Default 탭 Node List → node 선택(Node Info Detail) → Node List ⌄ 메뉴 'Reboot' → 확인 팝업 → 종 아이콘 Requests 패널 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra Running |
@@ -55,6 +56,7 @@ Infra·nodegroup·node 상세 정보 표시, Reboot 요청 Completed 후 Running
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-035](Test-Cases-INFRA#tc-infra-035) K8s NodeGroup Scale out (1→2) |
 | 화면 | Workloads > K8s Workloads > 목록에서 Cluster 선택 > 상세 > NodeGroup List 에서 NodeGroup 선택 > ⌄ Edit Scaling (Desired Node Count, autoscaling, min/max, Apply) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=p1 선택 상태에서 시작. IV3 K8s Ready |
@@ -81,6 +83,7 @@ K8s node 수가 1→2 로 늘고 NodeGroup 은 Active 로 복귀한다. 판단�
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-049](Test-Cases-INFRA#tc-infra-049) 멀티 CSP Infra: nodegroup별 CSP 확인 → Node Reboot |
 | 화면 | Infra 목록(검색) → mc10 상세(nodegroup 8개) → Node reboot 확인 팝업 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3_S11 완료 |
@@ -100,6 +103,7 @@ nodegroup별 CSP 표시, 상태 전이 후 Running 복귀
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-050](Test-Cases-INFRA#tc-infra-050) Infra Node Suspend → Suspended 확인 |
 | 화면 | Infra 목록 → Infra 선택 → Default 탭 Node List → node 선택(Node Info) → Node List ⌄ 메뉴 'Suspend' / 'Resume' → 확인 팝업 → 종 아이콘 Requests 패널 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra Running |
@@ -123,6 +127,7 @@ Suspend 후 node 가 Suspended 로 전이하고 목록 Suspended 열이 +1 된�
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-052](Test-Cases-INFRA#tc-infra-052) Infra 전체 중지 (테스트 종료·비용 방지) |
 | 화면 | Infra Workloads > Infra 선택 → Suspend |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 해당 CSP 의 IV2~IV7 완료 |
@@ -142,6 +147,7 @@ Suspend 후 node 가 Suspended 로 전이하고 목록 Suspended 열이 +1 된�
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-028](Test-Cases-INFRA#tc-infra-028) Infra Terminal 접속·원격 커맨드 (Infra/Node) |
 | 화면 | Infra Workloads > Infra 선택 > 상세 우상단 Terminal / Node Info Public IP 옆 Terminal / Group 탭 Terminal |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra Running |
@@ -161,6 +167,7 @@ Suspend 후 node 가 Suspended 로 전이하고 목록 Suspended 열이 +1 된�
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-031](Test-Cases-INFRA#tc-infra-031) Infra NodeGroup Scale out (Scale Group Size) |
 | 화면 | Infra Workloads > Infra 선택 > 상세 Group 탭 > NodeGroup 카드 선택 > Scale Group Size |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra Running |
@@ -184,6 +191,7 @@ scale out 시 node 1개 추가 후 Running, 목록 Total Nodes 갱신 (Infra 는
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-032](Test-Cases-INFRA#tc-infra-032) Scale Policy 등록 → 확인 |
 | 화면 | Infra Workloads > Infra 선택 > 상세 Policy 탭(Add Policy) / Group 탭(Check Scale Policy) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra Running |
@@ -203,6 +211,7 @@ scale out 시 node 1개 추가 후 Running, 목록 Total Nodes 갱신 (Infra 는
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-053](Test-Cases-INFRA#tc-infra-053) Infra Node Terminate |
 | 화면 | Infra 목록 → Infra 선택 → Default 탭 Node List → node 선택(Node Info) → Node List ⌄ 메뉴 'Terminate' → 확인 팝업 → 종 아이콘 Requests 패널 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV4_S07 완료(scale out 으로 추가된 node g1-2 Running) |
@@ -226,6 +235,7 @@ scale out 시 node 1개 추가 후 Running, 목록 Total Nodes 갱신 (Infra 는
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-054](Test-Cases-INFRA#tc-infra-054) Terminated Node Delete |
 | 화면 | Infra 목록 → Infra 선택 → Default 탭 Node List → Terminated node 선택(Node Info) → Node List ⌄ 메뉴 'Delete' → 확인 팝업 → 종 아이콘 Requests 패널 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV4_S09 완료(node g1-2 Terminated) |
@@ -249,6 +259,7 @@ Terminated node 가 Infra 에서 삭제되고 Total Nodes 감소, 나머지 node
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-055](Test-Cases-INFRA#tc-infra-055) NodeGroup 삭제 (nodegroup 내 node 전체 삭제) |
 | 화면 | Infra 선택 → Group 탭 → NodeGroup 카드 선택(하단 Node List 로 대상 node 확인) → Default 탭 Node List 에서 node 별 ⌄ 메뉴 'Delete'(거부 시 Terminate 후 Delete) → 확인 팝업 → 종 아이콘 Requests 패널 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 삭제 대상 nodegroup g1b(nodegroup 추가로 생성) 존재 |
@@ -272,6 +283,7 @@ nodegroup 의 node 가 모두 삭제되고 nodegroup 이 Group 탭에서 제거�
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-029](Test-Cases-INFRA#tc-infra-029) Terminal 파일 전송 (Public IP Terminal) |
 | 화면 | Infra 선택 → Default 탭 Node List → node 선택 → Node Info Public IP 옆 'Terminal' → 확인 팝업 → Remote Terminal(Command / Transfer a file) → File Transfer Result |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 대상 node(g1-1) Running, Public IP 보유 |
@@ -295,6 +307,7 @@ Public IP 옆 Terminal 로 대상 node 에 접속(Private/Public IP 가 Node Inf
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-057](Test-Cases-INFRA#tc-infra-057) K8s NodeGroup 삭제 요청 → Deleting 확인 |
 | 화면 | Workloads > K8s Workloads > 목록에서 Cluster 선택 > 상세 > NodeGroup 선택 > 삭제 → 확인 팝업 → 상태 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=p1 선택 상태에서 시작. IV3_S21 완료: k1d 가 Active, NodeGroup g1d 가 Ready |
@@ -321,6 +334,7 @@ Public IP 옆 Terminal 로 대상 node 에 접속(Private/Public IP 가 Node Inf
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-058](Test-Cases-INFRA#tc-infra-058) K8s NodeGroup 삭제 완료 확인 (목록/상세에서 제거) |
 | 화면 | Workloads > K8s Workloads > 목록에서 Cluster 선택 > 상세 > NodeGroup 목록 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=p1 선택 상태에서 시작. IV4_S13 의 삭제 요청 후 삭제 완료까지 대기한 상태 |
@@ -347,6 +361,7 @@ NodeGroup g1d 가 목록에서 제거되고 Cluster k1d 는 Active 유지. 삭�
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-051](Test-Cases-INFRA#tc-infra-051) Infra Node Resume → Running 확인 |
 | 화면 | Infra 목록 → Infra 선택 → Default 탭 Node List → node 선택(Node Info) → Node List ⌄ 메뉴 'Resume' → 확인 팝업 → 종 아이콘 Requests 패널 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin 로그인, ws01/default. 대상 Infra node 가 Suspended (IV4_S04 이후, 또는 테스트 종료 시 Suspend 해 둔 상태). Suspended 가 아니면 SKIP |
@@ -370,6 +385,7 @@ Resume 후 node 가 Running 으로 복귀하고 목록 Running/Suspended 열이 
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-INFRA-036](Test-Cases-INFRA#tc-infra-036) K8s NodeGroup Scale in (2→1) |
 | 화면 | Workloads > K8s Workloads > 목록에서 Cluster 선택 > 상세 > NodeGroup List 에서 NodeGroup 선택 > ⌄ Edit Scaling (Desired Node Count, Apply) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin 로그인, ws01, Project p1. IV4_S02 Scale out 성공(NodeGroup K8s node 2개). node 가 2개가 아니면 SKIP |

@@ -1,20 +1,20 @@
 # Test Scenarios — IV8 Data Migrations
 
 > 생성: 2026-10-12 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
-> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV)
+> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
 
-| 시나리오 | 제목 | 유형 | 결과 (CSP별) | spec |
-|---|---|---|---|---|
-| [IV8_S01](#iv8_s01) | Data Migrations 진입 (iframe 핸드셰이크) | 정상 | ✅ 공통 | [IV8_S01](Test-Specs-IV8#iv8_s01) |
-| [IV8_S02](#iv8_s02) | 미로그인 상태에서 Data Migrations 직접 접근 | 예상실패 | ✅ 공통 | [IV8_S02](Test-Specs-IV8#iv8_s02) |
-| [IV8_S03](#iv8_s03) | Object Storage: Bucket 생성 → Bucket List 표시 | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S03](Test-Specs-IV8#iv8_s03) |
-| [IV8_S04](#iv8_s04) | Object Storage: 샘플 데이터 생성 (Generate) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S04](Test-Specs-IV8#iv8_s04) |
-| [IV8_S05](#iv8_s05) | Object Storage 마이그레이션 (Migration) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S05](Test-Specs-IV8#iv8_s05) |
-| [IV8_S06](#iv8_s06) | Object Storage 백업 (Back Up) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S06](Test-Specs-IV8#iv8_s06) |
-| [IV8_S07](#iv8_s07) | Object Storage 복구 (Restore) | 정상 | ✅ 7건 · ❌ IBM · ⏭️ Azure | [IV8_S07](Test-Specs-IV8#iv8_s07) |
-| [IV8_S08](#iv8_s08) | Object Storage: Bucket 삭제 (테스트 자원 정리) | 정상 | ✅ 7건 · ⏭️ Azure, IBM | [IV8_S08](Test-Specs-IV8#iv8_s08) |
+| 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
+|---|---|---|---|---|---|
+| [IV8_S01](#iv8_s01) | [TC-DATA-002](Test-Cases-DATA#tc-data-002) | Data Migrations 진입 (iframe 핸드셰이크) | 정상 | ✅ 공통 | [IV8_S01](Test-Specs-IV8#iv8_s01) |
+| [IV8_S02](#iv8_s02) | [TC-DATA-003](Test-Cases-DATA#tc-data-003) | 미로그인 상태에서 Data Migrations 직접 접근 | 예상실패 | ✅ 공통 | [IV8_S02](Test-Specs-IV8#iv8_s02) |
+| [IV8_S03](#iv8_s03) | [TC-DATA-016](Test-Cases-DATA#tc-data-016) | Object Storage: Bucket 생성 → Bucket List 표시 | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S03](Test-Specs-IV8#iv8_s03) |
+| [IV8_S04](#iv8_s04) | [TC-DATA-004](Test-Cases-DATA#tc-data-004) | Object Storage: 샘플 데이터 생성 (Generate) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S04](Test-Specs-IV8#iv8_s04) |
+| [IV8_S05](#iv8_s05) | [TC-DATA-005](Test-Cases-DATA#tc-data-005) | Object Storage 마이그레이션 (Migration) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S05](Test-Specs-IV8#iv8_s05) |
+| [IV8_S06](#iv8_s06) | [TC-DATA-006](Test-Cases-DATA#tc-data-006) | Object Storage 백업 (Back Up) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S06](Test-Specs-IV8#iv8_s06) |
+| [IV8_S07](#iv8_s07) | [TC-DATA-007](Test-Cases-DATA#tc-data-007) | Object Storage 복구 (Restore) | 정상 | ✅ 7건 · ❌ IBM · ⏭️ Azure | [IV8_S07](Test-Specs-IV8#iv8_s07) |
+| [IV8_S08](#iv8_s08) | [TC-DATA-017](Test-Cases-DATA#tc-data-017) | Object Storage: Bucket 삭제 (테스트 자원 정리) | 정상 | ✅ 7건 · ⏭️ Azure, IBM | [IV8_S08](Test-Specs-IV8#iv8_s08) |
 
 ## 상세
 
@@ -24,6 +24,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-DATA-002](Test-Cases-DATA#tc-data-002) Data Migrations 메뉴 진입 (iframe 핸드셰이크) |
 | 화면 | Data Migrations(iframe) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
@@ -47,6 +48,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-DATA-003](Test-Cases-DATA#tc-data-003) 미로그인 상태 Data Migrations 직접 접근 차단 |
 | 화면 | Data Migrations URL 직접 접근 → 로그인 |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
@@ -70,6 +72,7 @@
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-DATA-016](Test-Cases-DATA#tc-data-016) Object Storage Bucket 생성 → Bucket List 표시 |
 | 화면 | Data Migrations > Generate > Object Storage (+ Bucket) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
@@ -101,6 +104,7 @@ Bucket 이 생성되어 Bucket List 와 Target Bucket 드롭다운에 표시된�
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-DATA-004](Test-Cases-DATA#tc-data-004) Object Storage 샘플 데이터 생성 (Generate) |
 | 화면 | Data Migrations > Generate > Object Storage |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S03_AWS 로 bucket mcmp-e2e-v07-os1 생성됨 |
@@ -132,6 +136,7 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-DATA-005](Test-Cases-DATA#tc-data-005) Object Storage 마이그레이션 |
 | 화면 | Data Migrations > Migration > Object Storage (1 Source → 2 Diagnose → 3 Target → 4 Diagnose) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S04_AWS 로 mcmp-e2e-v07-os1 에 샘플 데이터 있음. 대상 bucket mcmp-e2e-v07-os4m(GCP) 준비(없으면 + Bucket 으로 생성) |
@@ -163,6 +168,7 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-DATA-006](Test-Cases-DATA#tc-data-006) Object Storage 백업 |
 | 화면 | Data Migrations > Back Up > Object Storage |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S04_AWS 로 mcmp-e2e-v07-os1 에 샘플 데이터 있음 |
@@ -194,6 +200,7 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-DATA-007](Test-Cases-DATA#tc-data-007) Object Storage 복구 |
 | 화면 | Data Migrations > Restore > Object Storage |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S06_AWS 백업 있음 |
@@ -225,6 +232,7 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 
 | 항목 | 내용 |
 |---|---|
+| 기능 TC | [TC-DATA-017](Test-Cases-DATA#tc-data-017) Object Storage Bucket 삭제 (테스트 자원 정리) |
 | 화면 | Data Migrations > Generate > Object Storage (Bucket List Delete) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S03~S07_AWS 에서 만든 bucket·백업 있음 |
@@ -247,5 +255,5 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 - **Tencent** ✅ PASS (2026-10-12) — v07 PASS(75s, 14:44): ①Backup List mcmp-e2e-v07-bk5 삭제 ②TENCENT(ap-seoul) os5, os5r 삭제 → DELETE 200 'Successfully deleted bucket'(객체 포함) ③AWS S05 대상 os1m 삭제 200 ④최종 확인: Tencent Bucket List [], Backup List 에 bk5 없음 · 녹화 `v07_IV8_S08_OS_BucketDelete_Tencent.webm`
 - **NHN Cloud** ✅ PASS (2026-10-12) — v07 PASS(61s, 15:42 재실행): ①Backup List mcmp-e2e-v07-bk6 삭제 ②NHN(kr1) os6, os6r 삭제 → DELETE 200 'Successfully deleted bucket'(객체 포함) ③AWS S05 대상 os1m 삭제 200 ④최종 확인: NHN Bucket List 에 테스트 bucket 없음(남은 것은 다른 사용자 레코드 mcmp-test-nhn-1012060219(Failed) — 손대지 않음), Backup List 에 bk6 없음. … · 녹화 `v07_IV8_S08_OS_BucketDelete_NHNCloud.webm`
 - **NCP** ✅ PASS (2026-10-12) — v07 PASS(61s, 14:54): ①Backup List mcmp-e2e-v07-bk7 삭제 ②NCP(kr) os7, os7r 삭제 → DELETE 200 'Successfully deleted bucket'(객체 포함) ③AWS S05 대상 os1m 삭제 200 ④최종 확인: NCP Bucket List [], Backup List 에 bk7 없음 · 녹화 `v07_IV8_S08_OS_BucketDelete_NCP.webm`
-- **IBM** ⏭️ SKIP — (미실행) IV8_S07_IBM FAIL 증거 보존을 위해 IBM 자원(os8, os8r, 백업 bk8) 삭제 보류. 공용 Migration 대상 AWS os1m 만 15:09 삭제(probe dm-del, DELETE 200). 결함 확인 후 이 행 실행
+- **IBM** ⏭️ SKIP (2026-10-12) — SKIP(미실행): IV8_S07_IBM FAIL(복구 시 randomTxt_2·4·6 누락) 결함을 사용자가 확인했고, IBM 테스트 자원(os8, os8r, 백업 bk8)은 사용자가 별도로 정리함(2026-10-12). 공용 Migration 대상 AWS os1m 은 15:09 삭제(probe dm-del). 이 시나리오의 화면 절차는 다른 CSP 행에서 검증됨
 - **KT** ✅ PASS (2026-10-12) — v07 PASS(56s, 15:15 재실행): ①Backup List mcmp-e2e-v07-bk9 삭제(IBM bk8 은 보존) ②KT(kr1) os9, os9r 삭제 → DELETE 200 'Successfully deleted bucket'(객체 포함) ③AWS S05 대상 os1m 삭제 200 ④최종 확인: KT Bucket List [], Backup List 에 bk9 없음. 이력: 13:34·13:38 실행은 credential 보완 전 Failed 레코드 삭제 · 녹화 `v07_IV8_S08_OS_BucketDelete_KT.webm`
