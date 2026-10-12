@@ -46,7 +46,7 @@ IV1~IV8은 한 번의 실행(run) 안에서 순서대로 수행한다. IV3이 �
 | [IV5](Test-Scenarios-Journeys#iv5) | SW Catalogs 제어 (인프라가 있는 상태에서) | ✅ 8 · ❌ 4 · 🚧 1 · ⏭️ 0 · ⬜ 59 · [상세](Test-Scenarios-IV5) |
 | [IV6](Test-Scenarios-Journeys#iv6) | Cost Analysis 제어 (인프라가 있는 상태에서) | ✅ 7 · ❌ 0 · 🚧 0 · ⏭️ 21 · ⬜ 2 · [상세](Test-Scenarios-IV6) |
 | [IV7](Test-Scenarios-Journeys#iv7) | Monitoring 제어 (인프라가 있는 상태에서) | ✅ 6 · ❌ 2 · 🚧 0 · ⏭️ 0 · ⬜ 46 · [상세](Test-Scenarios-IV7) |
-| [IV8](Test-Scenarios-Journeys#iv8) | Data Migrations 제어 | ✅ 21 · ❌ 0 · 🚧 5 · ⏭️ 6 · ⬜ 24 · [상세](Test-Scenarios-IV8) |
+| [IV8](Test-Scenarios-Journeys#iv8) | Data Migrations 제어 | ✅ 48 · ❌ 1 · 🚧 0 · ⏭️ 7 · ⬜ 0 · [상세](Test-Scenarios-IV8) |
 
 <!-- IV-LINKS -->
 > 결과는 v07 실행의 CSP별 행 합계(✅ PASS · ❌ FAIL · 🚧 BLOCKED · ⏭️ SKIP · ⬜ 미실행)입니다. 시나리오·spec 은 [IV 허브](Test-Scenarios-IV), 공용 코드는 [Test Specs — Common](Test-Specs-Common).

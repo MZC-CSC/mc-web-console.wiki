@@ -24,7 +24,7 @@
 | [lib/iv4-infra.ts](#libiv4-infrats) | 442 | 5275ad39 |
 | [lib/iv4-k8s.ts](#libiv4-k8sts) | 70 | aac3d6e6 |
 | [lib/iv5.ts](#libiv5ts) | 272 | 440bee18 |
-| [lib/iv8-os.ts](#libiv8-osts) | 245 | 77fbfb25 |
+| [lib/iv8-os.ts](#libiv8-osts) | 245 | 93c3f995 |
 | [lib/k8s.ts](#libk8sts) | 75 | 30879d5b |
 | [lib/projects.ts](#libprojectsts) | 52 | 92fbb0b8 |
 | [lib/reco.ts](#librecots) | 76 | fb58a69b |
@@ -2265,7 +2265,7 @@ export async function waitUninstalled(page: Page, t: AppTarget, app: string, wai
 
 ## lib/iv8-os.ts
 
-해시 `77fbfb25` · 245줄
+해시 `93c3f995` · 245줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -2283,12 +2283,12 @@ const DM_CRED: Record<string, string | null> = {
 export const dmCred = (c: Csp) => DM_CRED[c.code] ?? null;
 /**
  * Region 지정값. credential 만 고르면 Region 이 목록 첫 값으로 자동 선택된다(2026-10-12: AWS → af-south-1).
- * 사용자 지시(2026-10-12): 다른 시나리오의 연결 리전과 맞춘다. AWS 만 확정, 나머지는 각 CSP 진행 시 확인 후 채운다(빈 값이면 자동 선택 유지).
+ * 사용자 지시(2026-10-12): 다른 시나리오의 연결 리전과 맞춘다(2026-10-12 9개 CSP 실행으로 확인, Azure 는 credential 목록에 없음). 빈 값이면 자동 선택 유지.
  */
-const DM_REGION: Record<string, string> = { AWS: 'ap-northeast-2', Alibaba: 'ap-northeast-2', GCP: 'asia-northeast3', Tencent: 'ap-seoul', NHNCloud: 'kr1', NCP: 'kr', KT: 'kr1' };
+const DM_REGION: Record<string, string> = { AWS: 'ap-northeast-2', Alibaba: 'ap-northeast-2', GCP: 'asia-northeast3', Tencent: 'ap-seoul', NHNCloud: 'kr1', NCP: 'kr', IBM: 'jp-tok', KT: 'kr1' };
 export const dmRegion = (c: Csp) => DM_REGION[c.code] ?? '';
 export const dmBlocker = (c: Csp) => (dmCred(c) ? '' : `${c.name}: Data Migrations credential 목록에 없음`);
-/** bucket 이름(전역 고유 필요): mcmp-e2e-v07-os{n}{suffix} */
+/** bucket 이름: mcmp-e2e-v07-os{n}{suffix}. MCMP 표시 이름이고 실제 CSP bucket 이름은 MCMP uid(tb…)라 전역 고유일 필요는 없다(2026-10-12 확인) */
 export const bucketName = (c: Csp | number, suffix = '') => `mcmp-e2e-v07-os${typeof c === 'number' ? c : c.n}${suffix}`;
 
 const note = (type: string, d: string) => test.info().annotations.push({ type, description: d.slice(0, 1500) });
