@@ -1,6 +1,6 @@
 ## Test Report — Infra Workloads Install SW (mc-application-manager 연동)
 
-> 작성: 2026-09-29 · 대상 변경: [PR #298](https://github.com/MZC-CSC/mc-web-console/pull/298) · 검증 환경: dev (`mcmp.dev.cscmzc.com`, mc-web-console PR #298 브랜치 배포 + mc-application-manager 0.6.3)
+> 작성: 2026-09-29 · 대상 변경: [PR #298](https://github.com/MZC-CSC/mc-web-console/pull/298) · 검증 환경: dev (`<DEV_HOST>`, mc-web-console PR #298 브랜치 배포 + mc-application-manager 0.6.3)
 
 [← Test Results](Test-Results)
 
@@ -24,7 +24,7 @@ Infra Workloads 상세의 **Install SW** 버튼이 SW Catalogs 화면으로 이�
 - 결과 처리: `DEPLOY_SUCCEEDED` → 성공 토스트·모달 닫힘·Infra 목록 갱신 / `DEPLOY_FAILED`·`FORM_ERROR`·`CONFIGURATION_ERROR` → 에러 토스트·모달 유지 / `CANCELLED` → 모달 닫힘
 - 비활성 버튼은 hover 시 사유(예: `current: Suspended`)를 보이고, 클릭하면 사유 토스트만 표시
 
-> dev AM은 CSP `frame-ancestors`로 콘솔 도메인(`mcmp.dev.cscmzc.com`, `:3001`)만 iframe을 허용한다. localhost 등 다른 origin의 콘솔에서는 설치 화면이 브라우저에서 차단된다.
+> dev AM은 CSP `frame-ancestors`로 콘솔 도메인(`<DEV_HOST>`, `:3001`)만 iframe을 허용한다. localhost 등 다른 origin의 콘솔에서는 설치 화면이 브라우저에서 차단된다.
 
 ### 2. 결과 요약
 
