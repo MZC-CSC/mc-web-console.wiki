@@ -187,7 +187,11 @@ Steps:
 
 ### 설치 후 통합 검증 (IV)
 
+<!-- IV-LINKS --> v07 실행 결과·시나리오·spec 코드는 [IV 허브](Test-Scenarios-IV)에서 볼 수 있다.
+
 #### IV1
+
+> v07 실행: [시나리오](Test-Scenarios-IV1) · [spec](Test-Specs-IV1)
 
 **로그인 & RBAC 초기 설정** — 결과: ⏭️ SKIP(09-11)
 
@@ -212,6 +216,8 @@ Steps:
 
 #### IV2
 
+> v07 실행: [시나리오](Test-Scenarios-IV2) · [spec](Test-Specs-IV2)
+
 **Cloud Resources 제어** — 결과: ✅ PASS(09-11)
 
 | 항목 | 내용 |
@@ -231,6 +237,8 @@ Steps:
 
 
 #### IV3
+
+> v07 실행: [시나리오](Test-Scenarios-IV3) · [spec](Test-Specs-IV3)
 
 **Workflows로 Infra/K8s 제어** — 결과: ⏭️ SKIP(09-11)
 
@@ -252,6 +260,8 @@ Steps:
 
 
 #### IV4
+
+> v07 실행: [시나리오](Test-Scenarios-IV4) · [spec](Test-Specs-IV4)
 
 **Infra/K8s 제어** — 결과: 🚧 BLOCKED
 
@@ -275,6 +285,8 @@ Steps:
 
 #### IV5
 
+> v07 실행: [시나리오](Test-Scenarios-IV5) · [spec](Test-Specs-IV5)
+
 **SW Catalogs 제어 (인프라가 있는 상태에서)** — 결과: 🚧 BLOCKED
 
 | 항목 | 내용 |
@@ -295,6 +307,8 @@ Steps:
 
 
 #### IV6
+
+> v07 실행: [시나리오](Test-Scenarios-IV6) · [spec](Test-Specs-IV6)
 
 **Cost Analysis 제어 (인프라가 있는 상태에서)** — 결과: 🚧 BLOCKED
 
@@ -318,6 +332,8 @@ Steps:
 
 #### IV7
 
+> v07 실행: [시나리오](Test-Scenarios-IV7) · [spec](Test-Specs-IV7)
+
 **Monitoring 제어 (인프라가 있는 상태에서)** — 결과: 🚧 BLOCKED
 
 | 항목 | 내용 |
@@ -338,6 +354,8 @@ Steps:
 
 
 #### IV8
+
+> v07 실행: [시나리오](Test-Scenarios-IV8) · [spec](Test-Specs-IV8)
 
 **Data Migrations 제어** — 결과: ⏭️ SKIP(09-11)
 

@@ -1,0 +1,208 @@
+# Test Scenarios — IV5 SW 설치 (SW Catalog / App Status)
+
+> 생성: 2026-10-12 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV)
+
+## 요약
+
+| 시나리오 | 제목 | 유형 | 결과 (CSP별) | spec |
+|---|---|---|---|---|
+| [IV5_S01](#iv5_s01) | SW Catalogs: Infra에 SW 설치 | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV5_S01](Test-Specs-IV5#iv5_s01) |
+| [IV5_S02](#iv5_s02) | SW Catalogs: K8s에 SW/workload 배포 | 정상 | ✅ AWS · ⬜ 8건 | [IV5_S02](Test-Specs-IV5#iv5_s02) |
+| [IV5_S03](#iv5_s03) | Infra 상세 Install SW 버튼으로 SW 설치 | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV5_S03](Test-Specs-IV5#iv5_s03) |
+| [IV5_S04](#iv5_s04) | Terminal 로 VM 접속·Docker 확인 (SW 설치 후) | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV5_S04](Test-Specs-IV5#iv5_s04) |
+| [IV5_S05](#iv5_s05) | [Infra] 설치된 SW 호출 확인: Apache(8081)·Nginx(8082) HTTP 응답 | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV5_S05](Test-Specs-IV5#iv5_s05) |
+| [IV5_S06](#iv5_s06) | [K8s] 설치된 Nginx(Helm) 동작 확인: 상태·Health Check·Pod | 정상 | ✅ AWS · ⬜ 8건 | [IV5_S06](Test-Specs-IV5#iv5_s06) |
+| [IV5_S07](#iv5_s07) | [Infra] 설치 SW Uninstall → 삭제 확인: Apache·Nginx | 정상 | ✅ AWS · 🚧 KT · ⬜ 7건 | [IV5_S07](Test-Specs-IV5#iv5_s07) |
+| [IV5_S08](#iv5_s08) | [K8s] Nginx(Helm) Uninstall → 삭제 확인 | 정상 | ✅ AWS · ⬜ 8건 | [IV5_S08](Test-Specs-IV5#iv5_s08) |
+
+## 상세
+
+### IV5_S01
+
+**SW Catalogs: Infra에 SW 설치**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Applications > SW Catalogs(iframe: Software Catalog 목록, Register/Deploy 버튼) → SW 선택 → Deploy → 설치 대상 선택 팝업 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra Running |
+| 자동화 | [IV5_S01](Test-Specs-IV5#iv5_s01) |
+
+**절차**
+
+1.SW Catalogs 진입(iframe) 2.mc1 대상 SW 설치
+
+**기대결과**
+
+설치 요청 접수
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-12) — [2026-10-12 14:31 iv5b 재녹화] App Status Apache HTTP Server Running(05:31:57 UTC), 다른 세션과 겹치지 않는 전용 사본 ~/mcmp-e2e-iv5b 에서 실행 \|\| [2026-10-12 재실행] 선행: g1-1 Suspended 였다가 사용자가 Running 으로 변경(Public IP <PUBLIC_IP>, Tumblebug 반영 확인). 1차(05:08 UTC) 는 App Status Running 이었으나 같은 사본 동시 실행… · 녹화 `v07_IV5_S01_AWS.webm`
+- **KT** ❌ FAIL (2026-10-12) — v07 FAIL(154s): [node-status] mc9/g9-1: Running, Public IP(IPv4)=<PUBLIC_IP> / [deploy-target] Infra=mc9 VM=g9-1 (Catalog Deploy 모달에서 선택) / [deploy-input] App=[Apache HTTP Server] latest Port=8081 / [spec-check] (변화 없음) / [deploy-result] modalClosed=false msgs=Deployment tar… · 녹화 `v07_IV5_S01_KT.webm`
+
+### IV5_S02
+
+**SW Catalogs: K8s에 SW/workload 배포**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Applications > SW Catalogs(iframe) → SW 선택 → 배포 대상 선택 팝업 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=p1 선택 상태에서 시작. IV3 K8s Ready |
+| 자동화 | [IV5_S02](Test-Specs-IV5#iv5_s02) |
+
+**절차**
+
+1.SW Catalogs 진입 2.k1 대상 SW 배포
+
+**기대결과**
+
+배포 요청 접수
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — [K8s k1d] v07 PASS(137s): [cluster] p1/k1d: status=Active version=1.35 nodegroup=1 / [deploy-target] K8S namespace=p1 cluster=k1d (Catalog Deploy 모달에서 선택) / [deploy-input] App=[Nginx] 0.16.8 Port=80 / [spec-check] (변화 없음) / [deploy-result] modalClosed=false msgs=Deployment compl… · 녹화 `v07_IV5_S02_AWS.webm`
+
+### IV5_S03
+
+**Infra 상세 Install SW 버튼으로 SW 설치**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workloads > Infra Workloads > Infra 선택 > Default 탭 Node List 에서 node 선택 > Node Info 상단 Install SW → 'Install SW — Node [g / node]' 모달(대상 고정 설치 폼) → Application 선택 → Spec Check → Deploy → Applications > App Status |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra Running |
+| 자동화 | [IV5_S03](Test-Specs-IV5#iv5_s03) |
+
+**절차**
+
+1.Infra 목록에서 mc1 선택 2.Node List 에서 node g1-1 선택 3.Node Info 상단 'Install SW' 클릭 4.설치할 SW 선택(예: Nginx) 5.설치 대상(해당 node/Infra) 확인 후 설치 실행 6.설치 요청 접수 및 진행 상태 확인
+
+**기대결과**
+
+설치 요청 접수, 진행/완료 상태 표시
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-12) — [2026-10-12 14:33 iv5b 재녹화] App Status Nginx Running(05:33:55 UTC), 사양 경고 확인창 동일 \|\| [2026-10-12 재실행] mc1/g1-1(Running, Public IP <PUBLIC_IP>) Install SW 모달(대상 고정) → [Nginx] latest, Port 8082 → Spec Check("Please click Deploy") → Deploy 시 신규 확인창 "Your selected VM has lower spec… · 녹화 `v07_IV5_S03_AWS.webm`
+- **KT** ❌ FAIL (2026-10-12) — v07 FAIL(150s): [node-status] mc9/g9-1: Running, Public IP(IPv4)=<PUBLIC_IP> / [deploy-target] Install SW 모달: ?targetType=VM&mciId=mc9&nodeGroupId=g9&vmId=g9-1&requestId=mcwc-20261012130634-f0278dfe (대상 고정: Infra=mc9 VM=g9-1) / [deploy-input] App=[Nginx] latest Port=8082 / [… · 녹화 `v07_IV5_S03_KT.webm`
+
+### IV5_S04
+
+**Terminal 로 VM 접속·Docker 확인 (SW 설치 후)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workloads > Infra Workloads > Infra 선택 > Default 탭 Node List 에서 node 선택 > Node Info Public IP 옆 Terminal → Would you like to connect? Confirm → Remote Terminal(Command, xterm) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default. IV3 Infra mc1 의 node g1-1 Running(Public IP 있음), IV5_S03 SW 설치 완료(App Status Running) |
+| 자동화 | [IV5_S04](Test-Specs-IV5#iv5_s04) |
+
+**절차**
+
+1.Infra 목록에서 mc1 선택 2.Node List 에서 node g1-1 선택 3.Public IP 옆 'Terminal' → Confirm 4.접속 확인: echo hello / whoami / hostname 5.Docker 확인: which docker / docker version 2>&1 / sudo docker version 2>&1
+
+**기대결과**
+
+4) hello, 사용자(cb-user), 호스트명이 출력됨(출력이 비어 있으면 원격 명령 경로·Public IP 문제) 5) docker 경로(/usr/bin/docker) 표시, sudo docker version 에 Server(Docker Engine) 버전 표시
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — [Infra node mc1/g1-1, Terminal] v07 PASS(33s): [node-status] mc1/g1-1: Running, Public IP(IPv4)=<PUBLIC_IP> / [terminal-button] 위치: <PUBLIC_IP> Terminal / [confirm-modal] Terminal Would you like to connect? Cancel Confirm / [terminal-first-screen] SSH Private IP is: 10.35.50… · 녹화 `v07_IV5_S04_AWS.webm`
+- **KT** ❌ FAIL (2026-10-12) — v07 FAIL(45s): [node-status] mc9/g9-1: Running, Public IP(IPv4)=<PUBLIC_IP> / [terminal-button] 위치: <PUBLIC_IP> Terminal / [confirm-modal] Terminal Would you like to connect? Cancel Confirm / ERROR: Error: expect(locator).toBeVisible() failed / [원인 조사 2026-10-12] KT VM g… · 녹화 `v07_IV5_S04_KT.webm`
+
+### IV5_S05
+
+**[Infra] 설치된 SW 호출 확인: Apache(8081)·Nginx(8082) HTTP 응답**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Infra Workloads > mc 선택 > node > Node Info Terminal(Remote Terminal) + Applications > App Status |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | IV5_S01(Apache 8081)·IV5_S03(Nginx 8082) 설치 완료, Infra mc1 node g1-1 Running(Suspend 상태면 Resume 후) |
+| 자동화 | [IV5_S05](Test-Specs-IV5#iv5_s05) |
+
+**절차**
+
+[대상: Infra node] 1.mc1 node g1-1 Running 확인(Node Info) 2.App Status 에서 Apache HTTP Server·Nginx 상태 확인(Suspend/Resume 후 Error 일 수 있어 기록) 3.Node Info Terminal 접속 → curl http://localhost:8081/, http://localhost:8082/ 호출: HTTP 200 + 본문('It works!', 'Welcome to nginx!') 확인 4.공인 IP:8081/8082 외부 호출 결과 기록(보안그룹에 따라 차단될 수 있음)
+
+**기대결과**
+
+Apache(8081)·Nginx(8082) 가 HTTP 200 과 기본 페이지 본문으로 응답한다
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — v07 PASS(83s): [target] Infra node (K8s 아님): mc/g-1 의 Docker 컨테이너 SW / [node-status] mc1/g1-1: Running, Public IP(IPv4)=<PUBLIC_IP> / [app-status] Apache HTTP Server@/ mc1 / g1-1): Running :: VM (default / mc1 / g1-1) Apache HTTP Server Running 2026-10-07 05:58:55 Restart Sto… · 녹화 `v07_IV5_S05_InfraWorkloads_CallInstalledSw_AWS.webm`
+- **KT** ❌ FAIL (2026-10-12) — v07 FAIL(66s): [target] Infra node (K8s 아님): mc/g-1 의 Docker 컨테이너 SW / [node-status] mc9/g9-1: Running, Public IP(IPv4)=<PUBLIC_IP> / [app-status] Apache HTTP Server@/ mc9 / g9-1): Failed :: VM (default / mc9 / g9-1) Apache HTTP Server Failed 2026-10-12 04:05:47 Restart Stop… · 녹화 `v07_IV5_S05_InfraWorkloads_CallInstalledSw_KT.webm`
+
+### IV5_S06
+
+**[K8s] 설치된 Nginx(Helm) 동작 확인: 상태·Health Check·Pod**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Applications > App Status(Project p) > K8S 행 선택 > Application Detail(Status, Health Check, Network & Service Information) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | IV5_S02(Nginx Helm 배포) 완료, K8s k1d Active (Project p1) |
+| 자동화 | [IV5_S06](Test-Specs-IV5#iv5_s06) |
+
+**절차**
+
+[대상: K8s cluster] 1.App Status(Project p1)에서 K8S (p1 / k1d) Nginx for Kubernetes 상태 Running 확인 2.행 선택 → Application Detail: Status Running, Health Check Healthy, Network & Service: Pod 1/1 running, Service Port 80 확인 3.PUBLIC IP 가 있으면 호출 확인(없으면 기록)
+
+**기대결과**
+
+Nginx(Helm)가 Running / Health Check Healthy 이고 Pod 가 모두 running 이다
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — [K8s k1d] v07 PASS(23s): [target] K8s cluster (Infra 아님): p1 / k1d / [app-status] Nginx for Kubernetes@k1d: Running :: K8S (p1 / k1d) Nginx for Kubernetes Running 2026-10-07 05:42:52 Restart Stop Uninstall Rating / [app-detail] Application Detail Application Overview Nginx for K… · 녹화 `v07_IV5_S06_AppStatus_CheckK8sSw_AWS.webm`
+
+### IV5_S07
+
+**[Infra] 설치 SW Uninstall → 삭제 확인: Apache·Nginx**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Applications > App Status > VM 행 Uninstall → 확인 / Infra Terminal 로 삭제 확인 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | IV5_S05 완료(설치된 SW 동작 확인 후). 대상 node Running |
+| 자동화 | [IV5_S07](Test-Specs-IV5#iv5_s07) |
+
+**절차**
+
+[대상: Infra node] 1.App Status 에서 mc1/g1-1 의 Apache HTTP Server 행 Uninstall → 확인 2.App Status 에서 행이 제거(또는 Uninstalled)되는지 확인 3.Terminal: curl http://localhost:8081/ 실패(연결 거부), sudo docker ps 에 Apache 컨테이너 없음 확인 4.Nginx(8082)도 동일하게 Uninstall 후 확인
+
+**기대결과**
+
+Uninstall 후 App Status 에서 제거되고, 해당 SW 호출이 되지 않으며 컨테이너/포트가 정리된다
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-12) — [2026-10-12 iv5b 재녹화 PASS] 전용 사본 ~/mcmp-e2e-iv5b 에서 IV5_S01(Apache 8081)·IV5_S03(Nginx 8082) 재설치 후 실행: 두 SW Running → 각 행 Uninstall(확인창 UNINSTALL (VM)) → Uninstalled(Apache 05:34:56, Nginx 05:35:18 UTC). Terminal: sudo docker ps -a 결과 없음, curl localhost:8081/8082 → HTTP_000. 앞선 … · 녹화 `v07_IV5_S07_AppStatus_UninstallSw_AWS.webm`
+- **KT** 🚧 BLOCKED (2026-10-12) — BLOCKED: 선행 IV5_S01·S03 (KT mc9 / g9-1) 의 SW 설치가 SSH 접속 불가로 Failed → 정상 설치된 SW 가 없어 Uninstall 확인 불가. 설치 가능해진 뒤 진행
+
+### IV5_S08
+
+**[K8s] Nginx(Helm) Uninstall → 삭제 확인**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Applications > App Status(Project p) > K8S 행 Uninstall → 확인 / K8s 에서 삭제 확인 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | IV5_S06 완료. K8s k1d Active |
+| 자동화 | [IV5_S08](Test-Specs-IV5#iv5_s08) |
+
+**절차**
+
+[대상: K8s cluster] 1.App Status(Project p1)에서 K8S (p1 / k1d) Nginx for Kubernetes 행 Uninstall → 확인 2.App Status 에서 행이 제거(또는 Uninstalled) 확인 3.Helm release/Pod 가 삭제되었는지 확인(확인 방법은 사전점검)
+
+**기대결과**
+
+Uninstall 후 App Status 에서 제거되고 Nginx Pod/서비스가 정리된다
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — v07 PASS(40s): [target] K8s cluster (Infra 아님): p1 / k1d / [app-status] Nginx for Kubernetes@k1d: Running :: K8S (p1 / k1d) Nginx for Kubernetes Running 2026-10-07 06:21:52 Restart Stop Uninstall Rating / [app-action] Nginx for Kubernetes: Uninstall 클릭 (확인창: Nginx for Kubernetes… · 녹화 `v07_IV5_S08_AppStatus_UninstallK8sSw_AWS.webm`

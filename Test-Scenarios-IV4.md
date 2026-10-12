@@ -1,0 +1,389 @@
+# Test Scenarios — IV4 Infra / K8s 제어
+
+> 생성: 2026-10-12 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV)
+
+## 요약
+
+| 시나리오 | 제목 | 유형 | 결과 (CSP별) | spec |
+|---|---|---|---|---|
+| [IV4_S01](#iv4_s01) | Infra Node 라이프사이클 ①: 상세(nodegroup·node) 확인 → Node Reboot | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S01](Test-Specs-IV4#iv4_s01) |
+| [IV4_S02](#iv4_s02) | [K8s] K8s NodeGroup(K8s node) Scale out (1→2)  ※ Scale in 은 IV4_S16, Infra NodeGroup scale 은 IV4_S07 | 정상 | ✅ AWS, Alibaba · 🚧 Azure · ⏭️ KT · ⬜ 5건 | [IV4_S02](Test-Specs-IV4#iv4_s02) |
+| [IV4_S03](#iv4_s03) | 멀티 CSP Infra 제어: nodegroup별 CSP 확인 → Node reboot | 정상 | ⬜ 공통 | [IV4_S03](Test-Specs-IV4#iv4_s03) (stub) |
+| [IV4_S04](#iv4_s04) | [Infra] Infra Node 라이프사이클 ②-1: Suspend → Suspended 확인  (Resume 은 IV4_S15) | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S04](Test-Specs-IV4#iv4_s04) |
+| [IV4_S05](#iv4_s05) | CSP 테스트 종료: Infra 전체 중지 (비용 방지, 녹화 선택) | 정상 | ⬜ 9건 | [IV4_S05](Test-Specs-IV4#iv4_s05) (stub) |
+| [IV4_S06](#iv4_s06) | Infra Terminal 접속 (Infra/Node) | 정상 | ⬜ 9건 | [IV4_S06](Test-Specs-IV4#iv4_s06) (stub) |
+| [IV4_S07](#iv4_s07) | Infra NodeGroup Scale (Scale Group Size) out | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S07](Test-Specs-IV4#iv4_s07) |
+| [IV4_S08](#iv4_s08) | Scale Policy 등록 → 확인 | 정상 | ⬜ 9건 | [IV4_S08](Test-Specs-IV4#iv4_s08) (stub) |
+| [IV4_S09](#iv4_s09) | Infra Node 라이프사이클 ③: Node Terminate | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S09](Test-Specs-IV4#iv4_s09) |
+| [IV4_S10](#iv4_s10) | Infra Node 라이프사이클 ④: Terminated Node Delete | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S10](Test-Specs-IV4#iv4_s10) |
+| [IV4_S11](#iv4_s11) | NodeGroup 삭제 (nodegroup 내 node 전체 삭제) | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S11](Test-Specs-IV4#iv4_s11) |
+| [IV4_S12](#iv4_s12) | Terminal 파일 전송 (Public IP Terminal) | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S12](Test-Specs-IV4#iv4_s12) |
+| [IV4_S13](#iv4_s13) | K8s NodeGroup 삭제 요청 → Deleting 확인 | 정상 | ✅ AWS, Azure, Alibaba · ⏭️ KT · ⬜ 5건 | [IV4_S13](Test-Specs-IV4#iv4_s13) |
+| [IV4_S14](#iv4_s14) | K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) | 정상 | ✅ AWS · ❌ Alibaba · ⏭️ Azure, KT · ⬜ 5건 | [IV4_S14](Test-Specs-IV4#iv4_s14) |
+| [IV4_S15](#iv4_s15) | [Infra] Infra Node 라이프사이클 ②-2: Resume → Running 확인  (IV4_S04 Suspend 의 후속) | 정상 | ✅ AWS · ⬜ 8건 | [IV4_S15](Test-Specs-IV4#iv4_s15) |
+| [IV4_S16](#iv4_s16) | [K8s] K8s NodeGroup(K8s node) Scale in (2→1)  (IV4_S02 Scale out 의 후속) | 정상 | ✅ AWS · ⏭️ KT · ⬜ 7건 | [IV4_S16](Test-Specs-IV4#iv4_s16) |
+
+## 상세
+
+### IV4_S01
+
+**Infra Node 라이프사이클 ①: 상세(nodegroup·node) 확인 → Node Reboot**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Infra 목록 → Infra 선택 → Infra Info / Group 탭 / Default 탭 Node List → node 선택(Node Info Detail) → Node List ⌄ 메뉴 'Reboot' → 확인 팝업 → 종 아이콘 Requests 패널 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra Running |
+| 자동화 | [IV4_S01](Test-Specs-IV4#iv4_s01) |
+
+**절차**
+
+1.Infra 목록에서 mc1 선택 2.Infra Info(Name, Status, Provider) 확인 3.nodegroup 확인(g1, nodegroup 추가 후 g1b) 4.Default 탭 Node List 에서 node g1-1 선택 → Node Info(CSP, Region, Zone, Node Spec, OS, Public/Private IP) 및 Detail 탭 Node Status=Running 확인 5.node 체크 → Node List ⌄ 메뉴 Reboot → 확인 팝업('reboot the node') Confirm 6.Requests 패널 'Node reboot: g1-1' Completed 확인 7.Node Status Running 확인
+
+**기대결과**
+
+Infra·nodegroup·node 상세 정보 표시, Reboot 요청 Completed 후 Running (AWS 는 reboot 중에도 Running 으로 표시될 수 있음)
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — [Infra node] v07 PASS(78s): [list-before] Running mc1mc1 44000 / [infra-info] Infra Info [ mc1 ] Status: Running:4 (R:4/4) / [nodegroups] g1(1), g1b(1), g1c(2) / [nodes] g1-1, g1b-1, g1c-1, g1c-2 / [node-info g1-1] csp=aws, region=aws:ap-northeast-2, zone=ap-northeast-2d, spec=t… · 녹화 `v07_IV4_S01_AWS.webm`
+
+### IV4_S02
+
+**[K8s] K8s NodeGroup(K8s node) Scale out (1→2)  ※ Scale in 은 IV4_S16, Infra NodeGroup scale 은 IV4_S07**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workloads > K8s Workloads > 목록에서 Cluster 선택 > 상세 > NodeGroup List 에서 NodeGroup 선택 > ⌄ Edit Scaling (Desired Node Count, autoscaling, min/max, Apply) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=p1 선택 상태에서 시작. IV3 K8s Ready |
+| 자동화 | [IV4_S02](Test-Specs-IV4#iv4_s02) |
+
+**절차**
+
+[대상: K8s NodeGroup / K8s node] 1.K8s Workloads(Project p1)에서 k1d 선택 2.상세 NodeGroup List 에서 g1d 선택(NodeGroup Info Status Active 확인) 3.Edit Scaling: Desired 1→2 → Apply (Scale out) 4.Node List 에 K8s node 2개 확인, NodeGroup Active 복귀
+
+**기대결과**
+
+K8s node 수가 1→2 로 늘고 NodeGroup 은 Active 로 복귀한다. 판단은 Node List 의 실제 K8s node 수 기준(Desired 표시값은 한참 뒤에 갱신될 수 있음)
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — [K8s NodeGroup / K8s node] v07 PASS(2026-10-07): k1d 의 NodeGroup 에서 Edit Scaling Desired 1→2 Apply → 토스트 'Scaling updated K8s NG autoscale size — completed', Node List 에 K8s node 2개(AWS EC2 i-…) 확인, NodeGroup Active 유지. 대상 g1d(1차)·g1s(재검증) 모두 동일. 관찰: Scale out 직후 NodeGroup Info … · 녹화 `results/v07/recordings/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_AWS.webm`
+- **Azure** 🚧 BLOCKED (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] ws01/p2 k2e / g2e(Standard_B4ms) Scale out 1→2: Edit Scaling Apply(desired 2, min 1, max 2) 요청 PutChangeK8sNodeGroupAutoscaleSize 가 3회 모두 약 12초 후 Error — Azure 400 ErrCode_InsufficientVCPUQuota "requested 4, remaining 2 for family standardBSFamily … · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S02_K8sWorkloads_EditScaling-ScaleOut_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] ws01/p3 k3(1.35.7-aliyun.1) / NodeGroup g3(ecs.e-c1m4.xlarge, cloud_essd 40GB) Edit Scaling. Scale out 1→2: node 2개·Active(표시 이상: Desired Node Size 0, Min/Max 2/2). Scale in 2→1: node 1개·Active(Desired 1, Min/Max 1/1). Edit Scaling 모달에서 desired 를 1… · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S02_K8sWorkloads_EditScaling-ScaleOut_Alibaba.webm, IV4_S02_K8sWorkloads_EditScaling-ScaleIn_Alibaba.webm`
+- **KT** ⏭️ SKIP (2026-10-12) — SKIP(사용자 결정 2026-10-12): KT credential 은 있음(Credentials holder admin 에 kt, KT connection 220 중 verified 31, kt-kr1 선택 가능). 그러나 KT K8s 는 미구현 — cb-tumblebug assets/k8sclusterinfo.yaml 에 kt 없음, cb-spider KTDriver.go 의 ClusterHandler = false(사용자 확인). 화면에서도 Add cluster 에서 KT/kt-kr1 선…
+
+### IV4_S03
+
+**멀티 CSP Infra 제어: nodegroup별 CSP 확인 → Node reboot**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Infra 목록(검색) → mc10 상세(nodegroup 8개) → Node reboot 확인 팝업 |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3_S11 완료 |
+| 자동화 | [IV4_S03](Test-Specs-IV4#iv4_s03) (stub) |
+
+**절차**
+
+1.Infra 목록에서 mc10 검색 2.상세에서 nodegroup g10a~g10h와 CSP 구분 확인 3.nodegroup 1개 선택 후 Node reboot
+
+**기대결과**
+
+nodegroup별 CSP 표시, 상태 전이 후 Running 복귀
+
+### IV4_S04
+
+**[Infra] Infra Node 라이프사이클 ②-1: Suspend → Suspended 확인  (Resume 은 IV4_S15)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Infra 목록 → Infra 선택 → Default 탭 Node List → node 선택(Node Info) → Node List ⌄ 메뉴 'Suspend' / 'Resume' → 확인 팝업 → 종 아이콘 Requests 패널 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra Running |
+| 자동화 | [IV4_S04](Test-Specs-IV4#iv4_s04) |
+
+**절차**
+
+[대상: Infra node] 1.Infra 목록에서 mc1 선택 → Default 탭 Node List 에서 node g1-1 선택(Node Info Running 확인) 2.node 체크 → Node List ⌄ 메뉴 Suspend → 확인 팝업 Confirm 3.Requests 패널 Completed 확인 4.Node Status=Suspended 확인(Node Info) 5.목록 Suspended 열 +1 확인(목록 갱신이 node 상태보다 늦어 재확인)
+
+**기대결과**
+
+Suspend 후 node 가 Suspended 로 전이하고 목록 Suspended 열이 +1 된다. 테스트는 Suspended 상태로 끝난다(Resume 은 IV4_S15 또는 다음 테스트 시작 시)
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — [Infra node g1-1/g1-2] v07 PASS(61s): [target] Infra node (K8s 아님): infra=mc1, nodegroup=g1 / [list-before] Running mc1mc1 33000 / \| Running \| mc1 \| mc1 \| \| 3 \| 3 \| 0 \| 0 \| 0 / [node-info g1-1] csp=aws, region=aws:ap-northeast-2, zone=ap-northeast-2d, spec=t3.micro, status=Runni… · 녹화 `v07_IV4_S04_AWS.webm`
+
+### IV4_S05
+
+**CSP 테스트 종료: Infra 전체 중지 (비용 방지, 녹화 선택)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Infra Workloads > Infra 선택 → Suspend |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 해당 CSP 의 IV2~IV7 완료 |
+| 자동화 | [IV4_S05](Test-Specs-IV4#iv4_s05) (stub) |
+
+**절차**
+
+1.Infra 목록에서 mc1 선택 → Suspend 2.mw1 선택 → Suspend 3.둘 다 Suspended 확인
+
+**기대결과**
+
+다른 CSP 테스트 진행 중 해당 CSP VM 이 과금되지 않도록 중지
+
+### IV4_S06
+
+**Infra Terminal 접속 (Infra/Node)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Infra Workloads > Infra 선택 > 상세 우상단 Terminal / Node Info Public IP 옆 Terminal / Group 탭 Terminal |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra Running |
+| 자동화 | [IV4_S06](Test-Specs-IV4#iv4_s06) (stub) |
+
+**절차**
+
+1.Infra 목록에서 mc1 선택 2.Node List 에서 node g1-1 선택 → Node Info 의 Public IP 옆 'Terminal' 클릭 3.터미널 창에서 접속 확인(cb-user), 명령(hostname) 실행 4.Infra Info 우상단 'Terminal'(Infra 전체 대상)도 동일 확인 5.Group 탭 'Terminal'(NodeGroup 대상) 확인
+
+**기대결과**
+
+터미널이 열리고 SSH 접속 성공, 명령 응답 표시
+
+### IV4_S07
+
+**Infra NodeGroup Scale (Scale Group Size) out**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Infra Workloads > Infra 선택 > 상세 Group 탭 > NodeGroup 카드 선택 > Scale Group Size |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra Running |
+| 자동화 | [IV4_S07](Test-Specs-IV4#iv4_s07) |
+
+**절차**
+
+1.Infra 목록에서 mc1 선택 2.Group 탭 → NodeGroup g1 선택 → Scale Group Size → 추가 node 수 1 입력 → Apply (scale out) 3.종 아이콘 Requests 패널에서 요청 Completed 확인 4.목록 Total Nodes/Running +1, Default 탭 Node List 에서 신규 node Running 확인
+
+**기대결과**
+
+scale out 시 node 1개 추가 후 Running, 목록 Total Nodes 갱신 (Infra 는 scale in 기능 없음)
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — [Infra NodeGroup/node] v07 PASS(62s): [list-before] \| ETC \| mc1 \| mc1 \| \| 4 \| 3 \| 1 \| 0 \| 0 / [infra-info-before] Partial-Running:3 (R:3/4) / [nodes-before] g1-1, g1b-1, g1c-1, g1c-2 / [node-info g1-1] csp=aws, region=aws:ap-northeast-2, zone=ap-northeast-2d, spec=t3.micro, stat… · 녹화 `v07_IV4_S07_AWS.webm`
+
+### IV4_S08
+
+**Scale Policy 등록 → 확인**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Infra Workloads > Infra 선택 > 상세 Policy 탭(Add Policy) / Group 탭(Check Scale Policy) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra Running |
+| 자동화 | [IV4_S08](Test-Specs-IV4#iv4_s08) (stub) |
+
+**절차**
+
+1.Infra 목록에서 mc1 선택 2.Policy 탭 'Add Policy' 로 Scale Policy 등록(대상 NodeGroup g1, 조건/주기/동작) 3.Scale Policy List(Infra Name, Infra ID, NodeGroup, Condition, Period, Action, Status)에 표시 확인 4.Group 탭 'Check Scale Policy' 실행 5.정책 삭제
+
+**기대결과**
+
+정책이 목록에 등록·표시되고 Check Scale Policy 결과 확인, 삭제 시 목록에서 제거
+
+### IV4_S09
+
+**Infra Node 라이프사이클 ③: Node Terminate**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Infra 목록 → Infra 선택 → Default 탭 Node List → node 선택(Node Info) → Node List ⌄ 메뉴 'Terminate' → 확인 팝업 → 종 아이콘 Requests 패널 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV4_S07 완료(scale out 으로 추가된 node g1-2 Running) |
+| 자동화 | [IV4_S09](Test-Specs-IV4#iv4_s09) |
+
+**절차**
+
+1.Infra 목록에서 mc1 선택 2.Default 탭 Node List 에서 IV4_S07 로 추가된 node g1-2 선택 → Node Info(CSP, Region, Node Spec, Node Status=Running) 확인 3.node 체크 → Node List ⌄ 메뉴 Terminate → 확인 팝업('terminate the node') Confirm 4.Requests 패널 'Node terminate: g1-2' Completed 확인 5.g1-2 Node Status=Terminated, 목록 Terminated 열 +1 확인 6.g1-1 은 Running 유지 확인
+
+**기대결과**
+
+대상 node 만 Terminated 로 전이, 나머지 node 는 Running 유지
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — [Infra node g1-1/g1-2] v07 PASS(59s): [list-before] \| Running \| mc1 \| mc1 \| \| 4 \| 4 \| 0 \| 0 \| 0 / [nodes] g1-1, g1-2, g1c-1, g1c-2 / [node-info g1-1] csp=aws, region=aws:ap-northeast-2, zone=ap-northeast-2d, spec=t3.micro, status=Running, publicIp=<PUBLIC_IP>, privateIp=10.35.5… · 녹화 `v07_IV4_S09_AWS.webm`
+
+### IV4_S10
+
+**Infra Node 라이프사이클 ④: Terminated Node Delete**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Infra 목록 → Infra 선택 → Default 탭 Node List → Terminated node 선택(Node Info) → Node List ⌄ 메뉴 'Delete' → 확인 팝업 → 종 아이콘 Requests 패널 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV4_S09 완료(node g1-2 Terminated) |
+| 자동화 | [IV4_S10](Test-Specs-IV4#iv4_s10) |
+
+**절차**
+
+1.Infra 목록에서 mc1 선택 2.Node List 에서 Terminated 상태 node g1-2 선택 → Node Info 의 Node Status=Terminated 확인 3.node 체크 → Node List ⌄ 메뉴 Delete → 확인 팝업('delete Node') Confirm 4.Requests 패널 Completed 확인 5.Node List 에서 g1-2 사라짐, 목록 Total Nodes -1 · Terminated 0 확인 6.g1-1 Running 유지 확인
+
+**기대결과**
+
+Terminated node 가 Infra 에서 삭제되고 Total Nodes 감소, 나머지 node 영향 없음
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — [Infra node g1-1/g1-2] v07 PASS(41s): [list-before] \| ETC \| mc1 \| mc1 \| \| 4 \| 3 \| 0 \| 1 \| 0 / [nodes] g1-1, g1-2, g1c-1, g1c-2 / [node-info g1-2] csp=aws, region=aws:ap-northeast-2, zone=ap-northeast-2d, spec=t3.micro, status=Terminated, publicIp=<PUBLIC_IP>, privateIp=10.35.14.7… · 녹화 `v07_IV4_S10_AWS.webm`
+
+### IV4_S11
+
+**NodeGroup 삭제 (nodegroup 내 node 전체 삭제)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Infra 선택 → Group 탭 → NodeGroup 카드 선택(하단 Node List 로 대상 node 확인) → Default 탭 Node List 에서 node 별 ⌄ 메뉴 'Delete'(거부 시 Terminate 후 Delete) → 확인 팝업 → 종 아이콘 Requests 패널 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 삭제 대상 nodegroup g1b(nodegroup 추가로 생성) 존재 |
+| 자동화 | [IV4_S11](Test-Specs-IV4#iv4_s11) |
+
+**절차**
+
+1.Infra 목록에서 mc1 선택 2.Group 탭에서 대상 nodegroup g1b 만 선택 → 하단 Node List 로 해당 node 확인 3.Default 탭 Node List 에서 대상 node 를 하나씩 체크(대상 하나만) → ⌄ 메뉴 Delete → 확인 팝업('delete Node') Confirm (Delete 가 거부되면 Terminate → Terminated 확인 → Delete) 4.node 별 Requests 패널 Completed 확인 5.마지막 node 삭제 후 Group 탭에서 g1b 카드 사라짐, 목록 Total Nodes 감소 확인 6.다른 nodegroup 영향 없음 확인
+
+**기대결과**
+
+nodegroup 의 node 가 모두 삭제되고 nodegroup 이 Group 탭에서 제거됨. 다른 nodegroup 영향 없음
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — [Infra NodeGroup] g1b 삭제 PASS(1385s). 관찰: Running node 에 바로 Delete 를 하면 요청이 완료되지 않아(Requests 패널에 없음, 약 15분 대기) Terminate → Terminated → Delete 순으로 해야 삭제됨. 결과 nodegroup g1, g1c 만 남음. v07 PASS(1385s): [list-before] \| ETC \| mc1 \| mc1 \| \| 4 \| 3 \| 1 \| 0 \| 0 / [infra-info-before] Part… · 녹화 `v07_IV4_S11_AWS.webm`
+
+### IV4_S12
+
+**Terminal 파일 전송 (Public IP Terminal)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Infra 선택 → Default 탭 Node List → node 선택 → Node Info Public IP 옆 'Terminal' → 확인 팝업 → Remote Terminal(Command / Transfer a file) → File Transfer Result |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 대상 node(g1-1) Running, Public IP 보유 |
+| 자동화 | [IV4_S12](Test-Specs-IV4#iv4_s12) |
+
+**절차**
+
+1.Infra 목록에서 mc1 선택 → node g1-1 선택(Node Info 의 Public/Private IP 확인) 2.Public IP 옆 Terminal → 'Would you like to connect?' Confirm 3.Command 에서 hostname -I(Private IP 일치), 인스턴스 메타데이터 공인 IP(Public IP 일치) 확인 4.Transfer a file: Target Path /tmp/ → 테스트 파일(iv4_transfer_test_<시각>.txt) 드롭 → Transfer File 5.File Transfer Result 1/1 성공 확인 6.Command 에서 ls -l /tmp/<파일>, cat /tmp/<파일> 로 존재·내용 확인
+
+**기대결과**
+
+Public IP 옆 Terminal 로 대상 node 에 접속(Private/Public IP 가 Node Info 와 일치), 파일이 /tmp/ 에 전송되고 내용이 원본과 같음
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — [Infra node] v07 PASS(2026-10-07 13:42, 재실행): mc1/g1-1 Resume 후 Terminal 접속·명령(hostname -I, IMDSv2 공인 IP 일치 <PUBLIC_IP>)·파일 전송(/tmp, 55B, cat 내용 일치) 성공. 이력: 같은 시나리오가 11:51~12:00(mc1/g1-1, mc1/g1-2) 및 13:16(mt1/g1-1, Suspend→Resume 직후)에 'bastion VM (ID: g1-1) does not have a p… · 녹화 `v07_IV4_S12_AWS.webm`
+
+### IV4_S13
+
+**K8s NodeGroup 삭제 요청 → Deleting 확인**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workloads > K8s Workloads > 목록에서 Cluster 선택 > 상세 > NodeGroup 선택 > 삭제 → 확인 팝업 → 상태 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=p1 선택 상태에서 시작. IV3_S21 완료: k1d 가 Active, NodeGroup g1d 가 Ready |
+| 자동화 | [IV4_S13](Test-Specs-IV4#iv4_s13) |
+
+**절차**
+
+1.K8s Workloads 목록(Project p1)에서 k1d 선택 2.상세에서 NodeGroup g1d 선택 3.NodeGroup 삭제 → 확인 팝업 Confirm 4.g1d 가 Deleting(진행 중)으로 표시되는지 확인 후 종료 (삭제 완료 대기는 녹화하지 않음)
+
+**기대결과**
+
+삭제 요청이 접수되고 NodeGroup g1d 가 Deleting 으로 표시. 마지막 NodeGroup 삭제를 거부하는 CSP 는 거부 메시지를 기록
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — [K8s NodeGroup g1d] v07 PASS(46s): [list-before] \| \| Active \| k1d \| 1 \| vpc-09e43546e8298271a \| subnet-01d31d88ec2a4b0a9 \| sg-0c1db9cb302f4630d / [cluster-info] Cluster Info Name k1d CspName tb96jf27cqfu6kaj292e CspId tb96jf27cqfu6kaj292e Version 1.35 Status Active VPC vpc-09e43… · 녹화 `v07_IV4_S13_K8sWorkloads_DeleteNodeGroup-Deleting_AWS.webm`
+- **Azure** ✅ PASS (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] p2 k2e / g2e 삭제 요청 → 거부(마지막 NodeGroup): 오류 토스트 "K8s NG delete: g2e — Failed to Remove NodeGroup … 400 OperationNotAllowed: There has to be at least one agent pool." AKS 는 마지막 노드풀 삭제 불가 → 기대결과의 "거부 메시지 기록"에 해당. g2e Active 유지 · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S13_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] p3 k3 / g3: NodeGroup List ⌄ Delete → "Would you like to delete NodeGroup ?" Confirm → g3 Deleting, k3 Active 유지. 카드 id 가 CSP ID 라 IV4_K8S_NG=npaddc36c9d06a46b6b965a2a61417e57d 로 실행. 요청 이력 패널에서 요청 ID 는 찾지 못함(화면 상태로 판정) · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S13_Alibaba.webm`
+- **KT** ⏭️ SKIP (2026-10-12) — SKIP(사용자 결정 2026-10-12): KT credential 은 있음(Credentials holder admin 에 kt, KT connection 220 중 verified 31, kt-kr1 선택 가능). 그러나 KT K8s 는 미구현 — cb-tumblebug assets/k8sclusterinfo.yaml 에 kt 없음, cb-spider KTDriver.go 의 ClusterHandler = false(사용자 확인). 화면에서도 Add cluster 에서 KT/kt-kr1 선…
+
+### IV4_S14
+
+**K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workloads > K8s Workloads > 목록에서 Cluster 선택 > 상세 > NodeGroup 목록 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=p1 선택 상태에서 시작. IV4_S13 의 삭제 요청 후 삭제 완료까지 대기한 상태 |
+| 자동화 | [IV4_S14](Test-Specs-IV4#iv4_s14) |
+
+**절차**
+
+1.K8s Workloads 목록(Project p1)에서 k1d 선택 2.상세 NodeGroup 목록에서 g1d 가 사라졌는지 확인 3.Cluster k1d 상태가 Active 로 유지되는지, 목록의 Node Group 열 값이 갱신되었는지 확인
+
+**기대결과**
+
+NodeGroup g1d 가 목록에서 제거되고 Cluster k1d 는 Active 유지. 삭제가 거부된 CSP 는 NodeGroup 이 그대로 남아 있음을 기록
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — [K8s NodeGroup g1d] v07 PASS(207s): [nodegroup-trail] Deleting@10s → (없음)@186s / [nodegroups-after] (없음) / [list-after] \| \| Active \| k1d \| 0 \| vpc-09e43546e8298271a \| subnet-01d31d88ec2a4b0a9 \| sg-0c1db9cb302f4630d / [cluster-status] 목록 Active / Cluster Info Active · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_AWS.webm`
+- **Azure** ⏭️ SKIP (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] IV4_S13_Azure 에서 마지막 NodeGroup 삭제가 AKS 정책으로 거부되어 g2e 가 남음 → 삭제 완료 확인 대상 없음(미실행). 이후 클러스터 k2e 삭제(CL_S01)로 함께 제거
+- **Alibaba** ❌ FAIL (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] g3 는 Deleting 후 약 4분(235s)에 상세 NodeGroup 목록에서 제거, k3 Active 유지(삭제 기능은 정상). 그러나 클러스터 목록의 Node Group 열이 1 로 남음(상세 0) → 목록 값 미갱신으로 FAIL. 클러스터 삭제 직전까지도 1 · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S14_Alibaba.webm`
+- **KT** ⏭️ SKIP (2026-10-12) — SKIP(사용자 결정 2026-10-12): KT credential 은 있음(Credentials holder admin 에 kt, KT connection 220 중 verified 31, kt-kr1 선택 가능). 그러나 KT K8s 는 미구현 — cb-tumblebug assets/k8sclusterinfo.yaml 에 kt 없음, cb-spider KTDriver.go 의 ClusterHandler = false(사용자 확인). 화면에서도 Add cluster 에서 KT/kt-kr1 선…
+
+### IV4_S15
+
+**[Infra] Infra Node 라이프사이클 ②-2: Resume → Running 확인  (IV4_S04 Suspend 의 후속)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Infra 목록 → Infra 선택 → Default 탭 Node List → node 선택(Node Info) → Node List ⌄ 메뉴 'Resume' → 확인 팝업 → 종 아이콘 Requests 패널 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인, ws01/default. 대상 Infra node 가 Suspended (IV4_S04 이후, 또는 테스트 종료 시 Suspend 해 둔 상태). Suspended 가 아니면 SKIP |
+| 자동화 | [IV4_S15](Test-Specs-IV4#iv4_s15) |
+
+**절차**
+
+[대상: Infra node] 1.Infra 목록에서 mc1 선택 → Node List 에서 node g1-1 선택(Node Info Node Status=Suspended 확인) 2.node 체크 → Node List ⌄ 메뉴 Resume → 확인 팝업 Confirm 3.Requests 패널 Completed 확인 4.Node Status=Running 복귀 확인 5.목록 Running 열 +1 / Suspended 열 -1 확인(갱신 지연 대비 재확인)
+
+**기대결과**
+
+Resume 후 node 가 Running 으로 복귀하고 목록 Running/Suspended 열이 갱신된다
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — [Infra node g1-1/g1-2] v07 PASS(61s): [target] Infra node (K8s 아님): infra=mc1, nodegroup=g1 / [list-before] \| ETC \| mc1 \| mc1 \| \| 3 \| 2 \| 1 \| 0 \| 0 / [node-info g1-1] csp=aws, region=aws:ap-northeast-2, zone=ap-northeast-2d, spec=t3.micro, status=Suspended, publicIp=Region, priv… · 녹화 `v07_IV4_S15_InfraWorkloads_NodeResume_AWS.webm`
+
+### IV4_S16
+
+**[K8s] K8s NodeGroup(K8s node) Scale in (2→1)  (IV4_S02 Scale out 의 후속)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workloads > K8s Workloads > 목록에서 Cluster 선택 > 상세 > NodeGroup List 에서 NodeGroup 선택 > ⌄ Edit Scaling (Desired Node Count, Apply) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인, ws01, Project p1. IV4_S02 Scale out 성공(NodeGroup K8s node 2개). node 가 2개가 아니면 SKIP |
+| 자동화 | [IV4_S16](Test-Specs-IV4#iv4_s16) |
+
+**절차**
+
+[대상: K8s NodeGroup / K8s node] 1.K8s Workloads(Project p1)에서 k1d 선택 2.상세 NodeGroup List 에서 g1d 선택(node 2개, Status Active, NodeGroup Info 의 Desired 표시 확인) 3.Edit Scaling: Desired 2→1 → Apply (Scale in) 4.Node List 에 K8s node 1개, NodeGroup Active 복귀
+
+**기대결과**
+
+K8s node 수가 2→1 로 줄고 NodeGroup 은 Active 로 복귀한다
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — [K8s NodeGroup / K8s node] v07 PASS(2026-10-07, 상태 확인): g1s node 2개 → Desired 2→1 Apply → 토스트 'Scaling updated K8s NG autoscale size: g1s — completed(desired 1, min 1, max 1)'. node 가 줄어드는 데 14분 이상 걸려 spec 의 15분 대기 한도를 넘겨 테스트는 실패로 끝났으나(953s), 이후 상태 확인에서 Node List 1개(i-0278…), No… · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_AWS.webm`
+- **KT** ⏭️ SKIP (2026-10-12) — SKIP(사용자 결정 2026-10-12): KT credential 은 있음(Credentials holder admin 에 kt, KT connection 220 중 verified 31, kt-kr1 선택 가능). 그러나 KT K8s 는 미구현 — cb-tumblebug assets/k8sclusterinfo.yaml 에 kt 없음, cb-spider KTDriver.go 의 ClusterHandler = false(사용자 확인). 화면에서도 Add cluster 에서 KT/kt-kr1 선…

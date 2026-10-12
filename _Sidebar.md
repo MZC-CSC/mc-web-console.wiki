@@ -8,6 +8,8 @@
 * Test Reports
   * [Test Guide](Test-Guide)
   * [Test Scenarios](Test-Scenarios)
+    * [설치 후 통합 검증(IV) 허브](Test-Scenarios-IV)
+    * [Test Specs (공용 코드)](Test-Specs-Common)
   * [Test Results](Test-Results)
     * [Install SW (AM 연동)](Test-Report-Install-SW)
   * [API Coverage](API-Coverage)

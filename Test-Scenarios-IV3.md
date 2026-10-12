@@ -1,0 +1,774 @@
+# Test Scenarios — IV3 Infra / K8s 생성
+
+> 생성: 2026-10-12 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV)
+
+## 요약
+
+| 시나리오 | 제목 | 유형 | 결과 (CSP별) | spec |
+|---|---|---|---|---|
+| [IV3_S01](#iv3_s01) | Workflow로 단일 CSP Infra 생성 | 정상 | ⬜ 9건 | [IV3_S01](Test-Specs-IV3#iv3_s01) |
+| [IV3_S02](#iv3_s02) | 직접 Infra 생성 (Add Infra) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S02](Test-Specs-IV3#iv3_s02) |
+| [IV3_S03](#iv3_s03) | 생성한 Infra에 nodegroup 추가 | 정상 | ✅ AWS, AWS, KT · ⬜ 7건 | [IV3_S03](Test-Specs-IV3#iv3_s03) |
+| [IV3_S04](#iv3_s04) | Disk attach/detach: Infra 상세에서 | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S04](Test-Specs-IV3#iv3_s04) |
+| [IV3_S05](#iv3_s05) | Disk attach/detach: Disks 화면 action item에서 | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S05](Test-Specs-IV3#iv3_s05) |
+| [IV3_S06](#iv3_s06) | Infra에서 Custom Image 생성 → MyImages 목록 표시 | 정상 | ✅ AWS · ⬜ 8건 | [IV3_S06](Test-Specs-IV3#iv3_s06) |
+| [IV3_S07](#iv3_s07) | NLB 생성 → 같은 Infra 의 NodeGroup node 할당 | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV3_S07](Test-Specs-IV3#iv3_s07) |
+| [IV3_S08](#iv3_s08) | Workflow 필수 파라미터 누락 RUN | 예상실패 | ⬜ 공통 | [IV3_S08](Test-Specs-IV3#iv3_s08) (stub) |
+| [IV3_S09](#iv3_s09) | Workflow Infra 이름 중복 RUN | 예상실패 | ✅ AWS | [IV3_S09](Test-Specs-IV3#iv3_s09) |
+| [IV3_S10](#iv3_s10) | 직접 Infra 생성 이름 중복 (예상실패) | 예상실패 | ✅ AWS | [IV3_S10](Test-Specs-IV3#iv3_s10) |
+| [IV3_S11](#iv3_s11) | Workflow로 멀티 CSP Infra mc10 생성 (CSP별 nodegroup 1개, node 1개) | 정상 | ⬜ 공통 | [IV3_S11](Test-Specs-IV3#iv3_s11) (stub) |
+| [IV3_S12](#iv3_s12) | Project 생성 → Workspace(ws01) 할당 | 정상 | ✅ AWS, Alibaba · ⬜ 7건 | [IV3_S12](Test-Specs-IV3#iv3_s12) |
+| [IV3_S13](#iv3_s13) | Workflow로 K8s 클러스터 생성 (nodegroup 1개) | 정상 | ✅ AWS · ⬜ 8건 | [IV3_S13](Test-Specs-IV3#iv3_s13) |
+| [IV3_S14](#iv3_s14) | Data Disk 생성 (CreateDisk) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S14](Test-Specs-IV3#iv3_s14) |
+| [IV3_S15](#iv3_s15) | Data Disk attach (AttachDisk) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S15](Test-Specs-IV3#iv3_s15) |
+| [IV3_S16](#iv3_s16) | Data Disk detach (DetachDisk) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S16](Test-Specs-IV3#iv3_s16) |
+| [IV3_S17](#iv3_s17) | K8s 직접 생성 타입 A: Cluster 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ AWS · ⬜ 8건 | [IV3_S17](Test-Specs-IV3#iv3_s17) |
+| [IV3_S18](#iv3_s18) | K8s 직접 생성 타입 B: Cluster 와 NodeGroup 한 번에 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ⏭️ AWS · ⬜ 8건 | [IV3_S18](Test-Specs-IV3#iv3_s18) |
+| [IV3_S19](#iv3_s19) | K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ⏭️ AWS · ⬜ 8건 | [IV3_S19](Test-Specs-IV3#iv3_s19) |
+| [IV3_S20](#iv3_s20) | K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) | 정상 | ⬜ 9건 | [IV3_S20](Test-Specs-IV3#iv3_s20) |
+| [IV3_S21](#iv3_s21) | K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인 | 정상 | ✅ AWS · ⬜ 8건 | [IV3_S21](Test-Specs-IV3#iv3_s21) |
+| [IV3_S22](#iv3_s22) | K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패) | 예상실패 | ⬜ AWS | [IV3_S22](Test-Specs-IV3#iv3_s22) (stub) |
+| [IV3_S23](#iv3_s23) | Infra Node Recommendation 확인 (Provider 별) | 정상 | ✅ AWS, GCP, KT · ⬜ 6건 | [IV3_S23](Test-Specs-IV3#iv3_s23) |
+| [IV3_S24](#iv3_s24) | Infra Image Recommendation 확인 (Spec 조회 선행) | 정상 | ✅ AWS, GCP, KT · ⬜ 6건 | [IV3_S24](Test-Specs-IV3#iv3_s24) |
+| [IV3_S25](#iv3_s25) | Data Disk attach — Create New (node 와 같은 AZ 에 새 disk 생성 후 attach) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S25](Test-Specs-IV3#iv3_s25) |
+| [IV3_S26](#iv3_s26) | Project 삭제 거부: Workspace 에 할당된 Project 는 삭제할 수 없다 (예상실패) | 예상실패 | ✅ 공통 | [IV3_S26](Test-Specs-IV3#iv3_s26) |
+| [IV3_S27](#iv3_s27) | Project 할당 해제: Workspace 에서 Project 를 Unassign | 정상 | ✅ 공통 | [IV3_S27](Test-Specs-IV3#iv3_s27) |
+| [IV3_S28](#iv3_s28) | Project 삭제: 할당 해제된 Project 삭제 | 정상 | ✅ 공통 | [IV3_S28](Test-Specs-IV3#iv3_s28) |
+| [IV3_S29](#iv3_s29) | NLB Edit: NLB 대상 node 할당 해제 / 재할당 | 정상 | ✅ AWS | [IV3_S29](Test-Specs-IV3#iv3_s29) |
+| [IV3_S30](#iv3_s30) | Disks 화면에서 Data Disk Detach (Data Disk Detail 의 Detach) | 정상 | ✅ AWS | [IV3_S30](Test-Specs-IV3#iv3_s30) |
+| [IV3_S31](#iv3_s31) | Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (예상실패) | 예상실패 | ❌ AWS | [IV3_S31](Test-Specs-IV3#iv3_s31) |
+| [IV3_S32](#iv3_s32) | NLB 삭제 | 정상 | ✅ AWS | [IV3_S32](Test-Specs-IV3#iv3_s32) |
+
+## 상세
+
+### IV3_S01
+
+**Workflow로 단일 CSP Infra 생성**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workflows(iframe) → multi-csp-vm-deploy RUN 팝업(Run Workflow, 파라미터 입력) → 실행 상태 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
+| 자동화 | [IV3_S01](Test-Specs-IV3#iv3_s01) |
+
+**절차**
+
+1.Workflows 진입(iframe 핸드셰이크) 2.multi-csp-vm-deploy RUN: INFRA_ID=mw1, PROVIDER/CSP=aws, 연결/Region/Spec/Image 지정, INFRA_NODEGROUP_PREFIX=g1, INFRA_NODEGROUP_SIZE=1 3.Run 4.Running 도달까지 대기 5.Infra Workloads 에서 mw1 선택 → Infra Info > Node List 에서 NodeGroup(g1-aws)의 node(g1-aws-1) 선택 → Node Info 상세 확인
+
+**기대결과**
+
+Infra mw1 Running, Node Info [ g1-aws / g1-aws-1 ] 상세에 CSP, Node Status=Running, Node Spec, Image ID, Connection(Config Name), Public/Private IP 표시
+
+### IV3_S02
+
+**직접 Infra 생성 (Add Infra)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workloads > Infra Workloads > Add Infra (Create Infra 폼: Name, Description, Deployment Algorithm, Policy on Partial Failure, Labels, + NodeGroup → Deploy) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
+| 자동화 | [IV3_S02](Test-Specs-IV3#iv3_s02) |
+
+**절차**
+
+1.Infra Workloads 진입 2.Add Infra: Name=mc1, Deployment Algorithm=Express, Policy on Partial Failure=Continue 3.+ NodeGroup: g1 (연결=aws-ap-northeast-2, Spec=t3.micro, Image=Ubuntu 22.04 기본 이미지(Image Recommendation, ami-0efae34c528c68a9c), node 1) → Done 4.Deploy 5.Running 도달까지 대기 6.mc1 선택 → Infra Info > Node List 에서 NodeGroup(g1)의 node(g1-1) 선택 → Node Info 상세 확인
+
+**기대결과**
+
+Infra mc1 Running (nodegroup g1, node 1), Node Info [ g1 / g1-1 ] 상세에 CSP, Node Status=Running, Node Spec, Image ID, Connection(Config Name), Public/Private IP 표시
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-06) — v07 PASS(95s): [nodegroup] g1: conn=aws-ap-northeast-2, spec=t3.micro, image=ami-012a353bb3afb92ee, size=1 / [list-row] {"status":"Running","id":"mc1","systemLabel":"","name":"mc1","providerImg":"aws","provider":"aws","statusCount.countTotal":"1","statusCount.countRunning":"1","… · 녹화 `v07_IV3_S02_InfraWorkloads_Create_AWS.webm`
+- **KT** ✅ PASS (2026-10-12) — v07 PASS(118s): [confirm-modal] NodeGroup Done: NodeGroup Validation Failed - High provisioning failure risk: Spec 'kt+kr1+1x1.itl' has 86% failure rate (6 failures out of 7 attempts). Recent failure examples: Failed to Get the VM Status. (from mc-infra-connector:1024/spider/vm … · 녹화 `v07_IV3_S02_InfraWorkloads_Create_KT.webm`
+
+### IV3_S03
+
+**생성한 Infra에 nodegroup 추가**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workloads > Infra Workloads > Infra 선택 > 상세 Node List 'Add server'(⌄ 메뉴 'New' 와 같은 화면) → '+ Node' → Node Configuration → Done → Deploy |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3_S02 mc1 Running |
+| 자동화 | [IV3_S03](Test-Specs-IV3#iv3_s03) |
+
+**절차**
+
+1.Infra Workloads 목록에서 mc1 선택 2.Add server → + Node: NodeGroup g1b 추가(Spec t3.micro, Image ami-0afe1fd15675c3f15 — 카탈로그에 없으면 Ubuntu 22.04 기본 이미지, node 1) → Done 3.Deploy → 상세에서 nodegroup g1, g1b 표시 확인 4.g1b 의 node(g1b-1) 선택 → Node Info 상세(CSP, Running, Spec, Image ID, Connection, IP) 확인
+
+**기대결과**
+
+mc1 에 nodegroup 2개(g1, g1b) 표시, 신규 node g1b-1 Running, Node Info [ g1b / g1b-1 ] 에 CSP, Node Status=Running, Spec, Image ID, Connection, Public/Private IP 표시
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-06) — v07 PASS(105s): [before] {"status":"Running","id":"mc1","systemLabel":"","name":"mc1","providerImg":"aws","provider":"aws","statusCount.countTotal":"1","statusCount.countRunning":"1","statusCount.countSuspended":"0","statusCount.countTerminated":"0","statusCount.countFailed":"0"… · 녹화 `v07_IV3_S03_InfraWorkloads_AddNodeGroup-ViewNodeInfo_AWS.webm`
+- **AWS** ✅ PASS (2026-10-07) — v07 PASS(207s): [before] {"status":"Running","id":"mc1","systemLabel":"","name":"mc1","providerImg":"aws","provider":"aws","statusCount.countTotal":"2","statusCount.countRunning":"2","statusCount.countSuspended":"0","statusCount.countTerminated":"0","statusCount.countFailed":"0"… · 녹화 `v07_IV3_S03_InfraWorkloads_AddNodeGroup-ViewNodeInfo_AWS-GCP.webm`
+- **KT** ✅ PASS (2026-10-12) — v07 PASS: [KT mc9] NodeGroup g9b(Spec 1x1.itl, Image 56e47487-…) 추가 → mc9 Running 2노드(g9-1, g9b-2, 공인 IP <PUBLIC_IP> / .111), Group 탭 g9(1)·g9b(1), Node Info [g9b / g9b-2] Running. 주의: 추가한 NodeGroup 의 node id 는 g9b-1 이 아니라 g9b-2(Infra 전체 번호를 이어서 부여) — 스펙은 카드 id 로 찾도록 수정. Nod… · 녹화 `v07_IV3_S03_InfraWorkloads_AddNodeGroup-ViewNodeInfo_KT.webm`
+
+### IV3_S04
+
+**Disk attach/detach: Infra 상세에서**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Cloud Resources > Disks(Create Data Disk) → Workloads > Infra Workloads > Infra 선택 > Node List 에서 node 선택 > Node Info > Block Device '+ Attach Disk'(Attach Data Disk 팝업: Target Node, Existing Disk / Create New Disk) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV2_S04 disk1 존재, IV3_S02 mc1 Running |
+| 자동화 | [IV3_S04](Test-Specs-IV3#iv3_s04) |
+
+**절차**
+
+1.Cloud Resources > Disks: Create Data Disk disk1c(aws-ap-northeast-2, 10GB) 2.Infra 목록에서 mc1 선택 → Running node g1b-2 선택 → Node Info 3.Block Device + Attach Disk → Existing Disk: disk1c → Attach 4.Node Info Block Device·Disks 목록 Attached To 에서 attach 확인 5.Detach 6.Block Device·Disks 목록에서 해제(Available) 확인
+
+**기대결과**
+
+disk1c 가 생성되고 mc1 의 node g1b-2 에 attach 된 뒤, detach 후 해제되어 Available
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-12) — PASS(재실행 2026-10-12 11:13, stage, ws01/default, Infra mt1 / node g1-1(Running, t3.micro, Zone ap-northeast-2d), Playwright 녹화). disk 준비: Disks 화면 Create Data Disk 팝업에 Zone 선택이 없어 기존 disk1b/1c/1d 는 ap-northeast-2a(API GetDataDisk 의 zone 값, 화면 미표시) → g1-1 Node Info '+ Attach Disk … · 녹화 `v07_IV3_S04_InfraWorkloads_CreateDisk-AttachDisk-DetachDisk_AWS.webm`
+- **KT** ✅ PASS (2026-10-12) — v07 PASS(105s): [disk-type] SSD → (옵션 없음, 기본 타입) / [disk-create] Data Disk "disk9c" created successfully \| Data Disk "disk9c" created successfully \| Data Disk "disk9c" created successfully / [disk-available] {"name":"disk9c","_provider":"kt","_region":"kr1","diskType":"HDD","dis… · 녹화 `v07_IV3_S04_InfraWorkloads_CreateDisk-AttachDisk-DetachDisk_KT.webm`
+
+### IV3_S05
+
+**Disk attach/detach: Disks 화면 action item에서**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Cloud Resources > Disks (Create Data Disk 팝업) → Disk 행 action item → attach |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3_S02 mc1 Running |
+| 자동화 | [IV3_S05](Test-Specs-IV3#iv3_s05) |
+
+**절차**
+
+1.Disks 진입 2.Create Data Disk: Connection=aws-ap-northeast-2, Disk Name=disk1b, 10GB 3.목록의 disk1b action item → attach: 대상 Infra/node mc1 선택 4.attach 확인 5.detach 6.detach 확인
+
+**기대결과**
+
+disk1b 가 mc1 에 attach/detach
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-12) — PASS(재실행 2026-10-12 11:14, stage, ws01/default, Infra mt1 / node g1-1(Zone ap-northeast-2d), Playwright 녹화). disk 는 같은 AZ(2d)에 준비한 disk1g(IV3_S04 비고 참고). 절차: Disks 목록 disk1g 행 체크 → Attach selected Data Disk → Infra mt1 / NodeGroup g1 / Node 'g1-1 (Running)' → Attach(토스트 없음) → Di… · 녹화 `v07_IV3_S05_Disks_Create-AttachDisk-DetachDisk_AWS.webm`
+- **KT** ✅ PASS (2026-10-12) — v07 PASS(98s): [disk-type] SSD → (옵션 없음, 기본 타입) / [disk-create] Data Disk "disk9b" created successfully \| Data Disk "disk9b" created successfully \| Data Disk "disk9b" created successfully / [node-zone] g9-1: Zone DX-M1 / [attach] target=mc9 / g9-1 disk=disk9b / (토스트 없음) / [disk-… · 녹화 `v07_IV3_S05_Disks_Create-AttachDisk-DetachDisk_KT.webm`
+
+### IV3_S06
+
+**Infra에서 Custom Image 생성 → MyImages 목록 표시**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workloads > Infra Workloads > Infra 선택 > Default 탭 Node List 에서 node 선택 > 툴바 ⌄ 메뉴 'Create MyImage' → Cloud Resources > MyImages |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3_S02 mc1 Running |
+| 자동화 | [IV3_S06](Test-Specs-IV3#iv3_s06) |
+
+**절차**
+
+1.Infra 목록에서 mc1 선택 2.Infra 상세정보 action item 에서 Custom Image 생성: 이름 img1 3.생성 완료 대기 4.Cloud Resources > MyImages 목록에 img1 표시 확인 5.CSP 필터 확인
+
+**기대결과**
+
+img1 생성, MyImages 목록에 표시
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-08) — v07 PASS(40s): [node-fallback] (지정 없음) Running 아님 → g1-1 사용 / [target] mc1 / g1-1 / [myimage-create] Loading... Create MyImage: img1 (from g1-1) — in progress... \| Loading... Create MyImage: img1 (from g1-1) — in progress... \| Loading... Create MyImage: img1 (from g1-1) — in pro… · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_AWS.webm`
+
+### IV3_S07
+
+**NLB 생성 → 같은 Infra 의 NodeGroup node 할당**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Cloud Resources > NLB (Create NLB 팝업) → NLB 목록 → NLB Detail(Assigned Nodes) → Edit(assign / unassign nodes) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. mc1 의 Target NodeGroup node(g1-1, g1-2) Running |
+| 자동화 | [IV3_S07](Test-Specs-IV3#iv3_s07) |
+
+**절차**
+
+1.NLB 진입 2.Create NLB: Infra=mc1, Target NodeGroup=g1, Listener Port=80, Target Port=80, Protocol=TCP, Health Checker 기본값 3.Create 4.목록에 NLB 표시 5.NLB Detail 의 Assigned Nodes 에 g1-1, g1-2 확인 6.Edit(assign / unassign nodes)에서 Assigned/Available Nodes 가 같은 Infra(mc1) node 로 구성되는지 확인(변경 없이 Cancel)
+
+**기대결과**
+
+NLB 생성·목록 표시, 같은 Infra 의 Target NodeGroup node(g1-1, g1-2)가 NLB 에 할당. Edit 의 할당 대상은 같은 Infra 의 node 로 한정
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-12) — PASS(기대결과 변경 후 재판정 — 2026-10-12 11:29 실행 녹화 기준, stage, ws01/default). IV3_S32 로 기존 NLB 삭제 후 Create NLB: Infra mc1, Target NodeGroup g1, Listener 80, Target 80, TCP, Health Checker 기본값 → Create(토스트 없음) → 목록 g1(mc1, PUBLIC/REGION, TCP:80, node 2, DNS tbphk12j4lv65273dpko-288a25103… · 녹화 `v07_IV3_S07_NLB_Create-AssignInfra_AWS.webm`
+- **KT** ❌ FAIL (2026-10-12) — v07 FAIL(414s): [nlb-before] g1mc1awsap-northeast-2PUBLICREGIONTCP:80g12tbphk12j4lv65273dpko-288a251035ac3565.elb.ap-northeast-2.amazonaws.com / ERROR: Error: expect(locator).toBeHidden() failed / [원인 2026-10-12] KT NLB 생성 요청 PostNLB 가 500: "failed to check NLB existence: Failed… · 녹화 `v07_IV3_S07_NLB_Create-AssignInfra_KT.webm`
+
+### IV3_S08
+
+**Workflow 필수 파라미터 누락 RUN**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workflows(iframe) → Run Workflow 팝업 |
+| 구분 | 예상실패 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
+| 자동화 | [IV3_S08](Test-Specs-IV3#iv3_s08) (stub) |
+
+**절차**
+
+1.Workflows 진입 2.multi-csp-vm-deploy RUN 에서 필수 파라미터(예: INFRA_ID)를 비우고 Run
+
+**기대결과**
+
+검증 에러 또는 실행 거부, 자원 미생성
+
+### IV3_S09
+
+**Workflow Infra 이름 중복 RUN**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workflows(iframe) → Run Workflow 팝업 |
+| 구분 | 예상실패 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3_S01_AWS 완료(mw1 존재) |
+| 자동화 | [IV3_S09](Test-Specs-IV3#iv3_s09) |
+
+**절차**
+
+1.Infra Workloads 에서 기존 mw1 의 노드 수·전체 Infra 수 확인 2.Workflows 진입 3.multi-csp-vm-deploy RUN: INFRA_ID=mw1(기존과 동일), Spec=t3.micro, Image=ami-0efae34c528c68a9c, CSP_LIST=aws, INFRA_NODEGROUP_PREFIX=g1, SIZE=1 4.Run 5.Workflows 목록 Status 와 Infra 목록(mw1 노드 수, Infra 수) 관찰 6.LOG 에서 실패 사유 확인
+
+**기대결과**
+
+이미 존재하는 이름이므로(mw1 의 Running/Stopped 상태와 무관) 실행 실패, 추가 자원 미생성
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — v07 PASS(2026-10-07): mw1 이 이미 있는 상태에서 같은 이름으로 multi-csp-vm-deploy 를 Run → Run 요청은 접수되나 workflow 최종 상태 FAILURE, Infra 수 2→2, mw1 node 1→1(중복 생성 안 됨). 오류 토스트 없음(화면에 실패 사유는 Workflow 상태로만 확인). [before] mw1: {"status":"Running","id":"mw1","systemLabel":"","name":"mw1","providerImg":… · 녹화 `v07_IV3_S09_Workflows_RunDuplicateName_AWS_NG.webm`
+
+### IV3_S10
+
+**직접 Infra 생성 이름 중복 (예상실패)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workloads > Infra Workloads > Add Infra (Create Infra 폼 → + NodeGroup → Done → NodeGroup Validation 확인 팝업 → Deploy → Infra Deployment Warning 팝업) |
+| 구분 | 예상실패 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3_S02_AWS 완료(mc1 존재) |
+| 자동화 | [IV3_S10](Test-Specs-IV3#iv3_s10) |
+
+**절차**
+
+1.Add Infra: Name=mc1(기존과 동일), nodegroup 1개 2.Deploy
+
+**기대결과**
+
+이름 중복 시 Infra 가 생성되지 않음: 경고(already exists) 표시, 계속 진행해도 중복 오류로 생성 실패, 추가 자원 미생성
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-08) — v07 PASS(135s): [before] mc1: Total=4 Running=4 / 목록 3행 / [confirm-modal] NodeGroup Done: NodeGroup Validation NodeGroup validation could not be performed. It will be validated again at Deploy. Add to the list anyway? Cancel Confirm / [nodegroup] g1dup: conn=aws-ap-northeast-2, … · 녹화 `v07_IV3_S10_InfraWorkloads_CreateDuplicateName_AWS_NG.webm`
+
+### IV3_S11
+
+**Workflow로 멀티 CSP Infra mc10 생성 (CSP별 nodegroup 1개, node 1개)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workflows(iframe) → multi-csp-vm-deploy RUN 팝업(CSP_LIST, CSP별 파라미터) → 실행 상태 |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
+| 자동화 | [IV3_S11](Test-Specs-IV3#iv3_s11) (stub) |
+
+**절차**
+
+1.Workflows 진입 2.multi-csp-vm-deploy RUN: INFRA_ID=mc10, CSP_LIST=alibaba,aws,azure,gcp,ibm,ncp,nhn,tencent(KT 제외), CSP별 REGION/CONNECTION_NAME/ZONE/SPEC_ID/IMAGE_ID 입력 3.Run 4.Running 도달까지 대기
+
+**기대결과**
+
+Infra mc10 Running (CSP별 nodegroup 1개, node 1개)
+
+### IV3_S12
+
+**Project 생성 → Workspace(ws01) 할당**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workspaces > Projects(/webconsole/operations/manage/workspaces/projects) → p1 행 클릭 → 상세(Assigned Workspaces) → 상단 Project 선택 목록 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. K8s 생성 전에 수행 |
+| 자동화 | [IV3_S12](Test-Specs-IV3#iv3_s12) |
+
+**절차**
+
+1.Workspaces > Projects 진입 2.목록에서 p1(Workspaces 1) 확인(사전점검 2026-10-01 생성분 — 사용자 결정으로 생성 대신 존재 확인) 3.p1 행 클릭 → 상세 Assigned Workspaces 에 'ws01 (id: 1)' 확인 4.상단 Workspace=ws01 선택 후 Project 목록에 p1 표시·선택 확인
+
+**기대결과**
+
+p1 이 ws01 에 할당되어 목록·상세·상단 Project 선택 목록에 표시
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-06) — v07 PASS(17s): [create] Success Project created. \| Success Project created. \| Success Project created. / [row] 2p1IV3_S12 AWSp112026-10-06 16:43:25 / [header] Project 선택: p1 · 녹화 `v07_IV3_S12_Projects_ViewProject-CheckWorkspace_AWS.webm`
+- **Alibaba** ✅ PASS (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] p3 신규 생성: Add Project(Name p3, Initial Workspace ws01) → 토스트 "Success Project created."(3개 중복 표시) → 목록 ID 5 / p3 / Workspaces 1, 상세 Assigned Workspaces ws01, 상단 Project 목록에 p3. 이어서 IV5_S02 선행으로 k3 직접 생성(타입 A, 1.35.7-aliyun.1, 약 3분 Active)과 NodeGrou… · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV3_S12_Alibaba.webm`
+
+### IV3_S13
+
+**Workflow로 K8s 클러스터 생성 (nodegroup 1개)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workflows(iframe) → multi-csp-k8s-cluster-deploy RUN(Tumblebug Parameter Selection + Parameters: CLUSTER_PREFIX, K8S_NODEGROUP_PREFIX, K8S_DESIRED/MIN/MAX_NODE_SIZE, K8S_VERSION, CSP_LIST, AWS_SPEC_ID …) → Workflows Status → Workloads > K8s Workloads(Project p1) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=p1 선택 상태에서 시작. p1 생성 완료 |
+| 자동화 | [IV3_S13](Test-Specs-IV3#iv3_s13) |
+
+**절차**
+
+1.Workflows 진입 2.multi-csp-k8s-cluster-deploy RUN: NAMESPACE=p1, CSP_LIST=aws, Spec t3.medium(검색 선택, 기본값 c8i.xlarge 대신), CLUSTER_PREFIX=k1, K8S_NODEGROUP_PREFIX=g1, node 1(desired/min/max 1), K8S_VERSION 기본(1.35) 3.Run → Workflows Status SUCCESS 대기 4.K8s Workloads(p1) 목록에서 클러스터 표시·상태 확인
+
+**기대결과**
+
+K8s 클러스터(k1, CSP별 이름 규칙 확인) Active/Ready, nodegroup 1개(node 1)
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — v07 PASS(531s): [k8s-before] ProviderImg Status Name Node Group VPC Subnet Security Group / [run-params] NAMESPACE=p1, PROVIDER=aws, CSP=aws, CLUSTER_PREFIX=k1, K8S_NODEGROUP_PREFIX=g1, K8S_VERSION=1.35, K8S_DESIRED_NODE_SIZE=1, K8S_MIN_NODE_SIZE=1, K8S_MAX_NODE_SIZE=1, K8S_CREA… · 녹화 `v07_IV3_S13_Workflows_RunK8sDeploy-ViewCluster_AWS.webm`
+
+### IV3_S14
+
+**Data Disk 생성 (CreateDisk)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Cloud Resources > Disks > Create Data Disk (Connection, Disk Name, Disk Type(optional), Disk Size, Description) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인, ws01/default |
+| 자동화 | [IV3_S14](Test-Specs-IV3#iv3_s14) |
+
+**절차**
+
+1.Cloud Resources > Disks 진입 2.Create Data Disk: Connection(해당 CSP 연결), Name disk1d, Size 10GB → Create 3.목록에 disk1d Available(Attached To '-') 확인
+
+**기대결과**
+
+토스트 'Data Disk "disk1d" created successfully', 목록에 Available
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-06) — v07 PASS(40s): [disk-create] Data Disk "disk1d" created successfully \| Data Disk "disk1d" created successfully \| Data Disk "disk1d" created successfully / [disk-available] {"name":"disk1d","_provider":"aws","_region":"ap-northeast-2","diskType":"standard","diskSize":"10","status… · 녹화 `v07_IV3_S14_Disks_CreateDisk_AWS.webm`
+- **KT** ✅ PASS (2026-10-12) — v07 PASS(34s): [disk-type] SSD → (옵션 없음, 기본 타입) / [disk-create] Data Disk "disk9d" created successfully \| Data Disk "disk9d" created successfully \| Data Disk "disk9d" created successfully / [disk-available] {"name":"disk9d","_provider":"kt","_region":"kr1","diskType":"HDD","disk… · 녹화 `v07_IV3_S14_Disks_CreateDisk_KT.webm`
+
+### IV3_S15
+
+**Data Disk attach (AttachDisk)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Infra Workloads > Infra 선택 > Node List 에서 node 선택 > Node Info > Block Device '+ Attach Disk' (Attach Data Disk: Target Node 고정, Existing Disk / Create New) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | IV3_S14 의 disk1d Available, 해당 CSP Running node 존재 |
+| 자동화 | [IV3_S15](Test-Specs-IV3#iv3_s15) |
+
+**절차**
+
+1.Infra 선택 → Running node 선택 → Node Info 2.+ Attach Disk → Existing Disk: disk1d → Attach 3.Block Device 에 disk1d, Disks 목록 Attached / Attached To '{Infra} / {node}' 확인
+
+**기대결과**
+
+disk1d 가 node 에 attach 되어 Block Device·Disks 목록에 표시
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-12) — PASS(재실행 2026-10-12 11:15, stage, ws01/default, Infra mt1 / node g1-1(Zone ap-northeast-2d), Playwright 녹화). disk 는 같은 AZ(2d)에 준비한 disk1h(IV3_S04 비고 참고). 절차: disk1h(Available) → mt1 > g1-1 > Node Info > + Attach Disk > Existing Disk disk1h > Attach(토스트 없음) → Disks 목록 Attached / … · 녹화 `v07_IV3_S15_InfraWorkloads_AttachDisk_AWS.webm`
+- **KT** ✅ PASS (2026-10-12) — v07 PASS(64s): [disk-before] {"name":"disk9d","_provider":"kt","_region":"kr1","diskType":"HDD","diskSize":"50","status":"Available","_attachedTo":"-","cspResourceId":"6fde3602-2ad3-4dcb-9a3f-6a7ffca3101c"} / [attach] target=mc9 / g9-1 disk=disk9d / (토스트 없음) / [disk-attached] {"… · 녹화 `v07_IV3_S15_InfraWorkloads_AttachDisk_KT.webm`
+
+### IV3_S16
+
+**Data Disk detach (DetachDisk)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Infra Workloads > Infra 선택 > Node List 에서 node 선택 > Node Info > Block Device 의 disk 'Detach' → 'Detach disk "{disk}"?' Confirm |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | IV3_S15 로 disk1d attach 상태 |
+| 자동화 | [IV3_S16](Test-Specs-IV3#iv3_s16) |
+
+**절차**
+
+1.Disks 목록에서 disk1d 가 attach 된 node 확인 2.해당 node 선택 → Node Info 3.Block Device disk1d Detach → Confirm 4.Disks 목록 Available, Block Device 에서 사라짐 확인
+
+**기대결과**
+
+disk1d 가 node 에서 해제되어 Available
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-08) — v07 PASS(55s): [disk-before] disk1e: {"name":"disk1e","_provider":"aws","_region":"ap-northeast-2","diskType":"standard","diskSize":"10","status":"Attached","_attachedTo":"mc1 / g1-1","cspResourceId":"vol-0b52f16b33f9d1647"} / [detach] Detach Disk Detach disk "disk1e"? Cancel Co… · 녹화 `v07_IV3_S16_InfraWorkloads_DetachDisk_AWS.webm`
+- **KT** ✅ PASS (2026-10-12) — v07 PASS(48s): [disk-before] disk9d: {"name":"disk9d","_provider":"kt","_region":"kr1","diskType":"HDD","diskSize":"50","status":"Attached","_attachedTo":"mc9 / g9-1","cspResourceId":"6fde3602-2ad3-4dcb-9a3f-6a7ffca3101c"} / [detach] Detach Disk Detach disk "disk9d"? Cancel Conf… · 녹화 `v07_IV3_S16_InfraWorkloads_DetachDisk_KT.webm`
+
+### IV3_S17
+
+**K8s 직접 생성 타입 A: Cluster 생성 요청 → 목록에서 Creating 확인 (K8s Workloads)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workloads > K8s Workloads > Add cluster (Create Cluster: Cluster Name, Provider/Region, Connection, Version) → Deploy → 목록 → 클러스터 상세에서 NodeGroup 추가 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=p1 선택 상태에서 시작. p1 생성 완료 |
+| 자동화 | [IV3_S17](Test-Specs-IV3#iv3_s17) |
+
+**절차**
+
+1.K8s Workloads 진입(Project p1) 2.Add cluster: Cluster Name=k1d, Provider=AWS, Region/Connection=aws-ap-northeast-2, Version 비움 (NodeGroup 입력 없이) 3.Deploy 4.목록에 k1d 가 Creating(진행 중)으로 표시되는지 확인 후 종료 (Active 대기는 녹화하지 않음)
+
+**기대결과**
+
+생성 요청이 접수되고 목록에 k1d 가 Creating 으로 표시. 요청이 거부되는 CSP(NodeGroup 필수 등)는 오류 메시지를 그대로 기록
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — v07 PASS(55s): [form] cluster_name_dynamic=k1d, cluster_provider_dynamic=AWS, cluster_region_dynamic=[AWS] aws-ap-northeast-2, cluster_cloudconnection_dynamic=aws-ap-northeast-2, cluster_version_dynamic= / [nodegroup-field] 없음(타입 A) / [deploy-toast] Loading... K8s create: k1d — … · 녹화 `v07_IV3_S17_K8sWorkloads_AddCluster-Creating_AWS.webm`
+
+### IV3_S18
+
+**K8s 직접 생성 타입 B: Cluster 와 NodeGroup 한 번에 생성 요청 → 목록에서 Creating 확인 (K8s Workloads)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workloads > K8s Workloads > Add cluster (Create Cluster: Provider 선택 시 나타나는 NodeGroup 입력란 포함) → Deploy → 목록 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=p1 선택 상태에서 시작. p1 생성 완료 |
+| 자동화 | [IV3_S18](Test-Specs-IV3#iv3_s18) |
+
+**절차**
+
+1.K8s Workloads 진입(Project p1) 2.Add cluster: Cluster Name=k1e, Provider=AWS, Region/Connection=aws-ap-northeast-2 선택 → NodeGroup 입력란이 나타나면 NodeGroup g1e(Spec=t3.medium, node 1) 입력, 나타나지 않으면 그 사실을 기록 3.Deploy 4.목록에 k1e 가 Creating(진행 중)으로 표시되는지 확인 후 종료 (Active 대기는 녹화하지 않음)
+
+**기대결과**
+
+Cluster k1e(+NodeGroup g1e) 생성 요청이 접수되고 목록에 Creating 으로 표시. NodeGroup 입력란이 없는 CSP 는 타입 A 로 판정하고 결과 그대로 기록
+
+**결과 (v07)**
+
+- **AWS** ⏭️ SKIP (2026-10-07) — SKIP(2026-10-07): AWS 는 NodeGroup 을 따로 생성하는 타입(타입 A). IV3_S17 에서 폼에 NodeGroup 입력란 없음 확인(nodegroup-field 없음) → 타입 B 시나리오 대상 아님. AWS 는 IV3_S17 → S20 으로 진행
+
+### IV3_S19
+
+**K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 생성 요청 → 목록에서 Creating 확인 (K8s Workloads)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workloads > K8s Workloads > Add cluster > Expert Creation (Create Cluster (Expert Mode): Cluster Name, Description, Provider/Region, Connection, VPC, Subnet, Security Group, Version) → Deploy → 목록 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=p1 선택 상태에서 시작. p1 생성 완료, 해당 CSP 의 vNet/SG 존재(IV2) |
+| 자동화 | [IV3_S19](Test-Specs-IV3#iv3_s19) |
+
+**절차**
+
+1.K8s Workloads 진입(Project p1) 2.Add cluster > Expert Creation 3.Cluster Name=k1f, Provider=AWS, Region/Connection=aws-ap-northeast-2 선택 4.VPC=v1 → Subnet=s1-1 → Security Group=sg1 선택(IV2 에서 생성한 자원) 5.NodeGroup 입력란이 나타나면 g1f(Spec=t3.medium, node 1) 입력, 없으면 Cluster 만 생성 6.Deploy 7.목록에 k1f 가 Creating 으로 표시되는지 확인 후 종료. 목록의 VPC/Subnet/Security Group 열이 표시되면 선택값과 일치하는지 확인
+
+**기대결과**
+
+선택한 VPC/Subnet/SG 로 생성 요청이 접수되고 목록에 k1f 가 Creating 으로 표시(VPC/Subnet/SG 열이 표시되면 선택값과 일치)
+
+**결과 (v07)**
+
+- **AWS** ⏭️ SKIP (2026-10-07) — SKIP(2026-10-07): Expert 모드 VPC 선택지가 p1-shared-aws-ap-northeast-2 하나뿐(현재 Project 의 vNet 만 표시)이라 지정한 vNet(v1 등)이 없음 → 선택할 것이 없어 스킵(사용자 기준) · 녹화 `v07_IV3_S19_K8sWorkloads_AddClusterExpert-Creating_AWS.webm`
+
+### IV3_S20
+
+**K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workloads > K8s Workloads(p1) > 목록에서 Cluster 선택 > 상세 'NodeGroup List / Status' 의 'Add NodeGroup' → Add node(#addnode: Cluster Name/Provider/Region/Connection/VPC/Subnet/SG/Version 고정) → '+ NodeGroup' → NodeGroup Configuration(Node Name, Spec(Spec Recommendation), Image(Use Default 또는 Image Recommendation), SSH Key, Root Disk, Desired Node Count, Enable autoscaling) → Done → Deploy → 상세 NodeGroup 카드 선택 → NodeGroup Info |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=p1 선택 상태에서 시작. IV3_S17 의 k1d 가 Active (목록에서 Active 확인 후 시작, Active 가 아니면 대기 후 실행) |
+| 자동화 | [IV3_S20](Test-Specs-IV3#iv3_s20) |
+
+**절차**
+
+1.K8s Workloads 목록에서 k1d 가 Active 인지 확인 2.k1d 선택 → 상세 'Add NodeGroup' → Add node 화면(클러스터 정보 고정) → '+ NodeGroup' 3.Node Name=g1d, Spec=c6g.2xlarge(Spec Recommendation: Memory 16 / vCPU 8 검색, 사용자 지시로 t3.medium 대신), Image=AL2023_ARM_64_STANDARD(Image Recommendation 검색 — OS Architecture arm64 자동. 'Use Default' 는 x86 이미지라 ARM spec 과 불일치), SSH Key=p1-shared-aws-ap-northeast-2, Desired Node Count=1 → Done 4.Deploy → 토스트 'K8s NG create: g1d — in progress' / 'NodeGroup creation queued' 5.상세 NodeGroup List 에 g1d 카드 표시 → g1d 선택 → NodeGroup Info 의 Status 확인 후 종료(Ready 대기는 녹화하지 않음)
+
+**기대결과**
+
+NodeGroup 추가 요청이 접수되고 상세 NodeGroup List 에 g1d 가 표시되며, g1d 선택 시 NodeGroup Info 에 Status(Creating → Active) 표시
+
+### IV3_S21
+
+**K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workloads > K8s Workloads > 목록에서 Cluster 선택 > 상세 > NodeGroup 선택 > Node 목록 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=p1 선택 상태에서 시작. IV3_S20 의 NodeGroup g1d 가 Ready (타입 B 로 판별된 CSP 는 IV3_S18 의 k1e / g1e) |
+| 자동화 | [IV3_S21](Test-Specs-IV3#iv3_s21) |
+
+**절차**
+
+1.K8s Workloads 목록에서 k1d 선택 2.상세에서 NodeGroup g1d 선택 3.Node 목록에서 node 1개를 확인 (상태 Ready, Spec=t3.medium, Connection 등 표시 정보 기록)
+
+**기대결과**
+
+NodeGroup g1d 의 node 가 1개 Ready 로 표시되고 Spec/Connection 정보가 확인된다
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — v07 PASS(36s): [cluster-info] Cluster Info Name k1d CspName tb96jf27cqfu6kaj292e CspId tb96jf27cqfu6kaj292e Version 1.35 Status Active VPC vpc-09e43546e8298271a Subnet subnet-01d31d88ec2a4b0a9 Security Group sg-0c1db9cb302f4630d Cloud Connection aws-ap-northeast-2 End Point http… · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_AWS.webm`
+
+### IV3_S22
+
+**K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workloads > K8s Workloads(p1) > Add cluster > Expert Creation(Cluster Name, Provider/Region, Connection, VPC, Subnet(단일 선택), Security Group, Version(필수)) → Deploy → 토스트 |
+| 구분 | 예상실패 · CSP별 |
+| 사전 조건 | admin 로그인, ws01 / p1. p1 에 vNet v1k(subnet s1k-1 1개, 단일 AZ)·SG sg1k 존재 |
+| 자동화 | [IV3_S22](Test-Specs-IV3#iv3_s22) (stub) |
+
+**절차**
+
+1.K8s Workloads(p1) → Add cluster → Expert Creation 2.Cluster Name=k1f, Provider=AWS, Region/Connection=aws-ap-northeast-2, VPC=v1k, Subnet=s1k-1, SG=sg1k, Version=1.35 3.Deploy 4.오류 토스트 확인, 목록에 k1f 가 생기지 않는지 확인
+
+**기대결과**
+
+AWS EKS 는 서로 다른 AZ 의 Subnet 2개 이상이 필요하므로 생성 거부: 'InvalidParameterException: Subnets specified must be in at least two different AZs', 클러스터 미생성
+
+### IV3_S23
+
+**Infra Node Recommendation 확인 (Provider 별)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workloads > Infra Workloads > Add Infra > + NodeGroup > Spec 검색 → Node Recommendation 팝업(Priority Option/Limit(location), Cloud Provider, Spec Config: Memory/vCPU/COST, Architecture) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=default 선택 상태에서 시작. Infra 를 생성하지 않는다(Add Infra 폼에서 추천 팝업만 사용) |
+| 자동화 | [IV3_S23](Test-Specs-IV3#iv3_s23) |
+
+**절차**
+
+1.Infra Workloads → Add Infra → + NodeGroup 2.Spec 입력 옆 검색 → Node Recommendation 팝업 3.Priority Option(location)=Seoul, Cloud Provider=AWS 체크 4.Spec Config: Memory 2~8GB, vCPU 1~4 입력 → 검색 5.추천 목록에 AWS 의 spec 만 표시되는지(PROVIDER/REGION 열) 확인. Add Infra 입력 spec(t3.micro)이 있으면 그 행도 확인 6.Cancel(생성하지 않음)
+
+**기대결과**
+
+선택한 Provider(AWS)의 spec 만 추천 목록에 표시되고 REGION 이 해당 CSP 지역. 입력 spec(t3.micro) 행 존재
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-06) — v07 PASS(19s): [spec-search] provider=aws, priority=seoul, mem=1~1, vCPU=2~2 → Showing 1-5 of 81 rows / 연결: aws-ap-northeast-2, aws-ap-northeast-3 · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_AWS.webm`
+- **GCP** ✅ PASS (2026-10-07) — v07 PASS(22s): [spec-search] provider=gcp, priority=seoul, mem=3~4, vCPU=1~1 → Showing 1-5 of 105 rows / 연결: gcp-asia-northeast3, gcp-asia-northeast2, gcp-asia-northeast1 · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_GCP.webm`
+- **KT** ✅ PASS (2026-10-12) — v07 PASS(20s): [spec-search] provider=kt, priority=seoul, mem=1~1, vCPU=1~1 → Showing 1-4 of 4 rows / 연결: kt-kr1 · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_KT.webm`
+
+### IV3_S24
+
+**Infra Image Recommendation 확인 (Spec 조회 선행)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workloads > Infra Workloads > Add Infra > + NodeGroup > Spec 검색(Node Recommendation) → Apply → Image 검색 → Image Recommendation 팝업(OS Type 검색) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=default 선택 상태에서 시작. Infra 를 생성하지 않는다(Add Infra 폼에서 추천 팝업만 사용) |
+| 자동화 | [IV3_S24](Test-Specs-IV3#iv3_s24) |
+
+**절차**
+
+1.(선행) IV3_S23 과 같이 Node Recommendation 에서 Provider=AWS 로 Spec(t3.micro) 조회 후 행 선택 → Apply 2.Image 입력 옆 검색 → Image Recommendation 팝업(Provider/Region 은 선택한 Spec 에서 자동 입력) 3.OS Type='ubuntu 22.04' 입력 → 검색 4.추천 목록에 Available 이미지가 표시되고 Provider/Region 이 선택한 Spec 과 일치하는지 확인 5.이미지 1건 선택 → Apply 로 Image 입력란이 채워지는지 확인 6.Add Infra 를 저장하지 않고 종료
+
+**기대결과**
+
+Spec 조회·선택 후 해당 Provider/Region 의 Image 추천 목록이 표시(Available)되고 Apply 시 Image 가 입력됨
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-06) — v07 PASS(24s): [spec-search] provider=aws, priority=seoul, mem=1~1, vCPU=2~2 → Showing 1-5 of 81 rows / 연결: aws-ap-northeast-2, aws-ap-northeast-3 / [spec-applied] spec=t3.micro, connection=aws-ap-northeast-2 / [image-search] os='ubuntu 22.04' → Showing 1-5 of 23 rows / 행 5개, Av… · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_AWS.webm`
+- **GCP** ✅ PASS (2026-10-07) — v07 PASS(25s): [spec-search] provider=gcp, priority=seoul, mem=3~4, vCPU=1~1 → Showing 1-5 of 105 rows / 연결: gcp-asia-northeast3, gcp-asia-northeast2, gcp-asia-northeast1 / [spec-applied] spec=n1-standard-1, connection=gcp-asia-northeast3 / [image-search] os='ubuntu 22.04' → Sho… · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_GCP.webm`
+- **KT** ✅ PASS (2026-10-12) — v07 PASS(24s): [spec-search] provider=kt, priority=seoul, mem=1~1, vCPU=1~1 → Showing 1-4 of 4 rows / 연결: kt-kr1 / [spec-applied] spec=1x1.itl, connection=kt-kr1 / [image-search] os='ubuntu' → Showing 1-5 of 5 rows / 행 5개, Available 5개 / 예: - Ubuntu 24.04edbd8ef7-f120-4657-8be7-… · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_KT.webm`
+
+### IV3_S25
+
+**Data Disk attach — Create New (node 와 같은 AZ 에 새 disk 생성 후 attach)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Infra Workloads > Infra 선택 > Node List 에서 node 선택 > Node Info > Block Device '+ Attach Disk' (Attach Data Disk > Create New: Disk Name, Disk Size, Disk Type(optional), Description) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인, ws01/default. 해당 CSP Infra(mc1) Running (Suspend 상태면 Resume 후 시작) |
+| 자동화 | [IV3_S25](Test-Specs-IV3#iv3_s25) |
+
+**절차**
+
+1.Infra 목록에서 mc1 선택 → Running node 선택 → Node Info(Zone 확인) 2.+ Attach Disk → Create New: Disk Name=disk1e, Disk Size=10GB → Attach 3.모달이 닫히고 Block Device 에 disk1e 표시, Disks 목록에 Attached / Attached To 'mc1 / {node}' 확인
+
+**기대결과**
+
+disk1e 가 node 와 같은 AZ 에 생성되어 attach 된다(Existing Disk 의 AZ 불일치 문제 없음)
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-07) — v07 PASS(82s): [node-fallback] g1b-2 Running 아님 → g1-1 사용 / [node-zone] g1-1: Zone ap-northeast-2d / [attach-new] target=mc1 / g1-1 disk=disk1e(10GB) / (토스트 없음) / [disk-attached] {"name":"disk1e","_provider":"aws","_region":"ap-northeast-2","diskType":"standard","diskSize":"10",… · 녹화 `v07_IV3_S25_InfraWorkloads_AttachDiskCreateNew_AWS.webm`
+- **KT** ✅ PASS (2026-10-12) — v07 PASS(75s): [node-zone] g9-1: Zone DX-M1 / [disk-type] SSD → (옵션 없음, 기본 타입) / [attach-new] target=mc9 / g9-1 disk=disk9e(50GB) / (토스트 없음) / [disk-attached] {"name":"disk9e","_provider":"kt","_region":"kr1","diskType":"HDD","diskSize":"50","status":"Attached","_attachedTo":"mc… · 녹화 `v07_IV3_S25_InfraWorkloads_AttachDiskCreateNew_KT.webm`
+
+### IV3_S26
+
+**Project 삭제 거부: Workspace 에 할당된 Project 는 삭제할 수 없다 (예상실패)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workspaces > Projects (/webconsole/operations/manage/workspaces/projects) → 목록 행 선택 → 상세의 Delete → 안내 팝업 |
+| 구분 | 예상실패 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태. 임시 Project ptmp 가 Workspace ws01 에 할당된 상태(없으면 Add Project 로 생성: Name=ptmp, Initial Workspace=ws01) |
+| 자동화 | [IV3_S26](Test-Specs-IV3#iv3_s26) |
+
+**절차**
+
+1.Projects 진입 2.ptmp 행 선택 3.상세의 Delete 클릭 4.안내 팝업 확인(Cannot Delete Project — This project is assigned to: ws01 / Unassign it from all workspaces first, Close / Go to Assignments) 5.Close 후 ptmp 가 목록에 그대로 있는지 확인
+
+**기대결과**
+
+삭제가 거부되고 안내 팝업이 표시되며 ptmp 는 삭제되지 않고 남는다
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-08) — v07 PASS(24s): [created] 임시 Project ptmp 생성(ws01 할당) / [before] ptmp: Workspaces 1 / [delete-popup] Cannot Delete Project This project is assigned to: ws01 Unassign it from all workspaces first. Close Go to Assignments · 녹화 `v07_IV3_S26_Projects_DeleteAssigned_NG.webm`
+
+### IV3_S27
+
+**Project 할당 해제: Workspace 에서 Project 를 Unassign**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workspaces > Projects → 목록 행 선택 → 상세 Assigned Workspaces 의 Unassign |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태. 임시 Project ptmp 가 Workspace ws01 에 할당된 상태(없으면 생성) |
+| 자동화 | [IV3_S27](Test-Specs-IV3#iv3_s27) |
+
+**절차**
+
+1.Projects 진입 2.ptmp 행 선택 3.상세 Assigned Workspaces 에서 ws01 Unassign(확인창이 있으면 확인) 4.상세에 ws01 이 사라지고 목록 Workspaces 수가 0 이 되는지 확인 5.상단 Workspace=ws01 의 Project 선택 목록에서 ptmp 가 사라졌는지 확인
+
+**기대결과**
+
+ptmp 가 ws01 에서 해제되어 Assigned Workspaces 가 비고, ws01 의 Project 선택 목록에서 사라진다(Project 자체는 목록에 남음)
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-08) — v07 PASS(24s): [before] Workspaces 1 / Assigned Workspaces ws01 (id: 1) Unassign Assign to Workspace… Assign / [after] Assigned Workspaces No workspaces assigned. Assign to Workspace… ws01 ws01 Assign · 녹화 `v07_IV3_S27_Projects_UnassignWorkspace.webm`
+
+### IV3_S28
+
+**Project 삭제: 할당 해제된 Project 삭제**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Workspaces > Projects → 목록 행 선택 → 상세 Delete → 확인 팝업 |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태. 임시 Project ptmp 가 어떤 Workspace 에도 할당되지 않은 상태(IV3_S27 완료) |
+| 자동화 | [IV3_S28](Test-Specs-IV3#iv3_s28) |
+
+**절차**
+
+1.Projects 진입 2.ptmp 행 선택 3.상세 Delete 클릭 → 확인 팝업(대상 ptmp) Confirm 4.목록에서 ptmp 가 사라지고 default / p1 / system 은 그대로인지 확인
+
+**기대결과**
+
+삭제가 성공하고 ptmp 만 목록에서 제거된다
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-08) — v07 PASS(26s): [confirm] Delete Project Delete project "ptmp"? Cancel Confirm · 녹화 `v07_IV3_S28_Projects_DeleteUnassigned.webm`
+
+### IV3_S29
+
+**NLB Edit: NLB 대상 node 할당 해제 / 재할당**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Cloud Resources > NLB (/cloudresources/nlbs) → 목록 행 선택 → 상단 'Edit selected (assign / unassign nodes)' → Edit NLB 모달(Assigned Nodes 체크 시 해제 / Available Nodes 체크 시 할당) → Save |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default. IV3_S07 로 NLB g1(mc1 / NodeGroup g1, Assigned Nodes g1-1·g1-2)가 있고 mc1 Running |
+| 자동화 | [IV3_S29](Test-Specs-IV3#iv3_s29) |
+
+**절차**
+
+1.NLB 진입 2.NLB g1 행 선택 → Edit 3.Assigned Nodes 에서 g1-2 체크(해제) → Save 4.상세 Assigned Nodes 가 g1-1 만 남았는지 확인 5.다시 Edit → Available Nodes 에서 g1-2 체크(할당) → Save 6.상세 Assigned Nodes 가 g1-1, g1-2 로 돌아왔는지 확인
+
+**기대결과**
+
+node 할당 해제와 재할당이 반영되어 Assigned Nodes 가 변경된다
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-08) — v07 PASS(62s): [before] Assigned Nodes g1-1g1-2 Target Port 80 Health Checker TCP:80 / [edit-modal-assigned] Edit NLB — g1 Add or remove target nodes of this NLB. Listener and health checker cannot be changed after creation. Assigned Nodes (check to unassign) g1-1 g1-2 Removing … · 녹화 `v07_IV3_S29_NLB_EditAssignNodes_AWS.webm`
+
+### IV3_S30
+
+**Disks 화면에서 Data Disk Detach (Data Disk Detail 의 Detach)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Cloud Resources > Disks → 목록 행 선택 → 하단 Data Disk Detail(Attached To 표시) → Detach 버튼(#detail-detach-btn) → 확인 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default. node 와 같은 AZ 에 attach 된 disk 가 있음(IV3_S25 로 attach 한 disk1e, IV3_S16 으로 detach 했다면 S25 를 다시 실행) |
+| 자동화 | [IV3_S30](Test-Specs-IV3#iv3_s30) |
+
+**절차**
+
+1.Disks 진입 2.Attached 상태 disk(disk1e) 행 선택 3.Data Disk Detail 에서 Attached To 확인 4.Detach 클릭 → 확인 5.목록 Status Available, Attached To '-' 확인
+
+**기대결과**
+
+disk 가 node 에서 분리되어 Available 이 된다
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-08) — v07 PASS(71s): [attach] target=mc1 / g1-1 disk=disk1e / (토스트 없음) / [disk-attached] {"name":"disk1e","_provider":"aws","_region":"ap-northeast-2","diskType":"standard","diskSize":"10","status":"Attached","_attachedTo":"mc1 / g1-1","cspResourceId":"vol-0b52f16b33f9d1647"} / [preco… · 녹화 `v07_IV3_S30_Disks_DetachFromDetail_AWS.webm`
+
+### IV3_S31
+
+**Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (예상실패)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Infra Workloads > Infra 선택 > Node List 에서 node 선택 > Node Info > Block Device '+ Attach Disk'(Attach Data Disk: Target Node 고정, Existing Disk) / Cloud Resources > Disks 목록 |
+| 구분 | 예상실패 · CSP별 |
+| 사전 조건 | admin 로그인, ws01 / default. Infra mt1 Running, node g1-1 Running(Zone ap-northeast-2d). Disks 에 node 와 다른 AZ 의 disk(Available) 1개 존재 |
+| 자동화 | [IV3_S31](Test-Specs-IV3#iv3_s31) |
+
+**절차**
+
+1.Disks 에서 대상 disk 의 AZ(CSP 콘솔 또는 상세)와 Status Available 확인 2.Infra Workloads → mt1 → node g1-1 → Node Info(Zone ap-northeast-2d 확인) 3.+ Attach Disk → Existing Disk 에서 다른 AZ 의 disk 선택 → Attach 4.오류 메시지/팝업 상태 기록 5.Disks 목록에서 disk 가 Available·Attached To '-' 인지, Block Device 에 표시되지 않는지 확인
+
+**기대결과**
+
+AZ 가 달라 attach 가 거부되고 사용자에게 원인(AZ 불일치)을 알리는 오류가 표시됨. disk 는 Available 유지, node Block Device 에 표시되지 않음
+
+**결과 (v07)**
+
+- **AWS** ❌ FAIL (2026-10-12) — FAIL(2026-10-12 11:17, stage, ws01/default, Infra mt1 / node g1-1, Playwright 녹화). 전제: disk1c Available, Zone ap-northeast-2a(API GetAllDataDisk/GetDataDisk 의 zone 값 — Disks 목록·Data Disk Detail 화면에는 Zone 미표시), g1-1 Zone ap-northeast-2d. 절차: Node Info > + Attach Disk > Existing D…
+
+### IV3_S32
+
+**NLB 삭제**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Cloud Resources > NLB(/cloudresources/nlbs) → 목록 행 체크 → 상단 'Delete selected' → 확인 팝업 → 목록 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인, ws01 / default. IV3_S07 로 만든 NLB g1(Infra mc1 / Target NodeGroup g1, Assigned Nodes g1-1·g1-2) 존재 |
+| 자동화 | [IV3_S32](Test-Specs-IV3#iv3_s32) |
+
+**절차**
+
+1.NLB 진입 2.NLB g1(mc1) 행 체크 3.Delete selected → 확인 팝업 문구 기록 → Confirm 4.목록에서 g1 이 사라지는지 확인
+
+**기대결과**
+
+삭제 요청이 접수되고 NLB 목록에서 mc1/g1 NLB 가 제거됨
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-12) — PASS(2026-10-12 11:29, stage, ws01/default, Playwright 녹화). NLB 목록 g1(Infra mc1, aws ap-northeast-2, PUBLIC/REGION, TCP:80, node 2, DNS tb0516fbmaf749obn30e-e990c1e8355be73b.elb…) 행 체크 → 상단 'Delete selected' → 확인 팝업 'Delete Selected — Delete 1 selected NLB(s)?' → Confirm(토스트 없음)…

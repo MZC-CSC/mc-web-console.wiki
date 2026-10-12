@@ -1,0 +1,56 @@
+# Test Scenarios — CL 정리 (자원 삭제)
+
+> 생성: 2026-10-12 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV)
+
+## 요약
+
+| 시나리오 | 제목 | 유형 | 결과 (CSP별) | spec |
+|---|---|---|---|---|
+| [CL_S01](#cl_s01) | CSP 테스트 자원 전체 삭제 (비용 방지, 녹화 선택) | 정상 | ✅ Azure, Alibaba · ⬜ 7건 | [CL_S01](Test-Specs-CL#cl_s01) |
+| [CL_S02](#cl_s02) | 멀티 CSP Infra mc10 삭제 (비용 방지, 녹화 선택) | 정상 | ⬜ 공통 | [CL_S02](Test-Specs-CL#cl_s02) (stub) |
+
+## 상세
+
+### CL_S01
+
+**CSP 테스트 자원 전체 삭제 (비용 방지, 녹화 선택)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | 각 목록(NLB, MyImages, Disks, Infra, K8s, Projects, SSH Keys, Security Groups, Networks) → 삭제 확인 팝업 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=default 선택 상태에서 시작. IV 종료 |
+| 자동화 | [CL_S01](Test-Specs-CL#cl_s01) |
+
+**절차**
+
+1.NLB 삭제 2.MyImages img1 삭제 3.Disks disk1, disk1b 삭제(detach 상태 확인) 4.Infra mw1, mc1 삭제 5.Project=p1 에서 K8s k1, k1d, k1e, k1f 삭제(존재하는 것만. 각 클러스터의 nodegroup 먼저 삭제 후 Cluster 삭제. IV4_S13 에서 g1d 가 이미 삭제됐으면 건너뜀) 6.Projects 에서 p1 삭제 7.SSH Keys key1, Security Groups sg1, Networks v1 삭제(의존 역순) 8.잔여 자원 없음 확인
+
+**기대결과**
+
+과금 자원 잔존 없음, p1 삭제됨
+
+**결과 (v07)**
+
+- **Azure** ✅ PASS (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] K8s 단계만(k2e, p2). 기존 CL_S01 은 2회 모두 "k2e 목록에 없음 → 건너뜀"으로 통과 처리(실제 k2e 존재) — lib/k8s waitList 가 로딩 전 "No Data" 에서 통과하는 스크립트 문제(수정 필요). 같은 삭제 함수에 행 표시 대기를 넣은 IV5 작업 스크립트로 실행: Confirm 후 35초에 목록에서 제거, 재조회로 No Data 확인. k2e 의 Nginx(IV5_S02_Azure) 함께 제거 · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/CL_S01_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] K8s 단계만(CL_K8S=k3, p3): 목록에서 k3 선택 → ⌄ Delete → "Would you like to delete K8s ?" Confirm → 5초 후 목록에서 제거. k3 에 배포한 Nginx(IV5_S02) 도 함께 제거. 다른 정리 단계는 미구현 · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/CL_S01_Alibaba.webm`
+
+### CL_S02
+
+**멀티 CSP Infra mc10 삭제 (비용 방지, 녹화 선택)**
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | Infra 목록 → 삭제 확인 팝업 |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV 종료 |
+| 자동화 | [CL_S02](Test-Specs-CL#cl_s02) (stub) |
+
+**절차**
+
+1.mc10 삭제 2.8개 CSP 잔여 자원 없음 확인
+
+**기대결과**
+
+과금 자원 잔존 없음
