@@ -1,8 +1,8 @@
 # Test Scenarios — IV0 플랫폼 설치·운영 CLI (mc-admin-cli)
-> 생성: 2026-10-13 · 기준: v07 · 대상: mc-admin-cli(installAll.sh, mcc infra/k8s/rest/api/setup) · 실행: stage(mc-admin-cli-edge)
+> 생성: 2026-10-13 · 기준: v07 · 대상: mc-admin-cli(installAll.sh, mcc infra/k8s/rest/api/setup) · 실행: stage(mc-admin-cli-edge) · S10·S24·S26 은 로컬(WSL, origin/develop 7f6f1cc)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases) · [TC-ADMIN](Test-Cases-ADMIN)
 
-TC 26개 = 시나리오 26개(IV0_Snn = TC-ADMIN-0nn) · 결과: ⬜ 미실행 10 · 🚧 BLOCKED 1 · ✅ PASS 9 · ⏭️ SKIP 3 · ❌ FAIL 3
+TC 26개 = 시나리오 26개(IV0_Snn = TC-ADMIN-0nn) · 결과: ⬜ 미실행 7 · 🚧 BLOCKED 1 · ✅ PASS 11 · ⏭️ SKIP 3 · ❌ FAIL 4
 
 서버 상태를 바꾸는 시나리오(설치·삭제·기동·등록)는 `ADMIN_CLI_ALLOW_DESTRUCTIVE=1` 일 때만 실행되며, 운영 중인 stage 에서는 실행하지 않았다(⬜ 미실행). 실행 방법은 [Test-Specs-IV0](Test-Specs-IV0#실행-방법).
 
@@ -19,7 +19,7 @@ TC 26개 = 시나리오 26개(IV0_Snn = TC-ADMIN-0nn) · 결과: ⬜ 미실행 1
 | [IV0_S07](#iv0_s07) | [TC-ADMIN-007](Test-Cases-ADMIN#tc-admin-007) | 단일 서비스 타겟 기동: mcc infra stop/run -d -s mc-data-manager → 대상만 재기동, 다른 서비스 영향 없음 | 정상 | ⬜ 공통 | [IV0_S07](Test-Specs-IV0#iv0_s07) |
 | [IV0_S08](#iv0_s08) | [TC-ADMIN-008](Test-Cases-ADMIN#tc-admin-008) | 중지 → 재기동 → 이미지 업데이트: mcc infra stop → run -d → update (-s 대상) | 정상 | ⬜ 공통 | [IV0_S08](Test-Specs-IV0#iv0_s08) |
 | [IV0_S09](#iv0_s09) | [TC-ADMIN-009](Test-Cases-ADMIN#tc-admin-009) | 스택 정리: mcc infra remove -v -i → mcc 프로젝트 컨테이너·볼륨·compose 이미지 삭제 | 정상 | ⬜ 공통 | [IV0_S09](Test-Specs-IV0#iv0_s09) |
-| [IV0_S10](#iv0_s10) | [TC-ADMIN-010](Test-Cases-ADMIN#tc-admin-010) | Compose Variant 전환: mini(-f docker-compose.mini.yaml) 기동·healthy·정리 / cert(-f docker-compose.cert.yaml) 인증서 발급 | 정상 | ⬜ 공통 | [IV0_S10](Test-Specs-IV0#iv0_s10) |
+| [IV0_S10](#iv0_s10) | [TC-ADMIN-010](Test-Cases-ADMIN#tc-admin-010) | Compose Variant 전환: mini(-f docker-compose.mini.yaml) 기동·healthy·정리 / cert(-f docker-compose.cert.yaml) 인증서 발급 | 정상 | ✅ 공통 | [IV0_S10](Test-Specs-IV0#iv0_s10) |
 | [IV0_S11](#iv0_s11) | [TC-ADMIN-011](Test-Cases-ADMIN#tc-admin-011) | K8s 배포: mcc k8s run -f values --k8sprovider (gke/eks/aks/minikube) → Pod Running | 정상 | ⏭️ 공통 | [IV0_S11](Test-Specs-IV0#iv0_s11) |
 | [IV0_S12](#iv0_s12) | [TC-ADMIN-012](Test-Cases-ADMIN#tc-admin-012) | Weave Scope 설치/제거: mcc k8s weave-scope install-weave-scope / uninstall | 정상 | ⏭️ 공통 | [IV0_S12](Test-Specs-IV0#iv0_s12) |
 | [IV0_S13](#iv0_s13) | [TC-ADMIN-013](Test-Cases-ADMIN#tc-admin-013) | Docker-K8s 상호배타 (예외): Compose 스택 실행 중 mcc k8s run → 거부 | 예외 | ⏭️ 공통 | [IV0_S13](Test-Specs-IV0#iv0_s13) |
@@ -33,9 +33,9 @@ TC 26개 = 시나리오 26개(IV0_Snn = TC-ADMIN-0nn) · 결과: ⬜ 미실행 1
 | [IV0_S21](#iv0_s21) | [TC-ADMIN-021](Test-Cases-ADMIN#tc-admin-021) | 경로 파라미터·쿼리 문자열 치환: mcc api -a GetNs -p nsId:default, -a GetAllNs -q option=id | 정상 | ✅ 공통 | [IV0_S21](Test-Specs-IV0#iv0_s21) |
 | [IV0_S22](#iv0_s22) | [TC-ADMIN-022](Test-Cases-ADMIN#tc-admin-022) | 출력 파일 저장: mcc api -a GetAllNs -o /tmp/iv0-getallns.json → 파일에 응답 JSON | 정상 | ✅ 공통 | [IV0_S22](Test-Specs-IV0#iv0_s22) |
 | [IV0_S23](#iv0_s23) | [TC-ADMIN-023](Test-Cases-ADMIN#tc-admin-023) | api tool: mc-infra-manager Swagger(api/doc.json) → mcc api tool -f → operationId 별 액션 정의 생성 | 정상 | ✅ 공통 | [IV0_S23](Test-Specs-IV0#iv0_s23) |
-| [IV0_S24](#iv0_s24) | [TC-ADMIN-024](Test-Cases-ADMIN#tc-admin-024) | CSP Credential 등록: mcc setup credential --csp <csp> → 항목 입력 → RSA-OAEP/AES-CBC 암호화 → POST /credential → connConfig verified | 정상 | ⬜ 공통 | [IV0_S24](Test-Specs-IV0#iv0_s24) |
+| [IV0_S24](#iv0_s24) | [TC-ADMIN-024](Test-Cases-ADMIN#tc-admin-024) | CSP Credential 등록: mcc setup credential --csp <csp> → 항목 입력 → RSA-OAEP/AES-CBC 암호화 → POST /credential → connConfig verified | 정상 | ❌ 공통 | [IV0_S24](Test-Specs-IV0#iv0_s24) |
 | [IV0_S25](#iv0_s25) | [TC-ADMIN-025](Test-Cases-ADMIN#tc-admin-025) | 암호화 cross-check: test_encryption.py 실행 · 임시 RSA-4096 키 왕복 복호화 · mc-infra-manager 공개키 형식 | 정상 | ✅ 공통 | [IV0_S25](Test-Specs-IV0#iv0_s25) |
-| [IV0_S26](#iv0_s26) | [TC-ADMIN-026](Test-Cases-ADMIN#tc-admin-026) | CB-Tumblebug infra-init: mcc setup infra-init → 실행 버전 태그 clone → init.sh → initialized=true | 정상 | ⬜ 공통 | [IV0_S26](Test-Specs-IV0#iv0_s26) |
+| [IV0_S26](#iv0_s26) | [TC-ADMIN-026](Test-Cases-ADMIN#tc-admin-026) | CB-Tumblebug infra-init: mcc setup infra-init → 실행 버전 태그 clone → init.sh → initialized=true | 정상 | ✅ 공통 | [IV0_S26](Test-Specs-IV0#iv0_s26) |
 
 ## 상세
 
@@ -335,9 +335,13 @@ mini / cert 파일, ADMIN_CLI_FQDN
 
 mini: 정의된 서비스만 healthy 후 정리 / cert: mcmp-certbot exit 0, fullchain.pem 생성
 
+**참고**
+
+참고: 로컬 develop(이전 커밋)의 mini 는 csescsta/mc-web-console-*:edge 이미지가 pull 거부(저장소 없음) — origin/develop 에서 cloudbaristaorg 0.6.7 로 이미 수정됨
+
 **결과 (v07)**
 
-- **공통** ⬜ 미실행 — 서버 상태를 바꾸는 TC — 전용 테스트 서버에서 ADMIN_CLI_ALLOW_DESTRUCTIVE=1 로 실행
+- **공통** ✅ PASS (2026-10-13) — 로컬(WSL, mc-admin-cli origin/develop 7f6f1cc)에서 실행: mini 기동 65초 → 12개 healthy → remove -v 로 정리. cert 단계는 실도메인이 없어 건너뜀
 
 ### IV0_S11
 
@@ -773,11 +777,11 @@ ADMIN_CLI_CSP, ADMIN_CLI_CRED_FILE
 
 **참고**
 
-참고: credentialHolder 가 admin 으로 고정, 등록 요청 인증이 default:default 로 고정(-u/-p 무시)
+제품 결함 후보: mcc setup credential 이 mc-infra-connector metainfo 키(ClientId/ClientSecret)로 등록 — mc-infra-manager 0.13.x 의 키 이름과 불일치. 또 api.yaml 의 mc-infra-manager 인증값(spider)이 설치 기본값(default)과 달라 -u/-p 없이는 401("Credential key not found" 로 잘못 안내). credentialHolder admin 고정
 
 **결과 (v07)**
 
-- **공통** ⬜ 미실행 — 서버 상태를 바꾸는 TC — 전용 테스트 서버에서 ADMIN_CLI_ALLOW_DESTRUCTIVE=1 로 실행(기존 credential 덮어씀)
+- **공통** ❌ FAIL (2026-10-13) — 로컬(mc-infra-manager 0.13.5)에서 실행: 항목 조회·암호화·전송까지 진행됐으나 서버가 거부 — "invalid credential key(s) [ClientId ClientSecret] for provider aws; accepted keys are [aws_access_key_id aws_secret_access_key]". 출력은 Result: map[], 종료 코드 0
 
 ### IV0_S25
 
@@ -833,8 +837,8 @@ ADMIN_CLI_INIT_INPUT(기본 y / 1 / y)
 
 **참고**
 
-참고: 이미지 태그가 x.y.z 가 아니면(edge 등) 버전 감지 실패
+참고: 이미지 태그가 x.y.z 가 아니면(edge 등) 버전 감지 실패. 같은 경로에 cb-tumblebug 폴더가 있으면 메뉴 1 이 폴더를 삭제함
 
 **결과 (v07)**
 
-- **공통** ⬜ 미실행 — 서버 상태를 바꾸는 TC — 전용 테스트 서버에서 ADMIN_CLI_ALLOW_DESTRUCTIVE=1 로 실행
+- **공통** ✅ PASS (2026-10-13) — 로컬에서 실행(234초): 버전 0.13.5 감지 → v0.13.5 clone → init.sh(a+ 백업 복원) → initialized=true, 연결 85개 verified. 기존 ~/go/... 저장소 보호를 위해 임시 HOME 에서 실행

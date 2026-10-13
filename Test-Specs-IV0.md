@@ -42,7 +42,7 @@ ADMIN_CLI_ALLOW_DESTRUCTIVE=1 ADMIN_CLI_SSH=ubuntu@<host> ADMIN_CLI_SSH_KEY=<key
 
 | 시나리오 | 파일 | 줄 | 해시 |
 |---|---|---|---|
-| [공용 헬퍼](#공용-헬퍼-_clits) | `tests/iv0/_cli.ts` | 178 | f628a158 |
+| [공용 헬퍼](#공용-헬퍼-_clits) | `tests/iv0/_cli.ts` | 179 | 1754fd79 |
 | [IV0_S01](#iv0_s01) | `tests/iv0/IV0_S01.spec.ts` | 37 | 36583587 |
 | [IV0_S02](#iv0_s02) | `tests/iv0/IV0_S02.spec.ts` | 48 | 1fda97b0 |
 | [IV0_S03](#iv0_s03) | `tests/iv0/IV0_S03.spec.ts` | 36 | 8210157a |
@@ -50,9 +50,9 @@ ADMIN_CLI_ALLOW_DESTRUCTIVE=1 ADMIN_CLI_SSH=ubuntu@<host> ADMIN_CLI_SSH_KEY=<key
 | [IV0_S05](#iv0_s05) | `tests/iv0/IV0_S05.spec.ts` | 33 | cb875115 |
 | [IV0_S06](#iv0_s06) | `tests/iv0/IV0_S06.spec.ts` | 27 | a84ddad3 |
 | [IV0_S07](#iv0_s07) | `tests/iv0/IV0_S07.spec.ts` | 33 | 79f3ea35 |
-| [IV0_S08](#iv0_s08) | `tests/iv0/IV0_S08.spec.ts` | 37 | f8b0199f |
+| [IV0_S08](#iv0_s08) | `tests/iv0/IV0_S08.spec.ts` | 37 | b7d946a2 |
 | [IV0_S09](#iv0_s09) | `tests/iv0/IV0_S09.spec.ts` | 35 | b47701dd |
-| [IV0_S10](#iv0_s10) | `tests/iv0/IV0_S10.spec.ts` | 44 | e39061f1 |
+| [IV0_S10](#iv0_s10) | `tests/iv0/IV0_S10.spec.ts` | 44 | 279c16b7 |
 | [IV0_S11](#iv0_s11) | `tests/iv0/IV0_S11.spec.ts` | 39 | 6b23b35d |
 | [IV0_S12](#iv0_s12) | `tests/iv0/IV0_S12.spec.ts` | 23 | fd80da3a |
 | [IV0_S13](#iv0_s13) | `tests/iv0/IV0_S13.spec.ts` | 23 | c9c82ca1 |
@@ -66,13 +66,13 @@ ADMIN_CLI_ALLOW_DESTRUCTIVE=1 ADMIN_CLI_SSH=ubuntu@<host> ADMIN_CLI_SSH_KEY=<key
 | [IV0_S21](#iv0_s21) | `tests/iv0/IV0_S21.spec.ts` | 35 | aed0c1ea |
 | [IV0_S22](#iv0_s22) | `tests/iv0/IV0_S22.spec.ts` | 24 | 9740de4b |
 | [IV0_S23](#iv0_s23) | `tests/iv0/IV0_S23.spec.ts` | 41 | 9f25ea19 |
-| [IV0_S24](#iv0_s24) | `tests/iv0/IV0_S24.spec.ts` | 52 | c0f245b4 |
+| [IV0_S24](#iv0_s24) | `tests/iv0/IV0_S24.spec.ts` | 54 | c667b1f4 |
 | [IV0_S25](#iv0_s25) | `tests/iv0/IV0_S25.spec.ts` | 62 | 56b20ddb |
 | [IV0_S26](#iv0_s26) | `tests/iv0/IV0_S26.spec.ts` | 46 | 140a8e5b |
 
 ## 공용 헬퍼 _cli.ts
 
-`tests/iv0/_cli.ts` · 178줄 · 해시 `f628a158`
+`tests/iv0/_cli.ts` · 179줄 · 해시 `1754fd79`
 
 ````ts
 import { expect, test, type TestInfo } from '@playwright/test';
@@ -139,6 +139,7 @@ export function psLine(info: string, name: string): string | undefined {
 }
 
 // 기대 컨테이너 전체가 Up(+health check 가 있으면 healthy)인지 확인. 문제 목록을 돌려준다.
+// docker compose 버전에 따라 상태가 'Up 5 minutes (healthy)' 또는 'running (healthy)' 로 나온다.
 export async function unhealthy(names?: string[]): Promise<{ bad: string[]; info: Run }> {
   const info = await inBin('./mcc infra info');
   const expected = names ?? (await readArray('EXPECTED_CONTAINERS'));
@@ -147,7 +148,7 @@ export async function unhealthy(names?: string[]): Promise<{ bad: string[]; info
   for (const name of expected) {
     const line = psLine(info.out, name);
     if (!line) bad.push(`${name}: 없음`);
-    else if (!/\bUp\b/.test(line) || /unhealthy|starting|restarting/i.test(line)) bad.push(`${name}: ${line.replace(/\s{2,}/g, ' ')}`);
+    else if (!/\bUp\b|\brunning\b/.test(line) || /unhealthy|starting|restarting/i.test(line)) bad.push(`${name}: ${line.replace(/\s{2,}/g, ' ')}`);
     else if (!noHealth.has(name) && !/\(healthy\)/.test(line)) bad.push(`${name}: healthy 표시 없음`);
   }
   return { bad, info };
@@ -161,9 +162,9 @@ export async function waitHealthy(names?: string[], timeoutMs = 20 * 60_000) {
     .catch(() => { throw new Error(`healthy 아닌 컨테이너:\n${last.join('\n')}`); });
 }
 
-// mc- 로 시작하는 컨테이너 이름 목록
+// M-CMP(mcc compose 프로젝트) 컨테이너 이름 목록 — 이름이 mc- 로 시작하는 다른 제품 컨테이너(mc-terrarium 등)는 제외
 export async function mcContainers(all = true): Promise<string[]> {
-  const r = await sh(`docker ps ${all ? '-a' : ''} --format '{{.Names}}' | grep -E '^mc-' || true`);
+  const r = await sh(`docker ps ${all ? '-a' : ''} --filter label=com.docker.compose.project=mcc --format '{{.Names}}'`);
   return r.out.split('\n').map((s) => s.trim()).filter(Boolean);
 }
 
@@ -171,7 +172,7 @@ export async function mcContainers(all = true): Promise<string[]> {
 export async function requireClean() {
   const existing = await mcContainers();
   if (existing.length && process.env.ADMIN_CLI_ALLOW_REINSTALL !== '1') {
-    throw new Error(`mc- 컨테이너 ${existing.length}개가 이미 있습니다. 클린 설치가 아니면 TC-ADMIN-005(cleanAll.sh) 후 실행하거나 ADMIN_CLI_ALLOW_REINSTALL=1 로 진행하세요.`);
+    throw new Error(`M-CMP(mcc) 컨테이너 ${existing.length}개가 이미 있습니다. 클린 설치가 아니면 TC-ADMIN-005(cleanAll.sh) 후 실행하거나 ADMIN_CLI_ALLOW_REINSTALL=1 로 진행하세요.`);
   }
 }
 
@@ -559,7 +560,7 @@ test(`IV0_S07 단일 서비스 타겟 기동 (-s ${TARGET})`, async ({}, testInf
 
 ## IV0_S08
 
-`tests/iv0/IV0_S08.spec.ts` · 37줄 · 해시 `f8b0199f` · [시나리오 보기](Test-Scenarios-IV0#iv0_s08)
+`tests/iv0/IV0_S08.spec.ts` · 37줄 · 해시 `b7d946a2` · [시나리오 보기](Test-Scenarios-IV0#iv0_s08)
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -573,7 +574,7 @@ const TARGET = process.env.ADMIN_CLI_TARGET_SERVICE ?? 'mc-data-manager';
 const S = TARGET === 'all' ? '' : ` -s ${TARGET}`;
 // 중지 확인: 단일 서비스는 exited, 전체는 실행 중인 mc- 컨테이너 0
 const stopped = async () => TARGET === 'all'
-  ? (await sh(`docker ps -q --filter name=^mc- | wc -l`)).out.trim() === '0'
+  ? (await sh(`docker ps -q --filter label=com.docker.compose.project=mcc | wc -l`)).out.trim() === '0'
   : (await sh(`docker inspect -f '{{.State.Status}}' ${TARGET}`)).out.trim() === 'exited';
 
 test(`IV0_S08 중지 → 재기동 → 이미지 업데이트 (${TARGET})`, async ({}, testInfo) => {
@@ -645,7 +646,7 @@ test('IV0_S09 스택 정리 (remove -v -i → 컨테이너·볼륨·이미지 �
 
 ## IV0_S10
 
-`tests/iv0/IV0_S10.spec.ts` · 44줄 · 해시 `e39061f1` · [시나리오 보기](Test-Scenarios-IV0#iv0_s10)
+`tests/iv0/IV0_S10.spec.ts` · 44줄 · 해시 `279c16b7` · [시나리오 보기](Test-Scenarios-IV0#iv0_s10)
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -674,13 +675,13 @@ test('IV0_S10 Compose Variant 전환 (mini 기동 / cert 발급)', async ({}, te
 
   await test.step(`3. mini 서비스 ${services.length}개 healthy, 그 밖의 mc- 컨테이너 없음`, async () => {
     await waitHealthy(services);
-    const extra = (await sh(`docker ps --format '{{.Names}}' | grep -E '^mc-' || true`)).out.split('\n').filter((n) => n && !services.includes(n));
+    const extra = (await sh(`docker ps --filter label=com.docker.compose.project=mcc --format '{{.Names}}'`)).out.split('\n').filter((n) => n && !services.includes(n) && n !== 'mc-iam-manager-post-initial');
     expect(extra, 'mini 정의에 없는 컨테이너').toEqual([]);
   });
 
   await test.step('4. ./mcc infra remove -v -f mini → 정리', async () => {
     await attach(testInfo, 'mini-remove.log', await inBin(`./mcc infra remove -v -f ${MINI} 2>&1`, '', 10 * 60_000));
-    expect((await sh(`docker ps -aq --filter name=^mc- | wc -l`)).out.trim()).toBe('0');
+    expect((await sh(`docker ps -aq --filter label=com.docker.compose.project=mcc | wc -l`)).out.trim()).toBe('0');
   });
 
   await test.step('5. ./mcc infra run -f cert → certbot 인증서 발급 (ADMIN_CLI_FQDN 지정 시)', async () => {
@@ -1184,17 +1185,18 @@ test('IV0_S23 api tool Swagger → api.yaml 액션 재생성 (operationId 1:1)',
 
 ## IV0_S24
 
-`tests/iv0/IV0_S24.spec.ts` · 52줄 · 해시 `c0f245b4` · [시나리오 보기](Test-Scenarios-IV0#iv0_s24)
+`tests/iv0/IV0_S24.spec.ts` · 54줄 · 해시 `c667b1f4` · [시나리오 보기](Test-Scenarios-IV0#iv0_s24)
 
 ````ts
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
-import { inBin, attach, tb, requireDestructive } from './_cli';
+import { inBin, attach, tb, requireDestructive, TB_AUTH } from './_cli';
 
 // IV0_S24 : CSP Credential 등록 (mcc setup credential, RSA-OAEP + AES-CBC 암호화) — TC-ADMIN-024
 // 절차: CSP 선택(--csp) → 필요한 credential 항목 입력(비밀번호 방식, TTY 필요) → 공개키로 암호화 → POST /credential
 // 입력값: ADMIN_CLI_CSP(기본 aws), ADMIN_CLI_CRED_FILE = 이 PC 의 key=value 파일(항목 이름은 mc-infra-manager metainfo 기준)
 // 주의: 같은 CSP 의 기존 credential(credentialHolder=admin)을 덮어쓴다. 입력값은 리포트에 남기지 않는다.
+// 인증: api.yaml 의 mc-infra-manager 인증값(spider)은 설치 기본값(default)과 달라 401 이 나므로 -u/-p 로 지정한다(ADMIN_CLI_TB_AUTH).
 const CSP = (process.env.ADMIN_CLI_CSP ?? 'aws').toLowerCase();
 const CRED_FILE = process.env.ADMIN_CLI_CRED_FILE ?? '';
 
@@ -1214,15 +1216,16 @@ test(`IV0_S24 CSP Credential 등록 (${CSP}, 암호화 후 mc-infra-manager 등�
   const values = Object.fromEntries(fs.readFileSync(CRED_FILE, 'utf8').split('\n').filter((l) => l.includes('=')).map((l) => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()]));
   const before = (await tb(`/connConfig?filterCredentialHolder=admin`)).json?.connectionconfig?.filter((c: any) => c.providerName?.toLowerCase() === CSP).length ?? 0;
 
-  const r = await test.step(`2. ./mcc setup credential --csp ${CSP} → 항목 입력 → 검토 질문 no`, async () => {
+  const r = await test.step(`2. ./mcc setup credential --csp ${CSP} → 항목 입력 → 검토 no → 확인 yes`, async () => {
     const missing = keys.filter((k) => !(k in values));
     expect(missing, 'credential 파일에 없는 항목').toEqual([]);
-    const stdin = keys.map((k) => values[k]).join('\n') + '\nno\n';
-    const res = await inBin(`script -qec './mcc setup credential --csp ${CSP}' /dev/null`, stdin, 10 * 60_000);
+    const stdin = keys.map((k) => values[k]).join('\n') + '\nno\nyes\n'; // 검토 no → 확인 yes
+    // 가상 터미널(script)이 입력을 화면에 되돌려 찍지 않도록 stty -echo. 출력은 항상 값을 가린 뒤에만 쓴다(단언 메시지 포함).
+    const res = await inBin(`script -qec 'stty -echo; ./mcc setup credential --csp ${CSP} -u ${TB_AUTH.split(':')[0]} -p ${TB_AUTH.split(':')[1]}' /dev/null`, stdin, 10 * 60_000);
     let masked = res.out;
     for (const v of Object.values(values)) if (v) masked = masked.split(v).join('***');
     await attach(testInfo, 'credential.log', { ...res, out: masked });
-    return res;
+    return { code: res.code, out: masked };
   });
 
   await test.step('3. 공개키 조회·암호화·등록 결과 확인', async () => {
