@@ -1,6 +1,6 @@
 # Test Cases — mc-cost-optimizer (TC-COST)
 
-> 생성: 2026-10-12 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
+> 생성: 2026-10-13 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
 TC 12개 · 테스트 시나리오 있음 6 · ✅ PASS 5 · ⬜ 미실행 1 · 📝 미작성 6

@@ -1,6 +1,6 @@
 # Test Specs — IV8 Data Migrations
 
-> 생성: 2026-10-12 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-13 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리오번호>` 섹션이 있고 앵커는 `#<시나리오번호 소문자>` 입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
@@ -15,6 +15,8 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV8_S06](#iv8_s06) | `tests/iv8/IV8_S06.spec.ts` | 67 | 7e508888 |
 | [IV8_S07](#iv8_s07) | `tests/iv8/IV8_S07.spec.ts` | 81 | 36d69f1e |
 | [IV8_S08](#iv8_s08) | `tests/iv8/IV8_S08.spec.ts` | 51 | 4f16b484 |
+| [IV8_S09](#iv8_s09) | `tests/iv8/IV8_S09.spec.ts` | 34 | 07f95dc0 |
+| [IV8_S10](#iv8_s10) | `tests/iv8/IV8_S10.spec.ts` | 31 | 76aa1e55 |
 
 ## IV8_S01
 
@@ -468,6 +470,83 @@ for (const c of activeCsps(['AWS', 'Azure', 'Alibaba', 'GCP', 'Tencent', 'NHN Cl
     f = await openDm(page, 'Restore');
     await page.waitForTimeout(3000);
     expect(await backupRowText(f, bk), `${bk} Backup List 에서 제거`).toBe('');
+  });
+}
+````
+
+## IV8_S09
+
+`tests/iv8/IV8_S09.spec.ts` · 34줄 · 해시 `07f95dc0` · [시나리오 보기](Test-Scenarios-IV8#iv8_s09)
+
+````ts
+import { test, expect } from '../../lib/fixtures';
+import { activeCsps, tid } from '../../lib/data';
+import { loginAsAdmin } from '../../lib/ui';
+import { apiRecorder } from '../../lib/iv8-os';
+import { openSql, ensureRdb, rdbOf, refreshRow, PENDING } from '../../lib/iv8-rdb';
+
+// IV8_S09 : SQL Database: RDBMS 인스턴스 생성 → Instance List 표시 [정상, CSP별 AWS·GCP] (TC-DATA-018)
+// Data Migrations > Generate > SQL Database 탭 → credential 선택(Region 지정) → + Instance → 엔진/버전/Class/ID/계정 입력 → Create → Instance List 에 표시
+// AWS: mysql 8.4.11 / db.m5.large / mcmp. GCP: MYSQL 8_4 / db-n1-standard-1 / root(화면에서 root 만 허용). 재실행 가능(이미 있으면 생성 생략).
+for (const c of activeCsps(['AWS', 'GCP'])) {
+  test(`${tid('IV8_S09', c)} SQL Database: RDBMS 인스턴스 생성 → Instance List 표시`, async ({ page }) => {
+    test.setTimeout(40 * 60_000);
+    const r = rdbOf(c);
+    const api = apiRecorder(page);
+    await loginAsAdmin(page);
+    const f = await openSql(page, c);
+    api();
+    const row = await ensureRdb(page, f, c, r, api);
+    expect(row, 'Instance List 행').toContain(r.id);
+    expect(row, 'Instance Class 표시').toContain(r.classText);
+    // 생성 진행 상태(creating 등)가 끝날 때까지 갱신하며 대기(최대 25분) — 삭제 시나리오(S10)가 안정적으로 지울 수 있게 한다
+    let cur = row;
+    const t0 = Date.now();
+    while ((!cur || PENDING.test(cur)) && Date.now() - t0 < 25 * 60_000) { // 빈 값(목록 재조회 중)은 완료로 보지 않는다
+      await page.waitForTimeout(30_000);
+      cur = (await refreshRow(page, c, r.id)).text || cur;
+    }
+    test.info().annotations.push({ type: 'rdb-final', description: `${Math.round((Date.now() - t0) / 1000)}s 대기 후: ${cur}` });
+    expect(cur, '최종 Instance List 행').toContain(r.id);
+    expect(cur, '인스턴스 상태').not.toMatch(/fail|error/i);
+    expect(cur, '생성 완료 상태(creating 종료)').not.toMatch(PENDING);
+  });
+}
+````
+
+## IV8_S10
+
+`tests/iv8/IV8_S10.spec.ts` · 31줄 · 해시 `76aa1e55` · [시나리오 보기](Test-Scenarios-IV8#iv8_s10)
+
+````ts
+import { test, expect } from '../../lib/fixtures';
+import { activeCsps, tid } from '../../lib/data';
+import { loginAsAdmin } from '../../lib/ui';
+import { apiRecorder } from '../../lib/iv8-os';
+import { openSql, deleteRdb, rdbOf, rdbRowText, refreshRow } from '../../lib/iv8-rdb';
+
+// IV8_S10 : SQL Database: RDBMS 인스턴스 삭제 (테스트 자원 정리) [정상, CSP별 AWS·GCP] (TC-DATA-019)
+// Data Migrations > Generate > SQL Database 탭 → credential 선택 → Instance List 에서 S09 인스턴스 체크 → Delete → 확인 팝업에 인스턴스 이름 입력 → Delete → 목록에서 사라짐 확인
+// 가이드의 Restore > SQL Database 백업(bk2) 삭제는 백업을 만드는 시나리오가 없어 이번 범위에서 제외(2026-10-13).
+for (const c of activeCsps(['AWS', 'GCP'])) {
+  test(`${tid('IV8_S10', c)} SQL Database: RDBMS 인스턴스 삭제 (테스트 자원 정리)`, async ({ page }) => {
+    test.setTimeout(40 * 60_000);
+    const r = rdbOf(c);
+    const api = apiRecorder(page);
+    await loginAsAdmin(page);
+    const f = await openSql(page, c);
+    api();
+    const deleted = await deleteRdb(page, f, r, api);
+    expect(deleted, `${r.id} 가 Instance List 에 있어야 한다(IV8_S09 선행)`).toBe(true);
+    // 삭제는 CSP 에서 수 분 걸린다: 목록을 갱신하며 행이 사라질 때까지 대기(최대 30분)
+    const t0 = Date.now();
+    let cur = await rdbRowText(f, r.id);
+    while (cur && Date.now() - t0 < 30 * 60_000) {
+      await page.waitForTimeout(30_000);
+      cur = (await refreshRow(page, c, r.id)).text;
+      test.info().annotations.push({ type: 'rdb-poll', description: `${Math.round((Date.now() - t0) / 1000)}s: ${cur || '(행 없음)'}` });
+    }
+    expect(cur, `${r.id} 목록에서 제거`).toBe('');
   });
 }
 ````

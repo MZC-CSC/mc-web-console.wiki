@@ -1,6 +1,6 @@
 # Test Scenarios — IV8 Data Migrations
 
-> 생성: 2026-10-12 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-13 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
@@ -15,6 +15,8 @@
 | [IV8_S06](#iv8_s06) | [TC-DATA-006](Test-Cases-DATA#tc-data-006) | Object Storage 백업 (Back Up) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S06](Test-Specs-IV8#iv8_s06) |
 | [IV8_S07](#iv8_s07) | [TC-DATA-007](Test-Cases-DATA#tc-data-007) | Object Storage 복구 (Restore) | 정상 | ✅ 7건 · ❌ IBM · ⏭️ Azure | [IV8_S07](Test-Specs-IV8#iv8_s07) |
 | [IV8_S08](#iv8_s08) | [TC-DATA-017](Test-Cases-DATA#tc-data-017) | Object Storage: Bucket 삭제 (테스트 자원 정리) | 정상 | ✅ 7건 · ⏭️ Azure, IBM | [IV8_S08](Test-Specs-IV8#iv8_s08) |
+| [IV8_S09](#iv8_s09) | [TC-DATA-018](Test-Cases-DATA#tc-data-018) | SQL Database: RDBMS 인스턴스 생성 → Instance List 표시 | 정상 | ✅ AWS, GCP | [IV8_S09](Test-Specs-IV8#iv8_s09) |
+| [IV8_S10](#iv8_s10) | [TC-DATA-019](Test-Cases-DATA#tc-data-019) | SQL Database: RDBMS 인스턴스 삭제 (테스트 자원 정리) | 정상 | ✅ AWS, GCP | [IV8_S10](Test-Specs-IV8#iv8_s10) |
 
 ## 상세
 
@@ -257,3 +259,53 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 - **NCP** ✅ PASS (2026-10-12) — v07 PASS(61s, 14:54): ①Backup List mcmp-e2e-v07-bk7 삭제 ②NCP(kr) os7, os7r 삭제 → DELETE 200 'Successfully deleted bucket'(객체 포함) ③AWS S05 대상 os1m 삭제 200 ④최종 확인: NCP Bucket List [], Backup List 에 bk7 없음 · 녹화 `v07_IV8_S08_OS_BucketDelete_NCP.webm`
 - **IBM** ⏭️ SKIP (2026-10-12) — SKIP(미실행): IV8_S07_IBM FAIL(복구 시 randomTxt_2·4·6 누락) 결함을 사용자가 확인했고, IBM 테스트 자원(os8, os8r, 백업 bk8)은 사용자가 별도로 정리함(2026-10-12). 공용 Migration 대상 AWS os1m 은 15:09 삭제(probe dm-del). 이 시나리오의 화면 절차는 다른 CSP 행에서 검증됨
 - **KT** ✅ PASS (2026-10-12) — v07 PASS(56s, 15:15 재실행): ①Backup List mcmp-e2e-v07-bk9 삭제(IBM bk8 은 보존) ②KT(kr1) os9, os9r 삭제 → DELETE 200 'Successfully deleted bucket'(객체 포함) ③AWS S05 대상 os1m 삭제 200 ④최종 확인: KT Bucket List [], Backup List 에 bk9 없음. 이력: 13:34·13:38 실행은 credential 보완 전 Failed 레코드 삭제 · 녹화 `v07_IV8_S08_OS_BucketDelete_KT.webm`
+
+### IV8_S09
+
+**SQL Database: RDBMS 인스턴스 생성 → Instance List 표시**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-DATA-018](Test-Cases-DATA#tc-data-018) RDBMS 인스턴스 생성 |
+| 화면 | Data Migrations > Generate > SQL Database 탭 (+ Instance 팝업, Instance List) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. mcmp-e2e-v07-rdb1aws 인스턴스 없음 |
+| 자동화 | [IV8_S09](Test-Specs-IV8#iv8_s09) |
+
+**절차**
+
+1.Data Migrations > Generate → SQL Database 탭 2.credential 'AWS - aws' 선택 → Region 'ap-northeast-2' 지정(자동 선택값 af-south-1 그대로 두지 않음) → + Instance 클릭 3.Engine 'mysql' / Engine Version '8.4.11'(자동 선택된 5.7.44 사용 안 함) / Instance Class 'db.m5.large' / Instance ID 'mcmp-e2e-v07-rdb1aws' / Username 'mcmp' / Password(RDB_PW) 입력 → Create 4.Instance List 에 인스턴스 표시 확인 5.creating 이 끝날 때까지(최대 25분) 목록을 갱신하며 상태 확인
+
+**기대결과**
+
+인스턴스가 생성되어 Instance List 에 표시되고(Class db.m5.large), 생성 완료 상태가 된다(Failed 아님)
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-13) — v07 PASS(713s): [bucket-list] (Bucket List 응답 없음) / [credential] aws / region ap-northeast-2 (지정 ap-northeast-2, 자동 선택값 af-south-1) / [rdb-class-hidden] db.m5.large / [rdb-form] engine=mysql version=8.4.11 class=db.m5.large id=mcmp-e2e-v07-rdb1aws user=mcmp storage=20 / [rdb-cre… · 녹화 `v07_IV8_S09_RDB_InstanceCreate_AWS.webm`
+- **GCP** ✅ PASS (2026-10-13) — v07 PASS(317s): [bucket-list] (Bucket List 응답 없음) / [credential] gcp / region asia-northeast3 (지정 asia-northeast3, 자동 선택값 africa-south1) / [rdb-class-hidden] db-n1-standard-1 / [rdb-form] engine=MYSQL version=8_4 class=db-n1-standard-1 id=mcmp-e2e-v07-rdb2gpc user=root storage=1… · 녹화 `v07_IV8_S09_RDB_InstanceCreate_GCP.webm`
+
+### IV8_S10
+
+**SQL Database: RDBMS 인스턴스 삭제 (테스트 자원 정리)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-DATA-019](Test-Cases-DATA#tc-data-019) RDBMS 인스턴스 삭제 (테스트 자원 정리) |
+| 화면 | Data Migrations > Generate > SQL Database 탭 (Instance List Delete, 삭제 확인 팝업) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S09_AWS 에서 만든 인스턴스 존재 |
+| 자동화 | [IV8_S10](Test-Specs-IV8#iv8_s10) |
+
+**절차**
+
+1.Data Migrations > Generate → SQL Database 탭 2.credential 'AWS - aws' 선택 → Region 'ap-northeast-2' 지정 3.Instance List 에서 mcmp-e2e-v07-rdb1aws 체크 → Delete → 확인 팝업에 인스턴스 이름 입력 → Delete 4.삭제가 끝날 때까지(최대 30분) 목록을 갱신하며 Instance List 에서 사라짐 확인
+
+**기대결과**
+
+인스턴스가 삭제되어 Instance List 에 표시되지 않는다
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-13) — v07 PASS(111s): [bucket-list] (Bucket List 응답 없음) / [credential] aws / region ap-northeast-2 (지정 ap-northeast-2, 자동 선택값 af-south-1) / [rdb-before-delete] mcmp-e2e-v07-rdb1aws-7c13a3 mcmp-e2e-v07-rdb1aws available 8.4.11 mcmp-e2e-v07-rdb1aws-7c13a3.cn73s4h6cxzt.ap-northeast-2.rds… · 녹화 `v07_IV8_S10_RDB_InstanceDelete_AWS.webm`
+- **GCP** ✅ PASS (2026-10-13) — v07 PASS(210s): [bucket-list] (Bucket List 응답 없음) / [credential] gcp / region asia-northeast3 (지정 asia-northeast3, 자동 선택값 africa-south1) / [rdb-before-delete] mcmp-e2e-v07-rdb2gpc-45efb2 mcmp-e2e-v07-rdb2gpc available 8_4 <PUBLIC_IP> 3306 db-n1-standard-1 / [delete-modal] To d… · 녹화 `v07_IV8_S10_RDB_InstanceDelete_GCP.webm`

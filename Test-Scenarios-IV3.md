@@ -1,6 +1,6 @@
 # Test Scenarios — IV3 Infra / K8s 생성
 
-> 생성: 2026-10-12 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-13 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
@@ -329,7 +329,7 @@ p1 이 ws01 에 할당되어 목록·상세·상단 Project 선택 목록에 표
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-12) — v07 PASS(14s): [preexisting] p1 이미 존재 → 생성 생략(존재 확인으로 대체) / [row] 2p1IV3_S12 AWSp112026-10-06 16:43:25 / [header] Project 선택: p1 · 녹화 `results/v07/recordings/v07_IV3_S12_Projects_ViewProject-CheckWorkspace.webm`
+- **공통** ✅ PASS (2026-10-12) — v07 PASS(14s): [preexisting] p1 이미 존재 → 생성 생략(존재 확인으로 대체) / [row] 2p1IV3_S12 AWSp112026-10-06 16:43:25 / [header] Project 선택: p1 · 녹화 `v07_IV3_S12_Projects_ViewProject-CheckWorkspace.webm`
 
 ### IV3_S13
 
@@ -785,7 +785,7 @@ AZ 가 달라 attach 가 거부되고 사용자에게 원인(AZ 불일치)을 �
 
 **결과 (v07)**
 
-- **AWS** ❌ FAIL (2026-10-12) — FAIL(2026-10-12 11:17, stage, ws01/default, Infra mt1 / node g1-1, Playwright 녹화). 전제: disk1c Available, Zone ap-northeast-2a(API GetAllDataDisk/GetDataDisk 의 zone 값 — Disks 목록·Data Disk Detail 화면에는 Zone 미표시), g1-1 Zone ap-northeast-2d. 절차: Node Info > + Attach Disk > Existing D…
+- **AWS** ❌ FAIL (2026-10-12) — FAIL(2026-10-12 11:17, stage, ws01/default, Infra mt1 / node g1-1, Playwright 녹화). 전제: disk1c Available, Zone ap-northeast-2a(API GetAllDataDisk/GetDataDisk 의 zone 값 — Disks 목록·Data Disk Detail 화면에는 Zone 미표시), g1-1 Zone ap-northeast-2d. 절차: Node Info > + Attach Disk > Existing D… · 녹화 `v07_IV3_S31_InfraWorkloads_AttachDisk-AZMismatch_AWS_NG.webm`
 
 ### IV3_S32
 
@@ -809,4 +809,4 @@ AZ 가 달라 attach 가 거부되고 사용자에게 원인(AZ 불일치)을 �
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-12) — PASS(2026-10-12 11:29, stage, ws01/default, Playwright 녹화). NLB 목록 g1(Infra mc1, aws ap-northeast-2, PUBLIC/REGION, TCP:80, node 2, DNS tb0516fbmaf749obn30e-e990c1e8355be73b.elb…) 행 체크 → 상단 'Delete selected' → 확인 팝업 'Delete Selected — Delete 1 selected NLB(s)?' → Confirm(토스트 없음)…
+- **AWS** ✅ PASS (2026-10-12) — PASS(2026-10-12 11:29, stage, ws01/default, Playwright 녹화). NLB 목록 g1(Infra mc1, aws ap-northeast-2, PUBLIC/REGION, TCP:80, node 2, DNS tb0516fbmaf749obn30e-e990c1e8355be73b.elb…) 행 체크 → 상단 'Delete selected' → 확인 팝업 'Delete Selected — Delete 1 selected NLB(s)?' → Confirm(토스트 없음)… · 녹화 `v07_IV3_S32_NLB_Delete_AWS.webm`

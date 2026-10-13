@@ -1,6 +1,6 @@
 # Test Specs — Common (lib · 헬퍼 · 설정)
 
-> 생성: 2026-10-12 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-13 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 여정별 spec 이 공통으로 쓰는 코드입니다. 실행 방법은 아래 요약을 참고하세요.
@@ -23,8 +23,9 @@
 | [lib/iv3-k8s.ts](#libiv3-k8sts) | 297 | 1c1b9e3e |
 | [lib/iv4-infra.ts](#libiv4-infrats) | 442 | 5275ad39 |
 | [lib/iv4-k8s.ts](#libiv4-k8sts) | 70 | aac3d6e6 |
-| [lib/iv5.ts](#libiv5ts) | 272 | 440bee18 |
+| [lib/iv5.ts](#libiv5ts) | 280 | 7ae5fb5b |
 | [lib/iv8-os.ts](#libiv8-osts) | 245 | 93c3f995 |
+| [lib/iv8-rdb.ts](#libiv8-rdbts) | 121 | 1cc2f33e |
 | [lib/k8s.ts](#libk8sts) | 75 | 30879d5b |
 | [lib/projects.ts](#libprojectsts) | 52 | 92fbb0b8 |
 | [lib/reco.ts](#librecots) | 76 | fb58a69b |
@@ -2033,7 +2034,7 @@ export async function nodeGroupState(page: Page, ng: string) {
 
 ## lib/iv5.ts
 
-해시 `440bee18` · 272줄
+해시 `7ae5fb5b` · 280줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -2062,6 +2063,14 @@ export async function openNode(page: Page, c: Csp) {
   const node = firstNode(c);
   await page.goto(INFRA_URL);
   await selectWorkspaceProject(page, WORKSPACE, DEFAULT_PROJECT, true); // 주소 이동 시 선택이 초기화됨
+  // Infra 가 5개를 넘으면 기본 page size 5 에서 대상이 2페이지로 밀린다(2026-10-13 NHN mc6) → 가장 큰 page size 로
+  const list = page.locator('.tabulator').filter({ has: page.getByRole('columnheader', { name: 'Total Nodes' }) }).first();
+  await page.getByText(/Showing \d+/).first().waitFor({ timeout: 30_000 }).catch(() => {});
+  const ps = list.locator('.tabulator-page-size');
+  if (await ps.count()) {
+    const last = await ps.locator('option').evaluateAll((os) => (os[os.length - 1] as HTMLOptionElement).value);
+    await ps.selectOption(last).catch(() => {});
+  }
   // 목록이 늦게 채워지는 경우가 있다(2026-10-02 0건으로 보였으나 API 에는 존재) → 충분히 대기
   const cell = page.getByRole('gridcell', { name: infra, exact: true }).first();
   await expect(cell, `Infra ${infra} 가 목록에 표시(IV3 선행)`).toBeVisible({ timeout: 60_000 });
@@ -2558,6 +2567,133 @@ export async function logHistory(page: Page, service: 'Object Storage' | 'SQL Da
   const rows = (await f.locator('#log-table-body tr').allInnerTexts()).map((t) => t.replace(/\s+/g, ' ').trim()).filter(Boolean);
   note(`log-${op}`, rows.slice(0, 5).join(' / ') || '(행 없음)');
   return rows;
+}
+````
+
+## lib/iv8-rdb.ts
+
+해시 `1cc2f33e` · 121줄
+
+````ts
+import { test, expect } from '@playwright/test';
+import type { Page, Frame } from '@playwright/test';
+import type { Csp } from './data';
+import { openDm, selectCred } from './iv8-os';
+
+// IV8 SQL Database(RDBMS) 공통 동작. Data Migrations(iframe :3300) > Generate > SQL Database 탭. (2026-10-13 DOM 점검)
+//   + Instance #openCreateBtn → #dbi-engine, #dbi-engineVersion, Instance Class 선택기(#dbi-icTrigger → #dbi-icFamilyList → #dbi-icSizeList),
+//   #dbi-instanceId, #dbi-storage, #dbi-username, #dbi-password, 생성 #dbi-createBtn / 삭제 #deleteInstanceBtn → 모달 #dbi-delete-input + #dbi-delete-confirm
+//   credential 목록에 있는 CSP: alibaba, aws, gcp, ncp (이 중 AWS·GCP 만 테스트 대상 — 사용자 가이드 TC-DATA-018/019)
+
+export interface RdbSpec { engine: string; version: string; family: string; size: string; id: string; user: string; classText: string }
+/**
+ * CSP 별 입력값. AWS 는 가이드 그대로(mysql 8.4.11 / db.m5.large / mcmp).
+ * GCP 는 화면 값이 달라 조정(2026-10-13 점검): 엔진 'MYSQL', 버전 '8_4', Class db-n1-standard-1, Username 은 'root' 만 허용('Only root is allowed').
+ */
+export const RDB: Record<string, RdbSpec> = {
+  AWS: { engine: 'mysql', version: '8.4.11', family: 'db.m5', size: 'large', id: 'mcmp-e2e-v07-rdb1aws', user: 'mcmp', classText: 'db.m5.large' },
+  GCP: { engine: 'MYSQL', version: '8_4', family: 'db-n1', size: 'standard-1', id: 'mcmp-e2e-v07-rdb2gpc', user: 'root', classText: 'db-n1-standard-1' },
+};
+export const RDB_PW = process.env.RDB_PW ?? '<RDB_PW>';
+export const rdbOf = (c: Csp) => RDB[c.code];
+
+const note = (type: string, d: string) => test.info().annotations.push({ type, description: d.slice(0, 1500) });
+
+/** Data Migrations > Generate > SQL Database 탭에서 credential(+Region) 선택까지 */
+export async function openSql(page: Page, c: Csp): Promise<Frame> {
+  const f = await openDm(page, 'Generate');
+  await f.getByText(/SQL Database/i).first().click();
+  await expect(f.locator('#openCreateBtn')).toBeVisible({ timeout: 30_000 });
+  await selectCred(page, f, c, 'targetCredentialSelect');
+  await page.waitForTimeout(3000); // Instance List 조회 대기
+  return f;
+}
+
+/** Instance List 의 행(이름 셀 정확히 일치). 목록이 비면 'No instances found' 행만 있다. */
+export const rdbRow = (f: Frame, id: string) =>
+  f.locator('table tbody tr').filter({ has: f.locator('td', { hasText: new RegExp(`^\\s*${id}\\s*$`) }) }).first();
+export async function rdbRowText(f: Frame, id: string) {
+  const row = rdbRow(f, id);
+  return (await row.count()) ? (await row.innerText()).replace(/\s+/g, ' ').trim() : '';
+}
+/**
+ * 화면을 새로 열어(목록 재조회) 행 문구를 돌려준다. 새 Frame 도 함께 반환 — 이전 Frame 은 쓰지 않는다.
+ * credential 을 none→재선택하는 방식은 이전 목록이 DOM 에 남아 낡은 값(backing-up)을 읽었다(2026-10-13 AWS 25분 대기 후 실패).
+ * 행이 끝내 안 보이면 text '' (삭제 완료 또는 조회 실패).
+ */
+export async function refreshRow(page: Page, c: Csp, id: string): Promise<{ f: Frame; text: string }> {
+  const f = await openSql(page, c);
+  for (let i = 0; i < 4; i++) {
+    const t = await rdbRowText(f, id);
+    if (t) return { f, text: t };
+    await page.waitForTimeout(3000);
+  }
+  return { f, text: '' };
+}
+
+/** Instance Class 선택기에서 family → size 선택 후 표시 문구 확인 */
+export async function pickClass(f: Frame, r: RdbSpec) {
+  await f.locator('#dbi-icTrigger').click();
+  await f.locator('#dbi-icFamilyList > *').filter({ hasText: new RegExp(`^\\s*${r.family}\\s*$`) }).first().click();
+  await f.locator('#dbi-icSizeList > *').filter({ hasText: new RegExp(`^\\s*${r.size}\\s*$`) }).first().click();
+  await expect(f.locator('#dbi-icTriggerText'), 'Instance Class 표시').toHaveText(r.classText);
+}
+
+export const PENDING = /creat|pending|provision|processing|starting|modif|configur|backing/i;
+
+/** + Instance 로 생성. 이미 있으면 건너뛴다(멱등). 생성 요청 후 행이 보일 때까지 대기 */
+export async function ensureRdb(page: Page, f: Frame, c: Csp, r: RdbSpec, api: () => string) {
+  const before = await rdbRowText(f, r.id);
+  if (before) { note('rdb-exists', `${r.id} 이미 있음 → 생성 건너뜀: ${before}`); return before; }
+  await f.locator('#openCreateBtn').click();
+  await expect(f.locator('select#dbi-engine')).toBeVisible({ timeout: 15_000 });
+  await f.locator('select#dbi-engine').selectOption(r.engine);
+  await expect.poll(() => f.locator('select#dbi-engineVersion option').allTextContents().then((o) => o.map((s) => s.trim())), { timeout: 30_000 }).toContain(r.version);
+  await f.locator('select#dbi-engineVersion').selectOption(r.version); // 자동 선택값(예: AWS 5.7.44)은 사용하지 않는다
+  // 버전을 바꾸면 Instance Class 가 비동기로 기본값(AWS db.m5.12xlarge)으로 다시 채워진다(2026-10-13: 먼저 골라 두면 덮어써져 12xlarge 로 생성됨).
+  // 그래서 기본값으로 다시 채워질 때까지 기다린 뒤에 선택한다.
+  await page.waitForTimeout(4000);
+  await pickClass(f, r);
+  await f.locator('#dbi-instanceId').fill(r.id);
+  await f.locator('#dbi-username').fill(r.user);
+  await f.locator('#dbi-password').fill(RDB_PW);
+  // 비용 안전장치: Create 직전에 실제 전송값(숨은 #dbi-instanceClass)이 지정한 Class 인지 확인하고 아니면 중단
+  await page.waitForTimeout(1500);
+  const sent = await f.locator('#dbi-instanceClass').inputValue();
+  note('rdb-class-hidden', sent);
+  expect(sent, `Create 전 Instance Class 값(지정 ${r.classText})`).toBe(r.classText);
+  note('rdb-form', `engine=${r.engine} version=${r.version} class=${r.classText} id=${r.id} user=${r.user} storage=${await f.locator('#dbi-storage').inputValue()}`);
+  await f.locator('#dbi-createBtn').click();
+  try {
+    await expect.poll(() => rdbRowText(f, r.id), { timeout: 180_000, intervals: [3000, 5000] }).not.toBe('');
+  } finally {
+    note('rdb-create-api', api() || '(API 기록 없음)');
+  }
+  const row = await rdbRowText(f, r.id);
+  note('rdb-row', row);
+  return row;
+}
+
+/** Instance 삭제(체크 → Delete → 확인 팝업에 이름 입력). 없으면 false. */
+export async function deleteRdb(page: Page, f: Frame, r: RdbSpec, api: () => string) {
+  const row = rdbRow(f, r.id);
+  if (!(await row.count())) { note('rdb-missing', `${r.id} 목록에 없음`); return false; }
+  note('rdb-before-delete', await rdbRowText(f, r.id));
+  // 목록이 주기적으로 다시 그려져(상태 갱신) 행·체크박스가 교체되므로, 체크 후 Delete 버튼이 활성화될 때까지 다시 시도한다
+  const del = f.locator('#deleteInstanceBtn');
+  for (let i = 0; i < 8 && !(await del.isEnabled()); i++) {
+    await rdbRow(f, r.id).locator('input.row-select').first().check({ force: true, timeout: 5_000 }).catch(() => {});
+    await page.waitForTimeout(700);
+  }
+  await expect(del, 'Delete 버튼 활성화(행 선택)').toBeEnabled();
+  await del.click();
+  const input = f.locator('#dbi-delete-input');
+  await input.waitFor({ state: 'visible', timeout: 15_000 });
+  note('delete-modal', (await f.locator('#dbi-delete-instruction').innerText().catch(() => '')).replace(/\s+/g, ' '));
+  await input.fill(r.id);
+  await f.locator('#dbi-delete-confirm').click();
+  note('rdb-delete-api', api() || '(API 기록 없음)');
+  return true;
 }
 ````
 

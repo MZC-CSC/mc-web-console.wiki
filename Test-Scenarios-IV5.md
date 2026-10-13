@@ -1,19 +1,19 @@
 # Test Scenarios — IV5 SW 설치 (SW Catalog / App Status)
 
-> 생성: 2026-10-12 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-13 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
 
 | 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
 |---|---|---|---|---|---|
-| [IV5_S01](#iv5_s01) | [TC-APP-013](Test-Cases-APP#tc-app-013) | SW Catalogs: Infra에 SW 설치 | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV5_S01](Test-Specs-IV5#iv5_s01) |
+| [IV5_S01](#iv5_s01) | [TC-APP-013](Test-Cases-APP#tc-app-013) | SW Catalogs: Infra에 SW 설치 | 정상 | ✅ 8건 · ❌ KT | [IV5_S01](Test-Specs-IV5#iv5_s01) |
 | [IV5_S02](#iv5_s02) | [TC-APP-016](Test-Cases-APP#tc-app-016) | SW Catalogs: K8s에 SW/workload 배포 | 정상 | ✅ AWS · ⬜ 8건 | [IV5_S02](Test-Specs-IV5#iv5_s02) |
-| [IV5_S03](#iv5_s03) | [TC-APP-014](Test-Cases-APP#tc-app-014) | Infra 상세 Install SW 버튼으로 SW 설치 | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV5_S03](Test-Specs-IV5#iv5_s03) |
-| [IV5_S04](#iv5_s04) | [TC-APP-019](Test-Cases-APP#tc-app-019) | Terminal 로 VM 접속·Docker 확인 (SW 설치 후) | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV5_S04](Test-Specs-IV5#iv5_s04) |
-| [IV5_S05](#iv5_s05) | [TC-APP-020](Test-Cases-APP#tc-app-020) | [Infra] 설치된 SW 호출 확인: Apache(8081)·Nginx(8082) HTTP 응답 | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV5_S05](Test-Specs-IV5#iv5_s05) |
+| [IV5_S03](#iv5_s03) | [TC-APP-014](Test-Cases-APP#tc-app-014) | Infra 상세 Install SW 버튼으로 SW 설치 | 정상 | ✅ 8건 · ❌ KT | [IV5_S03](Test-Specs-IV5#iv5_s03) |
+| [IV5_S04](#iv5_s04) | [TC-APP-019](Test-Cases-APP#tc-app-019) | Terminal 로 VM 접속·Docker 확인 (SW 설치 후) | 정상 | ✅ 8건 · ❌ KT | [IV5_S04](Test-Specs-IV5#iv5_s04) |
+| [IV5_S05](#iv5_s05) | [TC-APP-020](Test-Cases-APP#tc-app-020) | [Infra] 설치된 SW 호출 확인: Apache(8081)·Nginx(8082) HTTP 응답 | 정상 | ✅ 8건 · ❌ KT | [IV5_S05](Test-Specs-IV5#iv5_s05) |
 | [IV5_S06](#iv5_s06) | [TC-APP-022](Test-Cases-APP#tc-app-022) | [K8s] 설치된 Nginx(Helm) 동작 확인: 상태·Health Check·Pod | 정상 | ✅ AWS · ⬜ 8건 | [IV5_S06](Test-Specs-IV5#iv5_s06) |
-| [IV5_S07](#iv5_s07) | [TC-APP-021](Test-Cases-APP#tc-app-021) | [Infra] 설치 SW Uninstall → 삭제 확인: Apache·Nginx | 정상 | ✅ AWS · 🚧 KT · ⬜ 7건 | [IV5_S07](Test-Specs-IV5#iv5_s07) |
+| [IV5_S07](#iv5_s07) | [TC-APP-021](Test-Cases-APP#tc-app-021) | [Infra] 설치 SW Uninstall → 삭제 확인: Apache·Nginx | 정상 | ✅ 8건 · 🚧 KT | [IV5_S07](Test-Specs-IV5#iv5_s07) |
 | [IV5_S08](#iv5_s08) | [TC-APP-023](Test-Cases-APP#tc-app-023) | [K8s] Nginx(Helm) Uninstall → 삭제 확인 | 정상 | ✅ AWS · ⬜ 8건 | [IV5_S08](Test-Specs-IV5#iv5_s08) |
 
 ## 상세
@@ -41,6 +41,13 @@
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-12) — [2026-10-12 14:31 iv5b 재녹화] App Status Apache HTTP Server Running(05:31:57 UTC), 다른 세션과 겹치지 않는 전용 사본 ~/mcmp-e2e-iv5b 에서 실행 \|\| [2026-10-12 재실행] 선행: g1-1 Suspended 였다가 사용자가 Running 으로 변경(Public IP <PUBLIC_IP>, Tumblebug 반영 확인). 1차(05:08 UTC) 는 App Status Running 이었으나 같은 사본 동시 실행… · 녹화 `v07_IV5_S01_AWS.webm`
+- **Azure** ✅ PASS (2026-10-13) — [mc2 Resume → 실행 → Suspend] mc2/g2-1(Running, Public IP <PUBLIC_IP>, Tumblebug 반영 확인) SW Catalogs Deploy → VM / mc2 / g2-1, [Apache HTTP Server] latest, Port 8081 → Spec Check → Deploy(확인창 "Your selected VM has lower specifications than recommended…" 수락, Standard_B1ms) → App S… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S01_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-13) — [mc3 Resume → 실행 → Suspend] mc3/g3-1(Running, Public IP <PUBLIC_IP>, Tumblebug 반영 확인) SW Catalogs Deploy → VM / mc3 / g3-1, [Apache HTTP Server] latest, Port 8081 → Spec Check → Deploy → App Status "VM (default / mc3 / g3-1) Apache HTTP Server Running"(2026-10-13 01:09:33 UTC).… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S01_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-13) — [mc4 Resume → 실행 → Suspend] mc4/g4-1(Running, Public IP <PUBLIC_IP>, Tumblebug 반영 확인) SW Catalogs Deploy → VM / mc4 / g4-1, [Apache HTTP Server] latest, Port 8081 → Spec Check → Deploy(확인창 "Your selected VM has lower specifications than recommended…" 수락, n1-standard-1) → App Sta… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S01_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-13) — [mc5 Resume → 실행 → Suspend] mc5/g5-1(Running, Public IP <PUBLIC_IP>, Tumblebug 반영 확인) SW Catalogs Deploy → VM / mc5 / g5-1, [Apache HTTP Server] latest, Port 8081 → Spec Check → Deploy → App Status "VM (default / mc5 / g5-1) Apache HTTP Server Running"(2026-10-13 01:46:32 UTC)… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S01_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-13) — [mc6 Resume → 실행 → Suspend] mc6/g6-1(Running, Public IP <PUBLIC_IP>, Tumblebug 반영 확인) SW Catalogs Deploy → VM / mc6 / g6-1, [Apache HTTP Server] latest, Port 8081 → Spec Check → Deploy(확인창 "Your selected VM has lower specifications than recommended…" 수락, m2.c1m2) → App Status… · 녹화 `WSL ~/mcmp-e2e-iv5c/results/v07/recordings/v07_IV5_S01_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-13) — [mc7 Resume → 실행 → Suspend] mc7/g7-1(Running, Public IP <PUBLIC_IP>, Tumblebug 반영 확인) SW Catalogs Deploy → VM / mc7 / g7-1, [Apache HTTP Server] latest, Port 8081 → Spec Check → Deploy → App Status "VM (default / mc7 / g7-1) Apache HTTP Server Running"(2026-10-13 02:10:43 UT… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S01_NCP.webm`
+- **IBM** ✅ PASS (2026-10-13) — [mc8 Resume → 실행 → Suspend] mc8/g8-1(Running, Public IP <PUBLIC_IP>, Tumblebug 반영 확인) SW Catalogs Deploy → VM / mc8 / g8-1, [Apache HTTP Server] latest, Port 8081 → Spec Check → Deploy → App Status "VM (default / mc8 / g8-1) Apache HTTP Server Running"(2026-10-13 02:24:49 UT… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S01_IBM.webm`
 - **KT** ❌ FAIL (2026-10-12) — v07 FAIL(154s): [node-status] mc9/g9-1: Running, Public IP(IPv4)=<PUBLIC_IP> / [deploy-target] Infra=mc9 VM=g9-1 (Catalog Deploy 모달에서 선택) / [deploy-input] App=[Apache HTTP Server] latest Port=8081 / [spec-check] (변화 없음) / [deploy-result] modalClosed=false msgs=Deployment tar… · 녹화 `v07_IV5_S01_KT.webm`
 
 ### IV5_S02
@@ -90,6 +97,13 @@
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-12) — [2026-10-12 14:33 iv5b 재녹화] App Status Nginx Running(05:33:55 UTC), 사양 경고 확인창 동일 \|\| [2026-10-12 재실행] mc1/g1-1(Running, Public IP <PUBLIC_IP>) Install SW 모달(대상 고정) → [Nginx] latest, Port 8082 → Spec Check("Please click Deploy") → Deploy 시 신규 확인창 "Your selected VM has lower spec… · 녹화 `v07_IV5_S03_AWS.webm`
+- **Azure** ✅ PASS (2026-10-13) — [mc2 Resume → 실행 → Suspend] Infra 상세 mc2 > g2-1 > Install SW 모달(대상 고정 mc2/g2/g2-1) → [Nginx] latest, Port 8082 → Spec Check → Deploy(사양 경고 확인창 수락) → "Software deployment request succeeded" → App Status "VM (default / mc2 / g2-1) Nginx Running"(00:54:22 UTC) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S03_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-13) — [mc3 Resume → 실행 → Suspend] Infra 상세 mc3 > g3-1 > Install SW 모달(대상 고정) → [Nginx] latest, Port 8082 → Spec Check → Deploy(확인창 "Your selected VM has lower specifications than recommended…" 수락) → "Software deployment request succeeded" → App Status "VM (default / mc3 / g3-1) Nginx … · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S03_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-13) — [mc4 Resume → 실행 → Suspend] Infra 상세 mc4 > g4-1 > Install SW 모달(대상 고정) → [Nginx] latest, Port 8082 → Spec Check → Deploy(사양 경고 확인창 수락) → "Software deployment request succeeded" → App Status "VM (default / mc4 / g4-1) Nginx Running"(01:25:15 UTC) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S03_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-13) — [mc5 Resume → 실행 → Suspend] Infra 상세 mc5 > g5-1 > Install SW 모달(대상 고정) → [Nginx] latest, Port 8082 → Spec Check → Deploy(확인창 "Your selected VM has lower specifications than recommended…" 수락) → "Software deployment request succeeded" → App Status "VM (default / mc5 / g5-1) Nginx … · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S03_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-13) — [mc6 Resume → 실행 → Suspend] Infra 상세 mc6 > g6-1 > Install SW 모달(대상 고정) → [Nginx] latest, Port 8082 → Spec Check → Deploy(사양 경고 확인창 수락) → "Software deployment request succeeded" → App Status "VM (default / mc6 / g6-1) Nginx Running"(02:02:57 UTC) · 녹화 `WSL ~/mcmp-e2e-iv5c/results/v07/recordings/v07_IV5_S03_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-13) — [mc7 Resume → 실행 → Suspend] Infra 상세 mc7 > g7-1 > Install SW 모달(대상 고정) → [Nginx] latest, Port 8082 → Spec Check → Deploy(확인창 "Your selected VM has lower specifications than recommended…" 수락) → "Software deployment request succeeded" → App Status "VM (default / mc7 / g7-1) Nginx … · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S03_NCP.webm`
+- **IBM** ✅ PASS (2026-10-13) — [mc8 Resume → 실행 → Suspend] Infra 상세 mc8 > g8-1 > Install SW 모달(대상 고정) → [Nginx] latest, Port 8082 → Spec Check → Deploy(확인창 "Your selected VM has lower specifications than recommended…" 수락) → "Software deployment request succeeded" → App Status "VM (default / mc8 / g8-1) Nginx … · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S03_IBM.webm`
 - **KT** ❌ FAIL (2026-10-12) — v07 FAIL(150s): [node-status] mc9/g9-1: Running, Public IP(IPv4)=<PUBLIC_IP> / [deploy-target] Install SW 모달: ?targetType=VM&mciId=mc9&nodeGroupId=g9&vmId=g9-1&requestId=mcwc-20261012130634-f0278dfe (대상 고정: Infra=mc9 VM=g9-1) / [deploy-input] App=[Nginx] latest Port=8082 / [… · 녹화 `v07_IV5_S03_KT.webm`
 
 ### IV5_S04
@@ -115,6 +129,13 @@
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) — [Infra node mc1/g1-1, Terminal] v07 PASS(33s): [node-status] mc1/g1-1: Running, Public IP(IPv4)=<PUBLIC_IP> / [terminal-button] 위치: <PUBLIC_IP> Terminal / [confirm-modal] Terminal Would you like to connect? Cancel Confirm / [terminal-first-screen] SSH Private IP is: 10.35.50… · 녹화 `v07_IV5_S04_AWS.webm`
+- **Azure** ✅ PASS (2026-10-13) — [mc2 Resume → 실행 → Suspend] Public IP 옆 Terminal → Confirm → echo hello→hello, whoami→cb-user, hostname→tbtof1ueo7ung3q1sl3a / which docker→/usr/bin/docker, docker version(sudo 없이도)·sudo docker version → Server: Docker Engine - Community 29.9.0, containerd v2.4.1. 터미널 첫 화면 "SSH … · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S04_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-13) — [mc3 Resume → 실행 → Suspend] Terminal: echo hello→hello, whoami→cb-user, hostname→iZmj78vnkdsw3hdkn3thyqZ / which docker→/usr/bin/docker, docker version(sudo 없이도)·sudo docker version → Docker Engine 29.9.0, containerd v2.4.1 · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S04_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-13) — [mc4 Resume → 실행 → Suspend] Terminal: echo hello→hello, whoami→cb-user, hostname→tb5b3pcaarfh43oqcgao / which docker→/usr/bin/docker, docker version(sudo 없이도)·sudo docker version → Docker Engine 29.9.0, containerd v2.4.1 · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S04_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-13) — [mc5 Resume → 실행 → Suspend] Terminal: echo hello→hello, whoami→cb-user, hostname→VM-0-17-ubuntu / which docker→/usr/bin/docker, docker version(sudo 없이도)·sudo docker version → Docker Engine 29.9.0, containerd v2.4.1 · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S04_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-13) — [mc6 Resume → 실행 → Suspend] Terminal: echo hello→hello, whoami→cb-user, hostname→tb4d31t4gko9l8tevvuo / which docker→/usr/bin/docker, docker version(sudo 없이도)·sudo docker version → Docker Engine 29.9.0, containerd v2.4.1 · 녹화 `WSL ~/mcmp-e2e-iv5c/results/v07/recordings/v07_IV5_S04_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-13) — [mc7 Resume → 실행 → Suspend] Terminal: echo hello→hello, whoami→cb-user, hostname→tbamol34vi3ruikn0bmq / which docker→/usr/bin/docker, docker version(sudo 없이도)·sudo docker version → Docker Engine 29.9.0, containerd v2.4.1 · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S04_NCP.webm`
+- **IBM** ✅ PASS (2026-10-13) — [mc8 Resume → 실행 → Suspend] Terminal: echo hello→hello, whoami→cb-user, hostname→tbibd43hd8d4r4fv053h / which docker→/usr/bin/docker, docker version(sudo 없이도)·sudo docker version → Docker Engine 29.9.0, containerd v2.4.1. 1차 실행은 sudo docker version 명령에 터미널이 "Error: Network Error… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S04_IBM.webm`
 - **KT** ❌ FAIL (2026-10-12) — v07 FAIL(45s): [node-status] mc9/g9-1: Running, Public IP(IPv4)=<PUBLIC_IP> / [terminal-button] 위치: <PUBLIC_IP> Terminal / [confirm-modal] Terminal Would you like to connect? Cancel Confirm / ERROR: Error: expect(locator).toBeVisible() failed / [원인 조사 2026-10-12] KT VM g… · 녹화 `v07_IV5_S04_KT.webm`
 
 ### IV5_S05
@@ -140,6 +161,13 @@ Apache(8081)·Nginx(8082) 가 HTTP 200 과 기본 페이지 본문으로 응답�
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) — v07 PASS(83s): [target] Infra node (K8s 아님): mc/g-1 의 Docker 컨테이너 SW / [node-status] mc1/g1-1: Running, Public IP(IPv4)=<PUBLIC_IP> / [app-status] Apache HTTP Server@/ mc1 / g1-1): Running :: VM (default / mc1 / g1-1) Apache HTTP Server Running 2026-10-07 05:58:55 Restart Sto… · 녹화 `v07_IV5_S05_InfraWorkloads_CallInstalledSw_AWS.webm`
+- **Azure** ✅ PASS (2026-10-13) — [mc2 Resume → 실행 → Suspend] App Status Apache·Nginx Running, docker ps: nginx 0.0.0.0:8082->80, apache-http-server 0.0.0.0:8081->80. Terminal curl localhost:8081 → HTTP_200, Server: Apache/2.4.69 (Unix) / localhost:8082 → HTTP_200, Server: nginx/1.31.6, "Welcome to nginx!". 공인 I… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S05_InfraWorkloads_CallInstalledSw_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-13) — [mc3 Resume → 실행 → Suspend] App Status Apache·Nginx Running. Terminal curl localhost:8081 → HTTP_200, Server: Apache/2.4.69 (Unix) / localhost:8082 → HTTP_200, Server: nginx/1.31.6, "Welcome to nginx!". 공인 IP <PUBLIC_IP>:8081/8082 외부 호출은 10초 시간 초과(SG 미개방 — 설치 시 "Do not change S… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S05_InfraWorkloads_CallInstalledSw_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-13) — [mc4 Resume → 실행 → Suspend] App Status Apache·Nginx Running. Terminal curl localhost:8081 → HTTP_200, Server: Apache/2.4.69 (Unix) / localhost:8082 → HTTP_200, Server: nginx/1.31.6, "Welcome to nginx!". 공인 IP <PUBLIC_IP>:8081/8082 외부 호출은 10초 시간 초과(SG 미개방 — 설치 시 "Do not change Se… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S05_InfraWorkloads_CallInstalledSw_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-13) — [mc5 Resume → 실행 → Suspend] App Status Apache·Nginx Running. Terminal curl localhost:8081 → HTTP_200, Server: Apache/2.4.69 (Unix) / localhost:8082 → HTTP_200, Server: nginx/1.31.6, "Welcome to nginx!". 공인 IP <PUBLIC_IP>:8081/8082 외부 호출은 10초 시간 초과(SG 미개방 — 설치 시 "Do not change … · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S05_InfraWorkloads_CallInstalledSw_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-13) — [mc6 Resume → 실행 → Suspend] App Status Apache·Nginx Running. Terminal curl localhost:8081 → HTTP_200, Server: Apache/2.4.69 (Unix) / localhost:8082 → HTTP_200, Server: nginx/1.31.6, "Welcome to nginx!". 공인 IP <PUBLIC_IP>:8081/8082 외부 호출은 10초 시간 초과(SG sg6 미개방 — 설치 시 "Do not ch… · 녹화 `WSL ~/mcmp-e2e-iv5c/results/v07/recordings/v07_IV5_S05_InfraWorkloads_CallInstalledSw_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-13) — [mc7 Resume → 실행 → Suspend] App Status Apache·Nginx Running. Terminal curl localhost:8081 → HTTP_200, Server: Apache/2.4.69 (Unix) / localhost:8082 → HTTP_200, Server: nginx/1.31.6, "Welcome to nginx!". 공인 IP <PUBLIC_IP>:8081/8082 외부 호출은 10초 시간 초과(SG ncp-kr-365868 미개방 — 설치 시… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S05_InfraWorkloads_CallInstalledSw_NCP.webm`
+- **IBM** ✅ PASS (2026-10-13) — [mc8 Resume → 실행 → Suspend] App Status Apache·Nginx Running. Terminal curl localhost:8081 → HTTP_200, Server: Apache/2.4.69 (Unix) / localhost:8082 → HTTP_200, Server: nginx/1.31.6, "Welcome to nginx!". 공인 IP <PUBLIC_IP>:8081/8082 외부 호출은 10초 시간 초과(SG 미개방 — 설치 시 "Do not chang… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S05_InfraWorkloads_CallInstalledSw_IBM.webm`
 - **KT** ❌ FAIL (2026-10-12) — v07 FAIL(66s): [target] Infra node (K8s 아님): mc/g-1 의 Docker 컨테이너 SW / [node-status] mc9/g9-1: Running, Public IP(IPv4)=<PUBLIC_IP> / [app-status] Apache HTTP Server@/ mc9 / g9-1): Failed :: VM (default / mc9 / g9-1) Apache HTTP Server Failed 2026-10-12 04:05:47 Restart Stop… · 녹화 `v07_IV5_S05_InfraWorkloads_CallInstalledSw_KT.webm`
 
 ### IV5_S06
@@ -189,6 +217,13 @@ Uninstall 후 App Status 에서 제거되고, 해당 SW 호출이 되지 않으�
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-12) — [2026-10-12 iv5b 재녹화 PASS] 전용 사본 ~/mcmp-e2e-iv5b 에서 IV5_S01(Apache 8081)·IV5_S03(Nginx 8082) 재설치 후 실행: 두 SW Running → 각 행 Uninstall(확인창 UNINSTALL (VM)) → Uninstalled(Apache 05:34:56, Nginx 05:35:18 UTC). Terminal: sudo docker ps -a 결과 없음, curl localhost:8081/8082 → HTTP_000. 앞선 … · 녹화 `v07_IV5_S07_AppStatus_UninstallSw_AWS.webm`
+- **Azure** ✅ PASS (2026-10-13) — [mc2 Resume → 실행 → Suspend] 두 SW Running → 각 행 Uninstall(확인창 UNINSTALL (VM)) → Uninstalled(Apache 00:57:21, Nginx 00:57:45 UTC). Terminal: sudo docker ps -a 결과 없음, curl localhost:8081/8082 → HTTP_000 · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S07_AppStatus_UninstallSw_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-13) — [mc3 Resume → 실행 → Suspend] 두 SW Running → 각 행 Uninstall(확인창 UNINSTALL (VM)) → Uninstalled(Apache 01:14:51, Nginx 01:15:12 UTC). Terminal: sudo docker ps -a 결과 없음, curl localhost:8081/8082 → HTTP_000 · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S07_AppStatus_UninstallSw_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-13) — [mc4 Resume → 실행 → Suspend] 두 SW Running → 각 행 Uninstall(확인창 UNINSTALL (VM)) → Uninstalled(Apache 01:28:16, Nginx 01:28:37 UTC). Terminal: sudo docker ps -a 결과 없음, curl localhost:8081/8082 → HTTP_000 · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S07_AppStatus_UninstallSw_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-13) — [mc5 Resume → 실행 → Suspend] 두 SW Running → 각 행 Uninstall(확인창 UNINSTALL (VM)) → Uninstalled(Apache 01:50:49, Nginx 01:51:11 UTC). Terminal: sudo docker ps -a 결과 없음, curl localhost:8081/8082 → HTTP_000 · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S07_AppStatus_UninstallSw_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-13) — [mc6 Resume → 실행 → Suspend] 두 SW Running → 각 행 Uninstall(확인창 UNINSTALL (VM)) → Uninstalled(Apache 02:07:40, Nginx 02:08:02 UTC). Terminal: sudo docker ps -a 결과 없음, curl localhost:8081/8082 → HTTP_000 · 녹화 `WSL ~/mcmp-e2e-iv5c/results/v07/recordings/v07_IV5_S07_AppStatus_UninstallSw_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-13) — [mc7 Resume → 실행 → Suspend] 두 SW Running → 각 행 Uninstall(확인창 UNINSTALL (VM)) → Uninstalled(Apache 02:14:46, Nginx 02:15:07 UTC). Terminal: sudo docker ps -a 결과 없음, curl localhost:8081/8082 → HTTP_000 · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S07_AppStatus_UninstallSw_NCP.webm`
+- **IBM** ✅ PASS (2026-10-13) — [mc8 Resume → 실행 → Suspend] 두 SW Running → 각 행 Uninstall(확인창 UNINSTALL (VM)) → Uninstalled(Apache 02:31:00, Nginx 02:31:21 UTC). Terminal: sudo docker ps -a 결과 없음, curl localhost:8081/8082 → HTTP_000 · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S07_AppStatus_UninstallSw_IBM.webm`
 - **KT** 🚧 BLOCKED (2026-10-12) — BLOCKED: 선행 IV5_S01·S03 (KT mc9 / g9-1) 의 SW 설치가 SSH 접속 불가로 Failed → 정상 설치된 SW 가 없어 Uninstall 확인 불가. 설치 가능해진 뒤 진행
 
 ### IV5_S08

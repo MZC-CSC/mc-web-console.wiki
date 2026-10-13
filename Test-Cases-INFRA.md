@@ -1,6 +1,6 @@
 # Test Cases — mc-infra-manager (TC-INFRA)
 
-> 생성: 2026-10-12 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
+> 생성: 2026-10-13 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
 TC 61개 · 테스트 시나리오 있음 49 · ✅ PASS 37 · ❌ FAIL 3 · ⬜ 미실행 9 · 📝 미작성 11 (판정 집계는 기능목록 제외 1개 제외)
@@ -1185,7 +1185,7 @@ TC 61개 · 테스트 시나리오 있음 49 · ✅ PASS 37 · ❌ FAIL 3 · ⬜
 
 **Provider 결과 (v07)**
 
-- **AWS** ❌ FAIL (2026-10-12)
+- **AWS** ❌ FAIL (2026-10-12) · 녹화 `v07_IV3_S31_InfraWorkloads_AttachDisk-AZMismatch_AWS_NG.webm`
 
 ### TC-INFRA-061
 
@@ -1202,4 +1202,4 @@ TC 61개 · 테스트 시나리오 있음 49 · ✅ PASS 37 · ❌ FAIL 3 · ⬜
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-12)
+- **AWS** ✅ PASS (2026-10-12) · 녹화 `v07_IV3_S32_NLB_Delete_AWS.webm`

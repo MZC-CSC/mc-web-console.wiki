@@ -1,9 +1,9 @@
 # Test Cases — mc-data-manager (TC-DATA)
 
-> 생성: 2026-10-12 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
+> 생성: 2026-10-13 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 17개 · 테스트 시나리오 있음 8 · ✅ PASS 7 · ❌ FAIL 1 · 📝 미작성 9
+TC 19개 · 테스트 시나리오 있음 10 · ✅ PASS 9 · ❌ FAIL 1 · 📝 미작성 9
 
 ## 목록
 
@@ -26,6 +26,8 @@ TC 17개 · 테스트 시나리오 있음 8 · ✅ PASS 7 · ❌ FAIL 1 · 📝 
 | TC-DATA-015 | NRDBMS 복구 | 정상 | C8 Data Manager Service / NRDBMS | 미작성 | 📝 미작성 | — |  |
 | [TC-DATA-016](#tc-data-016) | Object Storage Bucket 생성 → Bucket List 표시 | 정상 | C8 Data Manager Service / Object Storage | [IV8_S03](Test-Scenarios-IV8#iv8_s03) | ✅ PASS | 8/9 | ✅ 8건 · ⏭️ Azure |
 | [TC-DATA-017](#tc-data-017) | Object Storage Bucket 삭제 (테스트 자원 정리) | 정상 | C8 Data Manager Service / Object Storage | [IV8_S08](Test-Scenarios-IV8#iv8_s08) | ✅ PASS | 7/9 | ✅ 7건 · ⏭️ Azure, IBM |
+| [TC-DATA-018](#tc-data-018) | RDBMS 인스턴스 생성 | 정상 | C8 Data Manager Service / RDBMS | [IV8_S09](Test-Scenarios-IV8#iv8_s09) | ✅ PASS | 2/2 | ✅ AWS, GCP |
+| [TC-DATA-019](#tc-data-019) | RDBMS 인스턴스 삭제 (테스트 자원 정리) | 정상 | C8 Data Manager Service / RDBMS | [IV8_S10](Test-Scenarios-IV8#iv8_s10) | ✅ PASS | 2/2 | ✅ AWS, GCP |
 
 ## 상세 (테스트 시나리오가 있는 TC)
 
@@ -212,3 +214,39 @@ TC 17개 · 테스트 시나리오 있음 8 · ✅ PASS 7 · ❌ FAIL 1 · 📝 
 - **NCP** ✅ PASS (2026-10-12) · 녹화 `v07_IV8_S08_OS_BucketDelete_NCP.webm`
 - **IBM** ⏭️ SKIP (2026-10-12)
 - **KT** ✅ PASS (2026-10-12) · 녹화 `v07_IV8_S08_OS_BucketDelete_KT.webm`
+
+### TC-DATA-018
+
+**RDBMS 인스턴스 생성**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C8 데이터 백업/복구/마이그레이션 / Data Manager Service / RDBMS |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV8_S09](Test-Scenarios-IV8#iv8_s09) SQL Database: RDBMS 인스턴스 생성 → Instance List 표시 |
+| spec | [IV8_S09](Test-Specs-IV8#iv8_s09) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 2/2 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-13) · 녹화 `v07_IV8_S09_RDB_InstanceCreate_AWS.webm`
+- **GCP** ✅ PASS (2026-10-13) · 녹화 `v07_IV8_S09_RDB_InstanceCreate_GCP.webm`
+
+### TC-DATA-019
+
+**RDBMS 인스턴스 삭제 (테스트 자원 정리)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C8 데이터 백업/복구/마이그레이션 / Data Manager Service / RDBMS |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV8_S10](Test-Scenarios-IV8#iv8_s10) SQL Database: RDBMS 인스턴스 삭제 (테스트 자원 정리) |
+| spec | [IV8_S10](Test-Specs-IV8#iv8_s10) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 2/2 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-13) · 녹화 `v07_IV8_S10_RDB_InstanceDelete_AWS.webm`
+- **GCP** ✅ PASS (2026-10-13) · 녹화 `v07_IV8_S10_RDB_InstanceDelete_GCP.webm`

@@ -1,6 +1,6 @@
 # Test Cases — mc-iam-manager (TC-IAM)
 
-> 생성: 2026-10-12 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
+> 생성: 2026-10-13 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
 TC 56개 · 테스트 시나리오 있음 35 · ✅ PASS 31 · 📝 미작성 21 (판정 집계는 기능목록 제외 4개 제외)
@@ -610,7 +610,7 @@ TC 56개 · 테스트 시나리오 있음 35 · ✅ PASS 31 · 📝 미작성 21
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-12) · 녹화 `results/v07/recordings/v07_IV3_S12_Projects_ViewProject-CheckWorkspace.webm`
+- **공통** ✅ PASS (2026-10-12) · 녹화 `v07_IV3_S12_Projects_ViewProject-CheckWorkspace.webm`
 
 ### TC-IAM-054
 
