@@ -1,5 +1,5 @@
 # Test Scenarios — IV0 플랫폼 설치·운영 CLI (mc-admin-cli)
-> 생성: 2026-10-13 · 기준: v07 · 대상: mc-admin-cli(installAll.sh, mcc infra/k8s/rest/api/setup) · 실행: stage(mc-admin-cli-edge) · S10·S24·S26 은 로컬(WSL, origin/develop 7f6f1cc)
+> 생성: 2026-10-13 · 기준: v07 · 대상: mc-admin-cli(installAll.sh, mcc infra/k8s/rest/api/setup) · 실행: stage(mc-admin-cli-edge) · S10·S26 은 로컬(WSL, origin/develop 7f6f1cc)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases) · [TC-ADMIN](Test-Cases-ADMIN)
 
 TC 26개 = 시나리오 26개(IV0_Snn = TC-ADMIN-0nn) · 결과: ⬜ 미실행 7 · 🚧 BLOCKED 1 · ✅ PASS 11 · ⏭️ SKIP 3 · ❌ FAIL 4
@@ -781,7 +781,7 @@ ADMIN_CLI_CSP, ADMIN_CLI_CRED_FILE
 
 **결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-13) — 로컬(mc-infra-manager 0.13.5)에서 실행: 항목 조회·암호화·전송까지 진행됐으나 서버가 거부 — "invalid credential key(s) [ClientId ClientSecret] for provider aws; accepted keys are [aws_access_key_id aws_secret_access_key]". 출력은 Result: map[], 종료 코드 0
+- **공통** ❌ FAIL (2026-10-13) — stage(mc-infra-manager edge)와 로컬(0.13.5) 모두 같은 결과: 항목 조회·암호화·전송까지 진행됐으나 서버가 거부 — "invalid credential key(s) [ClientId ClientSecret] for provider aws; accepted keys are [aws_access_key_id aws_secret_access_key]". 출력은 Result: map[], 종료 코드 0. stage 기존 aws 연결 18개(verified)는 영향 없음
 
 ### IV0_S25
 

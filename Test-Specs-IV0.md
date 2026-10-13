@@ -66,7 +66,7 @@ ADMIN_CLI_ALLOW_DESTRUCTIVE=1 ADMIN_CLI_SSH=ubuntu@<host> ADMIN_CLI_SSH_KEY=<key
 | [IV0_S21](#iv0_s21) | `tests/iv0/IV0_S21.spec.ts` | 35 | aed0c1ea |
 | [IV0_S22](#iv0_s22) | `tests/iv0/IV0_S22.spec.ts` | 24 | 9740de4b |
 | [IV0_S23](#iv0_s23) | `tests/iv0/IV0_S23.spec.ts` | 41 | 9f25ea19 |
-| [IV0_S24](#iv0_s24) | `tests/iv0/IV0_S24.spec.ts` | 54 | c667b1f4 |
+| [IV0_S24](#iv0_s24) | `tests/iv0/IV0_S24.spec.ts` | 57 | 3ef4cba3 |
 | [IV0_S25](#iv0_s25) | `tests/iv0/IV0_S25.spec.ts` | 62 | 56b20ddb |
 | [IV0_S26](#iv0_s26) | `tests/iv0/IV0_S26.spec.ts` | 46 | 140a8e5b |
 
@@ -1185,7 +1185,7 @@ test('IV0_S23 api tool Swagger → api.yaml 액션 재생성 (operationId 1:1)',
 
 ## IV0_S24
 
-`tests/iv0/IV0_S24.spec.ts` · 54줄 · 해시 `c667b1f4` · [시나리오 보기](Test-Scenarios-IV0#iv0_s24)
+`tests/iv0/IV0_S24.spec.ts` · 57줄 · 해시 `3ef4cba3` · [시나리오 보기](Test-Scenarios-IV0#iv0_s24)
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -1232,6 +1232,9 @@ test(`IV0_S24 CSP Credential 등록 (${CSP}, 암호화 후 mc-infra-manager 등�
     expect(r.out).toContain(`Processing authentication information for selected [${CSP}] CSP`);
     expect(r.out).toContain('Result:');
     expect(r.out).not.toMatch(/^Error:/m);
+    // 서버 거부 여부와 이번 등록 결과를 직접 확인한다(기존 연결이 남아 있으면 4단계만으로는 등록 실패를 놓친다)
+    expect(r.out, '서버가 credential 등록을 거부함').not.toMatch(/invalid credential|"message":\s*"[^"]*(invalid|error|fail)/i);
+    expect(r.out, '등록 결과가 비어 있음(Result: map[])').not.toMatch(/Result: map\[\]\s*$/m);
   });
 
   await test.step('4. mc-infra-manager connConfig 에 해당 CSP 연결이 생기고 verified', async () => {
