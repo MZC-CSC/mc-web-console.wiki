@@ -8,13 +8,13 @@
 | 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
 |---|---|---|---|---|---|
 | [IV5_S01](#iv5_s01) | [TC-APP-013](Test-Cases-APP#tc-app-013) | SW Catalogs: Infra에 SW 설치 | 정상 | ✅ 8건 · ❌ KT | [IV5_S01](Test-Specs-IV5#iv5_s01) |
-| [IV5_S02](#iv5_s02) | [TC-APP-016](Test-Cases-APP#tc-app-016) | SW Catalogs: K8s에 SW/workload 배포 | 정상 | ✅ AWS · ⬜ 8건 | [IV5_S02](Test-Specs-IV5#iv5_s02) |
+| [IV5_S02](#iv5_s02) | [TC-APP-016](Test-Cases-APP#tc-app-016) | SW Catalogs: K8s에 SW/workload 배포 | 정상 | ✅ 5건 · ❌ Tencent · 🚧 NHN Cloud, NCP · ⬜ KT | [IV5_S02](Test-Specs-IV5#iv5_s02) |
 | [IV5_S03](#iv5_s03) | [TC-APP-014](Test-Cases-APP#tc-app-014) | Infra 상세 Install SW 버튼으로 SW 설치 | 정상 | ✅ 8건 · ❌ KT | [IV5_S03](Test-Specs-IV5#iv5_s03) |
 | [IV5_S04](#iv5_s04) | [TC-APP-019](Test-Cases-APP#tc-app-019) | Terminal 로 VM 접속·Docker 확인 (SW 설치 후) | 정상 | ✅ 8건 · ❌ KT | [IV5_S04](Test-Specs-IV5#iv5_s04) |
 | [IV5_S05](#iv5_s05) | [TC-APP-020](Test-Cases-APP#tc-app-020) | [Infra] 설치된 SW 호출 확인: Apache(8081)·Nginx(8082) HTTP 응답 | 정상 | ✅ 8건 · ❌ KT | [IV5_S05](Test-Specs-IV5#iv5_s05) |
-| [IV5_S06](#iv5_s06) | [TC-APP-022](Test-Cases-APP#tc-app-022) | [K8s] 설치된 Nginx(Helm) 동작 확인: 상태·Health Check·Pod | 정상 | ✅ AWS · ⬜ 8건 | [IV5_S06](Test-Specs-IV5#iv5_s06) |
+| [IV5_S06](#iv5_s06) | [TC-APP-022](Test-Cases-APP#tc-app-022) | [K8s] 설치된 Nginx(Helm) 동작 확인: 상태·Health Check·Pod | 정상 | ✅ 5건 · 🚧 Tencent, NHN Cloud, NCP · ⬜ KT | [IV5_S06](Test-Specs-IV5#iv5_s06) |
 | [IV5_S07](#iv5_s07) | [TC-APP-021](Test-Cases-APP#tc-app-021) | [Infra] 설치 SW Uninstall → 삭제 확인: Apache·Nginx | 정상 | ✅ 8건 · 🚧 KT | [IV5_S07](Test-Specs-IV5#iv5_s07) |
-| [IV5_S08](#iv5_s08) | [TC-APP-023](Test-Cases-APP#tc-app-023) | [K8s] Nginx(Helm) Uninstall → 삭제 확인 | 정상 | ✅ AWS · ⬜ 8건 | [IV5_S08](Test-Specs-IV5#iv5_s08) |
+| [IV5_S08](#iv5_s08) | [TC-APP-023](Test-Cases-APP#tc-app-023) | [K8s] Nginx(Helm) Uninstall → 삭제 확인 | 정상 | ✅ 5건 · 🚧 Tencent, NHN Cloud, NCP · ⬜ KT | [IV5_S08](Test-Specs-IV5#iv5_s08) |
 
 ## 상세
 
@@ -73,6 +73,13 @@
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) — [K8s k1d] v07 PASS(137s): [cluster] p1/k1d: status=Active version=1.35 nodegroup=1 / [deploy-target] K8S namespace=p1 cluster=k1d (Catalog Deploy 모달에서 선택) / [deploy-input] App=[Nginx] 0.16.8 Port=80 / [spec-check] (변화 없음) / [deploy-result] modalClosed=false msgs=Deployment compl… · 녹화 `v07_IV5_S02_AWS.webm`
+- **Azure** ✅ PASS (2026-10-13) — [p2 생성 → k2e 타입 B(Cluster+NodeGroup g2e 동시 생성, Standard_E4as_v6 4 vCPU/32GB, node 1, 1.36.4, 약 6분 Active) → 실행 → k2e 삭제] SW Catalogs Deploy → K8S, namespace p2(고정), Cluster k2e, [Nginx] 0.16.8, Port 80 → Spec Check → Deploy → "Deployment completed" → App Status "K8S (p2 / k2e) N… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S02_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-13) — [p3 생성 → k3(1.35.7-aliyun.1, 타입 A, 약 4분 Active) + NodeGroup g3(ecs.e-c1m4.xlarge, cloud_essd 40GB, node 1, 약 2분 Active) → 실행 → k3 삭제] SW Catalogs Deploy → K8S, namespace p3(고정), Cluster k3, [Nginx] 0.16.8, Port 80 → Spec Check → Deploy → "Deployment completed" → App Status "K8S … · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S02_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-13) — [p4 생성 → k4 타입 B(Cluster+NodeGroup g4 동시 생성, e2-highmem-4 4 vCPU/32GB, node 1, 1.35.6-gke, NodeGroup 약 3분·Cluster 약 11분 Active) → 실행 → k4 삭제] SW Catalogs Deploy → K8S, namespace p4(고정), Cluster k4, [Nginx] 0.16.8, Port 80 → Spec Check → Deploy → "Deployment completed" → App Stat… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S02_GCP.webm`
+- **Tencent** ❌ FAIL (2026-10-13) — [p5 생성 → k5 타입 A(1.34.1, 약 5분 Active) → NodeGroup g5(S8.LARGE16 4 vCPU/16GB, CLOUD_BSSD 50GB, node 1 — 노드풀 Active 후 약 1분 뒤 node 연결) → 실행 → 정리(g5 삭제 → k5 삭제)] SW Catalogs Deploy → K8S, namespace p5, Cluster k5, [Nginx] 0.16.8, Port 80 → Spec Check → Deploy 후 모달에 성공/오류 문구 없이 남고(Az… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S02_Tencent.webm`
+- **NHN Cloud** 🚧 BLOCKED (2026-10-13) — [p6 생성 → k6 생성 시도] NHN 은 타입 B(기본 폼에 NodeGroup 입력란). 기존 공용 vNet(nhn-kr1-*)은 default 프로젝트 자원이라 p6 Expert 폼 VPC 선택지에 없음 → 사용자 지시로 p6 기본 폼(v1.33.4, NodeGroup g6 r2.c4m16 4 vCPU/16GB, node 1) Deploy → 공용 vNet p6-shared-nhn-kr1 생성 단계에서 NHN 409 OverQuota "Quota exceeded for resources: …
+- **NCP** 🚧 BLOCKED (2026-10-13) — [p7 생성 → k7 생성 시도] NCP 는 타입 B(기본 폼에 NodeGroup 입력란, vNet 선택 항목 없음). 계획 spec c2-g3(2 vCPU)는 Spec 검색 버그(메모리 하한 16)로 불가 → s4-g3(4 vCPU/16GB) 선택, node 1. Deploy → 공용 vNet p7-shared-ncp-kr 생성 단계에서 NCP 400 returnCode 1015009 "You can no longer create a product."(VPC 한도, IV3_S02 NCP Exp…
+- **IBM** ✅ PASS (2026-10-13) — [p8 생성 → p8 에 vNet v8k(ibm-jp-tok 10.18.0.0/16, subnet s8k-1)·SG sg8k(TCP 22/80)·SSH Key key8k 생성 → Expert Creation k8(1.35.9, VPC v8k/Subnet s8k-1/SG sg8k) + NodeGroup g8(bx2-4x16, key8k, node 1), 요청 후 약 21분 Active(Creating→Inactive→Creating→Active) → 실행 → k8 삭제] SW Catalogs De… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S02_IBM.webm`
 
 ### IV5_S03
 
@@ -193,6 +200,13 @@ Nginx(Helm)가 Running / Health Check Healthy 이고 Pod 가 모두 running 이�
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) — [K8s k1d] v07 PASS(23s): [target] K8s cluster (Infra 아님): p1 / k1d / [app-status] Nginx for Kubernetes@k1d: Running :: K8S (p1 / k1d) Nginx for Kubernetes Running 2026-10-07 05:42:52 Restart Stop Uninstall Rating / [app-detail] Application Detail Application Overview Nginx for K… · 녹화 `v07_IV5_S06_AppStatus_CheckK8sSw_AWS.webm`
+- **Azure** ✅ PASS (2026-10-13) — [p2 생성 → k2e 타입 B(Cluster+NodeGroup g2e 동시 생성, Standard_E4as_v6 4 vCPU/32GB, node 1, 1.36.4, 약 6분 Active) → 실행 → k2e 삭제] App Status K8S 행 선택 → Application Detail: Status Running, Health Check Healthy, Pod 1/1 running. 서비스 PUBLIC IP 없음 → 외부 호출 없이 상태·Health 로 확인 · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S06_AppStatus_CheckK8sSw_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-13) — [p3 생성 → k3(1.35.7-aliyun.1, 타입 A, 약 4분 Active) + NodeGroup g3(ecs.e-c1m4.xlarge, cloud_essd 40GB, node 1, 약 2분 Active) → 실행 → k3 삭제] App Status K8S 행 선택 → Application Detail: Status Running, Health Check Healthy, Pod 1/1 running, 성능 지표 CPU 0% / Memory 0.02%. 서비스 PUBLIC IP 없음 → … · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S06_AppStatus_CheckK8sSw_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-13) — [p4 생성 → k4 타입 B(Cluster+NodeGroup g4 동시 생성, e2-highmem-4 4 vCPU/32GB, node 1, 1.35.6-gke, NodeGroup 약 3분·Cluster 약 11분 Active) → 실행 → k4 삭제] Application Detail: Status Running, Health Check Healthy, Pod 1/1 running. 서비스 PUBLIC IP 없음 → 외부 호출 없이 상태·Health 로 확인 · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S06_AppStatus_CheckK8sSw_GCP.webm`
+- **Tencent** 🚧 BLOCKED (2026-10-13) — [p5 생성 → k5 타입 A(1.34.1, 약 5분 Active) → NodeGroup g5(S8.LARGE16 4 vCPU/16GB, CLOUD_BSSD 50GB, node 1 — 노드풀 Active 후 약 1분 뒤 node 연결) → 실행 → 정리(g5 삭제 → k5 삭제)] 선행 IV5_S02 배포가 Failed → 확인할 Running 앱 없음(App Status Nginx for Kubernetes Failed) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S06_AppStatus_CheckK8sSw_Tencent.webm`
+- **NHN Cloud** 🚧 BLOCKED (2026-10-13) — 선행 IV5_S02_NHNCloud BLOCKED(K8s 클러스터 생성 불가: NHN VPC 쿼터 초과) → 미실행
+- **NCP** 🚧 BLOCKED (2026-10-13) — 선행 IV5_S02_NCP BLOCKED(K8s 클러스터 생성 불가: NCP VPC 한도 1015009) → 미실행
+- **IBM** ✅ PASS (2026-10-13) — [p8 생성 → p8 에 vNet v8k(ibm-jp-tok 10.18.0.0/16, subnet s8k-1)·SG sg8k(TCP 22/80)·SSH Key key8k 생성 → Expert Creation k8(1.35.9, VPC v8k/Subnet s8k-1/SG sg8k) + NodeGroup g8(bx2-4x16, key8k, node 1), 요청 후 약 21분 Active(Creating→Inactive→Creating→Active) → 실행 → k8 삭제] Application De… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S06_AppStatus_CheckK8sSw_IBM.webm`
 
 ### IV5_S07
 
@@ -249,3 +263,10 @@ Uninstall 후 App Status 에서 제거되고 Nginx Pod/서비스가 정리된다
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) — v07 PASS(40s): [target] K8s cluster (Infra 아님): p1 / k1d / [app-status] Nginx for Kubernetes@k1d: Running :: K8S (p1 / k1d) Nginx for Kubernetes Running 2026-10-07 06:21:52 Restart Stop Uninstall Rating / [app-action] Nginx for Kubernetes: Uninstall 클릭 (확인창: Nginx for Kubernetes… · 녹화 `v07_IV5_S08_AppStatus_UninstallK8sSw_AWS.webm`
+- **Azure** ✅ PASS (2026-10-13) — [p2 생성 → k2e 타입 B(Cluster+NodeGroup g2e 동시 생성, Standard_E4as_v6 4 vCPU/32GB, node 1, 1.36.4, 약 6분 Active) → 실행 → k2e 삭제] Nginx for Kubernetes Running → Uninstall(확인창 UNINSTALL (K8S)) → Uninstalled(04:36:05 UTC). 이후 k2e 삭제("Would you like to delete K8s ?" → 11초 후 목록에서 제거, 재조회로 p2… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-13) — [p3 생성 → k3(1.35.7-aliyun.1, 타입 A, 약 4분 Active) + NodeGroup g3(ecs.e-c1m4.xlarge, cloud_essd 40GB, node 1, 약 2분 Active) → 실행 → k3 삭제] Nginx for Kubernetes Running → Uninstall(확인창 UNINSTALL (K8S)) → Uninstalled(02:54:13 UTC). 이후 클러스터 k3 삭제("Would you like to delete K8s ?" → 11초 후… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-13) — [p4 생성 → k4 타입 B(Cluster+NodeGroup g4 동시 생성, e2-highmem-4 4 vCPU/32GB, node 1, 1.35.6-gke, NodeGroup 약 3분·Cluster 약 11분 Active) → 실행 → k4 삭제] Nginx for Kubernetes Running → Uninstall(확인창 UNINSTALL (K8S)) → Uninstalled(05:00:15 UTC). 이후 k4 삭제(11초 후 목록에서 제거, 재조회로 p4 클러스터 없음 확인) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_GCP.webm`
+- **Tencent** 🚧 BLOCKED (2026-10-13) — [p5 생성 → k5 타입 A(1.34.1, 약 5분 Active) → NodeGroup g5(S8.LARGE16 4 vCPU/16GB, CLOUD_BSSD 50GB, node 1 — 노드풀 Active 후 약 1분 뒤 node 연결) → 실행 → 정리(g5 삭제 → k5 삭제)] 선행 IV5_S02 배포가 Failed → Uninstall 대상 Running 앱 없음 · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_Tencent.webm`
+- **NHN Cloud** 🚧 BLOCKED (2026-10-13) — 선행 IV5_S02_NHNCloud BLOCKED(K8s 클러스터 생성 불가: NHN VPC 쿼터 초과) → 미실행
+- **NCP** 🚧 BLOCKED (2026-10-13) — 선행 IV5_S02_NCP BLOCKED(K8s 클러스터 생성 불가: NCP VPC 한도 1015009) → 미실행
+- **IBM** ✅ PASS (2026-10-13) — [p8 생성 → p8 에 vNet v8k(ibm-jp-tok 10.18.0.0/16, subnet s8k-1)·SG sg8k(TCP 22/80)·SSH Key key8k 생성 → Expert Creation k8(1.35.9, VPC v8k/Subnet s8k-1/SG sg8k) + NodeGroup g8(bx2-4x16, key8k, node 1), 요청 후 약 21분 Active(Creating→Inactive→Creating→Active) → 실행 → k8 삭제] Nginx for Kube… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_IBM.webm`

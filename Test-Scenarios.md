@@ -43,7 +43,7 @@ IV1~IV8은 한 번의 실행(run) 안에서 순서대로 수행한다. IV3이 �
 | [IV2](Test-Scenarios-Journeys#iv2) | Cloud Resources 제어 | ✅ 41 · ❌ 0 · 🚧 0 · ⏭️ 0 · ⬜ 0 · [상세](Test-Scenarios-IV2) |
 | [IV3](Test-Scenarios-Journeys#iv3) | Workflows로 Infra/K8s 제어 | ✅ 44 · ❌ 2 · 🚧 0 · ⏭️ 2 · ⬜ 137 · [상세](Test-Scenarios-IV3) |
 | [IV4](Test-Scenarios-Journeys#iv4) | Infra/K8s 제어 | ✅ 15 · ❌ 1 · 🚧 1 · ⏭️ 5 · ⬜ 114 · [상세](Test-Scenarios-IV4) |
-| [IV5](Test-Scenarios-Journeys#iv5) | SW Catalogs 제어 (인프라가 있는 상태에서) | ✅ 43 · ❌ 4 · 🚧 1 · ⏭️ 0 · ⬜ 24 · [상세](Test-Scenarios-IV5) |
+| [IV5](Test-Scenarios-Journeys#iv5) | SW Catalogs 제어 (인프라가 있는 상태에서) | ✅ 55 · ❌ 5 · 🚧 9 · ⏭️ 0 · ⬜ 3 · [상세](Test-Scenarios-IV5) |
 | [IV6](Test-Scenarios-Journeys#iv6) | Cost Analysis 제어 (인프라가 있는 상태에서) | ✅ 7 · ❌ 0 · 🚧 0 · ⏭️ 21 · ⬜ 2 · [상세](Test-Scenarios-IV6) |
 | [IV7](Test-Scenarios-Journeys#iv7) | Monitoring 제어 (인프라가 있는 상태에서) | ✅ 6 · ❌ 2 · 🚧 0 · ⏭️ 0 · ⬜ 46 · [상세](Test-Scenarios-IV7) |
 | [IV8](Test-Scenarios-Journeys#iv8) | Data Migrations 제어 | ✅ 52 · ❌ 1 · 🚧 0 · ⏭️ 7 · ⬜ 0 · [상세](Test-Scenarios-IV8) |
