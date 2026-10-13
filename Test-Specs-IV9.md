@@ -42,7 +42,7 @@ IAM_URL=https://<iam 주소> npx playwright test tests/iv9/IV9_S06.spec.ts   # A
 | [IV9_S17](#iv9_s17) `tests/iv9/IV9_S17.spec.ts` | 29 | e0522bef |
 | [IV9_S18](#iv9_s18) `tests/iv9/IV9_S18.spec.ts` | 28 | a2527a2f |
 | [IV9_S19](#iv9_s19) `tests/iv9/IV9_S19.spec.ts` | 36 | 445db2d5 |
-| [IV9_S20](#iv9_s20) `tests/iv9/IV9_S20.spec.ts` | 71 | e3a03970 |
+| [IV9_S20](#iv9_s20) `tests/iv9/IV9_S20.spec.ts` | 72 | f5937c38 |
 | [IV9_S21](#iv9_s21) `tests/iv9/IV9_S21.spec.ts` | 76 | 7feaf7e8 |
 
 ## iv9.ts
@@ -1156,7 +1156,7 @@ test('IV9_S19 TC-IAM-050 워크스페이스 생성', async ({ page }) => {
 
 ## IV9_S20
 
-`tests/iv9/IV9_S20.spec.ts` · 71줄 · 해시 `e3a03970` · [시나리오 보기](Test-Scenarios-IV9#iv9_s20)
+`tests/iv9/IV9_S20.spec.ts` · 72줄 · 해시 `f5937c38` · [시나리오 보기](Test-Scenarios-IV9#iv9_s20)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -1171,7 +1171,8 @@ import {
 // 임시 워크스페이스 iv9ws2 를 만들고 테스트 사용자 pending01(stage 에 rec#### 사용자가 없어 대체)을 viewer 로 추가한 뒤 정리한다.
 // 정리 순서: 멤버 해제(Unassign Members) → 워크스페이스 삭제. 멤버가 남아 있으면 삭제 API 가 500 으로 실패한다(2026-10-13 확인).
 // 2026-10-13 확인(제품): Members 표가 선택한 워크스페이스와 무관하게 모든 워크스페이스의 사용자-역할 매핑을 보여 준다
-//   (mc-iam-manager listUsersAndRolesByWorkspaces 가 경로의 workspaceId 를 쓰지 않음) → 새 워크스페이스의 Members 가 비어 있어야 한다는 검증을 soft 로 유지.
+//   (mc-iam-manager listUsersAndRolesByWorkspaces 가 경로의 workspaceId 를 쓰지 않음).
+//   이 TC 는 '사용자 추가' 기능을 판정하므로 추가 후 대상 사용자 표시로 확인하고, 다른 워크스페이스 멤버가 섞여 보이는 현상은 결함 메모(annotation)로만 남긴다(2026-10-13 사용자 결정).
 const ROLE = 'viewer';
 test('IV9_S20 TC-IAM-051 워크스페이스에 사용자 추가', async ({ page }) => {
   const u = IV9_USER;
@@ -1190,12 +1191,12 @@ test('IV9_S20 TC-IAM-051 워크스페이스에 사용자 추가', async ({ page 
       created = await createWorkspace(page, IV9_WS2, 'iv9 temp workspace for member test');
       await expect(wsRow(page, IV9_WS2).first()).toBeVisible({ timeout: 30_000 });
     });
-    await test.step(`2. ${IV9_WS2} 행 클릭 → Members 탭 (새 워크스페이스는 멤버 없음이어야 함)`, async () => {
+    await test.step(`2. ${IV9_WS2} 행 클릭 → Members 탭 열기`, async () => {
       await openWorkspace(page, IV9_WS2);
       await openMembersTab(page);
       const before = await memberNames(page);
       test.info().annotations.push({ type: 'members-before', description: `${IV9_WS2} Members(추가 전): ${before.join(', ') || '(없음)'}` });
-      expect.soft(before, `새로 만든 ${IV9_WS2} 의 Members 는 비어 있어야 함(다른 워크스페이스 멤버가 표시되면 제품 결함)`).toEqual([]);
+      if (before.length) test.info().annotations.push({ type: '결함 메모', description: `새 워크스페이스 Members 에 다른 워크스페이스 멤버 ${before.length}명 표시(${before.join(', ')}) — 목록 API 가 workspaceId 를 무시` });
     });
     await test.step(`3. + 클릭 → 사용자(${u.id})·역할(${ROLE}) 선택 → Confirm`, async () => {
       await addMember(page, u.id, ROLE);

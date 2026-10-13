@@ -2,7 +2,7 @@
 > 생성: 2026-10-13 · 기준: v07 · 실행: stage · 대상: 시나리오가 없던 TC-IAM 21건
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases) · [TC-IAM](Test-Cases-IAM)
 
-시나리오 21개(IV9_Snn ↔ TC-IAM 1:1) · UI 13 / API 8 · 결과: ✅ PASS 18 · ❌ FAIL 2 · ⏭️ SKIP 1
+시나리오 21개(IV9_Snn ↔ TC-IAM 1:1) · UI 13 / API 8 · 결과: ✅ PASS 19 · ❌ FAIL 1 · ⏭️ SKIP 1
 
 UI 시나리오는 1테스트 1녹화(`v07_IV9_Snn.webm`), API 시나리오는 요청·응답이 리포트 첨부로 남는다(토큰·비밀값 가림). 테스트가 만든 객체(iv9role, iv9ws, iv9ws2, ptmp)는 각 시나리오의 정리 단계에서 삭제했다.
 
@@ -29,7 +29,7 @@ UI 시나리오는 1테스트 1녹화(`v07_IV9_Snn.webm`), API 시나리오는 �
 | [IV9_S17](#iv9_s17) | [TC-IAM-048](Test-Cases-IAM#tc-iam-048) | API | MCMP API 동기화: POST /api/setup/sync-mcmp-apis → 서비스·액션 목록 존재·유지 | ✅ 공통 | [IV9_S17](Test-Specs-IV9#iv9_s17) |
 | [IV9_S18](#iv9_s18) | [TC-IAM-049](Test-Cases-IAM#tc-iam-049) | UI | 워크스페이스 목록 조회: Workspaces 화면 → 목록(ws01) 표시 | ✅ 공통 | [IV9_S18](Test-Specs-IV9#iv9_s18) |
 | [IV9_S19](#iv9_s19) | [TC-IAM-050](Test-Cases-IAM#tc-iam-050) | UI | 워크스페이스 생성: Add Workspace → 이름·설명 → Confirm → 목록 표시 (정리: 삭제) | ✅ 공통 | [IV9_S19](Test-Specs-IV9#iv9_s19) |
-| [IV9_S20](#iv9_s20) | [TC-IAM-051](Test-Cases-IAM#tc-iam-051) | UI | 워크스페이스 사용자 추가: 임시 워크스페이스 Members 탭 + → 사용자·역할 → 표시 (정리: 해제·삭제) | ❌ 공통 | [IV9_S20](Test-Specs-IV9#iv9_s20) |
+| [IV9_S20](#iv9_s20) | [TC-IAM-051](Test-Cases-IAM#tc-iam-051) | UI | 워크스페이스 사용자 추가: 임시 워크스페이스 생성 → Members 탭 + → 사용자·역할 → 추가한 사용자 표시 (정리: 해제·삭제) | ✅ 공통 | [IV9_S20](Test-Specs-IV9#iv9_s20) |
 | [IV9_S21](#iv9_s21) | [TC-IAM-053](Test-Cases-IAM#tc-iam-053) | UI | 프로젝트 수정: Workspaces > Projects → 임시 프로젝트 선택 → Edit → 설명 변경 → 저장 (정리: 삭제) | ✅ 공통 | [IV9_S21](Test-Specs-IV9#iv9_s21) |
 
 ## 상세
@@ -624,7 +624,7 @@ iv9ws
 
 ### IV9_S20
 
-**워크스페이스 사용자 추가: 임시 워크스페이스 Members 탭 + → 사용자·역할 → 표시 (정리: 해제·삭제)**
+**워크스페이스 사용자 추가: 임시 워크스페이스 생성 → Members 탭 + → 사용자·역할 → 추가한 사용자 표시 (정리: 해제·삭제)**
 
 | 항목 | 내용 |
 |---|---|
@@ -636,7 +636,7 @@ iv9ws
 
 **절차**
 
-1.임시 워크스페이스 iv9ws2 생성 2.Members 탭(새 워크스페이스는 멤버 없음) 3.+ → pending01·viewer → Confirm 4.Members 표시 확인 5.Users > pending01 Workspace 에 iv9ws2 확인 6.(정리) 멤버 해제 → 삭제
+1.임시 워크스페이스 iv9ws2 생성 2.Members 탭 열기 3.+ → pending01·viewer → Confirm 4.Members 에 pending01(viewer) 표시 확인 5.Users > pending01 Workspace 에 iv9ws2 확인 6.(정리) 멤버 해제 → 워크스페이스 삭제
 
 **입력값**
 
@@ -644,15 +644,15 @@ iv9ws2 / pending01 / viewer
 
 **기대결과**
 
-새 워크스페이스 Members 비어 있음, 추가한 사용자 표시
+추가한 사용자가 Members 와 User Info 에 표시
 
 **참고**
 
-제품 결함 후보: WorkspaceFilterRequest 에 경로 파라미터 바인딩 없음. 파생: 다른 워크스페이스에 역할이 있는 사용자는 Add user 목록에서 빠짐, 멤버가 남은 워크스페이스 삭제 시 500(화면은 오류 미표시)
+제품 결함 후보(판정과 별도): POST /api/workspaces/id/{workspaceId}/users/list 가 경로 workspaceId 를 무시(WorkspaceFilterRequest 에 경로 바인딩 없음) → 다른 워크스페이스 멤버가 섞여 표시, 역할이 있는 사용자는 Add user 목록에서 빠짐, 멤버가 남은 워크스페이스 삭제 시 500(화면 오류 미표시). 멤버 행 이름이 "undefined undefined" 로 표시
 
 **결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-13) — 추가 기능은 정상(4·5단계). 새로 만든 iv9ws2 의 Members 에 ws01 멤버 7명이 표시됨 — POST /api/workspaces/id/{workspaceId}/users/list 가 경로의 workspaceId 를 쓰지 않고 전체 매핑 반환 · 녹화 `v07_IV9_S20.webm`
+- **공통** ✅ PASS (2026-10-13) — 추가·표시 확인, 정리(해제 200·삭제 204) 완료. 결함 메모: 새 워크스페이스 Members 에 다른 워크스페이스(ws01) 멤버 7명이 함께 표시됨 · 녹화 `v07_IV9_S20.webm`
 
 ### IV9_S21
 
