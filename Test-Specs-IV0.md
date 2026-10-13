@@ -66,7 +66,7 @@ ADMIN_CLI_ALLOW_DESTRUCTIVE=1 ADMIN_CLI_SSH=ubuntu@<host> ADMIN_CLI_SSH_KEY=<key
 | [IV0_S21](#iv0_s21) | `tests/iv0/IV0_S21.spec.ts` | 35 | aed0c1ea |
 | [IV0_S22](#iv0_s22) | `tests/iv0/IV0_S22.spec.ts` | 24 | 9740de4b |
 | [IV0_S23](#iv0_s23) | `tests/iv0/IV0_S23.spec.ts` | 41 | 9f25ea19 |
-| [IV0_S24](#iv0_s24) | `tests/iv0/IV0_S24.spec.ts` | 57 | 3ef4cba3 |
+| [IV0_S24](#iv0_s24) | `tests/iv0/IV0_S24.spec.ts` | 59 | a55caa67 |
 | [IV0_S25](#iv0_s25) | `tests/iv0/IV0_S25.spec.ts` | 62 | 56b20ddb |
 | [IV0_S26](#iv0_s26) | `tests/iv0/IV0_S26.spec.ts` | 46 | 140a8e5b |
 
@@ -1185,7 +1185,7 @@ test('IV0_S23 api tool Swagger → api.yaml 액션 재생성 (operationId 1:1)',
 
 ## IV0_S24
 
-`tests/iv0/IV0_S24.spec.ts` · 57줄 · 해시 `3ef4cba3` · [시나리오 보기](Test-Scenarios-IV0#iv0_s24)
+`tests/iv0/IV0_S24.spec.ts` · 59줄 · 해시 `a55caa67` · [시나리오 보기](Test-Scenarios-IV0#iv0_s24)
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -1194,7 +1194,8 @@ import { inBin, attach, tb, requireDestructive, TB_AUTH } from './_cli';
 
 // IV0_S24 : CSP Credential 등록 (mcc setup credential, RSA-OAEP + AES-CBC 암호화) — TC-ADMIN-024
 // 절차: CSP 선택(--csp) → 필요한 credential 항목 입력(비밀번호 방식, TTY 필요) → 공개키로 암호화 → POST /credential
-// 입력값: ADMIN_CLI_CSP(기본 aws), ADMIN_CLI_CRED_FILE = 이 PC 의 key=value 파일(항목 이름은 mc-infra-manager metainfo 기준)
+// 입력값: ADMIN_CLI_CSP(기본 aws), ADMIN_CLI_CRED_FILE = 이 PC 의 key=value 파일
+//   항목 이름은 metainfo 의 CredentialCSP(예: aws_access_key_id / aws_secret_access_key) — mc-infra-manager 가 허용하는 키
 // 주의: 같은 CSP 의 기존 credential(credentialHolder=admin)을 덮어쓴다. 입력값은 리포트에 남기지 않는다.
 // 인증: api.yaml 의 mc-infra-manager 인증값(spider)은 설치 기본값(default)과 달라 401 이 나므로 -u/-p 로 지정한다(ADMIN_CLI_TB_AUTH).
 const CSP = (process.env.ADMIN_CLI_CSP ?? 'aws').toLowerCase();
@@ -1205,9 +1206,9 @@ test(`IV0_S24 CSP Credential 등록 (${CSP}, 암호화 후 mc-infra-manager 등�
   test.skip(!CRED_FILE, 'ADMIN_CLI_CRED_FILE(credential key=value 파일) 미지정');
   test.setTimeout(15 * 60_000);
 
-  const keys = await test.step(`1. 필요한 credential 항목 조회 (POST /forward/cloudos/metainfo/${CSP})`, async () => {
+  const keys = await test.step(`1. 필요한 credential 항목 조회 (POST /forward/cloudos/metainfo/${CSP} → CredentialCSP)`, async () => {
     const meta = await tb(`/forward/cloudos/metainfo/${CSP}`, 'POST', {});
-    const list: string[] = meta.json?.Credential ?? meta.json?.credential ?? [];
+    const list: string[] = meta.json?.CredentialCSP ?? meta.json?.Credential ?? [];
     testInfo.annotations.push({ type: 'keys', description: list.join(', ') });
     expect(list.length, `metainfo 조회 실패: ${meta.raw.slice(0, 200)}`).toBeGreaterThan(0);
     return list;
@@ -1230,6 +1231,7 @@ test(`IV0_S24 CSP Credential 등록 (${CSP}, 암호화 후 mc-infra-manager 등�
 
   await test.step('3. 공개키 조회·암호화·등록 결과 확인', async () => {
     expect(r.out).toContain(`Processing authentication information for selected [${CSP}] CSP`);
+    expect(r.out, '등록 완료 메시지 없음').toContain('CSP Credential registration completed successfully');
     expect(r.out).toContain('Result:');
     expect(r.out).not.toMatch(/^Error:/m);
     // 서버 거부 여부와 이번 등록 결과를 직접 확인한다(기존 연결이 남아 있으면 4단계만으로는 등록 실패를 놓친다)

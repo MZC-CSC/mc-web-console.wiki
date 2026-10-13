@@ -2,7 +2,7 @@
 > 생성: 2026-10-13 · 기준: v07 · 대상: mc-admin-cli(installAll.sh, mcc infra/k8s/rest/api/setup) · 실행: stage(mc-admin-cli-edge) · S10·S26 은 로컬(WSL, origin/develop 7f6f1cc)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases) · [TC-ADMIN](Test-Cases-ADMIN)
 
-TC 26개 = 시나리오 26개(IV0_Snn = TC-ADMIN-0nn) · 결과: ⬜ 미실행 7 · 🚧 BLOCKED 1 · ✅ PASS 11 · ⏭️ SKIP 3 · ❌ FAIL 4
+TC 26개 = 시나리오 26개(IV0_Snn = TC-ADMIN-0nn) · 결과: ⬜ 미실행 7 · 🚧 BLOCKED 1 · ✅ PASS 12 · ⏭️ SKIP 3 · ❌ FAIL 3
 
 서버 상태를 바꾸는 시나리오(설치·삭제·기동·등록)는 `ADMIN_CLI_ALLOW_DESTRUCTIVE=1` 일 때만 실행되며, 운영 중인 stage 에서는 실행하지 않았다(⬜ 미실행). 실행 방법은 [Test-Specs-IV0](Test-Specs-IV0#실행-방법).
 
@@ -33,7 +33,7 @@ TC 26개 = 시나리오 26개(IV0_Snn = TC-ADMIN-0nn) · 결과: ⬜ 미실행 7
 | [IV0_S21](#iv0_s21) | [TC-ADMIN-021](Test-Cases-ADMIN#tc-admin-021) | 경로 파라미터·쿼리 문자열 치환: mcc api -a GetNs -p nsId:default, -a GetAllNs -q option=id | 정상 | ✅ 공통 | [IV0_S21](Test-Specs-IV0#iv0_s21) |
 | [IV0_S22](#iv0_s22) | [TC-ADMIN-022](Test-Cases-ADMIN#tc-admin-022) | 출력 파일 저장: mcc api -a GetAllNs -o /tmp/iv0-getallns.json → 파일에 응답 JSON | 정상 | ✅ 공통 | [IV0_S22](Test-Specs-IV0#iv0_s22) |
 | [IV0_S23](#iv0_s23) | [TC-ADMIN-023](Test-Cases-ADMIN#tc-admin-023) | api tool: mc-infra-manager Swagger(api/doc.json) → mcc api tool -f → operationId 별 액션 정의 생성 | 정상 | ✅ 공통 | [IV0_S23](Test-Specs-IV0#iv0_s23) |
-| [IV0_S24](#iv0_s24) | [TC-ADMIN-024](Test-Cases-ADMIN#tc-admin-024) | CSP Credential 등록: mcc setup credential --csp <csp> → 항목 입력 → RSA-OAEP/AES-CBC 암호화 → POST /credential → connConfig verified | 정상 | ❌ 공통 | [IV0_S24](Test-Specs-IV0#iv0_s24) |
+| [IV0_S24](#iv0_s24) | [TC-ADMIN-024](Test-Cases-ADMIN#tc-admin-024) | CSP Credential 등록: mcc setup credential --csp <csp> -u/-p → CredentialCSP 항목 입력 → RSA-OAEP/AES-CBC 암호화 → POST /credential → 등록 완료·connConfig verified | 정상 | ✅ 공통 | [IV0_S24](Test-Specs-IV0#iv0_s24) |
 | [IV0_S25](#iv0_s25) | [TC-ADMIN-025](Test-Cases-ADMIN#tc-admin-025) | 암호화 cross-check: test_encryption.py 실행 · 임시 RSA-4096 키 왕복 복호화 · mc-infra-manager 공개키 형식 | 정상 | ✅ 공통 | [IV0_S25](Test-Specs-IV0#iv0_s25) |
 | [IV0_S26](#iv0_s26) | [TC-ADMIN-026](Test-Cases-ADMIN#tc-admin-026) | CB-Tumblebug infra-init: mcc setup infra-init → 실행 버전 태그 clone → init.sh → initialized=true | 정상 | ✅ 공통 | [IV0_S26](Test-Specs-IV0#iv0_s26) |
 
@@ -753,35 +753,35 @@ namespace default 반환, -p 누락 시 안내, output id 목록 반환
 
 ### IV0_S24
 
-**CSP Credential 등록: mcc setup credential --csp <csp> → 항목 입력 → RSA-OAEP/AES-CBC 암호화 → POST /credential → connConfig verified**
+**CSP Credential 등록: mcc setup credential --csp <csp> -u/-p → CredentialCSP 항목 입력 → RSA-OAEP/AES-CBC 암호화 → POST /credential → 등록 완료·connConfig verified**
 
 | 항목 | 내용 |
 |---|---|
 | 기능 TC | [TC-ADMIN-024](Test-Cases-ADMIN#tc-admin-024) |
 | 화면 | 터미널 (bin, TTY) |
 | 구분 | 정상 · 공통 |
-| 사전 조건 | mc-infra-manager healthy, credential key=value 파일(ADMIN_CLI_CRED_FILE) |
+| 사전 조건 | mc-infra-manager healthy, credential key=value 파일(ADMIN_CLI_CRED_FILE, 키는 CredentialCSP 형식) |
 | 자동화 | [IV0_S24](Test-Specs-IV0#iv0_s24) |
 
 **절차**
 
-1.metainfo 로 필요 항목 조회 2../mcc setup credential --csp aws 3.항목 입력 4.검토 질문 no 5.connConfig 확인
+1.metainfo 의 CredentialCSP 로 필요 항목 조회 2../mcc setup credential --csp aws -u <user> -p <pass> 3.항목 입력 4.검토 no 5.확인 yes 6.등록 완료 메시지·connConfig 확인
 
 **입력값**
 
-ADMIN_CLI_CSP, ADMIN_CLI_CRED_FILE
+ADMIN_CLI_CSP=aws, ADMIN_CLI_CRED_FILE(aws_access_key_id / aws_secret_access_key)
 
 **기대결과**
 
-공개키 조회·암호화·등록 결과 출력, 해당 CSP connConfig verified
+"CSP Credential registration completed successfully", 서버 거부 없음, 해당 CSP connConfig verified
 
 **참고**
 
-제품 결함 후보: mcc setup credential 이 mc-infra-connector metainfo 키(ClientId/ClientSecret)로 등록 — mc-infra-manager 0.13.x 의 키 이름과 불일치. 또 api.yaml 의 mc-infra-manager 인증값(spider)이 설치 기본값(default)과 달라 -u/-p 없이는 401("Credential key not found" 로 잘못 안내). credentialHolder admin 고정
+참고: 저장소 bin/mcc 는 7월 빌드 그대로라 수정이 들어 있지 않음(소스 빌드 필요). api.yaml 의 mc-infra-manager 인증값(spider)이 설치 기본값(default)과 달라 -u/-p 지정 필요
 
 **결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-13) — stage(mc-infra-manager edge)와 로컬(0.13.5) 모두 같은 결과: 항목 조회·암호화·전송까지 진행됐으나 서버가 거부 — "invalid credential key(s) [ClientId ClientSecret] for provider aws; accepted keys are [aws_access_key_id aws_secret_access_key]". 출력은 Result: map[], 종료 코드 0. stage 기존 aws 연결 18개(verified)는 영향 없음
+- **공통** ✅ PASS (2026-10-13) — stage 에서 수정 빌드(mc-admin-cli origin/develop 604d5dc, PR #97 e85bd88)로 재실행 → 등록 완료, aws 연결 18개 verified 유지(같은 값으로 덮어씀). 수정 전(7f6f1cc·edge)은 키 이름 불일치(ClientId/ClientSecret)로 서버 거부 — FAIL
 
 ### IV0_S25
 
