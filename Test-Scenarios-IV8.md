@@ -1,6 +1,6 @@
 # Test Scenarios — IV8 Data Migrations
 
-> 생성: 2026-10-13 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-14 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
@@ -17,6 +17,16 @@
 | [IV8_S08](#iv8_s08) | [TC-DATA-017](Test-Cases-DATA#tc-data-017) | Object Storage: Bucket 삭제 (테스트 자원 정리) | 정상 | ✅ 7건 · ⏭️ Azure, IBM | [IV8_S08](Test-Specs-IV8#iv8_s08) |
 | [IV8_S09](#iv8_s09) | [TC-DATA-018](Test-Cases-DATA#tc-data-018) | SQL Database: RDBMS 인스턴스 생성 → Instance List 표시 | 정상 | ✅ AWS, GCP | [IV8_S09](Test-Specs-IV8#iv8_s09) |
 | [IV8_S10](#iv8_s10) | [TC-DATA-019](Test-Cases-DATA#tc-data-019) | SQL Database: RDBMS 인스턴스 삭제 (테스트 자원 정리) | 정상 | ✅ AWS, GCP | [IV8_S10](Test-Specs-IV8#iv8_s10) |
+| [IV8_S11](#iv8_s11) | [TC-DATA-008](Test-Cases-DATA#tc-data-008) | SQL Database: RDBMS 샘플 데이터 생성 (Generate) | 정상 | ✅ AWS | [IV8_S11](Test-Specs-IV8#iv8_s11) |
+| [IV8_S12](#iv8_s12) | [TC-DATA-009](Test-Cases-DATA#tc-data-009) | SQL Database: RDBMS 마이그레이션 (Migration) | 정상 | ✅ AWS | [IV8_S12](Test-Specs-IV8#iv8_s12) |
+| [IV8_S13](#iv8_s13) | [TC-DATA-010](Test-Cases-DATA#tc-data-010) | SQL Database: RDBMS 백업 (Back Up) | 정상 | ✅ AWS | [IV8_S13](Test-Specs-IV8#iv8_s13) |
+| [IV8_S14](#iv8_s14) | [TC-DATA-011](Test-Cases-DATA#tc-data-011) | SQL Database: RDBMS 복구 (Restore, AWS 백업 → GCP) | 정상 | ✅ GCP | [IV8_S14](Test-Specs-IV8#iv8_s14) |
+| [IV8_S15](#iv8_s15) | [TC-DATA-020](Test-Cases-DATA#tc-data-020) | No-SQL: NRDB 인스턴스 생성 → Instance List 표시 | 정상 | ✅ GCP | [IV8_S15](Test-Specs-IV8#iv8_s15) |
+| [IV8_S16](#iv8_s16) | [TC-DATA-012](Test-Cases-DATA#tc-data-012) | No-SQL: NRDBMS 샘플 데이터 생성 (Generate) | 정상 | ✅ GCP | [IV8_S16](Test-Specs-IV8#iv8_s16) |
+| [IV8_S17](#iv8_s17) | [TC-DATA-013](Test-Cases-DATA#tc-data-013) | No-SQL: NRDBMS 마이그레이션 (Migration) | 정상 | ✅ GCP | [IV8_S17](Test-Specs-IV8#iv8_s17) |
+| [IV8_S18](#iv8_s18) | [TC-DATA-014](Test-Cases-DATA#tc-data-014) | No-SQL: NRDBMS 백업 (Back Up) | 정상 | ✅ GCP | [IV8_S18](Test-Specs-IV8#iv8_s18) |
+| [IV8_S19](#iv8_s19) | [TC-DATA-015](Test-Cases-DATA#tc-data-015) | No-SQL: NRDBMS 복구 (Restore, GCP 백업 → AWS) | 정상 | ✅ AWS | [IV8_S19](Test-Specs-IV8#iv8_s19) |
+| [IV8_S20](#iv8_s20) | [TC-DATA-021](Test-Cases-DATA#tc-data-021) | No-SQL: NRDB 인스턴스 삭제 (테스트 자원 정리) | 정상 | ✅ GCP | [IV8_S20](Test-Specs-IV8#iv8_s20) |
 
 ## 상세
 
@@ -274,7 +284,7 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 
 **절차**
 
-1.Data Migrations > Generate → SQL Database 탭 2.credential 'AWS - aws' 선택 → Region 'ap-northeast-2' 지정(자동 선택값 af-south-1 그대로 두지 않음) → + Instance 클릭 3.Engine 'mysql' / Engine Version '8.4.11'(자동 선택된 5.7.44 사용 안 함) / Instance Class 'db.m5.large' / Instance ID 'mcmp-e2e-v07-rdb1aws' / Username 'mcmp' / Password(RDB_PW) 입력 → Create 4.Instance List 에 인스턴스 표시 확인 5.creating 이 끝날 때까지(최대 25분) 목록을 갱신하며 상태 확인
+1.Data Migrations > Generate → SQL Database 탭 2.'AWS - aws' / 'ap-northeast-2' → + Instance 3.Engine 'mysql' / Version '8.4.11' / Class 'db.m5.large' / Instance ID 'mcmp-e2e-v07-rdb1aws' / Username 'mcmp' / Password → Create 4.같은 값으로 'mcmp-e2e-v07-rdb3aws' 생성 5.Instance List 에서 둘 다 available 까지 확인
 
 **기대결과**
 
@@ -282,8 +292,8 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-13) — v07 PASS(713s): [bucket-list] (Bucket List 응답 없음) / [credential] aws / region ap-northeast-2 (지정 ap-northeast-2, 자동 선택값 af-south-1) / [rdb-class-hidden] db.m5.large / [rdb-form] engine=mysql version=8.4.11 class=db.m5.large id=mcmp-e2e-v07-rdb1aws user=mcmp storage=20 / [rdb-cre… · 녹화 `v07_IV8_S09_RDB_InstanceCreate_AWS.webm`
-- **GCP** ✅ PASS (2026-10-13) — v07 PASS(317s): [bucket-list] (Bucket List 응답 없음) / [credential] gcp / region asia-northeast3 (지정 asia-northeast3, 자동 선택값 africa-south1) / [rdb-class-hidden] db-n1-standard-1 / [rdb-form] engine=MYSQL version=8_4 class=db-n1-standard-1 id=mcmp-e2e-v07-rdb2gpc user=root storage=1… · 녹화 `v07_IV8_S09_RDB_InstanceCreate_GCP.webm`
+- **AWS** ✅ PASS (2026-10-14) — v07 PASS(604s): rdb1aws·rdb3aws 생성 → 333s 후 둘 다 available · 녹화 `v07_IV8_S09_RDB_InstanceCreate_AWS.webm`
+- **GCP** ✅ PASS (2026-10-14) — v07 PASS(395s): rdb2gpc 생성(db-g1-small) → 195s 후 available · 녹화 `v07_IV8_S09_RDB_InstanceCreate_GCP.webm`
 
 ### IV8_S10
 
@@ -299,7 +309,7 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 
 **절차**
 
-1.Data Migrations > Generate → SQL Database 탭 2.credential 'AWS - aws' 선택 → Region 'ap-northeast-2' 지정 3.Instance List 에서 mcmp-e2e-v07-rdb1aws 체크 → Delete → 확인 팝업에 인스턴스 이름 입력 → Delete 4.삭제가 끝날 때까지(최대 30분) 목록을 갱신하며 Instance List 에서 사라짐 확인
+1.Restore → SQL Database → Backup List 에서 mcmp-e2e-v07-bk2 체크 → Delete → 이름 입력 → Delete 2.Generate → SQL Database → 'AWS - aws' → rdb1aws, rdb3aws 각각 체크 → Delete → 이름 입력 → Delete 3.Instance List·Backup List 에서 사라짐 확인
 
 **기대결과**
 
@@ -307,5 +317,245 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-13) — v07 PASS(111s): [bucket-list] (Bucket List 응답 없음) / [credential] aws / region ap-northeast-2 (지정 ap-northeast-2, 자동 선택값 af-south-1) / [rdb-before-delete] mcmp-e2e-v07-rdb1aws-7c13a3 mcmp-e2e-v07-rdb1aws available 8.4.11 mcmp-e2e-v07-rdb1aws-7c13a3.cn73s4h6cxzt.ap-northeast-2.rds… · 녹화 `v07_IV8_S10_RDB_InstanceDelete_AWS.webm`
-- **GCP** ✅ PASS (2026-10-13) — v07 PASS(210s): [bucket-list] (Bucket List 응답 없음) / [credential] gcp / region asia-northeast3 (지정 asia-northeast3, 자동 선택값 africa-south1) / [rdb-before-delete] mcmp-e2e-v07-rdb2gpc-45efb2 mcmp-e2e-v07-rdb2gpc available 8_4 <PUBLIC_IP> 3306 db-n1-standard-1 / [delete-modal] To d… · 녹화 `v07_IV8_S10_RDB_InstanceDelete_GCP.webm`
+- **AWS** ✅ PASS (2026-10-14) — v07 PASS(362s): bk2 삭제(DELETE 200) → rdb1aws·rdb3aws 삭제 → 110s·189s 후 목록에서 제거 · 녹화 `v07_IV8_S10_RDB_InstanceDelete_AWS.webm`
+- **GCP** ✅ PASS (2026-10-14) — v07 PASS(208s): rdb2gpc 삭제 → 110s 후 목록에서 제거 · 녹화 `v07_IV8_S10_RDB_InstanceDelete_GCP.webm`
+
+### IV8_S11
+
+**SQL Database: RDBMS 샘플 데이터 생성 (Generate)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-DATA-008](Test-Cases-DATA#tc-data-008) RDBMS 샘플 데이터 생성 (Generate) |
+| 화면 | Data Migrations > Generate > SQL Database 탭 (Sample Data 패널) / Back Up > SQL Database (Load Databases) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S09_AWS(mcmp-e2e-v07-rdb1aws available) |
+| 자동화 | [IV8_S11](Test-Specs-IV8#iv8_s11) |
+
+**절차**
+
+1.Data Migrations > Generate → SQL Database 탭 2.'AWS - aws' / 'ap-northeast-2' → Instance List 에서 mcmp-e2e-v07-rdb1aws 행 선택 3.Sample Data → Username 'mcmp' / Password → Submit 4.하단 Result 성공 로그 5.Back Up → SQL Database 에서 rdb1aws 선택 → 접속정보 → Load Databases 에 LibraryManagement_0
+
+**기대결과**
+
+하단 Result 에 성공 메시지가 표시되고 Back Up > SQL Database 에서 생성된 DB(LibraryManagement_0)가 조회된다
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-14) — v07 PASS(151s): Sample Data → "Dummy creation and import successful with SQLDB"(POST /generate/rdbms 200, 약 28s). Back Up 에서 rdb1aws Load Databases → LibraryManagement_0 · 녹화 `v07_IV8_S11_AWS.webm`
+
+### IV8_S12
+
+**SQL Database: RDBMS 마이그레이션 (Migration)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-DATA-009](Test-Cases-DATA#tc-data-009) RDBMS 마이그레이션 |
+| 화면 | Data Migrations > Migration > SQL Database 탭 (4단계 accordion) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S09_AWS(rdb1aws·rdb3aws), IV8_S11_AWS(rdb1aws 샘플 데이터) |
+| 자동화 | [IV8_S12](Test-Specs-IV8#iv8_s12) |
+
+**절차**
+
+1.Migration → SQL Database 2.Source 'AWS - aws' / 'ap-northeast-2' → rdb1aws 선택 → Username/Password → Load Databases → LibraryManagement_0 선택 → Verify → Next 3.Diagnose Source → Next 4.Target 'AWS - aws' / 'ap-northeast-2' → rdb3aws 선택 → 접속정보 → Verify → Next 5.Diagnose Target → Submit 6.Result 성공 7.Back Up 에서 rdb3aws Load Databases 에 LibraryManagement_0
+
+**기대결과**
+
+하단 Result 에 성공 메시지가 표시되고 target 인스턴스(rdb3aws)에 LibraryManagement_0 이 조회된다
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-14) — v07 PASS(192s): Verify → Diagnose Source(/diagnose/status) → Target rdb3aws Verify → Diagnose(sysbench queries 36,739) → "Successfully migrated data"(29s) → rdb3aws 에 LibraryManagement_0 · 녹화 `v07_IV8_S12_AWS.webm`
+
+### IV8_S13
+
+**SQL Database: RDBMS 백업 (Back Up)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-DATA-010](Test-Cases-DATA#tc-data-010) RDBMS 백업 |
+| 화면 | Data Migrations > Back Up > SQL Database 탭 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S11_AWS(rdb1aws 샘플 데이터). 같은 이름 백업 없음 |
+| 자동화 | [IV8_S13](Test-Specs-IV8#iv8_s13) |
+
+**절차**
+
+1.Back Up → SQL Database 2.'AWS - aws' / 'ap-northeast-2' → rdb1aws 선택 → Username/Password → Load Databases(검증) 3.Database LibraryManagement_0 선택 4.Backup Name 'mcmp-e2e-v07-bk2' → Submit 5.Result 성공 · Backup List 표시
+
+**기대결과**
+
+Backup List 에 생성된 백업이 표시된다(completed)
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-14) — v07 PASS(32s): "Successfully Backup data" → Backup List: bk2 · aws · ap-northeast-2 · LibraryManagement_0 · completed · 녹화 `v07_IV8_S13_AWS.webm`
+
+### IV8_S14
+
+**SQL Database: RDBMS 복구 (Restore, AWS 백업 → GCP)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-DATA-011](Test-Cases-DATA#tc-data-011) RDBMS 복구 |
+| 화면 | Data Migrations > Restore > SQL Database 탭 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S13_AWS(bk2), IV8_S09_GCP(rdb2gpc) |
+| 자동화 | [IV8_S14](Test-Specs-IV8#iv8_s14) |
+
+**절차**
+
+1.Restore → SQL Database 2.Backup List 에서 mcmp-e2e-v07-bk2 선택 3.Target 'GCP - gcp' / 'asia-northeast3' → rdb2gpc 선택 → Username 'root' / Password → Submit 4.Result 성공 5.Back Up 에서 rdb2gpc Load Databases 에 LibraryManagement_0
+
+**기대결과**
+
+하단 Result 에 성공 메시지가 표시되고 target 인스턴스(rdb2gpc)에 LibraryManagement_0 이 조회된다
+
+**결과 (v07)**
+
+- **GCP** ✅ PASS (2026-10-14) — v07 PASS(64s): "Successfully Restore data"(7s) → rdb2gpc 에 LibraryManagement_0. Log: SQL Database restore gcp 7.4 s success · 녹화 `v07_IV8_S14_GCP.webm`
+
+### IV8_S15
+
+**No-SQL: NRDB 인스턴스 생성 → Instance List 표시**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-DATA-020](Test-Cases-DATA#tc-data-020) NRDB 인스턴스 생성 |
+| 화면 | Data Migrations > Generate > No-SQL 탭 (+ Instance 패널) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 같은 이름 인스턴스 없음. GCP 서비스 계정에 Firestore 권한(TC-DATA-001 사전 준비) |
+| 자동화 | [IV8_S15](Test-Specs-IV8#iv8_s15) |
+
+**절차**
+
+1.Generate → No-SQL 2.'GCP - gcp' / 'asia-northeast3' → + Instance → Instance ID 'mcmp-e2e-v07-nrdb1gcp' → Create 3.같은 방법으로 'mcmp-e2e-v07-nrdb2gcp' 4.Instance List 에 표시·available 확인
+
+**기대결과**
+
+인스턴스가 생성되어 Instance List 에 표시된다
+
+**결과 (v07)**
+
+- **GCP** ✅ PASS (2026-10-14) — v07 PASS(359s): (재시도) nrdb1gcp·nrdb2gcp 생성 → 138s 후 available. 1차(11:35) PUT /db/nrdbms 500 Firestore 403 → GCP 권한 부여 후 재시도 · 녹화 `v07_IV8_S15_GCP.webm`
+
+### IV8_S16
+
+**No-SQL: NRDBMS 샘플 데이터 생성 (Generate)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-DATA-012](Test-Cases-DATA#tc-data-012) NRDBMS 샘플 데이터 생성 (Generate) |
+| 화면 | Data Migrations > Generate > No-SQL 탭 (Sample Data 패널) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S15_GCP(nrdb1gcp) |
+| 자동화 | [IV8_S16](Test-Specs-IV8#iv8_s16) |
+
+**절차**
+
+1.Generate → No-SQL 2.'GCP - gcp' / 'asia-northeast3' → nrdb1gcp 선택 3.Sample Data → Database ID(= Instance ID, 자동) → Submit 4.Result 성공 5.Log Management(No-SQL / Generate)
+
+**기대결과**
+
+하단 Result 에 성공 메시지가 표시되고 NRDB 에 샘플 데이터가 생성된다
+
+**결과 (v07)**
+
+- **GCP** ✅ PASS (2026-10-14) — v07 PASS(164s): 성공 로그(POST /generate/nrdbms 200). Log: No-SQL generate gcp 48.1 s success · 녹화 `v07_IV8_S16_GCP.webm`
+
+### IV8_S17
+
+**No-SQL: NRDBMS 마이그레이션 (Migration)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-DATA-013](Test-Cases-DATA#tc-data-013) NRDBMS 마이그레이션 |
+| 화면 | Data Migrations > Migration > No-SQL 탭 (4단계 accordion) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S15_GCP(nrdb1gcp·nrdb2gcp), IV8_S16_GCP |
+| 자동화 | [IV8_S17](Test-Specs-IV8#iv8_s17) |
+
+**절차**
+
+1.Migration → No-SQL 2.Source 'GCP - gcp' / 'asia-northeast3' → nrdb1gcp 선택 → Next 3.Diagnose(GCP 지원 안함) → Next 4.Target nrdb2gcp → Next 5.Diagnose(GCP 지원 안함) → Submit 6.Result 성공
+
+**기대결과**
+
+하단 Result 에 성공 메시지가 표시되고 target NRDB 에 데이터가 생성된다
+
+**결과 (v07)**
+
+- **GCP** ✅ PASS (2026-10-14) — v07 PASS(126s): Diagnose 비활성 → "Successfully migrated data"(4s). Log: No-SQL migrate gcp 4.0 s success · 녹화 `v07_IV8_S17_GCP.webm`
+
+### IV8_S18
+
+**No-SQL: NRDBMS 백업 (Back Up)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-DATA-014](Test-Cases-DATA#tc-data-014) NRDBMS 백업 |
+| 화면 | Data Migrations > Back Up > No-SQL 탭 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S16_GCP. 같은 이름 백업 없음 |
+| 자동화 | [IV8_S18](Test-Specs-IV8#iv8_s18) |
+
+**절차**
+
+1.Back Up → No-SQL 2.'GCP - gcp' / 'asia-northeast3' → nrdb1gcp 선택(Instance ID·Database ID 자동) 3.Backup Name 'mcmp-e2e-v07-bk3' → Submit 4.Result 성공 · Backup List 표시
+
+**기대결과**
+
+Backup List 에 생성된 백업이 표시된다(completed)
+
+**결과 (v07)**
+
+- **GCP** ✅ PASS (2026-10-14) — v07 PASS(30s): "Successfully Backup data" → Backup List: bk3 · gcp · asia-northeast3 · completed · 녹화 `v07_IV8_S18_GCP.webm`
+
+### IV8_S19
+
+**No-SQL: NRDBMS 복구 (Restore, GCP 백업 → AWS)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-DATA-015](Test-Cases-DATA#tc-data-015) NRDBMS 복구 |
+| 화면 | Data Migrations > Restore > No-SQL 탭 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S18_GCP(bk3) |
+| 자동화 | [IV8_S19](Test-Specs-IV8#iv8_s19) |
+
+**절차**
+
+1.Restore → No-SQL 2.Backup List 에서 mcmp-e2e-v07-bk3 선택 3.Target 'AWS - aws' / 'ap-northeast-2'(DynamoDB, 인스턴스 없음) → Submit 4.Result 성공 5.Log Management(No-SQL / Restore)
+
+**기대결과**
+
+하단 Result 에 성공 메시지가 표시되고 target NRDB 에 데이터가 생성된다
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-14) — v07 PASS(100s): "Successfully Restore data"(1m 1s). Log: No-SQL restore aws success · 녹화 `v07_IV8_S19_AWS.webm`
+
+### IV8_S20
+
+**No-SQL: NRDB 인스턴스 삭제 (테스트 자원 정리)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-DATA-021](Test-Cases-DATA#tc-data-021) NRDB 인스턴스 삭제 (테스트 자원 정리) |
+| 화면 | Data Migrations > Restore > No-SQL (Backup List) / Generate > No-SQL (Instance List) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S15·S18 자원 존재 |
+| 자동화 | [IV8_S20](Test-Specs-IV8#iv8_s20) |
+
+**절차**
+
+1.Restore → No-SQL → Backup List 에서 mcmp-e2e-v07-bk3 체크 → Delete → 이름 입력 → Delete 2.Generate → No-SQL → 'GCP - gcp' → nrdb1gcp, nrdb2gcp 각각 체크 → Delete → 이름 입력 → Delete 3.Instance List·Backup List 에서 사라짐 확인
+
+**기대결과**
+
+백업과 인스턴스가 삭제되어 Backup List·Instance List 에 표시되지 않는다
+
+**결과 (v07)**
+
+- **GCP** ✅ PASS (2026-10-14) — v07 PASS(396s): (재실행) bk3 삭제(DELETE 200) → nrdb1gcp 삭제 → nrdb1gcp·nrdb2gcp 목록에서 제거 · 녹화 `v07_IV8_S20_GCP.webm`

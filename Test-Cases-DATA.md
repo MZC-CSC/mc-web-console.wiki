@@ -1,9 +1,9 @@
 # Test Cases — mc-data-manager (TC-DATA)
 
-> 생성: 2026-10-13 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
+> 생성: 2026-10-14 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 19개 · 테스트 시나리오 있음 10 · ✅ PASS 9 · ❌ FAIL 1 · 📝 미작성 9
+TC 21개 · 테스트 시나리오 있음 20 · ✅ PASS 19 · ❌ FAIL 1 · 📝 미작성 1
 
 ## 목록
 
@@ -16,18 +16,20 @@ TC 19개 · 테스트 시나리오 있음 10 · ✅ PASS 9 · ❌ FAIL 1 · 📝
 | [TC-DATA-005](#tc-data-005) | Object Storage 마이그레이션 | 정상 | C8 Data Manager Service / Object Storage | [IV8_S05](Test-Scenarios-IV8#iv8_s05) | ✅ PASS | 8/9 | ✅ 8건 · ⏭️ Azure |
 | [TC-DATA-006](#tc-data-006) | Object Storage 백업 | 정상 | C8 Data Manager Service / Object Storage | [IV8_S06](Test-Scenarios-IV8#iv8_s06) | ✅ PASS | 8/9 | ✅ 8건 · ⏭️ Azure |
 | [TC-DATA-007](#tc-data-007) | Object Storage 복구 | 정상 | C8 Data Manager Service / Object Storage | [IV8_S07](Test-Scenarios-IV8#iv8_s07) | ❌ FAIL | 8/9 | ✅ 7건 · ❌ IBM · ⏭️ Azure |
-| TC-DATA-008 | RDBMS 샘플 데이터 생성 (Generate) | 정상 | C8 Data Manager Service / RDBMS | 미작성 | 📝 미작성 | — |  |
-| TC-DATA-009 | RDBMS 마이그레이션 | 정상 | C8 Data Manager Service / RDBMS | 미작성 | 📝 미작성 | — |  |
-| TC-DATA-010 | RDBMS 백업 | 정상 | C8 Data Manager Service / RDBMS | 미작성 | 📝 미작성 | — |  |
-| TC-DATA-011 | RDBMS 복구 | 정상 | C8 Data Manager Service / RDBMS | 미작성 | 📝 미작성 | — |  |
-| TC-DATA-012 | NRDBMS 샘플 데이터 생성 (Generate) | 정상 | C8 Data Manager Service / NRDBMS | 미작성 | 📝 미작성 | — |  |
-| TC-DATA-013 | NRDBMS 마이그레이션 | 정상 | C8 Data Manager Service / NRDBMS | 미작성 | 📝 미작성 | — |  |
-| TC-DATA-014 | NRDBMS 백업 | 정상 | C8 Data Manager Service / NRDBMS | 미작성 | 📝 미작성 | — |  |
-| TC-DATA-015 | NRDBMS 복구 | 정상 | C8 Data Manager Service / NRDBMS | 미작성 | 📝 미작성 | — |  |
+| [TC-DATA-008](#tc-data-008) | RDBMS 샘플 데이터 생성 (Generate) | 정상 | C8 Data Manager Service / RDBMS | [IV8_S11](Test-Scenarios-IV8#iv8_s11) | ✅ PASS | 1/1 | ✅ AWS |
+| [TC-DATA-009](#tc-data-009) | RDBMS 마이그레이션 | 정상 | C8 Data Manager Service / RDBMS | [IV8_S12](Test-Scenarios-IV8#iv8_s12) | ✅ PASS | 1/1 | ✅ AWS |
+| [TC-DATA-010](#tc-data-010) | RDBMS 백업 | 정상 | C8 Data Manager Service / RDBMS | [IV8_S13](Test-Scenarios-IV8#iv8_s13) | ✅ PASS | 1/1 | ✅ AWS |
+| [TC-DATA-011](#tc-data-011) | RDBMS 복구 | 정상 | C8 Data Manager Service / RDBMS | [IV8_S14](Test-Scenarios-IV8#iv8_s14) | ✅ PASS | 1/1 | ✅ GCP |
+| [TC-DATA-012](#tc-data-012) | NRDBMS 샘플 데이터 생성 (Generate) | 정상 | C8 Data Manager Service / NRDBMS | [IV8_S16](Test-Scenarios-IV8#iv8_s16) | ✅ PASS | 1/1 | ✅ GCP |
+| [TC-DATA-013](#tc-data-013) | NRDBMS 마이그레이션 | 정상 | C8 Data Manager Service / NRDBMS | [IV8_S17](Test-Scenarios-IV8#iv8_s17) | ✅ PASS | 1/1 | ✅ GCP |
+| [TC-DATA-014](#tc-data-014) | NRDBMS 백업 | 정상 | C8 Data Manager Service / NRDBMS | [IV8_S18](Test-Scenarios-IV8#iv8_s18) | ✅ PASS | 1/1 | ✅ GCP |
+| [TC-DATA-015](#tc-data-015) | NRDBMS 복구 | 정상 | C8 Data Manager Service / NRDBMS | [IV8_S19](Test-Scenarios-IV8#iv8_s19) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-DATA-016](#tc-data-016) | Object Storage Bucket 생성 → Bucket List 표시 | 정상 | C8 Data Manager Service / Object Storage | [IV8_S03](Test-Scenarios-IV8#iv8_s03) | ✅ PASS | 8/9 | ✅ 8건 · ⏭️ Azure |
 | [TC-DATA-017](#tc-data-017) | Object Storage Bucket 삭제 (테스트 자원 정리) | 정상 | C8 Data Manager Service / Object Storage | [IV8_S08](Test-Scenarios-IV8#iv8_s08) | ✅ PASS | 7/9 | ✅ 7건 · ⏭️ Azure, IBM |
 | [TC-DATA-018](#tc-data-018) | RDBMS 인스턴스 생성 | 정상 | C8 Data Manager Service / RDBMS | [IV8_S09](Test-Scenarios-IV8#iv8_s09) | ✅ PASS | 2/2 | ✅ AWS, GCP |
 | [TC-DATA-019](#tc-data-019) | RDBMS 인스턴스 삭제 (테스트 자원 정리) | 정상 | C8 Data Manager Service / RDBMS | [IV8_S10](Test-Scenarios-IV8#iv8_s10) | ✅ PASS | 2/2 | ✅ AWS, GCP |
+| [TC-DATA-020](#tc-data-020) | NRDB 인스턴스 생성 | 정상 | C8 Data Manager Service / NRDBMS | [IV8_S15](Test-Scenarios-IV8#iv8_s15) | ✅ PASS | 1/1 | ✅ GCP |
+| [TC-DATA-021](#tc-data-021) | NRDB 인스턴스 삭제 (테스트 자원 정리) | 정상 | C8 Data Manager Service / NRDBMS | [IV8_S20](Test-Scenarios-IV8#iv8_s20) | ✅ PASS | 1/1 | ✅ GCP |
 
 ## 상세 (테스트 시나리오가 있는 TC)
 
@@ -165,6 +167,142 @@ TC 19개 · 테스트 시나리오 있음 10 · ✅ PASS 9 · ❌ FAIL 1 · 📝
 - **IBM** ❌ FAIL (2026-10-12) · 녹화 `v07_IV8_S07_OS_Restore_IBM.webm`
 - **KT** ✅ PASS (2026-10-12) · 녹화 `v07_IV8_S07_OS_Restore_KT.webm`
 
+### TC-DATA-008
+
+**RDBMS 샘플 데이터 생성 (Generate)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C8 데이터 백업/복구/마이그레이션 / Data Manager Service / RDBMS |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV8_S11](Test-Scenarios-IV8#iv8_s11) SQL Database: RDBMS 샘플 데이터 생성 (Generate) |
+| spec | [IV8_S11](Test-Specs-IV8#iv8_s11) |
+| v0.6 TC-ID | TC-DATA-RDB-01 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-14) · 녹화 `v07_IV8_S11_AWS.webm`
+
+### TC-DATA-009
+
+**RDBMS 마이그레이션**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C8 데이터 백업/복구/마이그레이션 / Data Manager Service / RDBMS |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV8_S12](Test-Scenarios-IV8#iv8_s12) SQL Database: RDBMS 마이그레이션 (Migration) |
+| spec | [IV8_S12](Test-Specs-IV8#iv8_s12) |
+| v0.6 TC-ID | TC-DATA-RDB-02 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-14) · 녹화 `v07_IV8_S12_AWS.webm`
+
+### TC-DATA-010
+
+**RDBMS 백업**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C8 데이터 백업/복구/마이그레이션 / Data Manager Service / RDBMS |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV8_S13](Test-Scenarios-IV8#iv8_s13) SQL Database: RDBMS 백업 (Back Up) |
+| spec | [IV8_S13](Test-Specs-IV8#iv8_s13) |
+| v0.6 TC-ID | TC-DATA-RDB-03 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-14) · 녹화 `v07_IV8_S13_AWS.webm`
+
+### TC-DATA-011
+
+**RDBMS 복구**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C8 데이터 백업/복구/마이그레이션 / Data Manager Service / RDBMS |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV8_S14](Test-Scenarios-IV8#iv8_s14) SQL Database: RDBMS 복구 (Restore, AWS 백업 → GCP) |
+| spec | [IV8_S14](Test-Specs-IV8#iv8_s14) |
+| v0.6 TC-ID | TC-DATA-RDB-04 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **GCP** ✅ PASS (2026-10-14) · 녹화 `v07_IV8_S14_GCP.webm`
+
+### TC-DATA-012
+
+**NRDBMS 샘플 데이터 생성 (Generate)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C8 데이터 백업/복구/마이그레이션 / Data Manager Service / NRDBMS |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV8_S16](Test-Scenarios-IV8#iv8_s16) No-SQL: NRDBMS 샘플 데이터 생성 (Generate) |
+| spec | [IV8_S16](Test-Specs-IV8#iv8_s16) |
+| v0.6 TC-ID | TC-DATA-NRDB-01 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **GCP** ✅ PASS (2026-10-14) · 녹화 `v07_IV8_S16_GCP.webm`
+
+### TC-DATA-013
+
+**NRDBMS 마이그레이션**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C8 데이터 백업/복구/마이그레이션 / Data Manager Service / NRDBMS |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV8_S17](Test-Scenarios-IV8#iv8_s17) No-SQL: NRDBMS 마이그레이션 (Migration) |
+| spec | [IV8_S17](Test-Specs-IV8#iv8_s17) |
+| v0.6 TC-ID | TC-DATA-NRDB-02 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **GCP** ✅ PASS (2026-10-14) · 녹화 `v07_IV8_S17_GCP.webm`
+
+### TC-DATA-014
+
+**NRDBMS 백업**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C8 데이터 백업/복구/마이그레이션 / Data Manager Service / NRDBMS |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV8_S18](Test-Scenarios-IV8#iv8_s18) No-SQL: NRDBMS 백업 (Back Up) |
+| spec | [IV8_S18](Test-Specs-IV8#iv8_s18) |
+| v0.6 TC-ID | TC-DATA-NRDB-03 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **GCP** ✅ PASS (2026-10-14) · 녹화 `v07_IV8_S18_GCP.webm`
+
+### TC-DATA-015
+
+**NRDBMS 복구**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C8 데이터 백업/복구/마이그레이션 / Data Manager Service / NRDBMS |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV8_S19](Test-Scenarios-IV8#iv8_s19) No-SQL: NRDBMS 복구 (Restore, GCP 백업 → AWS) |
+| spec | [IV8_S19](Test-Specs-IV8#iv8_s19) |
+| v0.6 TC-ID | TC-DATA-NRDB-04 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-14) · 녹화 `v07_IV8_S19_AWS.webm`
+
 ### TC-DATA-016
 
 **Object Storage Bucket 생성 → Bucket List 표시**
@@ -230,8 +368,8 @@ TC 19개 · 테스트 시나리오 있음 10 · ✅ PASS 9 · ❌ FAIL 1 · 📝
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-13) · 녹화 `v07_IV8_S09_RDB_InstanceCreate_AWS.webm`
-- **GCP** ✅ PASS (2026-10-13) · 녹화 `v07_IV8_S09_RDB_InstanceCreate_GCP.webm`
+- **AWS** ✅ PASS (2026-10-14) · 녹화 `v07_IV8_S09_RDB_InstanceCreate_AWS.webm`
+- **GCP** ✅ PASS (2026-10-14) · 녹화 `v07_IV8_S09_RDB_InstanceCreate_GCP.webm`
 
 ### TC-DATA-019
 
@@ -248,5 +386,39 @@ TC 19개 · 테스트 시나리오 있음 10 · ✅ PASS 9 · ❌ FAIL 1 · 📝
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-13) · 녹화 `v07_IV8_S10_RDB_InstanceDelete_AWS.webm`
-- **GCP** ✅ PASS (2026-10-13) · 녹화 `v07_IV8_S10_RDB_InstanceDelete_GCP.webm`
+- **AWS** ✅ PASS (2026-10-14) · 녹화 `v07_IV8_S10_RDB_InstanceDelete_AWS.webm`
+- **GCP** ✅ PASS (2026-10-14) · 녹화 `v07_IV8_S10_RDB_InstanceDelete_GCP.webm`
+
+### TC-DATA-020
+
+**NRDB 인스턴스 생성**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C8 데이터 백업/복구/마이그레이션 / Data Manager Service / NRDBMS |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV8_S15](Test-Scenarios-IV8#iv8_s15) No-SQL: NRDB 인스턴스 생성 → Instance List 표시 |
+| spec | [IV8_S15](Test-Specs-IV8#iv8_s15) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **GCP** ✅ PASS (2026-10-14) · 녹화 `v07_IV8_S15_GCP.webm`
+
+### TC-DATA-021
+
+**NRDB 인스턴스 삭제 (테스트 자원 정리)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C8 데이터 백업/복구/마이그레이션 / Data Manager Service / NRDBMS |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV8_S20](Test-Scenarios-IV8#iv8_s20) No-SQL: NRDB 인스턴스 삭제 (테스트 자원 정리) |
+| spec | [IV8_S20](Test-Specs-IV8#iv8_s20) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **GCP** ✅ PASS (2026-10-14) · 녹화 `v07_IV8_S20_GCP.webm`

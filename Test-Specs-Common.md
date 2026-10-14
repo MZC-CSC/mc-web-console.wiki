@@ -1,6 +1,6 @@
 # Test Specs — Common (lib · 헬퍼 · 설정)
 
-> 생성: 2026-10-13 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-14 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 여정별 spec 이 공통으로 쓰는 코드입니다. 실행 방법은 아래 요약을 참고하세요.
@@ -24,8 +24,9 @@
 | [lib/iv4-infra.ts](#libiv4-infrats) | 442 | 5275ad39 |
 | [lib/iv4-k8s.ts](#libiv4-k8sts) | 70 | aac3d6e6 |
 | [lib/iv5.ts](#libiv5ts) | 280 | 7ae5fb5b |
+| [lib/iv8-nrdb.ts](#libiv8-nrdbts) | 99 | 7a475762 |
 | [lib/iv8-os.ts](#libiv8-osts) | 245 | 93c3f995 |
-| [lib/iv8-rdb.ts](#libiv8-rdbts) | 121 | 1cc2f33e |
+| [lib/iv8-rdb.ts](#libiv8-rdbts) | 254 | 5ff294e5 |
 | [lib/k8s.ts](#libk8sts) | 75 | 30879d5b |
 | [lib/projects.ts](#libprojectsts) | 52 | 92fbb0b8 |
 | [lib/reco.ts](#librecots) | 76 | fb58a69b |
@@ -2319,6 +2320,111 @@ export async function waitUninstalled(page: Page, t: AppTarget, app: string, wai
 }
 ````
 
+## lib/iv8-nrdb.ts
+
+해시 `7a475762` · 99줄
+
+````ts
+import { test, expect } from '@playwright/test';
+import type { Page, Frame } from '@playwright/test';
+import type { Csp } from './data';
+import { openDm, selectCred } from './iv8-os';
+import { rdbRowText, PENDING } from './iv8-rdb';
+
+// IV8 No-SQL(NRDBMS) 공통 동작. Data Migrations(iframe :3300) > Generate > No-SQL 탭. (2026-10-14 DOM 점검)
+//   GCP(Firestore): + Instance #openCreateBtn → Create Instance 패널은 Instance ID(#dbi-instanceId) 하나 → #dbi-createBtn
+//   AWS(DynamoDB): serverless 라 Instance List·+ Instance 가 없다(Restore 대상은 credential·Region 만 지정)
+//   목록 열: ID / Name / Status / Version / Host / Port (SQL Database 와 같은 table 구조라 행 찾기는 iv8-rdb 의 rdbRowText 를 쓴다)
+
+/** Drive mc-data-manager 시트 TC-DATA-020 기준(2026-10-14) */
+export const NRDB_SRC = 'mcmp-e2e-v07-nrdb1gcp'; // Generate·Migration 원본·Backup 원본
+export const NRDB_MIG = 'mcmp-e2e-v07-nrdb2gcp'; // Migration 대상
+export const NRDB_IDS = [NRDB_SRC, NRDB_MIG];
+export const NRDB_BACKUP = 'mcmp-e2e-v07-bk3';
+
+const note = (type: string, d: string) => test.info().annotations.push({ type, description: d.slice(0, 1500) });
+
+/** Data Migrations > {item} > No-SQL 탭에서 credential(+Region) 선택까지 */
+export async function openNosql(page: Page, c: Csp, item: 'Generate' | 'Migration' | 'Back Up' | 'Restore' = 'Generate', selectId = 'targetCredentialSelect'): Promise<Frame> {
+  const f = await openDm(page, item);
+  await f.getByText(/No.?SQL/i).first().click();
+  await expect(f.locator(`select#${selectId}`)).toBeVisible({ timeout: 30_000 });
+  await selectCred(page, f, c, selectId);
+  await page.waitForTimeout(3000); // Instance List 조회 대기
+  return f;
+}
+
+/** 화면을 새로 열어 행 문구를 읽는다(행이 끝내 없으면 '') */
+export async function refreshNrdb(page: Page, c: Csp, id: string): Promise<string> {
+  const f = await openNosql(page, c);
+  for (let i = 0; i < 4; i++) {
+    const t = await rdbRowText(f, id);
+    if (t) return t;
+    await page.waitForTimeout(3000);
+  }
+  return '';
+}
+
+/** + Instance 로 생성(Instance ID 만 입력). 이미 있으면 건너뛴다(멱등). */
+export async function ensureNrdb(page: Page, f: Frame, id: string, api: () => string) {
+  const before = await rdbRowText(f, id);
+  if (before) { note('nrdb-exists', `${id} 이미 있음 → 생성 건너뜀: ${before}`); return before; }
+  await f.locator('#openCreateBtn').click();
+  await expect(f.locator('#dbi-instanceId')).toBeVisible({ timeout: 15_000 });
+  await f.locator('#dbi-instanceId').fill(id);
+  await f.locator('#dbi-createBtn').click();
+  try {
+    await expect.poll(() => rdbRowText(f, id), { timeout: 180_000, intervals: [3000, 5000] }).not.toBe('');
+  } finally {
+    note('nrdb-create-api', api() || '(API 기록 없음)');
+  }
+  const row = await rdbRowText(f, id);
+  note('nrdb-row', row);
+  return row;
+}
+
+// ── 연쇄 시나리오(TC-DATA-012~015) 공통 (2026-10-14 DOM 점검) ───────────────────────────────
+//   행 클릭 → 상단 'Sample Data'(#openCreateBtn) → 패널 'Create Sample Data': Database ID(= Instance ID, #nsp-databaseId 자동 입력) → #nsp-submitBtn
+//   Back Up: 행 클릭 → #nrdbms-gcp-instanceId·#nrdbms-gcp-databaseId 자동 입력 / Migration 원본: #src-nrdb-gcp-instanceId·databaseId
+
+/** Instance List 에서 행 선택(행 클릭) — 이름 칸 클릭 */
+export async function pickNrdbRow(page: Page, f: Frame, id: string, filledSel?: string) {
+  const row = f.locator('table tbody tr').filter({ has: f.locator('td', { hasText: new RegExp(`^\\s*${id}\\s*$`) }) }).first();
+  await expect(row, `${id} Instance List 행`).toBeVisible({ timeout: 60_000 });
+  await row.locator('td').nth(2).click();
+  await page.waitForTimeout(1500);
+  if (filledSel) await expect(f.locator(filledSel), `${id} 선택 후 자동 입력`).not.toHaveValue('', { timeout: 15_000 });
+  note('nrdb-picked', `${id}${filledSel ? ` ${filledSel}=${await f.locator(filledSel).inputValue()}` : ''}`);
+}
+
+/** Sample Data 패널(Database ID 자동 입력) → Submit → Result */
+export async function createNosqlSample(page: Page, f: Frame, api: () => string) {
+  const { resultText, waitResult } = await import('./iv8-rdb');
+  await expect(f.locator('#openCreateBtn')).toHaveText(/Sample Data/i, { timeout: 15_000 });
+  await f.locator('#openCreateBtn').click();
+  await expect(f.locator('#nsp-databaseId')).toBeVisible({ timeout: 15_000 });
+  note('sample-panel', `${(await f.locator('.offcanvas.show').innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 200)} | databaseId=${await f.locator('#nsp-databaseId').inputValue()}`);
+  const before = await resultText(page, f);
+  await f.locator('#nsp-submitBtn').click();
+  const txt = await waitResult(page, f, before, 15 * 60_000);
+  note('sample-api', api() || '(API 기록 없음)');
+  return txt;
+}
+
+/** 생성 진행 상태가 끝날 때까지 목록을 갱신하며 대기 → id 별 최종 행 */
+export async function waitNrdbReady(page: Page, c: Csp, ids: string[], maxMs = 15 * 60_000) {
+  const cur: Record<string, string> = {};
+  const t0 = Date.now();
+  const pending = () => ids.filter((id) => !cur[id] || PENDING.test(cur[id]));
+  while (pending().length && Date.now() - t0 < maxMs) {
+    for (const id of pending()) cur[id] = (await refreshNrdb(page, c, id)) || cur[id] || '';
+    if (pending().length) await page.waitForTimeout(20_000);
+  }
+  for (const id of ids) note('nrdb-final', `${id} — ${Math.round((Date.now() - t0) / 1000)}s: ${cur[id]}`);
+  return cur;
+}
+````
+
 ## lib/iv8-os.ts
 
 해시 `93c3f995` · 245줄
@@ -2572,7 +2678,7 @@ export async function logHistory(page: Page, service: 'Object Storage' | 'SQL Da
 
 ## lib/iv8-rdb.ts
 
-해시 `1cc2f33e` · 121줄
+해시 `5ff294e5` · 254줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -2587,15 +2693,25 @@ import { openDm, selectCred } from './iv8-os';
 
 export interface RdbSpec { engine: string; version: string; family: string; size: string; id: string; user: string; classText: string }
 /**
- * CSP 별 입력값. AWS 는 가이드 그대로(mysql 8.4.11 / db.m5.large / mcmp).
- * GCP 는 화면 값이 달라 조정(2026-10-13 점검): 엔진 'MYSQL', 버전 '8_4', Class db-n1-standard-1, Username 은 'root' 만 허용('Only root is allowed').
+ * CSP 별 입력값 — Drive mc-data-manager 시트 TC-DATA-018 기준(2026-10-14).
+ * AWS: mysql 8.4.11 / db.m5.large / mcmp — rdb1aws(Generate·Backup 원본) + rdb3aws(Migration 대상) 2개.
+ * GCP: MYSQL 8_4 / Class 'db.g1-small'(화면 표기 db-g1-small) / Username 은 'root' 만 허용('Only root is allowed') — rdb2gpc(Restore 대상).
  */
-export const RDB: Record<string, RdbSpec> = {
-  AWS: { engine: 'mysql', version: '8.4.11', family: 'db.m5', size: 'large', id: 'mcmp-e2e-v07-rdb1aws', user: 'mcmp', classText: 'db.m5.large' },
-  GCP: { engine: 'MYSQL', version: '8_4', family: 'db-n1', size: 'standard-1', id: 'mcmp-e2e-v07-rdb2gpc', user: 'root', classText: 'db-n1-standard-1' },
+export const RDBS: Record<string, RdbSpec[]> = {
+  AWS: [
+    { engine: 'mysql', version: '8.4.11', family: 'db.m5', size: 'large', id: 'mcmp-e2e-v07-rdb1aws', user: 'mcmp', classText: 'db.m5.large' },
+    { engine: 'mysql', version: '8.4.11', family: 'db.m5', size: 'large', id: 'mcmp-e2e-v07-rdb3aws', user: 'mcmp', classText: 'db.m5.large' },
+  ],
+  GCP: [{ engine: 'MYSQL', version: '8_4', family: 'db-g1', size: 'small', id: 'mcmp-e2e-v07-rdb2gpc', user: 'root', classText: 'db-g1-small' }],
 };
 export const RDB_PW = process.env.RDB_PW ?? '<RDB_PW>';
-export const rdbOf = (c: Csp) => RDB[c.code];
+export const rdbsOf = (c: Csp) => RDBS[c.code];
+/** 연쇄 시나리오(TC-DATA-008~011)에서 쓰는 역할별 인스턴스 */
+export const RDB_SRC = RDBS.AWS[0];  // Generate·Migration 원본·Backup 원본
+export const RDB_MIG = RDBS.AWS[1];  // Migration 대상
+export const RDB_RST = RDBS.GCP[0];  // Restore 대상
+export const RDB_DB = 'LibraryManagement_0'; // 샘플 데이터로 생성되는 DB
+export const RDB_BACKUP = 'mcmp-e2e-v07-bk2';
 
 const note = (type: string, d: string) => test.info().annotations.push({ type, description: d.slice(0, 1500) });
 
@@ -2672,6 +2788,129 @@ export async function ensureRdb(page: Page, f: Frame, c: Csp, r: RdbSpec, api: (
   const row = await rdbRowText(f, r.id);
   note('rdb-row', row);
   return row;
+}
+
+// ── 연쇄 시나리오(TC-DATA-008~011) 공통 (2026-10-14 DOM 점검) ───────────────────────────────
+//   인스턴스 행을 클릭하면 상단 버튼이 'Sample Data'(#openCreateBtn, Back Up 은 #bak-rdbms-createBtn, Migration 원본은 #src-rdbms-createBtn)로 바뀐다
+//   Sample Data 패널: 'Create Sample Data' — #nsp-username(GCP 는 root 만) / #nsp-password / #nsp-submitBtn
+//   Back Up·Migration 원본: 행 클릭 → #mysql-srcHost·#mysql-srcPort 자동 입력 → #mysql-srcUsername·#mysql-srcPassword → Load Databases
+
+/** Instance List 에서 행 선택(행 클릭). 선택 후 Host 입력란이 채워지는 화면은 그 값까지 기다린다. */
+export async function pickRdbRow(page: Page, f: Frame, id: string, hostSel?: string) {
+  await expect(rdbRow(f, id), `${id} Instance List 행`).toBeVisible({ timeout: 60_000 });
+  await rdbRow(f, id).locator('td').nth(2).click();
+  await page.waitForTimeout(1500);
+  if (hostSel) await expect(f.locator(hostSel), `${id} 선택 후 Host 자동 입력`).not.toHaveValue('', { timeout: 15_000 });
+  note('rdb-picked', `${id} ${hostSel ? `host=${await f.locator(hostSel).inputValue()}` : ''}`);
+}
+
+/** 하단 Result 영역 문구(접혀 있으면 펼친다). 로그는 textarea 값이라 innerText 로는 비어 보인다. */
+export async function resultText(page: Page, f: Frame) {
+  const box = f.locator('#resultCollapse');
+  if (!(await box.isVisible().catch(() => false))) await f.locator('[data-bs-target="#resultCollapse"]').click().catch(() => {});
+  await page.waitForTimeout(800);
+  const ta = box.locator('textarea').first();
+  const v = (await ta.count()) ? await ta.inputValue().catch(() => '') : await box.innerText().catch(() => '');
+  return v.replace(/\s+/g, ' ').trim();
+}
+
+/** Result 영역에 성공/실패 문구가 나올 때까지 대기(실행 전 문구와 달라질 때까지) */
+export async function waitResult(page: Page, f: Frame, before: string, maxMs: number) {
+  let txt = before;
+  await expect.poll(async () => (txt = await resultText(page, f)) !== before && /success|complete|fail|error/i.test(txt), { timeout: maxMs, intervals: [3000, 5000, 10_000] })
+    .toBe(true).catch(() => {});
+  note('result', txt || '(Result 비어 있음)');
+  return txt;
+}
+
+/** Sample Data 패널 입력 → Submit → Result */
+export async function createSampleData(page: Page, f: Frame, r: RdbSpec, api: () => string, openBtn = '#openCreateBtn') {
+  await expect(f.locator(openBtn)).toHaveText(/Sample Data/i, { timeout: 15_000 });
+  await f.locator(openBtn).click();
+  await expect(f.locator('#nsp-username')).toBeVisible({ timeout: 15_000 });
+  note('sample-panel', (await f.locator('.offcanvas.show').innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 300));
+  await f.locator('#nsp-username').fill(r.user);
+  await f.locator('#nsp-password').fill(RDB_PW);
+  const before = await resultText(page, f);
+  await f.locator('#nsp-submitBtn').click();
+  const txt = await waitResult(page, f, before, 15 * 60_000);
+  note('sample-api', api() || '(API 기록 없음)');
+  return txt;
+}
+
+/** 원본 접속정보 입력 → Load Databases → 화면에 표시된 DB 이름 목록(select option 또는 체크 목록) */
+export async function loadDatabases(page: Page, f: Frame, r: RdbSpec, btn: string, api: () => string, prefix = 'mysql-src') {
+  await f.locator(`#${prefix}Username`).fill(r.user);
+  await f.locator(`#${prefix}Password`).fill(RDB_PW);
+  await f.locator(btn).click();
+  let names: string[] = [];
+  await expect.poll(async () => {
+    names = await f.evaluate(() => {
+      const vis = (e: Element) => !!(e as HTMLElement).offsetParent;
+      const opts = [...document.querySelectorAll('select option')].map((o) => (o.textContent || '').trim());
+      const labels = [...document.querySelectorAll('label, .form-check-label, li, td')].filter(vis).map((e) => (e.textContent || '').trim());
+      return [...new Set([...opts, ...labels])].filter((t) => /^[A-Za-z0-9_]+$/.test(t));
+    });
+    return names.join(',');
+  }, { timeout: 60_000, intervals: [2000, 3000] }).toContain(RDB_DB).catch(() => {});
+  note('databases', names.filter((n) => !/^\d+$/.test(n)).slice(0, 30).join(', ') || '(DB 목록 없음)');
+  note('load-db-api', api() || '(API 기록 없음)');
+  return names;
+}
+
+/** 단계(accordion) 패널 안의 보이는 버튼·입력 요약(구성 기록용) */
+export async function stepSummary(f: Frame, panel: string) {
+  return f.locator(panel).evaluate((p) => {
+    const vis = (e: Element) => !!(e as HTMLElement).offsetParent;
+    const btn = [...p.querySelectorAll('button')].filter(vis).map((e) => `${(e.textContent || '').trim()}#${e.id}`);
+    const inp = [...p.querySelectorAll('input, select, textarea')].filter(vis).map((e) => `${e.tagName}#${e.id}=${(e as HTMLInputElement).type === 'password' ? '***' : (e as HTMLInputElement).value}`);
+    return `buttons: ${btn.join(', ')} | inputs: ${inp.join(', ')}`.slice(0, 1200);
+  }).catch((e) => `(패널 없음: ${String(e).slice(0, 100)})`);
+}
+
+/** 패널 안 버튼(텍스트) 클릭 */
+export const clickIn = (f: Frame, panel: string, name: RegExp) => f.locator(panel).getByRole('button', { name }).first().click();
+
+/**
+ * 패널 안 Diagnose 실행 → 결과 표의 값이 채워질 때까지 대기 → 패널 텍스트 반환.
+ * 진단은 Duration(기본 5초) 동안 돌고 약 10초 뒤 표가 채워진다(2026-10-14 확인). 'Total Time' 에 숫자가 나오면 완료로 본다.
+ * 표에 'Ignored errors' 항목명이 있어 오류 판정은 DIAG_ERR 로 한다.
+ */
+export const DIAG_ERR = /fail|exception|error(?!s\b)/i;
+export async function diagnoseIn(page: Page, f: Frame, panel: string, api: () => string) {
+  const text = async () => (await f.locator(panel).innerText().catch(() => '')).replace(/\s+/g, ' ');
+  const before = await text();
+  await clickIn(f, panel, /diagnose/i);
+  await page.waitForTimeout(12_000);
+  // 진단 전과 달라지고, 5초 간격 두 번 읽은 값이 같아질 때(표 갱신 끝) 완료로 본다(Target 표는 진단 전에도 0 값이 보인다)
+  let prev = '';
+  await expect.poll(async () => { const t = await text(); const done = t !== before && t === prev; prev = t; return done; },
+    { timeout: 10 * 60_000, intervals: [5000] }).toBe(true).catch(() => {});
+  const after = await text();
+  note(`diagnose ${panel}`, after.slice(0, 900));
+  note(`diagnose-api ${panel}`, api() || '(API 기록 없음)');
+  return after;
+}
+
+/**
+ * Back Up 화면: Backup Name 입력 → Submit → Result → Backup List 에 이름이 나오고 진행 상태가 끝날 때까지 대기.
+ * Backup List 열: Name / Provider / Region / Instance ID / Instance Name / Database Name / Status / Created
+ */
+export async function submitBackup(page: Page, f: Frame, name: string, api: () => string) {
+  const { backupRowText } = await import('./iv8-os');
+  await f.locator('#backup-name').fill(name);
+  const before = await resultText(page, f);
+  await f.locator('#submitBtn').click();
+  const result = await waitResult(page, f, before, 30 * 60_000);
+  note('backup-submit-api', api() || '(API 기록 없음)');
+  let row = '';
+  const t0 = Date.now();
+  await expect.poll(async () => {
+    row = await backupRowText(f, name);
+    return !!row && !PENDING.test(row) && !/running|progress|wait/i.test(row);
+  }, { timeout: 20 * 60_000, intervals: [5000, 10_000] }).toBe(true).catch(() => {});
+  note('backup-row', `${Math.round((Date.now() - t0) / 1000)}s: ${row || '(Backup List 에 없음)'}`);
+  return { result, row };
 }
 
 /** Instance 삭제(체크 → Delete → 확인 팝업에 이름 입력). 없으면 false. */

@@ -1,6 +1,6 @@
 # Test Cases — 기능 TC 체계 (v0.7)
 
-> 생성: 2026-10-13 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
+> 생성: 2026-10-14 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
 TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 실행은 TC 아래의 **커버리지 항목**입니다.
@@ -14,7 +14,7 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 
 - TC 판정: 커버리지 항목 중 FAIL 1건 이상 → ❌ FAIL / 아니면 PASS 1건 이상 → ✅ PASS / BLOCKED → 🚧 / 전부 SKIP → ⏭️ / 그 밖 → ⬜ 미실행 / 테스트 시나리오 없음 → 📝 미작성
 - 커버리지 = PASS·FAIL 이 난 Provider 수 / 대상 Provider 수
-- 아래 표는 기능목록 제외 TC 5개(TC-IAM-044, TC-IAM-045, TC-IAM-046, TC-IAM-047, TC-INFRA-020)를 뺀 240개 기준입니다. 제외 TC 도 Framework 페이지에는 있습니다.
+- 아래 표는 기능목록 제외 TC 5개(TC-IAM-044, TC-IAM-045, TC-IAM-046, TC-IAM-047, TC-INFRA-020)를 뺀 242개 기준입니다. 제외 TC 도 Framework 페이지에는 있습니다.
 
 ## Framework 별
 
@@ -25,10 +25,10 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | mc-infra-manager | 60 | 49 | 37 | 3 | 0 | 0 | 9 | 11 | [Test-Cases-INFRA](Test-Cases-INFRA) |
 | mc-application-manager | 23 | 8 | 3 | 5 | 0 | 0 | 0 | 15 | [Test-Cases-APP](Test-Cases-APP) |
 | mc-workflow-manager | 18 | 5 | 2 | 0 | 0 | 0 | 3 | 13 | [Test-Cases-WF](Test-Cases-WF) |
-| mc-data-manager | 19 | 10 | 9 | 1 | 0 | 0 | 0 | 9 | [Test-Cases-DATA](Test-Cases-DATA) |
+| mc-data-manager | 21 | 20 | 19 | 1 | 0 | 0 | 0 | 1 | [Test-Cases-DATA](Test-Cases-DATA) |
 | mc-observability | 30 | 6 | 4 | 2 | 0 | 0 | 0 | 24 | [Test-Cases-OBS](Test-Cases-OBS) |
 | mc-cost-optimizer | 12 | 6 | 5 | 0 | 0 | 0 | 1 | 6 | [Test-Cases-COST](Test-Cases-COST) |
-| **합계** | 240 | 115 | 91 | 11 | 0 | 0 | 13 | 125 | |
+| **합계** | 242 | 125 | 101 | 11 | 0 | 0 | 13 | 117 | |
 
 ## 분류 (명칭 > 대분류 > 중분류 > 소분류)
 
@@ -82,7 +82,7 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | 사전 작업 | [TC-DATA-001](Test-Cases-DATA) | 0/1 | 📝 1 | 0/0 |
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | 콘솔 연동 | [TC-DATA-002 ~ 003](Test-Cases-DATA) | 2/2 | ✅ 2 | 2/2 |
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | Object Storage | [TC-DATA-004 ~ 007<br>TC-DATA-016 ~ 017](Test-Cases-DATA) | 6/6 | ✅ 5 ❌ 1 | 47/54 |
-| C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | RDBMS | [TC-DATA-008 ~ 011<br>TC-DATA-018 ~ 019](Test-Cases-DATA) | 2/6 | ✅ 2 📝 4 | 4/4 |
-| C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | NRDBMS | [TC-DATA-012 ~ 015](Test-Cases-DATA) | 0/4 | 📝 4 | 0/0 |
+| C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | RDBMS | [TC-DATA-008 ~ 011<br>TC-DATA-018 ~ 019](Test-Cases-DATA) | 6/6 | ✅ 6 | 8/8 |
+| C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | NRDBMS | [TC-DATA-012 ~ 015<br>TC-DATA-020 ~ 021](Test-Cases-DATA) | 6/6 | ✅ 6 | 6/6 |
 | C9 | 클라우드 비용 확인 | 클라우드 비용(사용량) 확인 | Test를 위한 설정 | [TC-COST-001 ~ 006](Test-Cases-COST) | 1/6 | ✅ 1 📝 5 | 2/9 |
 | C9 | 클라우드 비용 확인 | 클라우드 비용(사용량) 확인 | Operation | [TC-COST-007 ~ 012](Test-Cases-COST) | 5/6 | ✅ 4 ⬜ 1 📝 1 | 5/21 |

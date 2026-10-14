@@ -1,6 +1,6 @@
 # Test Scenarios — 설치 후 통합 검증(IV) 허브
 
-> 생성: 2026-10-13 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-14 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 여정별 시나리오 페이지와 spec 코드 페이지로 연결됩니다. 시나리오 열은 시나리오 수, 결과 열은 CSP별 행 수의 합계(v07)입니다.
@@ -14,6 +14,6 @@
 | IV5 | SW Catalogs 제어 (인프라가 있는 상태에서) | SW 설치 (SW Catalog / App Status) | 8 | 55 | 5 | 9 | 0 | 3 | [시나리오](Test-Scenarios-IV5) · [spec](Test-Specs-IV5) |
 | IV6 | Cost Analysis 제어 (인프라가 있는 상태에서) | Cost Analysis | 6 | 7 | 0 | 0 | 21 | 2 | [시나리오](Test-Scenarios-IV6) · [spec](Test-Specs-IV6) |
 | IV7 | Monitoring 제어 (인프라가 있는 상태에서) | Monitoring (에이전트 설치) | 6 | 6 | 2 | 0 | 0 | 46 | [시나리오](Test-Scenarios-IV7) · [spec](Test-Specs-IV7) |
-| IV8 | Data Migrations 제어 | Data Migrations | 10 | 52 | 1 | 0 | 7 | 0 | [시나리오](Test-Scenarios-IV8) · [spec](Test-Specs-IV8) |
+| IV8 | Data Migrations 제어 | Data Migrations | 20 | 62 | 1 | 0 | 7 | 0 | [시나리오](Test-Scenarios-IV8) · [spec](Test-Specs-IV8) |
 | CL | 정리 (v07 실행 후 자원 삭제) | 정리 (자원 삭제) | 2 | 2 | 0 | 0 | 0 | 8 | [시나리오](Test-Scenarios-CL) · [spec](Test-Specs-CL) |
-| **합계** | | | 119 | 249 | 15 | 10 | 35 | 310 | [공용 코드](Test-Specs-Common) |
+| **합계** | | | 129 | 259 | 15 | 10 | 35 | 310 | [공용 코드](Test-Specs-Common) |
