@@ -6,7 +6,9 @@
 
 등록은 holder `test` 로 수행했다(사용자 지정). mc-infra-manager 에 credential 삭제 API 가 없어 `test`(aws·ibm·kt·nhn·tencent, 연결 67개)는 stage 에 남아 있다. UI 녹화에서 자격증명 값 입력란은 글자를 가렸다.
 
-발견 결함: [WEB-TECH-108](#iv10_s04)(BAR-1933, 화면 자동 Key 형식) · WEB-BUG-123(BAR-1934, 웹 콘솔 API 서브시스템 프록시 무인증 — 보안, TC-INFRA-002 재현 중 발견) · WEB-TECH-107(삭제 기능, 판정 불가)
+발견 결함: [WEB-TECH-108](#iv10_s04)(BAR-1933, 화면 자동 Key 형식) · WEB-BUG-123(BAR-1934, 웹 콘솔 API 서브시스템 프록시 무인증 — 보안, TC-INFRA-002 재현 중 발견) · WEB-TECH-107(삭제 기능, 판정 불가) · WEB-BUG-124(front PostCmdInfra·PostFileToInfra 위조 쿠키 통과 — 보안, WEB-BUG-123 분석 중 발견) · WEB-BUG-125(API `/api/auth/validate`·`userinfo` 가 IAM 토큰에 401)
+
+수정 진행 (2026-10-14): WEB-TECH-108 → 브랜치 `fix-web-credential-csp-keys`, WEB-BUG-123 → 브랜치 `fix-web-api-proxy-auth` — 로컬 worktree(dev 백엔드) 검증 PASS, stage 배포 후 IV10_S01~S05 재실행 예정
 
 ## 요약
 
@@ -15,8 +17,8 @@
 | [IV10_S01](#iv10_s01) | [TC-INFRA-001](Test-Cases-INFRA#tc-infra-001) | Credential 목록 조회: Settings > Cloud SPs > Credentials → holder 목록 = GetCredentialHolderList | ✅ 공통 | [IV10_S01](Test-Specs-IV10#iv10_s01) |
 | [IV10_S02](#iv10_s02) | [TC-INFRA-002](Test-Cases-INFRA#tc-infra-002) | Credential 단건 조회: 목록에서 holder 클릭 → 상세 패널 = GetCredentialHolder | ✅ 공통 | [IV10_S02](Test-Specs-IV10#iv10_s02) |
 | [IV10_S03](#iv10_s03) | [TC-INFRA-003](Test-Cases-INFRA#tc-infra-003) | Credential 등록 — API: RegisterCredential(holder test, aws, CSP 형식 키) → holder 생성·연결 verified | ✅ 공통 | [IV10_S03](Test-Specs-IV10#iv10_s03) |
-| [IV10_S04](#iv10_s04) | [TC-INFRA-004](Test-Cases-INFRA#tc-infra-004) | Credential 등록 — AWS UI: Register Credential → holder test · Provider aws → 자동 Key(ClientId, ClientSecret) → Register | ❌ AWS | [IV10_S04](Test-Specs-IV10#iv10_s04) |
-| [IV10_S05](#iv10_s05) | [TC-INFRA-005](Test-Cases-INFRA#tc-infra-005) | Credential 등록 — CSP별 UI: Provider 마다 자동 Key 로 등록 (gcp·azure·alibaba·ibm·ncp·nhn·kt·tencent) | ❌ GCP · ❌ Azure · ❌ Alibaba · ✅ IBM · ❌ NCP · ✅ NHN Cloud · ✅ KT · ✅ Tencent | [IV10_S05](Test-Specs-IV10#iv10_s05) |
+| [IV10_S04](#iv10_s04) | [TC-INFRA-004](Test-Cases-INFRA#tc-infra-004) | Credential 등록 — AWS UI: Register Credential → holder test · Provider aws → 자동 Key(ClientId, ClientSecret) → Register | ❌ AWS → 🔧 수정 검증 PASS(stage 재실행 대기) | [IV10_S04](Test-Specs-IV10#iv10_s04) |
+| [IV10_S05](#iv10_s05) | [TC-INFRA-005](Test-Cases-INFRA#tc-infra-005) | Credential 등록 — CSP별 UI: Provider 마다 자동 Key 로 등록 (gcp·azure·alibaba·ibm·ncp·nhn·kt·tencent) | ❌ GCP · ❌ Azure · ❌ Alibaba · ✅ IBM · ❌ NCP · ✅ NHN Cloud · ✅ KT · ✅ Tencent → 🔧 수정 검증 PASS(8종, stage 재실행 대기) | [IV10_S05](Test-Specs-IV10#iv10_s05) |
 | [IV10_S06](#iv10_s06) | [TC-INFRA-006](Test-Cases-INFRA#tc-infra-006) | Credential 삭제: Credentials 화면에서 holder 삭제 | ⏭️ 공통 | [IV10_S06](Test-Specs-IV10#iv10_s06) |
 
 ## 상세
@@ -80,6 +82,11 @@ holder admin
 **결과 (v07)**
 
 - **공통** ✅ PASS (2026-10-14) — 상세 = API (Providers 9종, 193/178, Default) · 녹화 `v07_IV10_S02.webm`
+
+
+**결과 (수정 검증 — WEB-BUG-123, 브랜치 `fix-web-api-proxy-auth`)**
+
+- 🔧 2026-10-14 로컬 worktree — 웹 콘솔 API 에 토큰 없이·위조 토큰으로 `GetCredentialHolderList` 호출 시 401(수정 전 200), 로그인 토큰(Bearer)은 200. 화면(Credentials·Connections) 정상 · spec `mcmp-e2e/mc-web-console/specs/web-bug-123-api-proxy-auth.spec.ts`. stage 배포 후 IV10_S01·S02 회귀 재실행 예정
 
 ### IV10_S03
 
@@ -145,6 +152,12 @@ WEB-TECH-108(BAR-1933): 화면 자동 Key 를 CredentialCSP 형식으로 변경 
 
 - **AWS** ❌ FAIL (2026-10-14) — HTTP 500 invalid credential key(s) [ClientId ClientSecret] — 허용 키 aws_access_key_id/aws_secret_access_key. 토스트 "Failed to register credential: ... status code 500" · 녹화 `v07_IV10_S04.webm`
 
+
+**결과 (수정 검증 — WEB-TECH-108, 브랜치 `fix-web-credential-csp-keys`)**
+
+- **AWS** 🔧 PASS (2026-10-14, 로컬 worktree → dev mc-infra-manager 0.13.3) — Provider aws 선택 시 자동 Key `aws_access_key_id, aws_secret_access_key`(metainfo `CredentialCSP` 조회), Register 요청 key 동일(RegisterCredential mock). 구형식 key 로 실제 등록 시 서버 거부 사유 `invalid credential key(s) ...` 가 토스트에 표시 · spec `mcmp-e2e/mc-web-console/specs/web-tech-108-credential-csp-keys.spec.ts`
+- stage 배포 후 위 spec(IV10_S04) 실등록 재실행 필요 — 값 파일(`CRED_VALUES_FILE`)에 CSP 형식 Key(`aws_access_key_id` 등)가 있어야 한다
+
 ### IV10_S05
 
 **Credential 등록 — CSP별 UI: Provider 마다 자동 Key 로 등록 (gcp·azure·alibaba·ibm·ncp·nhn·kt·tencent)**
@@ -183,6 +196,20 @@ WEB-TECH-108(BAR-1933). openstack 은 stage 연결 없음으로 제외
 - **NHN Cloud** ✅ PASS (2026-10-14) — 등록 성공, test 에 nhn 추가 · 녹화 `v07_IV10_S05_NHN.webm`
 - **KT** ✅ PASS (2026-10-14) — 등록 성공, test 에 kt 추가 · 녹화 `v07_IV10_S05_KT.webm`
 - **Tencent** ✅ PASS (2026-10-14) — 등록 성공, test holder 최종 연결 67 / verified 39 · 녹화 `v07_IV10_S05_TENCENT.webm`
+
+
+**결과 (수정 검증 — WEB-TECH-108, 브랜치 `fix-web-credential-csp-keys`)**
+
+- 로컬 worktree → dev mc-infra-manager 0.13.3, 2026-10-14. 자동 Key = metainfo `CredentialCSP`, Register 요청 key 동일(RegisterCredential mock)
+- **GCP** 🔧 PASS — `private_key, project_id, client_email`
+- **Azure** 🔧 PASS — `clientId, clientSecret, tenantId, subscriptionId`
+- **Alibaba** 🔧 PASS — `AccessKeyId, AccessKeySecret`
+- **IBM** 🔧 PASS — `ApiKey` (서버 허용 key 가 ApiKey 하나, S3 키는 선택이라 자동 생성에서 빠짐)
+- **NCP** 🔧 PASS — `ncloud_access_key, ncloud_secret_key`
+- **NHN Cloud** 🔧 PASS — `IdentityEndpoint, Username, Password, DomainName, TenantId`
+- **KT** 🔧 PASS — `IdentityEndpoint, Username, Password, DomainName, ProjectID`
+- **Tencent** 🔧 PASS — `SecretId, SecretKey`
+- stage 배포 후 위 spec(IV10_S05) 실등록 재실행 필요
 
 ### IV10_S06
 
