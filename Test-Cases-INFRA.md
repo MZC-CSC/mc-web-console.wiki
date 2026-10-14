@@ -3,18 +3,18 @@
 > 생성: 2026-10-14 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 62개 · 테스트 시나리오 있음 50 · ✅ PASS 39 · ❌ FAIL 3 · ⬜ 미실행 8 · 📝 미작성 11 (판정 집계는 기능목록 제외 1개 제외)
+TC 62개 · 테스트 시나리오 있음 56 · ✅ PASS 44 · ❌ FAIL 3 · ⏭️ SKIP 1 · ⬜ 미실행 8 · 📝 미작성 5 (판정 집계는 기능목록 제외 1개 제외)
 
 ## 목록
 
 | TC-ID | 기능명 | 유형 | 분류 | 테스트 시나리오 | 판정 | 커버리지 | Provider 결과 |
 |---|---|---|---|---|---|---|---|
-| TC-INFRA-001 | Credential 목록 조회 | 정상 | C2 플랫폼 온보딩 / CSP Credential | 미작성 | 📝 미작성 | — |  |
-| TC-INFRA-002 | Credential 단건 조회 | 정상 | C2 플랫폼 온보딩 / CSP Credential | 미작성 | 📝 미작성 | — |  |
-| TC-INFRA-003 | Credential 등록 — API | 정상 | C2 플랫폼 온보딩 / CSP Credential | 미작성 | 📝 미작성 | — |  |
-| TC-INFRA-004 | Credential 등록 — AWS UI (ClientId, ClientSecret) | 정상 | C2 플랫폼 온보딩 / CSP Credential | 미작성 | 📝 미작성 | — |  |
-| TC-INFRA-005 | Credential 등록 — CSP별 UI (Provider마다 KV 필드 상이) | 정상 | C2 플랫폼 온보딩 / CSP Credential | 미작성 | 📝 미작성 | — |  |
-| TC-INFRA-006 | Credential 삭제 | 정상 | C2 플랫폼 온보딩 / CSP Credential | 미작성 | 📝 미작성 | — |  |
+| [TC-INFRA-001](#tc-infra-001) | Credential 목록 조회 | 정상 | C2 플랫폼 온보딩 / CSP Credential | [IV1_S32](Test-Scenarios-IV1#iv1_s32) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-INFRA-002](#tc-infra-002) | Credential 단건 조회 | 정상 | C2 플랫폼 온보딩 / CSP Credential | [IV1_S33](Test-Scenarios-IV1#iv1_s33) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-INFRA-003](#tc-infra-003) | Credential 등록 — API | 정상 | C2 플랫폼 온보딩 / CSP Credential | [IV1_S34](Test-Scenarios-IV1#iv1_s34) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-INFRA-004](#tc-infra-004) | Credential 등록 — AWS UI (ClientId, ClientSecret) | 정상 | C2 플랫폼 온보딩 / CSP Credential | [IV1_S35](Test-Scenarios-IV1#iv1_s35) | ✅ PASS | 1/1 | ✅ AWS |
+| [TC-INFRA-005](#tc-infra-005) | Credential 등록 — CSP별 UI (Provider마다 KV 필드 상이) | 정상 | C2 플랫폼 온보딩 / CSP Credential | [IV1_S36](Test-Scenarios-IV1#iv1_s36) | ✅ PASS | 8/8 | ✅ 8건 |
+| [TC-INFRA-006](#tc-infra-006) | Credential 삭제 | 정상 | C2 플랫폼 온보딩 / CSP Credential | [IV1_S37](Test-Scenarios-IV1#iv1_s37) | ⏭️ SKIP | 0/1 | ⏭️ 공통 |
 | [TC-INFRA-007](#tc-infra-007) | vNet 생성 → 목록 표시 → CSP 필터 | 정상 | C4 Infra/K8s 생성 / 인프라 자원 | [IV2_S01](Test-Scenarios-IV2#iv2_s01) | ✅ PASS | 9/9 | ✅ 9건 |
 | [TC-INFRA-008](#tc-infra-008) | Security Group 생성 → 목록 표시 → CSP 필터 | 정상 | C4 Infra/K8s 생성 / 인프라 자원 | [IV2_S02](Test-Scenarios-IV2#iv2_s02) | ✅ PASS | 9/9 | ✅ 9건 |
 | [TC-INFRA-009](#tc-infra-009) | SSH Key 생성 → 목록 표시 → CSP 필터 | 정상 | C4 Infra/K8s 생성 / 인프라 자원 | [IV2_S03](Test-Scenarios-IV2#iv2_s03) | ✅ PASS | 9/9 | ✅ 9건 |
@@ -73,6 +73,115 @@ TC 62개 · 테스트 시나리오 있음 50 · ✅ PASS 39 · ❌ FAIL 3 · ⬜
 | [TC-INFRA-062](#tc-infra-062) | Disks 화면 action item 에서 Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 | 예외 | C5 인프라 자원 운용 / Data Disk | [IV3_S47](Test-Scenarios-IV3#iv3_s47) | ✅ PASS | 1/1 | ✅ AWS |
 
 ## 상세 (테스트 시나리오가 있는 TC)
+
+### TC-INFRA-001
+
+**Credential 목록 조회**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / CSP Credential |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV1_S32](Test-Scenarios-IV1#iv1_s32) Credential 목록 조회: Settings > Cloud SPs > Credentials → holder 목록 = GetCredentialHolderList |
+| spec | [IV1_S32](Test-Specs-IV1#iv1_s32) |
+| v0.6 TC-ID | TC-INFRA-CSP-01 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv10c/v07_IV10_S01.webm`
+
+### TC-INFRA-002
+
+**Credential 단건 조회**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / CSP Credential |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV1_S33](Test-Scenarios-IV1#iv1_s33) Credential 단건 조회: 목록에서 holder 클릭 → 상세 패널 = GetCredentialHolder |
+| spec | [IV1_S33](Test-Specs-IV1#iv1_s33) |
+| v0.6 TC-ID | TC-INFRA-CSP-02 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv10c/v07_IV10_S02.webm`
+
+### TC-INFRA-003
+
+**Credential 등록 — API**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / CSP Credential |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV1_S34](Test-Scenarios-IV1#iv1_s34) Credential 등록 — API: RegisterCredential(holder test, aws, CSP 형식 키) → holder 생성·연결 verified |
+| spec | [IV1_S34](Test-Specs-IV1#iv1_s34) |
+| v0.6 TC-ID | TC-INFRA-CSP-03 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14)
+
+### TC-INFRA-004
+
+**Credential 등록 — AWS UI (ClientId, ClientSecret)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / CSP Credential |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV1_S35](Test-Scenarios-IV1#iv1_s35) Credential 등록 — AWS UI: Register Credential → holder test · Provider aws → 자동 Key → Register |
+| spec | [IV1_S35](Test-Specs-IV1#iv1_s35) |
+| v0.6 TC-ID | TC-INFRA-CSP-03 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+
+### TC-INFRA-005
+
+**Credential 등록 — CSP별 UI (Provider마다 KV 필드 상이)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / CSP Credential |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV1_S36](Test-Scenarios-IV1#iv1_s36) Credential 등록 — CSP별 UI: Provider 마다 자동 Key 로 등록 |
+| spec | [IV1_S36](Test-Specs-IV1#iv1_s36) |
+| v0.6 TC-ID | TC-INFRA-CSP-03 |
+| 판정 · 커버리지 | ✅ PASS · 8/8 |
+
+**Provider 결과 (v07)**
+
+- **Azure** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **Alibaba** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **GCP** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **Tencent** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **NHN Cloud** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **NCP** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **IBM** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **KT** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+
+### TC-INFRA-006
+
+**Credential 삭제**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / CSP Credential |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV1_S37](Test-Scenarios-IV1#iv1_s37) Credential 삭제: Credentials 화면에서 holder 삭제 |
+| spec | [IV1_S37](Test-Specs-IV1#iv1_s37) |
+| v0.6 TC-ID | TC-INFRA-CSP-04 |
+| 판정 · 커버리지 | ⏭️ SKIP · 0/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ⏭️ SKIP (2026-10-14)
 
 ### TC-INFRA-007
 

@@ -38,6 +38,12 @@
 | [IV1_S29](#iv1_s29) | [TC-IAM-024](Test-Cases-IAM#tc-iam-024) | 조직 생성 필수값(Name) 누락 | 예상실패 | ✅ 공통 | [IV1_S29](Test-Specs-IV1#iv1_s29) |
 | [IV1_S30](#iv1_s30) | [TC-IAM-028](Test-Cases-IAM#tc-iam-028) | 하위 조직이 있는 조직 삭제 | 예상실패 | ✅ 공통 | [IV1_S30](Test-Specs-IV1#iv1_s30) |
 | [IV1_S31](#iv1_s31) | [TC-IAM-007](Test-Cases-IAM#tc-iam-007) | 승인된 사용자 로그인 | 정상 | ✅ 공통 | [IV1_S31](Test-Specs-IV1#iv1_s31) |
+| [IV1_S32](#iv1_s32) | [TC-INFRA-001](Test-Cases-INFRA#tc-infra-001) | Credential 목록 조회: Settings > Cloud SPs > Credentials → holder 목록 = GetCredentialHolderList | 정상 | ✅ 공통 | [IV1_S32](Test-Specs-IV1#iv1_s32) |
+| [IV1_S33](#iv1_s33) | [TC-INFRA-002](Test-Cases-INFRA#tc-infra-002) | Credential 단건 조회: 목록에서 holder 클릭 → 상세 패널 = GetCredentialHolder | 정상 | ✅ 공통 | [IV1_S33](Test-Specs-IV1#iv1_s33) |
+| [IV1_S34](#iv1_s34) | [TC-INFRA-003](Test-Cases-INFRA#tc-infra-003) | Credential 등록 — API: RegisterCredential(holder test, aws, CSP 형식 키) → holder 생성·연결 verified | 정상 | ✅ 공통 | [IV1_S34](Test-Specs-IV1#iv1_s34) |
+| [IV1_S35](#iv1_s35) | [TC-INFRA-004](Test-Cases-INFRA#tc-infra-004) | Credential 등록 — AWS UI: Register Credential → holder test · Provider aws → 자동 Key → Register | 정상 | ✅ AWS | [IV1_S35](Test-Specs-IV1#iv1_s35) |
+| [IV1_S36](#iv1_s36) | [TC-INFRA-005](Test-Cases-INFRA#tc-infra-005) | Credential 등록 — CSP별 UI: Provider 마다 자동 Key 로 등록 | 정상 | ✅ 8건 | [IV1_S36](Test-Specs-IV1#iv1_s36) |
+| [IV1_S37](#iv1_s37) | [TC-INFRA-006](Test-Cases-INFRA#tc-infra-006) | Credential 삭제: Credentials 화면에서 holder 삭제 | 정상 | ⏭️ 공통 | [IV1_S37](Test-Specs-IV1#iv1_s37) |
 
 ## 상세
 
@@ -784,3 +790,154 @@ mcmp(Path /mcmp) 아래 6개 팀이 있고 각 상세 Path /mcmp/{team} 표시
 **결과 (v07)**
 
 - **공통** ✅ PASS (2026-10-06) — v07 PASS(10s): [login] rec1004b → /webconsole/operations/manage/workloads/infraworkloads, 메뉴 45개: Access Controls, Alert, App Status, Approvals, Back Up, Billing Report, Budget, CSP Accounts, CSP Roles, Cloud Drivers, Cloud Overview, Company Info, Config, Connections, Cost Alarm… · 녹화 `v07_IV1_S31_Login_ApprovedUser.webm`
+
+### IV1_S32
+
+**Credential 목록 조회: Settings > Cloud SPs > Credentials → holder 목록 = GetCredentialHolderList**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-INFRA-001](Test-Cases-INFRA#tc-infra-001) Credential 목록 조회 |
+| 화면 | Settings > Cloud SPs > Credentials |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin 로그인 |
+| 자동화 | [IV1_S32](Test-Specs-IV1#iv1_s32) |
+
+**절차**
+
+1.admin 로그인 2.Credentials 이동 3.admin 행(Providers·Connections·Verified·Default) 확인 4.화면 목록과 GetCredentialHolderList 응답 비교
+
+**기대결과**
+
+holder 목록 표시, 화면 = API
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) — v07 PASS(17s, 2026-10-14 23시 stage 재실행): admin 행 Providers 9종·Connections 193·Verified 178·Default 표시, 화면 holder 목록(admin, test) = GetCredentialHolderList. 오전 IV10 세션(로컬 web front → stage API)도 PASS · 녹화 `results-v07/iv10c/v07_IV10_S01.webm`
+
+### IV1_S33
+
+**Credential 단건 조회: 목록에서 holder 클릭 → 상세 패널 = GetCredentialHolder**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-INFRA-002](Test-Cases-INFRA#tc-infra-002) Credential 단건 조회 |
+| 화면 | Settings > Cloud SPs > Credentials |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin 로그인 |
+| 자동화 | [IV1_S33](Test-Specs-IV1#iv1_s33) |
+
+**절차**
+
+1.Credentials 이동 2.admin 행 클릭 → 상세 패널 3.상세(Providers·Connections·Verified·Default)와 GetCredentialHolder 응답 비교
+
+**기대결과**
+
+상세 패널 표시, 값이 API 와 일치
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) — v07 PASS(14s, 2026-10-14 23시 stage 재실행): admin 행 클릭 → 상세 패널 Providers 9종·193/178·Default = GetCredentialHolder(200). 오전 IV10 세션도 PASS. WEB-BUG-123(API 프록시 무인증) 수정은 별도 · 녹화 `results-v07/iv10c/v07_IV10_S02.webm`
+
+### IV1_S34
+
+**Credential 등록 — API: RegisterCredential(holder test, aws, CSP 형식 키) → holder 생성·연결 verified**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-INFRA-003](Test-Cases-INFRA#tc-infra-003) Credential 등록 — API |
+| 화면 | 웹 콘솔 API (POST /api/mc-infra-manager/RegisterCredential) |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin 로그인, aws 자격증명 값 |
+| 자동화 | [IV1_S34](Test-Specs-IV1#iv1_s34) |
+
+**절차**
+
+1.Credentials 이동 2.RegisterCredential 호출(holder test, provider aws, aws_access_key_id/aws_secret_access_key) 3.GetCredentialHolder(test) 확인 4.목록에 test 표시
+
+**기대결과**
+
+200, test holder 에 aws·연결·verified 생성
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) — v07 PASS(2026-10-14, IV10 세션): RegisterCredential(holder test, aws, CSP 형식 키) HTTP 200, test holder aws 연결 33 / verified 18. stage 수정 배포 후 화면 자동 Key 도 같은 CSP 형식(aws_access_key_id/aws_secret_access_key)으로 바뀐 것 확인(23:26) — 사용자 지시로 PASS
+
+### IV1_S35
+
+**Credential 등록 — AWS UI: Register Credential → holder test · Provider aws → 자동 Key → Register**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-INFRA-004](Test-Cases-INFRA#tc-infra-004) Credential 등록 — AWS UI (ClientId, ClientSecret) |
+| 화면 | Settings > Cloud SPs > Credentials > Register Credential |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인, aws 자격증명 값 |
+| 자동화 | [IV1_S35](Test-Specs-IV1#iv1_s35) |
+
+**절차**
+
+1.Credentials 이동 2.Register Credential → holder test, Provider aws → 자동 Key 에 Value 입력 → Register 3.서버 거부 없음·성공 토스트 4.GetCredentialHolder(test) 에 aws
+
+**기대결과**
+
+"Credential registered successfully.", holder test 에 aws
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 FAIL — 자동 Key ClientId/ClientSecret 로 HTTP 500 invalid credential key(s)(녹화 v07_IV10_S04.webm, IV10 세션). 수정(fix-web-credential-csp-keys) 로컬 검증 PASS — 자동 Key aws_access_key_id/aws_secret_access_key. 2026-10-14 23:26 stage(수정 배포 후) Reg… · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+
+### IV1_S36
+
+**Credential 등록 — CSP별 UI: Provider 마다 자동 Key 로 등록**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-INFRA-005](Test-Cases-INFRA#tc-infra-005) Credential 등록 — CSP별 UI (Provider마다 KV 필드 상이) |
+| 화면 | Settings > Cloud SPs > Credentials > Register Credential |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin 로그인, CSP별 자격증명 값 |
+| 자동화 | [IV1_S36](Test-Specs-IV1#iv1_s36) |
+
+**절차**
+
+1.Credentials 이동 2.Register Credential → holder test, Provider 선택 → 자동 Key 에 Value 입력 → Register 3.서버 거부 없음·성공 토스트 4.GetCredentialHolder(test) 에 해당 CSP
+
+**기대결과**
+
+CSP 마다 등록 성공
+
+**결과 (v07)**
+
+- **Azure** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 FAIL(자동 Key ClientId 등 대문자, 500)(녹화 v07_IV10_S05_AZURE.webm, IV10 세션). 수정 검증 자동 Key: clientId, clientSecret, tenantId, subscriptionId. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 … · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **Alibaba** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 FAIL(자동 Key ClientId/ClientSecret, 500)(녹화 v07_IV10_S05_ALIBABA.webm, IV10 세션). 수정 검증 자동 Key: AccessKeyId, AccessKeySecret. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것 확인 — 값 입력… · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **GCP** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 FAIL(자동 Key ClientEmail/PrivateKey/ProjectID, 500)(녹화 v07_IV10_S05_GCP.webm, IV10 세션). 수정 검증 자동 Key: private_key, project_id, client_email. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으… · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **Tencent** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 PASS(등록 성공, test 최종 연결 67 / verified 39)(녹화 v07_IV10_S05_TENCENT.webm, IV10 세션). 수정 검증 자동 Key: SecretId, SecretKey. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것 확인 — 값 입력·등록 없이 K… · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **NHN Cloud** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 PASS(등록 성공, test 에 nhn)(녹화 v07_IV10_S05_NHN.webm, IV10 세션). 수정 검증 자동 Key: IdentityEndpoint, Username, Password, DomainName, TenantId. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것… · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **NCP** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 FAIL(자동 Key ClientId/ClientSecret, 500)(녹화 v07_IV10_S05_NCP.webm, IV10 세션). 수정 검증 자동 Key: ncloud_access_key, ncloud_secret_key. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것 확인 — … · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **IBM** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 PASS(등록 성공, test 에 ibm)(녹화 v07_IV10_S05_IBM.webm, IV10 세션). 수정 검증 자동 Key: ApiKey. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것 확인 — 값 입력·등록 없이 Key 이름만 확인(녹화 v07_IV10_S04-S05_Auto… · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **KT** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 PASS(등록 성공, test 에 kt)(녹화 v07_IV10_S05_KT.webm, IV10 세션). 수정 검증 자동 Key: IdentityEndpoint, Username, Password, DomainName, ProjectID. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것 … · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+
+### IV1_S37
+
+**Credential 삭제: Credentials 화면에서 holder 삭제**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-INFRA-006](Test-Cases-INFRA#tc-infra-006) Credential 삭제 |
+| 화면 | Settings > Cloud SPs > Credentials |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin 로그인, holder test 존재 |
+| 자동화 | [IV1_S37](Test-Specs-IV1#iv1_s37) |
+
+**절차**
+
+1.Credentials 이동 2.test 행 선택 → 상세·목록·Actions 에서 Delete 찾기
+
+**기대결과**
+
+holder·연결 삭제
+
+**결과 (v07)**
+
+- **공통** ⏭️ SKIP (2026-10-14) — v07 SKIP(2026-10-14, IV10 세션): Credentials 화면에 삭제 기능 없음(Delete 버튼 0개), mc-infra-manager 에 credential 삭제 API 없음 — 판정 불가(WEB-TECH-107). 녹화 v07_IV10_S06.webm(IV10 세션)

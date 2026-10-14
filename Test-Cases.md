@@ -22,13 +22,13 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 |---|---|---|---|---|---|---|---|---|---|
 | mc-admin-cli | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | [Test-Cases-ADMIN](Test-Cases-ADMIN) |
 | mc-iam-manager | 52 | 31 | 31 | 0 | 0 | 0 | 0 | 21 | [Test-Cases-IAM](Test-Cases-IAM) |
-| mc-infra-manager | 61 | 50 | 39 | 3 | 0 | 0 | 8 | 11 | [Test-Cases-INFRA](Test-Cases-INFRA) |
+| mc-infra-manager | 61 | 56 | 44 | 3 | 0 | 1 | 8 | 5 | [Test-Cases-INFRA](Test-Cases-INFRA) |
 | mc-application-manager | 23 | 23 | 11 | 5 | 4 | 1 | 2 | 0 | [Test-Cases-APP](Test-Cases-APP) |
 | mc-workflow-manager | 19 | 19 | 15 | 0 | 0 | 0 | 4 | 0 | [Test-Cases-WF](Test-Cases-WF) |
 | mc-data-manager | 21 | 20 | 20 | 0 | 0 | 0 | 0 | 1 | [Test-Cases-DATA](Test-Cases-DATA) |
 | mc-observability | 30 | 6 | 4 | 2 | 0 | 0 | 0 | 24 | [Test-Cases-OBS](Test-Cases-OBS) |
 | mc-cost-optimizer | 12 | 12 | 9 | 0 | 0 | 3 | 0 | 0 | [Test-Cases-COST](Test-Cases-COST) |
-| **합계** | 244 | 161 | 129 | 10 | 4 | 4 | 14 | 83 | |
+| **합계** | 244 | 167 | 134 | 10 | 4 | 5 | 14 | 77 | |
 
 ## 분류 (명칭 > 대분류 > 중분류 > 소분류)
 
@@ -46,7 +46,7 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 조직(그룹) | [TC-IAM-021 ~ 032](Test-Cases-IAM) | 12/12 | ✅ 12 | 12/12 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 역할·권한 | [TC-IAM-033 ~ 043<br>TC-IAM-048](Test-Cases-IAM) | 7/12 | ✅ 7 📝 5 | 7/7 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 워크스페이스·프로젝트 | [TC-IAM-049 ~ 056](Test-Cases-IAM) | 4/8 | ✅ 4 📝 4 | 4/4 |
-| C2 | [운영자]환경구성 | 플랫폼 온보딩 | CSP Credential | [TC-INFRA-001 ~ 006](Test-Cases-INFRA) | 0/6 | 📝 6 | 0/0 |
+| C2 | [운영자]환경구성 | 플랫폼 온보딩 | CSP Credential | [TC-INFRA-001 ~ 006](Test-Cases-INFRA) | 6/6 | ✅ 5 ⏭️ 1 | 12/13 |
 | C3 | [사용자]서비스 생성 및 활용 (WF 활용) | WF 등록 | Workflow | [TC-WF-002 ~ 003](Test-Cases-WF) | 2/2 | ✅ 2 | 2/2 |
 | C3 | [사용자]서비스 생성 및 활용 (WF 활용) | 등록된 WF 조회 및 수정 | Workflow | [TC-WF-004 ~ 006](Test-Cases-WF) | 3/3 | ✅ 3 | 3/3 |
 | C3 | [사용자]서비스 생성 및 활용 (WF 활용) | 서비스 생성용 WF 실행 | Infra | [TC-WF-007<br>TC-WF-019<br>TC-WF-008 ~ 010](Test-Cases-WF) | 5/5 | ✅ 1 ⬜ 4 | 1/13 |

@@ -15,6 +15,7 @@
 | 파일 | 줄 | 해시 |
 |---|---|---|
 | [lib/cost.ts](#libcostts) | 102 | 08a856e4 |
+| [lib/credentials.ts](#libcredentialsts) | 119 | 0acb8c5e |
 | [lib/data.ts](#libdatats) | 138 | 2f346d65 |
 | [lib/fixtures.ts](#libfixturests) | 84 | a71f8f2b |
 | [lib/forms.ts](#libformsts) | 184 | 097a9dfb |
@@ -148,6 +149,131 @@ export async function checkCollected(page: Page, c: Csp) {
 export async function closeModal(modal: import('@playwright/test').Locator) {
   await modal.locator('button.btn-secondary').click().catch(() => {});
 }
+````
+
+## lib/credentials.ts
+
+해시 `0acb8c5e` · 119줄
+
+````ts
+import { expect, type Page, type Locator } from '@playwright/test';
+import { test } from './fixtures';
+import { loginAsAdmin } from './ui';
+
+// Credential(Settings > Cloud SPs > Credentials) 화면 헬퍼 — 2026-10-14 소스(credentials.html/js) 기준
+// 출처: 위키 Test-Specs-IV10 의 lib/iv10.ts(다른 세션 작성). 2026-10-14 IV1_S32~S37(TC-INFRA-001~006)로 편입하면서 이름만 바꿈
+//  - 목록: Tabulator #credential-table (Credential Holder, Providers, Connections, Verified, Default)
+//  - 행 클릭 → #credential-detail-panel (#detail-holder-id/provider/connections/verified/default)
+//  - Register: #credential-create-modal → #create-holder-name, #create-holder-provider(선택 시 KV 행 자동 생성), #kv-list-container(.kv-key/.kv-value), Register 버튼
+export const CREDENTIALS_URL = '/webconsole/settings/environment/cloudsps/credentials';
+export const TEST_HOLDER = process.env.CRED_HOLDER ?? 'test';
+
+export async function gotoCredentials(page: Page) {
+  await page.goto(CREDENTIALS_URL);
+  await expect(page.locator('#credential-table')).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('#credential-table .tabulator-row').first()).toBeVisible({ timeout: 30_000 });
+}
+
+export const holderRow = (page: Page, holder: string): Locator =>
+  page.locator('#credential-table .tabulator-row').filter({ has: page.locator('[tabulator-field="credentialHolder"]', { hasText: new RegExp(`^\\s*${holder}\\s*$`) }) });
+
+export async function rowCells(row: Locator): Promise<Record<string, string>> {
+  const cells = row.locator('.tabulator-cell');
+  const out: Record<string, string> = {};
+  for (let i = 0; i < await cells.count(); i++) {
+    const c = cells.nth(i);
+    out[(await c.getAttribute('tabulator-field')) ?? `col${i}`] = (await c.innerText()).replace(/\s+/g, ' ').trim();
+  }
+  return out;
+}
+
+// 웹 콘솔 API(공용 proxy)로 mc-infra-manager 호출 — 화면 값과 비교할 때만 사용
+export async function consoleApi(page: Page, operationId: string, data: unknown = {}) {
+  return page.evaluate(async ([op, body]) => {
+    const r = await (window as any).webconsolejs['common/api/http'].commonAPIPost(`/api/mc-infra-manager/${op}`, body);
+    return { status: r?.status, data: r?.data };
+  }, [operationId, data] as const);
+}
+
+// ── 등록 ────────────────────────────────────────────────────────────────
+// 자격증명 값 파일(CRED_VALUES_FILE, JSON {csp: {key: value}})을 읽는다. 값은 리포트·녹화에 남기지 않는다.
+import fs from 'node:fs';
+export function credValues(csp: string): Record<string, string> {
+  const f = process.env.CRED_VALUES_FILE;
+  if (!f || !fs.existsSync(f)) throw new Error('CRED_VALUES_FILE(자격증명 값 JSON) 미지정');
+  return JSON.parse(fs.readFileSync(f, 'utf8'))[csp] ?? {};
+}
+export const scrub = (s: string, values: Record<string, string>) => Object.values(values).reduce((t, v) => (v && v.length > 3 ? t.split(v).join('***') : t), s);
+
+export type HolderInfo = { credentialHolder?: string; providers?: string[]; connectionCount?: number; verifiedConnectionCount?: number };
+export async function getHolder(page: Page, holder: string): Promise<{ status: number; info: HolderInfo }> {
+  const r = await consoleApi(page, 'GetCredentialHolder', { pathParams: { holderId: holder } });
+  return { status: r.status, info: r.data?.responseData ?? {} };
+}
+
+// Register Credential 모달로 등록. 화면이 자동으로 채운 Key 를 그대로 쓰고 Value 만 입력한다.
+// 녹화에 비밀값이 찍히지 않도록 Value 입력란은 글자를 가린다(-webkit-text-security: disc, 화면 동작에는 영향 없음).
+export async function uiRegister(page: Page, holder: string, provider: string, values: Record<string, string>) {
+  await page.getByRole('button', { name: /Register Credential/ }).first().click();
+  const modal = page.locator('#credential-create-modal');
+  await expect(modal).toBeVisible();
+  await page.addStyleTag({ content: '#credential-create-modal .kv-value{-webkit-text-security:disc;}' });
+  await page.locator('#create-holder-name').fill(holder);
+  await page.locator('#create-holder-provider').selectOption(provider);
+  const keyInputs = page.locator('#kv-list-container .kv-key');
+  await expect(keyInputs.first()).toBeVisible();
+  const keys = (await keyInputs.evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value))).filter(Boolean);
+  const missing: string[] = [];
+  for (let i = 0; i < keys.length; i++) {
+    const v = values[keys[i]];
+    if (v === undefined) { missing.push(keys[i]); continue; }
+    await page.locator('#kv-list-container .kv-value').nth(i).fill(v);
+  }
+  const respP = page.waitForResponse((r) => r.url().includes('/RegisterCredential'), { timeout: 180_000 });
+  await modal.getByRole('button', { name: /^Register$/ }).click();
+  const resp = await respP;
+  let body = '';
+  try { body = await resp.text(); } catch { /* ignore */ }
+  const toast = await page.locator('.toast, .toastify, [class*="toast"]').last().innerText({ timeout: 10_000 }).catch(() => '');
+  if (await modal.isVisible()) await modal.getByRole('button', { name: 'Cancel' }).click().catch(() => {});
+  return { keys, missing, status: resp.status(), body: scrub(body, values).slice(0, 600), toast: scrub(toast, values) };
+}
+
+// ── UI 등록 테스트 본문 (IV1_S35 AWS, IV1_S36 CSP별) ─────────────────────────
+// 출처: 위키 Test-Specs-IV10 의 tests/iv10/_register.ts. spec 폴더가 아니라 lib 에 두어 위키 Test-Specs-Common 에 함께 게시한다.
+// 자격증명 값은 CRED_VALUES_FILE(JSON {provider: {key: value}})에서 읽고 리포트·녹화에는 남기지 않는다.
+export function uiRegisterTest(id: string, tc: string, provider: string) {
+  test(`${id} ${tc} Credential 등록 — ${provider} UI`, async ({ page }) => {
+    const v = credValues(provider);
+    expect(Object.keys(v).length, `${provider} 자격증명 값 없음`).toBeGreaterThan(0);
+    let r: Awaited<ReturnType<typeof uiRegister>>;
+
+    await test.step('1. admin 로그인 후 Settings > Cloud SPs > Credentials 이동', async () => { await loginAsAdmin(page); await gotoCredentials(page); });
+
+    await test.step(`2. Register Credential → holder ${TEST_HOLDER}, Provider ${provider} 선택 → 자동 생성된 Key 에 Value 입력 → Register`, async () => {
+      r = await uiRegister(page, TEST_HOLDER, provider, v);
+      test.info().annotations.push({ type: 'keys', description: `화면 자동 Key: ${r.keys.join(', ')}${r.missing.length ? ` / 값 없는 Key: ${r.missing.join(', ')}` : ''}` });
+      test.info().annotations.push({ type: 'response', description: `RegisterCredential HTTP ${r.status}: ${r.body}` });
+      test.info().annotations.push({ type: 'toast', description: r.toast || '(토스트 없음)' });
+    });
+
+    await test.step('3. 등록 성공: 서버 거부 없음 · 성공 토스트', async () => {
+      expect(r.missing, '자격증명 값이 없는 Key').toEqual([]);
+      expect(r.body, '서버가 등록을 거부함').not.toMatch(/invalid credential key|"code":\s*[45]\d\d|Internal Server Error|Bad Request/i);
+      expect(r.status).toBe(200);
+      expect(r.toast).toMatch(/registered successfully/i);
+    });
+
+    await test.step(`4. GetCredentialHolder(${TEST_HOLDER}) providers 에 ${provider} 포함`, async () => {
+      const h = await getHolder(page, TEST_HOLDER);
+      test.info().annotations.push({ type: 'holder', description: JSON.stringify(h.info) });
+      expect(h.info.providers ?? []).toContain(provider);
+    });
+  });
+}
+
+// lib/data.ts 의 CSP code → Credentials 화면 Provider 값
+export const PROVIDER: Record<string, string> = { AWS: 'aws', Azure: 'azure', Alibaba: 'alibaba', GCP: 'gcp', Tencent: 'tencent', NHNCloud: 'nhn', NCP: 'ncp', IBM: 'ibm', KT: 'kt' };
 ````
 
 ## lib/data.ts
