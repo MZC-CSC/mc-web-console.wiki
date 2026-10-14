@@ -21,6 +21,7 @@
 | [lib/groups.ts](#libgroupsts) | 206 | 22dfda0e |
 | [lib/infra.ts](#libinfrats) | 467 | dd95fb38 |
 | [lib/iv3-k8s.ts](#libiv3-k8sts) | 297 | 1c1b9e3e |
+| [lib/iv3-wf.ts](#libiv3-wfts) | 314 | 475b2fb4 |
 | [lib/iv4-infra.ts](#libiv4-infrats) | 448 | 450851f7 |
 | [lib/iv4-k8s.ts](#libiv4-k8sts) | 70 | aac3d6e6 |
 | [lib/iv5.ts](#libiv5ts) | 280 | 7ae5fb5b |
@@ -1559,6 +1560,326 @@ export async function fillExpertCluster(page: Page, inp: ExpertClusterInput) {
   test.info().annotations.push({ type: 'expert-form', description: vals });
   return vals;
 }
+````
+
+## lib/iv3-wf.ts
+
+해시 `475b2fb4` · 314줄
+
+````ts
+import { test, expect } from '@playwright/test';
+import type { Page, FrameLocator, Frame } from '@playwright/test';
+import { WORKSPACE, DEFAULT_PROJECT } from './data';
+import { selectWorkspaceProject } from './ui';
+import { gotoWorkflows, workflowRow } from './workflow';
+
+// IV3 mc-workflow-manager 화면 TC(TC-WF-001~006, 012~019) 공용 헬퍼 — 2026-10-14 탐색(wsl/probe/wf-explore*.spec.ts)으로 확인
+// - Workflows: 콘솔 /webconsole/_view/mcworkflows → iframe :18083/web/workflow/list. 행 버튼 #detail-btn/#delete-btn/#run-btn/#log-btn
+//   Detail → iframe 이 /web/workflows/workflow/detail/{idx} 로 바뀜, New Workflow → /web/workflows/workflow/new
+// - Event Listeners: 콘솔 /webconsole/_view/mceventlistener → iframe :18083/web/workflows/eventListener/list
+//   컬럼 eventListenerName / workflowName / eventListenerDesc / eventListenerUrl, New Event Listener 는 모달(Name, Duplicate Check, Description, Workflow select, Parameters Add, Create)
+// - OSS(Jenkins) 관리는 콘솔 메뉴에 없다 → mc-workflow-manager 화면 :18083/web/oss/list 직접 진입(시트 입력값 Server URL 과 같음)
+//   EDIT 모달: OSS Type / OSS Name / OSS Description / URL / OSS ID / OSS PW, Duplicate Check · Connection Check · Edit
+export const EL_URL = '/webconsole/_view/mceventlistener';
+/** mc-workflow-manager 화면 출처(콘솔 BASE_URL 의 포트만 18083 으로) */
+export const WF_ORIGIN = (process.env.BASE_URL ?? 'https://<STAGE_HOST>').replace(/:\d+\/?$/, ':18083');
+export const SEED_WORKFLOWS = [
+  'vm-mariadb-backup-import-data-init', 'vm-mariadb-data-init-cleanup',
+  'k8s-mariadb-backup-import-data-init', 'k8s-mariadb-data-init-cleanup',
+  'multi-csp-vm-deploy', 'multi-csp-vm-cleanup',
+  'multi-csp-k8s-cluster-deploy', 'multi-csp-k8s-cluster-cleanup',
+  'vm-object-storage-data-lab-init', 'vm-object-storage-data-lab-cleanup',
+];
+
+const note = (type: string, d: string) => test.info().annotations.push({ type, description: d.slice(0, 2000) });
+export const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
+
+/** 콘솔 페이지 안의 :18083 iframe(Frame). 목록 로딩(Showing … rows) 까지 대기 */
+export async function wfFrame(page: Page, timeout = 60_000): Promise<Frame> {
+  const end = Date.now() + timeout;
+  while (Date.now() < end) {
+    const f = page.frames().find((x) => x.url().includes(':18083'));
+    if (f) return f;
+    await page.waitForTimeout(500);
+  }
+  throw new Error(':18083 iframe 없음');
+}
+
+/** Tabulator 목록 Page Size 를 100 으로(기본 10: seed 10종 + 테스트 Workflow 는 2페이지로 넘어감, 2026-10-14) */
+export async function showAllRows(f: FrameLocator) {
+  const sel = f.locator('.tabulator-page-size').first();
+  if (await sel.count()) { await sel.selectOption('100'); await f.locator('.tabulator-row').first().waitFor().catch(() => {}); }
+}
+
+/** Workflows 화면의 목록 행(이름 → {purpose,status,params,runDate}) — 페이지 크기를 100으로 늘려 전체를 읽는다 */
+export async function workflowRows(f: FrameLocator) {
+  await showAllRows(f);
+  const rows = f.locator('.tabulator-row');
+  const out: Record<string, { purpose: string; status: string; params: string; runDate: string; buttons: string[] }> = {};
+  for (let i = 0; i < (await rows.count()); i++) {
+    const r = rows.nth(i);
+    const cell = async (field: string) => clean(await r.locator(`[tabulator-field="${field}"]`).innerText().catch(() => ''));
+    const name = await cell('workflowInfo.workflowName');
+    const cells = await r.locator('.tabulator-cell').allInnerTexts();
+    out[name] = {
+      purpose: await cell('workflowInfo.workflowPurpose'),
+      status: await cell('workflowInfo.status'),
+      params: clean(cells[3] ?? ''),
+      runDate: await cell('runDate'),
+      buttons: (await r.locator('button').allInnerTexts()).map(clean),
+    };
+  }
+  return out;
+}
+
+/** Event Listeners 화면 진입 → iframe 반환(목록 로딩까지) */
+export async function gotoEventListeners(page: Page): Promise<FrameLocator> {
+  for (let attempt = 1; ; attempt++) {
+    await page.goto(EL_URL);
+    await selectWorkspaceProject(page, WORKSPACE, DEFAULT_PROJECT, true);
+    const f = page.frameLocator('iframe').first();
+    const ok = await f.getByText(/Showing (\d+-\d+ of \d+|0) rows/).first().waitFor({ timeout: 60_000 }).then(() => true, () => false);
+    if (ok) return f;
+    if (attempt >= 3) throw new Error('Event Listeners iframe 목록이 3회 모두 로딩되지 않음');
+    note('el-iframe-retry', `시도 ${attempt}`);
+  }
+}
+
+export const elRow = (f: FrameLocator, name: string) =>
+  f.locator('.tabulator-row').filter({ has: f.locator('[tabulator-field="eventListenerName"]', { hasText: new RegExp(`^${name}$`) }) });
+
+/** :18083 의 JSON API 를 브라우저 컨텍스트로 호출(화면이 부르는 것과 같은 출처). 반환 {status, body} */
+export async function wfApi(page: Page, method: 'GET' | 'POST' | 'PATCH', path: string, data?: unknown) {
+  const origin = WF_ORIGIN; // iframe 이 없는 화면에서도 호출할 수 있게 고정 출처 사용
+  const res = method === 'GET'
+    ? await page.request.get(origin + path)
+    : await page.request.fetch(origin + path, { method, data, headers: { 'Content-Type': 'application/json' } });
+  const text = await res.text();
+  let body: any = text; try { body = JSON.parse(text); } catch { /* 텍스트 응답 */ }
+  return { status: res.status(), body };
+}
+
+/** Workflow 폼(New/Detail)의 파라미터 행: PARAM_KEY 입력란과 같은 행의 Value 입력란 */
+export async function formParams(f: Frame) {
+  return f.getByPlaceholder('PARAM_KEY').evaluateAll((els) => els.map((e) => {
+    let row: HTMLElement | null = e.parentElement;
+    while (row && !row.querySelector('input[placeholder="Value"], textarea[placeholder="Value"]')) row = row.parentElement;
+    const v = row?.querySelector('input[placeholder="Value"], textarea[placeholder="Value"]') as HTMLInputElement | null;
+    return { key: (e as HTMLInputElement).value, value: v?.value ?? '' };
+  }));
+}
+
+/** 팔레트(Infra/K8s/App/Database/Object Storage/Utility) 그룹을 펼쳐 Stage 항목 클릭 → 파이프라인 끝(DEFAULT_END 앞)에 추가 */
+export async function addStage(page: Page, f: Frame, group: string, stage: string) {
+  const open = f.locator('.accordion-collapse.show .paletteItem').filter({ hasText: new RegExp(`^\\s*${stage}\\s*$`) });
+  if (!(await open.count())) { await f.getByRole('button', { name: group, exact: true }).click(); await page.waitForTimeout(800); }
+  await open.first().click();
+  await page.waitForTimeout(1200);
+}
+
+/** 화면의 파이프라인 Stage 블록 순서: "Utility (namespace-ensure)" 형태의 제목에서 Stage 이름만 */
+export async function pipelineStages(f: Frame) {
+  const t = await f.locator('body').innerText();
+  return [...t.matchAll(/(?:Infra|K8s|App|Database|Object Storage|Utility) \(([a-z0-9-]+)\)/g)].map((m) => m[1]);
+}
+
+/** 토스트 문구를 일정 시간 모은다(vue-toastification 은 5초 후 사라짐) */
+export async function collectToasts(page: Page, f: Frame, ms = 6000) {
+  const seen = new Set<string>();
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    for (const t of await f.locator('[class*="toast"]').allInnerTexts().catch(() => [] as string[])) { const c = clean(t).replace(/\s*×\s*$/, ''); if (c) seen.add(c); }
+    await page.waitForTimeout(300);
+  }
+  return [...seen];
+}
+
+/**
+ * New Workflow: 이름 → Duplicate Check → Purpose → Create Script → 팔레트 Stage 추가 → (Regist).
+ * stages: [그룹, Stage 이름][]. regist=false 면 Regist 직전에서 멈춘다. 반환: Duplicate/Regist 토스트, 화면 Stage 순서·파라미터
+ */
+export async function createWorkflow(page: Page, name: string, purpose: string, stages: [string, string][], regist = true) {
+  const fl = await gotoWorkflows(page);
+  await fl.getByText('New Workflow', { exact: true }).first().click();
+  const f = await wfFrame(page);
+  await f.waitForURL(/workflow\/new/);
+  await f.getByPlaceholder('Enter the workflow name').waitFor();
+  await page.waitForTimeout(1500);
+  await f.getByPlaceholder('Enter the workflow name').fill(name);
+  await f.getByRole('button', { name: 'Duplicate Check' }).click();
+  const dupToasts = await collectToasts(page, f, 2500);
+  await f.locator('select').first().selectOption({ label: purpose });
+  await f.getByRole('button', { name: 'Create Script' }).click();
+  await page.waitForTimeout(2500);
+  for (const [g, st] of stages) await addStage(page, f, g, st);
+  const shownStages = await pipelineStages(f);
+  const params = await formParams(f);
+  let registToasts: string[] = [];
+  if (regist) {
+    await f.getByRole('button', { name: 'Regist', exact: true }).click();
+    registToasts = await collectToasts(page, f, 6000);
+  }
+  return { f, dupToasts, shownStages, params, registToasts };
+}
+
+/** 이름으로 Workflow 상세(API: 화면 Detail 이 쓰는 /eventlistener/workflowDetail/{idx}/N) */
+export async function workflowDetailByName(page: Page, name: string) {
+  const list: any[] = (await wfApi(page, 'GET', '/eventlistener/workflowList/N')).body?.data ?? [];
+  const w = list.find((x) => x.workflowInfo?.workflowName === name);
+  if (!w) return undefined;
+  const d = (await wfApi(page, 'GET', `/eventlistener/workflowDetail/${w.workflowInfo.workflowIdx}/N`)).body?.data;
+  return d as { workflowInfo: any; workflowParams: any[]; workflowStageMappings: any[] };
+}
+
+/** 저장 키 수 규칙(시트 기대결과): 공백 키 제외 · 대문자 정규화 후 중복 제거 */
+export const normalizedKeyCount = (keys: string[]) => new Set(keys.map((k) => k.trim().toUpperCase()).filter(Boolean)).size;
+
+/** 목록 DELETE → 확인 모달 Delete. 반환: 토스트 */
+export async function deleteWorkflow(page: Page, name: string) {
+  const fl = await gotoWorkflows(page);
+  await showAllRows(fl);
+  await workflowRow(fl, name).locator('#delete-btn').click();
+  const m = fl.locator('.modal.show');
+  await expect(m.getByText(`Are you sure you want to delete ${name}?`)).toBeVisible();
+  await m.getByText('Delete', { exact: true }).last().click();
+  return collectToasts(page, await wfFrame(page), 5000);
+}
+
+/** 폼 파라미터 Value 입력(PARAM_KEY 가 key 인 행). 접혀 있는(Advanced) 행이면 false */
+export async function setFormParam(f: Frame, key: string, value: string) {
+  const tag = await f.getByPlaceholder('PARAM_KEY').evaluateAll((els, k) => {
+    for (const e of els) {
+      if ((e as HTMLInputElement).value.trim().toUpperCase() !== k) continue;
+      let row: HTMLElement | null = e.parentElement;
+      while (row && !row.querySelector('input[placeholder="Value"], textarea[placeholder="Value"]')) row = row.parentElement;
+      const v = row?.querySelector('input[placeholder="Value"], textarea[placeholder="Value"]') as HTMLInputElement | null;
+      if (v) { v.setAttribute('data-e2e-param', k); return true; }
+    }
+    // 키가 입력란이 아니라 라벨로 표시되는 행(예: NAMESPACE, 2026-10-14 EL 모달) → 텍스트가 정확히 키인 요소에서 가장 가까운 Value 입력란
+    const root = (els[0] as HTMLElement | undefined)?.closest('.modal, form, body') ?? document.body;
+    for (const e of Array.from(root.querySelectorAll('span, code, label, div, small, strong'))) {
+      if (e.children.length || (e.textContent || '').trim() !== k) continue;
+      let row: HTMLElement | null = e.parentElement;
+      for (let i = 0; i < 5 && row && !row.querySelector('input[placeholder="Value"], textarea[placeholder="Value"]'); i++) row = row.parentElement;
+      const v = row?.querySelector('input[placeholder="Value"], textarea[placeholder="Value"]') as HTMLInputElement | null;
+      if (v) { v.setAttribute('data-e2e-param', k); return true; }
+    }
+    return false;
+  }, key.toUpperCase());
+  if (!tag) return false;
+  const input = f.locator(`[data-e2e-param="${key.toUpperCase()}"]`).first();
+  // Advanced / Show Secret 아래 접힌 행이면 펼친다
+  for (const b of [/^Advanced/, /^Show Secret/]) {
+    if (await input.isVisible()) break;
+    const btn = f.getByRole('button', { name: b }).first();
+    if (await btn.isVisible().catch(() => false)) { await btn.click(); await f.page().waitForTimeout(600); }
+  }
+  if (!(await input.isVisible())) return false;
+  await input.fill(value);
+  await expect(input).toHaveValue(value);
+  return true;
+}
+
+/** 파이프라인 블록 삭제: "그룹 (stage)" 제목 블록의 delete 버튼 */
+export async function removeStage(page: Page, f: Frame, stage: string) {
+  const ok = await f.locator('button').evaluateAll((els, st) => {
+    for (const b of els) {
+      if ((b.textContent || '').trim().toLowerCase() !== 'delete') continue;
+      let box: HTMLElement | null = b.parentElement;
+      for (let i = 0; i < 4 && box; i++) {
+        if (new RegExp(`\\(${st}\\)`).test(box.innerText.split('\n').slice(0, 3).join(' '))) { b.setAttribute('data-e2e-del', st); return true; }
+        box = box.parentElement;
+      }
+    }
+    return false;
+  }, stage);
+  if (!ok) throw new Error(`파이프라인에서 ${stage} 블록의 delete 버튼을 찾지 못함`);
+  await f.locator(`[data-e2e-del="${stage}"]`).click();
+  await page.waitForTimeout(1200);
+}
+
+/** Workflows 목록 → 대상 Detail 화면(Frame) */
+export async function openWorkflowDetail(page: Page, name: string) {
+  const fl = await gotoWorkflows(page);
+  await showAllRows(fl);
+  await workflowRow(fl, name).locator('#detail-btn').click();
+  const f = await wfFrame(page);
+  await f.waitForURL(/workflow\/detail\/\d+/);
+  await f.getByPlaceholder('Enter the workflow name').waitFor();
+  await page.waitForTimeout(3000); // 파라미터·Stage 로딩
+  return f;
+}
+
+/** 상세 API 요약: 사용자 Stage 순서, 파라미터 key→value, script */
+export function detailSummary(d: any) {
+  const stages = (d?.workflowStageMappings ?? []).filter((m: any) => !m.isDefaultScript && m.workflowStageName)
+    .sort((a: any, b: any) => a.stageOrder - b.stageOrder).map((m: any) => m.workflowStageName as string);
+  const params: Record<string, string> = {};
+  for (const p of d?.workflowParams ?? []) params[String(p.paramKey)] = String(p.paramValue ?? '');
+  return { stages, params, script: String(d?.workflowInfo?.script ?? '') };
+}
+
+/** Event Listener 상세(API GET /eventlistener/{idx}) — 이름으로 찾음 */
+export async function elByName(page: Page, name: string) {
+  const list: any[] = (await wfApi(page, 'GET', '/eventlistener/list')).body?.data ?? [];
+  const e = list.find((x) => x.eventListenerName === name);
+  if (!e) return undefined;
+  const d = (await wfApi(page, 'GET', `/eventlistener/${e.eventListenerIdx}`)).body?.data;
+  return { ...e, ...d } as any;
+}
+
+/** EL 목록 → 행 Delete → 확인 모달 Delete */
+export async function deleteEventListener(page: Page, name: string) {
+  const f = await gotoEventListeners(page);
+  await elRow(f, name).locator('#delete-btn').click();
+  const m = f.locator('.modal.show');
+  await m.getByText('Delete', { exact: true }).last().click();
+  return collectToasts(page, await wfFrame(page), 5000);
+}
+
+/** New Event Listener 모달 열기 → Frame 과 모달 locator */
+export async function openNewEventListener(page: Page) {
+  const fl = await gotoEventListeners(page);
+  await fl.getByText('New Event Listener', { exact: true }).first().click();
+  const f = await wfFrame(page);
+  const m = f.locator('.modal.show');
+  await m.getByPlaceholder('Enter Event Listener Name').waitFor();
+  return { f, m };
+}
+
+/** Workflow 의 Jenkins Build 목록(GET /workflow/log/{idx}: buildIdx, buildLog) */
+export async function workflowBuilds(page: Page, workflowIdx: number) {
+  return ((await wfApi(page, 'GET', `/workflow/log/${workflowIdx}`)).body?.data ?? []) as { buildIdx: number; buildLog: string }[];
+}
+
+/**
+ * Event Listener Action URL 호출 → 접수 응답과 새 Build 추적.
+ * 반환: 응답(status, body), 새 buildIdx, 최종 로그(완료 또는 maxWaitMs 경과 시점), 완료 여부
+ */
+export async function callEventListener(page: Page, elIdx: number, workflowIdx: number, method: 'GET' | 'POST', params: Record<string, string>, maxWaitMs = 20 * 60_000) {
+  const before = await workflowBuilds(page, workflowIdx);
+  const lastBefore = Math.max(0, ...before.map((b) => Number(b.buildIdx)));
+  const path = `/eventlistener/run/${elIdx}`;
+  const res = method === 'GET'
+    ? await wfApi(page, 'GET', `${path}?${new URLSearchParams(params).toString()}`)
+    : await wfApi(page, 'POST', path, params);
+  note('el-call', `${method} ${path} → HTTP ${res.status} ${JSON.stringify(res.body).slice(0, 200)} (직전 Build #${lastBefore})`);
+  let build: { buildIdx: number; buildLog: string } | undefined;
+  const end = Date.now() + maxWaitMs;
+  while (Date.now() < end) {
+    await page.waitForTimeout(15_000);
+    build = (await workflowBuilds(page, workflowIdx)).find((b) => Number(b.buildIdx) > lastBefore);
+    if (build && /Finished: \w+/.test(build.buildLog)) break;
+  }
+  const finished = build?.buildLog.match(/Finished: (\w+)/)?.[1];
+  note('el-build', `새 Build #${build?.buildIdx ?? '(없음)'} / 결과 ${finished ?? '(진행 중)'}`);
+  return { res, lastBefore, build, finished };
+}
+
+/** 실패한 Build 로그의 원인 줄(ERROR/error/HTTP 4xx·5xx) */
+export const failureLines = (log: string) => log.split(/\r?\n/).filter((l) => /ERROR|error:|Exception|Http_Status_code:[45]\d\d|failed/i.test(l)).slice(-4).map((l) => l.slice(0, 300));
+
+export { gotoWorkflows, workflowRow, expect };
 ````
 
 ## lib/iv4-infra.ts

@@ -39,6 +39,20 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV3_S30](#iv3_s30) | `tests/iv3/IV3_S30.spec.ts` | 54 | ea5e9d7f |
 | [IV3_S31](#iv3_s31) | `tests/iv3/IV3_S31.spec.ts` | 59 | 87e048ee |
 | [IV3_S32](#iv3_s32) | `tests/iv3/IV3_S32.spec.ts` | 48 | eac94caf |
+| [IV3_S33](#iv3_s33) | `tests/iv3/IV3_S33.spec.ts` | 44 | 1ee4b36d |
+| [IV3_S34](#iv3_s34) | `tests/iv3/IV3_S34.spec.ts` | 82 | a0673427 |
+| [IV3_S35](#iv3_s35) | `tests/iv3/IV3_S35.spec.ts` | 53 | 94eeefec |
+| [IV3_S36](#iv3_s36) | `tests/iv3/IV3_S36.spec.ts` | 55 | 617aaaff |
+| [IV3_S37](#iv3_s37) | `tests/iv3/IV3_S37.spec.ts` | 83 | ed0116f5 |
+| [IV3_S38](#iv3_s38) | `tests/iv3/IV3_S38.spec.ts` | 68 | bbccbe96 |
+| [IV3_S39](#iv3_s39) | `tests/iv3/IV3_S39.spec.ts` | 43 | 3aae00a0 |
+| [IV3_S40](#iv3_s40) | `tests/iv3/IV3_S40.spec.ts` | 65 | 23dece22 |
+| [IV3_S41](#iv3_s41) | `tests/iv3/IV3_S41.spec.ts` | 52 | c6a5b759 |
+| [IV3_S42](#iv3_s42) | `tests/iv3/IV3_S42.spec.ts` | 45 | 6970297e |
+| [IV3_S43](#iv3_s43) | `tests/iv3/IV3_S43.spec.ts` | 43 | 8a0f9a50 |
+| [IV3_S44](#iv3_s44) | `tests/iv3/IV3_S44.spec.ts` | 62 | 37b5dd5e |
+| [IV3_S45](#iv3_s45) | `tests/iv3/IV3_S45.spec.ts` | 62 | 67c732ba |
+| [IV3_S46](#iv3_s46) | `tests/iv3/IV3_S46.spec.ts` | 107 | 452c47cb |
 
 ## IV3_S01
 
@@ -1700,4 +1714,952 @@ for (const c of activeCsps(["AWS"])) {
     test.info().annotations.push({ type: 'nlb-after', description: rows.join(' || ') || '(없음)' });
   });
 }
+````
+
+## IV3_S33
+
+`tests/iv3/IV3_S33.spec.ts` · 44줄 · 해시 `1ee4b36d` · [시나리오 보기](Test-Scenarios-IV3#iv3_s33)
+
+````ts
+// IV3_S33: TC-WF-004 Workflow 목록 조회 [정상, 공통]
+// v0.6 TC-ID: TC-WF-FLOW-02 — 기존 spec(mcmp-e2e mc-web-console/specs/workflow/TC-WORKFLOW-01-list-workflows.spec.ts, wf-list.spec.ts, deploy/tc/workflow/TC-WF-FLOW-02.spec.ts)은 절차만 참고. 셀렉터가 현재 화면과 맞지 않고 실패 시 warn 후 통과하는 구조라 동작 코드는 재사용하지 않음(사용자 결정 2026-10-14)
+// 화면: Workflows > Workflows (iframe :18083/web/workflow/list)
+// 시작 상태: admin(mcmp) 로그인, Workspace=ws01 / Project=default. 기본 Workflow seed 등록
+// 절차: 1.Workspace/Project 선택 후 Workflows 목록 조회 2.기본 Workflow 10종과 컬럼(Status, Params Count, Last Run Date)·Action 버튼 확인
+//   3.화면 목록 = 화면이 부르는 GET /eventlistener/workflowList/N 응답(이름·수)
+// 기대결과: 기본 Workflow 10종 모두 포함, Status·Params Count·Last Run Date 표시, Detail/DELETE/RUN/LOG 버튼 표시
+// 비고: 사용자 Workflow 가 있으면 전체 목록 수는 10개를 초과할 수 있음(시트 비고)
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { gotoWorkflows, workflowRows, wfApi, SEED_WORKFLOWS } from '../../lib/iv3-wf';
+
+test('IV3_S33 TC-WF-004 Workflow 목록 조회', async ({ page }) => {
+  let rows: Awaited<ReturnType<typeof workflowRows>> = {};
+
+  await test.step('1. admin 로그인 → Workflows 진입(ws01/default)', async () => {
+    await loginAsAdmin(page);
+    const f = await gotoWorkflows(page);
+    await expect(f.getByText('Workflow Name', { exact: true }).first()).toBeVisible();
+    for (const h of ['Purpose', 'Status', 'Params Count', 'Last Run Date', 'Action']) await expect(f.getByText(h, { exact: true }).first()).toBeVisible();
+    rows = await workflowRows(f);
+    test.info().annotations.push({ type: 'rows', description: Object.entries(rows).map(([n, r]) => `${n}(${r.purpose}/${r.status || '-'}/${r.params}/${r.runDate || '-'})`).join(', ') });
+  });
+
+  await test.step('2. 기본 Workflow 10종 포함 · 행마다 Params Count 숫자 · Detail/DELETE/RUN/LOG 버튼', async () => {
+    const missing = SEED_WORKFLOWS.filter((n) => !rows[n]);
+    expect(missing, '목록에 없는 기본 Workflow').toEqual([]);
+    for (const n of SEED_WORKFLOWS) {
+      expect(rows[n].params, `${n} Params Count`).toMatch(/^\d+$/);
+      expect(rows[n].buttons, `${n} Action 버튼`).toEqual(expect.arrayContaining(['Detail', 'DELETE', 'RUN', 'LOG']));
+    }
+  });
+
+  await test.step('3. 화면 목록 = GET /eventlistener/workflowList/N 응답', async () => {
+    const api = await wfApi(page, 'GET', '/eventlistener/workflowList/N');
+    const list: any[] = api.body?.data ?? [];
+    const apiNames = list.map((w) => w.workflowInfo?.workflowName).sort();
+    test.info().annotations.push({ type: 'api', description: `HTTP ${api.status}, ${apiNames.length}건: ${apiNames.join(', ')}` });
+    expect(api.status).toBe(200);
+    expect(Object.keys(rows).sort()).toEqual(apiNames);
+  });
+});
+````
+
+## IV3_S34
+
+`tests/iv3/IV3_S34.spec.ts` · 82줄 · 해시 `a0673427` · [시나리오 보기](Test-Scenarios-IV3#iv3_s34)
+
+````ts
+// IV3_S34: TC-WF-001 Workflow Engine(Jenkins) 수정 및 연동 확인 [정상, 공통]
+// v0.6 TC-ID: TC-WF-FLOW-01 — 기존 spec(mcmp-e2e mc-web-console/specs/workflow/wf-jenkins.spec.ts, deploy/tc/workflow/TC-WF-FLOW-01.spec.ts)은 절차만 참고. 셀렉터가 현재 화면과 맞지 않고 실패 시 warn 후 통과하는 구조라 동작 코드는 재사용하지 않음(사용자 결정 2026-10-14)
+// 화면: mc-workflow-manager OSS 목록(:18083/web/oss/list) → SampleOss EDIT → Edit OSS 모달
+//   (OSS 관리는 콘솔 메뉴에 없어 시트 입력값의 Server URL 화면으로 직접 진입, 2026-10-14 확인)
+// 시작 상태: admin(mcmp) 로그인. Jenkins 서버 구동
+// 절차: 1.SampleOss 의 EDIT 에서 Jenkins URL/ID/인증값 입력 2.Connection Check 후 Edit 로 저장 3.재조회한 접속 정보와 연결 결과 확인
+// 입력값: 현재 SampleOss 접속 정보를 그대로 다시 입력(공용 설정이므로 값은 바꾸지 않음 — 사용자 결정 2026-10-14). 시트 값: ID admin / PW(시트 참고)
+//   비밀번호는 코드에 두지 않고 WF_OSS_PW 환경변수, 없으면 현재 저장값(목록 API 의 base64 값)을 디코딩해 쓴다
+// 기대결과: Jenkins 연결 확인 성공, 수정한 접속 정보 저장 및 재조회 일치
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { clean, WF_ORIGIN } from '../../lib/iv3-wf';
+
+const OSS_LIST = `${WF_ORIGIN}/web/oss/list`;
+const OSS_API = `${WF_ORIGIN}/oss/list`;
+
+test('IV3_S34 TC-WF-001 Workflow Engine(Jenkins) 수정 및 연동 확인', async ({ page, dialogs }) => {
+  const apiCalls: string[] = [];
+  page.on('response', async (r) => {
+    const u = r.url();
+    if (u.includes(':18083') && r.request().method() !== 'GET' && r.request().method() !== 'OPTIONS') apiCalls.push(`${r.status()} ${r.request().method()} ${u.replace(/^https?:\/\/[^/]+/, '')} :: ${clean(await r.text().catch(() => '')).slice(0, 200)}`);
+  });
+
+  const before = ((await (await page.request.get(OSS_API)).json()).data ?? []).find((o: any) => o.ossName === 'SampleOss');
+  test.info().annotations.push({ type: 'before', description: JSON.stringify({ ...before, ossPassword: '***' }) });
+  const OSS_PW = process.env.WF_OSS_PW ?? Buffer.from(String(before?.ossPassword ?? ''), 'base64').toString('utf-8');
+  expect(before, 'SampleOss 등록되어 있음').toBeTruthy();
+
+  const modal = page.locator('.modal.show');
+  await test.step('1. OSS 목록 → SampleOss EDIT → URL/ID/PW 입력(현재 값 그대로)', async () => {
+    await loginAsAdmin(page);
+    await page.goto(OSS_LIST);
+    const row = page.locator('.tabulator-row').filter({ hasText: 'SampleOss' }).first();
+    await row.locator('#edit-btn').click();
+    await expect(modal.getByText('Edit OSS')).toBeVisible();
+    await modal.getByPlaceholder('Enter the Server URL').fill(before.ossUrl);
+    await modal.getByPlaceholder('Enter the OSS ID').fill(before.ossUsername);
+    await modal.getByPlaceholder('Enter the OSS Password').fill(OSS_PW);
+  });
+
+  let checkMsg = '';
+  await test.step('2. Duplicate Check · Connection Check → Edit 저장', async () => {
+    const n0 = dialogs.length;
+    const consoleMsgs: string[] = [];
+    page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') consoleMsgs.push(m.text().slice(0, 200)); });
+    const toasts = async () => clean((await page.locator('.toast, [class*="toast"], [role="alert"], .invalid-feedback:visible, .text-danger:visible').allInnerTexts().catch(() => [])).join(' | '));
+    await modal.getByRole('button', { name: 'Duplicate Check' }).click();
+    await page.waitForTimeout(2000);
+    test.info().annotations.push({ type: 'duplicate-check', description: `${dialogs.slice(n0).join(' | ')} ${await toasts()}` || '(알림 없음)' });
+    await modal.getByRole('button', { name: 'Connection Check' }).click();
+    await page.waitForTimeout(5000);
+    checkMsg = dialogs.slice(n0).join(' | ') + ' ' + clean(await page.locator('[class*="toast"], [role="alert"]').allInnerTexts().then((a) => a.join(' ')).catch(() => ''));
+    test.info().annotations.push({ type: 'connection-check', description: checkMsg || '(알림 없음)' });
+    expect(checkMsg, 'Connection Check 실패 문구 없음').not.toMatch(/fail|error|invalid|unable/i);
+    const n1 = dialogs.length;
+    // Edit 저장(PATCH /oss/{idx})은 응답이 늦을 수 있다(2026-10-14: 3초 안에 응답 없음 → 토스트·모달 닫힘 없음) → 응답까지 최대 3분 대기
+    const t0 = Date.now();
+    const [patch] = await Promise.all([
+      page.waitForResponse((r) => /\/oss\/\d+$/.test(r.url()) && r.request().method() === 'PATCH', { timeout: 180_000 }),
+      modal.getByRole('button', { name: 'Edit', exact: true }).click(),
+    ]);
+    test.info().annotations.push({ type: 'patch', description: `HTTP ${patch.status()} ${Math.round((Date.now() - t0) / 1000)}s :: ${clean(await patch.text().catch(() => '')).slice(0, 200)}` });
+    await page.waitForTimeout(1500);
+    test.info().annotations.push({ type: 'after-edit-msgs', description: `toast: ${await toasts()} / console: ${consoleMsgs.join(' | ')}` });
+    test.info().annotations.push({ type: 'save', description: dialogs.slice(n1).join(' | ') || '(알림 없음)' });
+    test.info().annotations.push({ type: 'api', description: apiCalls.join(' || ') || '(기록 없음)' });
+    test.info().annotations.push({ type: 'modal-after-edit', description: (await modal.count()) ? clean(await modal.innerText()).slice(0, 200) : '(모달 닫힘)' });
+    expect(apiCalls.some((c) => /^200 (PATCH|PUT|POST) \/oss(\/\d+)?(\s|$)/.test(c)), 'Edit 저장 요청 200').toBe(true);
+  });
+
+  await test.step('3. 재조회: 접속 정보 일치 · 연결 결과', async () => {
+    await page.goto(OSS_LIST);
+    await expect(page.locator('.tabulator-row').filter({ hasText: 'SampleOss' }).first()).toContainText(before.ossUrl);
+    const after = ((await (await page.request.get(OSS_API)).json()).data ?? []).find((o: any) => o.ossName === 'SampleOss');
+    test.info().annotations.push({ type: 'after', description: JSON.stringify({ ...after, ossPassword: '***' }) });
+    expect({ url: after.ossUrl, id: after.ossUsername, pwSame: after.ossPassword === before.ossPassword })
+      .toEqual({ url: before.ossUrl, id: before.ossUsername, pwSame: true });
+    expect(apiCalls.some((c) => /connection/i.test(c) && /^200/.test(c)) || /success|connected|true/i.test(checkMsg), '연결 확인 성공(응답 200 또는 성공 알림)').toBe(true);
+  });
+});
+````
+
+## IV3_S35
+
+`tests/iv3/IV3_S35.spec.ts` · 53줄 · 해시 `94eeefec` · [시나리오 보기](Test-Scenarios-IV3#iv3_s35)
+
+````ts
+// IV3_S35: TC-WF-002 신규 Workflow 생성 [정상, 공통]
+// v0.6 TC-ID: TC-WF-FLOW-03 — 기존 spec(mcmp-e2e mc-web-console/specs/workflow/TC-WORKFLOW-02-create-workflow.spec.ts, wf-flow.spec.ts, deploy/tc/workflow/TC-WF-FLOW-03.spec.ts)은 절차만 참고. 셀렉터가 현재 화면과 맞지 않고 실패 시 warn 후 통과하는 구조라 동작 코드는 재사용하지 않음(사용자 결정 2026-10-14)
+// 화면: Workflows > Workflows → New Workflow (iframe /web/workflows/workflow/new)
+// 시작 상태: admin(mcmp) 로그인, ws01/default. TC-WF-001(IV3_S34) 완료, Workflow Stage 기본 데이터 등록
+// 절차: 1.이름 입력 후 Duplicate Check 2.Purpose 선택 및 Create Script 후 Stage/Param 구성 3.Regist 후 목록과 저장 내용 확인
+// 입력값(시트): Workflow Name workflow-create-test / Purpose For Deployment / Stage namespace-ensure → infra-create / Parameter 선택 Stage 의 기본값 / Tumblebug Selector 사용 안 함
+// 기대결과: Workflow 목록 등록(Jenkins Job 생성), Stage 순서와 Parameter 설정 일치, Params Count = 공백 키 제외·대문자 정규화 후 저장 키 수
+// 비고: Jenkins Job 은 mc-web-console 화면에서 직접 볼 수 없어 등록 응답(Registered successfully)·목록·상세(저장된 Stage/Parameter)로 판정한다(지침 4-0)
+//   이미 같은 이름이 있으면(재실행) 먼저 삭제하고 진행한다(멱등)
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { createWorkflow, deleteWorkflow, gotoWorkflows, workflowRows, workflowDetailByName, normalizedKeyCount } from '../../lib/iv3-wf';
+
+const NAME = 'workflow-create-test';
+const STAGES: [string, string][] = [['Utility', 'namespace-ensure'], ['Infra', 'infra-create']];
+
+test('IV3_S35 TC-WF-002 신규 Workflow 생성', async ({ page }) => {
+  await loginAsAdmin(page);
+  if (await workflowDetailByName(page, NAME)) {
+    test.info().annotations.push({ type: 'pre-clean', description: `기존 ${NAME} 삭제: ${(await deleteWorkflow(page, NAME)).join(' | ')}` });
+  }
+
+  let r!: Awaited<ReturnType<typeof createWorkflow>>;
+  await test.step(`1~3. New Workflow: ${NAME} → Duplicate Check → For Deployment → Create Script → ${STAGES.map((s) => s[1]).join(' → ')} → Regist`, async () => {
+    r = await createWorkflow(page, NAME, 'For Deployment', STAGES);
+    test.info().annotations.push({ type: 'duplicate-check', description: r.dupToasts.join(' | ') });
+    test.info().annotations.push({ type: 'stages-form', description: r.shownStages.join(' → ') });
+    test.info().annotations.push({ type: 'params-form', description: r.params.map((p) => `${p.key}=${p.value}`).join(', ') });
+    test.info().annotations.push({ type: 'regist', description: r.registToasts.join(' | ') || '(토스트 없음)' });
+    expect(r.dupToasts.join(' ')).toMatch(/Name is available/);
+    expect(r.shownStages).toEqual(STAGES.map((s) => s[1]));
+    expect(r.registToasts.join(' ')).toMatch(/Registered successfully/);
+  });
+
+  await test.step('4. 목록 등록 · 저장된 Stage 순서와 Parameter · Params Count 규칙', async () => {
+    const fl = await gotoWorkflows(page);
+    const rows = await workflowRows(fl);
+    expect(rows[NAME], '목록에 등록').toBeTruthy();
+    const d = await workflowDetailByName(page, NAME);
+    const savedStages = (d?.workflowStageMappings ?? []).filter((m: any) => !m.isDefaultScript && m.workflowStageName).sort((a: any, b: any) => a.stageOrder - b.stageOrder).map((m: any) => m.workflowStageName);
+    const savedKeys = (d?.workflowParams ?? []).map((p: any) => String(p.paramKey ?? ''));
+    test.info().annotations.push({ type: 'saved', description: `purpose ${d?.workflowInfo?.workflowPurpose} / stages ${savedStages.join(' → ')} / params(${savedKeys.length}) ${savedKeys.join(', ')} / 목록 Params Count ${rows[NAME].params}` });
+    expect(d?.workflowInfo?.workflowPurpose).toBe('For Deployment');
+    expect(savedStages, '저장된 Stage 순서').toEqual(STAGES.map((s) => s[1]));
+    // 화면에 보이는 키는 일부(TUMBLEBUG·USER·USERPASS 등은 Advanced/Show Secret 아래 접혀 있음, 2026-10-14) → 보인 키가 모두 저장됐는지 확인
+    const formKeys = r.params.map((p) => p.key.trim().toUpperCase()).filter(Boolean);
+    const savedUpper = savedKeys.map((k: string) => k.trim().toUpperCase());
+    expect(formKeys.filter((k) => !savedUpper.includes(k)), '화면에서 구성한 키 중 저장되지 않은 키').toEqual([]);
+    expect(Number(rows[NAME].params), 'Params Count = 정규화한 저장 키 수').toBe(normalizedKeyCount(savedKeys));
+  });
+});
+````
+
+## IV3_S36
+
+`tests/iv3/IV3_S36.spec.ts` · 55줄 · 해시 `617aaaff` · [시나리오 보기](Test-Scenarios-IV3#iv3_s36)
+
+````ts
+// IV3_S36: TC-WF-003 Workflow 삭제 [정상, 공통]
+// v0.6 TC-ID: TC-WF-FLOW-05 — 기존 spec(mcmp-e2e mc-web-console/specs/workflow/TC-WORKFLOW-04-delete-workflow.spec.ts, wf-flow.spec.ts, deploy/tc/workflow/TC-WF-FLOW-05.spec.ts)은 절차만 참고. 셀렉터가 현재 화면과 맞지 않고 실패 시 warn 후 통과하는 구조라 동작 코드는 재사용하지 않음(사용자 결정 2026-10-14)
+// 화면: Workflows > Workflows → 대상 행 DELETE → Delete Workflow 확인 모달
+// 시작 상태: admin(mcmp) 로그인, ws01/default. TC-WF-002 절차로 삭제 전용 Workflow 생성(실행 이력·연결 Event Listener 없음), Jenkins 정상 연결
+// 절차: 1.삭제 대상의 DELETE → Delete 실행 2.Workflow 목록에서 제거 확인 3.동일 이름으로 다시 등록 가능한지 확인
+// 입력값(시트): Workflow workflow-delete-test
+// 기대결과: Workflow 목록(및 Jenkins Job)에서 삭제, 동일 Workflow Name 재사용 가능
+// 비고: Jenkins Job 은 화면에서 볼 수 없어 목록·상세 API(404/빈 응답)·재등록 성공으로 판정. 재등록한 것은 끝에 다시 삭제(정리)
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { createWorkflow, deleteWorkflow, gotoWorkflows, workflowRows, workflowDetailByName, wfApi } from '../../lib/iv3-wf';
+
+const NAME = 'workflow-delete-test';
+const STAGES: [string, string][] = [['Utility', 'namespace-ensure']];
+
+test('IV3_S36 TC-WF-003 Workflow 삭제', async ({ page }) => {
+  await loginAsAdmin(page);
+
+  await test.step(`0. 삭제 전용 Workflow ${NAME} 생성(TC-WF-002 절차) · 실행 이력/연결 Event Listener 없음 확인`, async () => {
+    if (!(await workflowDetailByName(page, NAME))) {
+      const r = await createWorkflow(page, NAME, 'For Testing', STAGES);
+      test.info().annotations.push({ type: 'pre-create', description: r.registToasts.join(' | ') });
+      expect(r.registToasts.join(' ')).toMatch(/Registered successfully/);
+    }
+    const d = await workflowDetailByName(page, NAME);
+    const idx = d?.workflowInfo?.workflowIdx;
+    const el = await wfApi(page, 'GET', `/workflow/existEventListener/${idx}`);
+    const hist = await wfApi(page, 'GET', `/workflow/runHistory/${idx}`);
+    test.info().annotations.push({ type: 'pre-state', description: `idx ${idx} / existEventListener ${JSON.stringify(el.body?.data)} / runHistory ${JSON.stringify(hist.body?.data ?? []).slice(0, 200)}` });
+    expect(el.body?.data, '연결된 Event Listener 없음').toBeFalsy();
+  });
+
+  await test.step('1. DELETE → Delete 실행', async () => {
+    const toasts = await deleteWorkflow(page, NAME);
+    test.info().annotations.push({ type: 'delete', description: toasts.join(' | ') || '(토스트 없음)' });
+  });
+
+  await test.step('2. 목록·상세에서 제거', async () => {
+    const rows = await workflowRows(await gotoWorkflows(page));
+    expect(rows[NAME], '목록에서 제거').toBeUndefined();
+    expect(await workflowDetailByName(page, NAME), '상세 조회 없음').toBeUndefined();
+  });
+
+  await test.step('3. 같은 이름으로 다시 등록 가능(Duplicate Check 통과 + Regist 성공) → 정리 삭제', async () => {
+    const r = await createWorkflow(page, NAME, 'For Testing', STAGES);
+    test.info().annotations.push({ type: 're-regist', description: `${r.dupToasts.join(' | ')} / ${r.registToasts.join(' | ')}` });
+    expect(r.dupToasts.join(' ')).toMatch(/Name is available/);
+    expect(r.registToasts.join(' ')).toMatch(/Registered successfully/);
+    expect(await workflowDetailByName(page, NAME)).toBeTruthy();
+    test.info().annotations.push({ type: 'cleanup', description: (await deleteWorkflow(page, NAME)).join(' | ') });
+    expect(await workflowDetailByName(page, NAME)).toBeUndefined();
+  });
+});
+````
+
+## IV3_S37
+
+`tests/iv3/IV3_S37.spec.ts` · 83줄 · 해시 `ed0116f5` · [시나리오 보기](Test-Scenarios-IV3#iv3_s37)
+
+````ts
+// IV3_S37: TC-WF-005 Workflow 상세 수정 [정상, 공통]
+// v0.6 TC-ID: TC-WF-FLOW-04 — 기존 spec(mcmp-e2e mc-web-console/specs/workflow/wf-flow.spec.ts, deploy/tc/workflow/TC-WF-FLOW-04.spec.ts, deploy/scenarios/C3-svc-wf/C3-02-wf-modify.spec.ts)은 절차만 참고. 셀렉터가 현재 화면과 맞지 않고 실패 시 warn 후 통과하는 구조라 동작 코드는 재사용하지 않음(사용자 결정 2026-10-14)
+// 화면: Workflows > Workflows → vm-mariadb-backup-import-data-init Detail (iframe /web/workflows/workflow/detail/{idx})
+// 시작 상태: admin(mcmp) 로그인, ws01/default. 수정 대상 Workflow 존재, TC-WF-001(IV3_S34) 완료
+// 절차: 1.Detail 에서 Parameter 변경 + Stage 추가 2.Edit 로 저장한 뒤 재조회 3.저장값과 Pipeline(script)/Parameter 비교
+//   4.(정리) 원본으로 되돌리고 같은지 확인 — seed Workflow 는 다른 테스트도 쓰므로 반드시 원복(사용자 결정 2026-10-14)
+//     Detail 화면에서 저장하면 바꾸지 않은 값도 바뀐다(2026-10-14 관찰: NAMESPACE 가 상단 선택 Project 로 덮임 ns01→default, IMAGE/IMAGE_ID 가 빈 값,
+//     전 Stage 의 기본 파라미터 15개 추가 25→40, Stage 를 지워도 그 파라미터는 남음) → 화면으로는 원복 불가. 백업한 원본을 화면과 같은 저장 API(PATCH /workflow/{idx})로 저장
+// 입력값(시트): Workflow vm-mariadb-backup-import-data-init / DB_NAME testdb_updated / Stage 변경: 추가(Database > db-data-verify, 맨 뒤)
+// 기대결과: 변경한 Parameter 와 Stage 구성 유지, 재생성된 Pipeline(script)에 반영, Params Count = 저장된 Parameter 키 수
+// 비고: Script 는 Stage 구성으로 재생성(직접 본문 편집은 제외, 시트 비고). Jenkins 설정은 화면에서 볼 수 없어 저장된 script 로 판정(지침 4-0)
+//   원본 상세는 results/v07/iv3_s37-original.json 에 백업한다
+
+import fs from 'node:fs';
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { RUN_DIR } from '../../lib/runtag';
+import { wfApi, openWorkflowDetail, setFormParam, addStage, pipelineStages, collectToasts, workflowDetailByName, detailSummary, gotoWorkflows, workflowRows, normalizedKeyCount } from '../../lib/iv3-wf';
+
+const NAME = 'vm-mariadb-backup-import-data-init';
+const NEW_DB = 'testdb_updated';
+const ADD: [string, string] = ['Database', 'db-data-verify'];
+
+async function saveEdit(page: import('@playwright/test').Page, f: import('@playwright/test').Frame) {
+  await f.getByRole('button', { name: 'Edit', exact: true }).click();
+  return collectToasts(page, f, 6000);
+}
+
+test('IV3_S37 TC-WF-005 Workflow 상세 수정', async ({ page }) => {
+  await loginAsAdmin(page);
+  const orig = await workflowDetailByName(page, NAME);
+  expect(orig, `${NAME} 존재`).toBeTruthy();
+  const o = detailSummary(orig);
+  fs.mkdirSync(RUN_DIR, { recursive: true });
+  fs.writeFileSync(`${RUN_DIR}/iv3_s37-original.json`, JSON.stringify(orig, null, 2));
+  test.info().annotations.push({ type: 'original', description: `stages ${o.stages.join(' → ')} / DB_NAME=${o.params.DB_NAME} / params ${Object.keys(o.params).length}` });
+  expect(o.stages, '원본에 추가할 Stage 가 이미 있으면 안 됨').not.toContain(ADD[1]);
+
+  let modified = false;
+  try {
+    await test.step(`1. Detail → DB_NAME=${NEW_DB} · Stage 추가(${ADD.join(' > ')})`, async () => {
+      const f = await openWorkflowDetail(page, NAME);
+      expect(await setFormParam(f, 'DB_NAME', NEW_DB), 'DB_NAME 입력란(화면에 보이는 행)').toBe(true);
+      await addStage(page, f, ADD[0], ADD[1]);
+      const shown = await pipelineStages(f);
+      test.info().annotations.push({ type: 'stages-form', description: shown.join(' → ') });
+      expect(shown).toEqual([...o.stages, ADD[1]]);
+      const toasts = await saveEdit(page, f);
+      modified = true;
+      test.info().annotations.push({ type: 'edit', description: toasts.join(' | ') || '(토스트 없음)' });
+      expect(toasts.join(' ')).toMatch(/Updated successfully/);
+    });
+
+    await test.step('2~3. 재조회: Parameter·Stage 유지 · script 에 추가 Stage 반영 · Params Count', async () => {
+      const m = detailSummary(await workflowDetailByName(page, NAME));
+      const rows = await workflowRows(await gotoWorkflows(page));
+      test.info().annotations.push({ type: 'modified', description: `stages ${m.stages.join(' → ')} / DB_NAME=${m.params.DB_NAME} / script에 stage("${ADD[1]}") ${m.script.includes(`stage("${ADD[1]}")`)} / 목록 Params Count ${rows[NAME]?.params}` });
+      const side = Object.keys({ ...o.params, ...m.params }).filter((k) => k !== 'DB_NAME' && o.params[k] !== m.params[k]);
+      test.info().annotations.push({ type: 'side-effect', description: `수정하지 않았는데 바뀐 파라미터: ${side.map((k) => `${k} ${JSON.stringify(o.params[k])}→${JSON.stringify(m.params[k])}`).join(', ') || '없음'}` });
+      expect(m.params.DB_NAME).toBe(NEW_DB);
+      expect(m.stages).toEqual([...o.stages, ADD[1]]);
+      expect(m.script, '재생성된 Pipeline script 에 추가 Stage').toContain(`stage("${ADD[1]}")`);
+      expect(Number(rows[NAME]?.params), 'Params Count = 정규화한 저장 키 수').toBe(normalizedKeyCount(Object.keys(m.params)));
+      // 다시 Detail 을 열었을 때도 화면에 같은 값
+      const f = await openWorkflowDetail(page, NAME);
+      expect(await pipelineStages(f)).toEqual([...o.stages, ADD[1]]);
+    });
+  } finally {
+    if (modified) {
+      await test.step('4. (정리) 원래 값으로 되돌려 저장 → 원본과 비교', async () => {
+        const res = await wfApi(page, 'PATCH', `/workflow/${orig!.workflowInfo.workflowIdx}`, { workflowInfo: orig!.workflowInfo, workflowParams: orig!.workflowParams, workflowStageMappings: orig!.workflowStageMappings });
+        const toasts = [`PATCH ${res.status} ${JSON.stringify(res.body?.data)}`];
+        const r = detailSummary(await workflowDetailByName(page, NAME));
+        const diffKeys = Object.keys({ ...o.params, ...r.params }).filter((k) => o.params[k] !== r.params[k]);
+        test.info().annotations.push({ type: 'restore', description: `${toasts.join(' | ')} / stages ${r.stages.join(' → ')} / DB_NAME=${r.params.DB_NAME} / 다른 파라미터 ${diffKeys.join(', ') || '없음'} / script 동일 ${r.script === o.script}` });
+        expect(r.stages, '원복: Stage').toEqual(o.stages);
+        expect(diffKeys, '원복: Parameter').toEqual([]);
+        expect(r.script === o.script, '원복: script').toBe(true);
+      });
+    }
+  }
+});
+````
+
+## IV3_S38
+
+`tests/iv3/IV3_S38.spec.ts` · 68줄 · 해시 `bbccbe96` · [시나리오 보기](Test-Scenarios-IV3#iv3_s38)
+
+````ts
+// IV3_S38: TC-WF-006 Workflow 로그 모달 표시 [정상, 공통]
+// v0.6 TC-ID: TC-WF-FLOW-07 — 기존 spec(mcmp-e2e mc-web-console/specs/workflow/wf-flow.spec.ts, TC-WORKFLOW-03-run-workflow.spec.ts, deploy/tc/workflow/TC-WF-FLOW-07.spec.ts)은 절차만 참고. 셀렉터가 현재 화면과 맞지 않고 실패 시 warn 후 통과하는 구조라 동작 코드는 재사용하지 않음(사용자 결정 2026-10-14)
+// 화면: Workflows > Workflows → 실행 이력이 있는 Workflow 의 LOG → Workflow Log 모달
+// 시작 상태: admin(mcmp) 로그인, ws01/default. 확인 대상 Workflow 의 Build 이력 존재(IV3 실행으로 생긴 multi-csp-k8s-cluster-deploy 등), Jenkins 정상 연결
+// 절차: 1.실행 완료한 Workflow(Status SUCCESS/FAILURE)의 LOG 클릭 2.Build 선택(최신 Build) 3.해당 Build 의 Stage 로그·실패 원인 확인
+// 기대결과: 선택한 Build 번호와 Console Log 일치, 대상 Workflow 의 Stage 로그 표시, 실패한 경우 원인 표시
+// 비고: 로그 조회를 위해 Workflow 를 다시 실행하지 않음(시트 비고)
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { gotoWorkflows, workflowRows, workflowRow, wfApi, clean } from '../../lib/iv3-wf';
+
+test('IV3_S38 TC-WF-006 Workflow 로그 모달 표시', async ({ page }) => {
+  await loginAsAdmin(page);
+  const f = await gotoWorkflows(page);
+  const rows = await workflowRows(f);
+  // 실행 이력이 있는 Workflow(Status 가 SUCCESS/FAILURE) 중 하나
+  const target = ['multi-csp-k8s-cluster-deploy', 'multi-csp-vm-deploy', ...Object.keys(rows)].find((n) => /SUCCESS|FAILURE/.test(rows[n]?.status ?? ''));
+  test.skip(!target, '실행 이력(Status SUCCESS/FAILURE)이 있는 Workflow 없음');
+  const status = rows[target!].status;
+  test.info().annotations.push({ type: 'target', description: `${target} (Status ${status})` });
+
+  // Stage 이름: Workflow 정의 스크립트의 stage("...") 목록
+  const wf = (await wfApi(page, 'GET', '/eventlistener/workflowList/N')).body?.data?.find((w: any) => w.workflowInfo?.workflowName === target);
+  const stages: string[] = [...String(wf?.workflowInfo?.script ?? '').matchAll(/stage\("([^"]+)"\)/g)].map((m) => m[1]);
+  test.info().annotations.push({ type: 'stages', description: stages.join(' → ') });
+
+  const modal = f.locator('.modal.show');
+  await test.step(`1. ${target} 의 LOG 클릭 → Workflow Log 모달`, async () => {
+    await workflowRow(f, target!).locator('#log-btn').click();
+    await expect(modal.getByText('Workflow Log')).toBeVisible();
+  });
+
+  // Build 별 카드(card-header 의 h3.card-title = Build 번호, card-body textarea = Console Log). 화면 데이터는 GET /workflow/log/{workflowIdx}
+  const logs: any[] = (await wfApi(page, 'GET', `/workflow/log/${wf?.workflowInfo?.workflowIdx}`)).body?.data ?? [];
+  const latest = logs.reduce((a, b) => (Number(b.buildIdx) > Number(a?.buildIdx ?? -1) ? b : a), undefined as any);
+  test.info().annotations.push({ type: 'builds', description: `API Build ${logs.map((l) => l.buildIdx).join(', ')} / 최신 ${latest?.buildIdx}` });
+
+  let build = '';
+  await test.step('2. 최신 Build 선택(Build 카드 헤더)', async () => {
+    const titles = (await modal.locator('.card-title').allInnerTexts()).map(clean);
+    test.info().annotations.push({ type: 'cards', description: titles.join(', ') });
+    build = String(latest?.buildIdx ?? '');
+    expect(titles, '최신 Build 카드 표시').toContain(build);
+    const card = modal.locator('.card').filter({ has: f.locator('.card-title', { hasText: new RegExp(`^${build}$`) }) }).first();
+    if (!(await card.locator('textarea').isVisible().catch(() => false))) await card.locator('.card-header').click();
+    await expect(card.locator('textarea')).toBeVisible();
+  });
+
+  await test.step('3. Console Log: 선택 Build 와 일치 · Stage 로그 표시 · 실패면 원인', async () => {
+    const card = modal.locator('.card').filter({ has: f.locator('.card-title', { hasText: new RegExp(`^${build}$`) }) }).first();
+    const log = await card.locator('textarea').inputValue();
+    test.info().annotations.push({ type: 'log-head', description: log.slice(0, 500) });
+    test.info().annotations.push({ type: 'log-tail', description: log.slice(-800) });
+    expect(clean(log), `Build ${build} 화면 로그 = API buildLog`).toBe(clean(String(latest.buildLog)));
+    const shown = stages.filter((st) => log.includes(`(${st})`) || log.includes(`STAGE: ${st}`));
+    test.info().annotations.push({ type: 'stage-in-log', description: `${shown.length}/${stages.length}: ${shown.join(', ')}` });
+    expect(shown.length, 'Workflow 의 Stage 로그가 Console Log 에 표시').toBeGreaterThan(0);
+    const finished = log.match(/Finished: (\w+)/)?.[1] ?? '(진행 중/표기 없음)';
+    test.info().annotations.push({ type: 'finished', description: finished });
+    if (finished === 'FAILURE') {
+      const cause = log.split(/\r?\n/).filter((l) => /ERROR|error:|Exception|failed/i.test(l)).slice(-3).join(' / ');
+      test.info().annotations.push({ type: 'failure-cause', description: cause || '(원인 줄 없음)' });
+      expect(cause, '실패 원인 표시').not.toBe('');
+    }
+  });
+});
+````
+
+## IV3_S39
+
+`tests/iv3/IV3_S39.spec.ts` · 43줄 · 해시 `3aae00a0` · [시나리오 보기](Test-Scenarios-IV3#iv3_s39)
+
+````ts
+// IV3_S39: TC-WF-014 Event Listener 목록 조회 [정상, 공통]
+// v0.6 TC-ID: TC-WF-EL-01 — 기존 spec(mcmp-e2e mc-web-console/specs/workflow/wf-el.spec.ts, deploy/tc/workflow/TC-WF-EL-01.spec.ts)은 절차만 참고. 셀렉터가 현재 화면과 맞지 않고 실패 시 warn 후 통과하는 구조라 동작 코드는 재사용하지 않음(사용자 결정 2026-10-14)
+// 화면: Workflows > Event Listeners (iframe :18083/web/workflows/eventListener/list)
+// 시작 상태: admin(mcmp) 로그인, Workspace=ws01 / Project=default. Workflow 메뉴 접근 가능
+// 절차: 1.Workspace/Project 선택 후 Event Listener 목록 조회 2.등록 항목의 연결 정보·Action URL·버튼 확인
+// 기대결과: Listener 이름·연결 Workflow·Description·Action URL 표시, Edit/DELETE 버튼 표시. 미등록 상태에서는 빈 목록(Showing 0 rows)
+// 판정: 화면 목록 = 화면이 부르는 GET /eventlistener/list 응답(이름·수)
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { gotoEventListeners, wfApi, clean } from '../../lib/iv3-wf';
+
+test('IV3_S39 TC-WF-014 Event Listener 목록 조회', async ({ page }) => {
+  await loginAsAdmin(page);
+  const f = await gotoEventListeners(page);
+
+  await test.step('1. 컬럼: Event Listener Name / Connect Workflow Name / Event Listener Desc / Action URL / Action', async () => {
+    for (const h of ['Event Listener Name', 'Connect Workflow Name', 'Event Listener Desc', 'Action URL', 'Action']) await expect(f.getByText(h, { exact: true }).first()).toBeVisible();
+  });
+
+  await test.step('2. 화면 목록 = GET /eventlistener/list · 행마다 Action URL 과 Edit/DELETE 버튼', async () => {
+    const api = await wfApi(page, 'GET', '/eventlistener/list');
+    const list: any[] = api.body?.data ?? [];
+    const rows = f.locator('.tabulator-row');
+    const n = await rows.count();
+    const shown: string[] = [];
+    for (let i = 0; i < n; i++) {
+      const r = rows.nth(i);
+      const name = clean(await r.locator('[tabulator-field="eventListenerName"]').innerText());
+      const url = clean(await r.locator('[tabulator-field="eventListenerUrl"]').innerText());
+      const btns = (await r.locator('button').allInnerTexts()).map(clean);
+      shown.push(`${name}(${clean(await r.locator('[tabulator-field="workflowName"]').innerText())}) ${url} [${btns.join('/')}]`);
+      expect(url, `${name} Action URL`).toMatch(/eventlistener\/run\/\d+|https?:\/\//i);
+      expect(btns.map((b) => b.toUpperCase()), `${name} 버튼`).toEqual(expect.arrayContaining(['EDIT', 'DELETE']));
+    }
+    test.info().annotations.push({ type: 'rows', description: shown.join(' || ') || '(빈 목록)' });
+    test.info().annotations.push({ type: 'api', description: `HTTP ${api.status}, ${list.length}건: ${list.map((x) => x.eventListenerName).join(', ')}` });
+    expect(api.status).toBe(200);
+    expect(n).toBe(list.length);
+    if (n === 0) await expect(f.getByText(/Showing 0 rows/).first()).toBeVisible();
+  });
+});
+````
+
+## IV3_S40
+
+`tests/iv3/IV3_S40.spec.ts` · 65줄 · 해시 `23dece22` · [시나리오 보기](Test-Scenarios-IV3#iv3_s40)
+
+````ts
+// IV3_S40: TC-WF-015 신규 Event Listener 생성 [정상, 공통]
+// v0.6 TC-ID: TC-WF-EL-02 — 기존 spec(mcmp-e2e mc-web-console/specs/workflow/wf-el.spec.ts, deploy/tc/workflow/TC-WF-EL-02.spec.ts)은 절차만 참고. 셀렉터가 현재 화면과 맞지 않고 실패 시 warn 후 통과하는 구조라 동작 코드는 재사용하지 않음(사용자 결정 2026-10-14)
+// 화면: Workflows > Event Listeners → New Event Listener 모달
+// 시작 상태: admin(mcmp) 로그인, ws01/default. TC-WF-014(IV3_S39) 완료, 연결 Workflow 존재, Jenkins 정상 연결
+// 절차: 1.New Event Listener 에서 이름 입력 및 Duplicate Check 2.Description / Connect Workflow / 기본 Parameter 입력 3.Create 후 목록과 저장값·Action URL 확인
+// 입력값(시트): Name el-vm-mariadb-backup-import-data-init / Description VM MariaDB data init webhook / Workflow vm-mariadb-backup-import-data-init
+//   Parameter NAMESPACE ns01, INFRA_ID vm-mariadb-data-init, DB_NAME testdb, DB_USER mariadb_user, DB_PASSWORD mariadb_pass
+// 기대결과: 신규 Listener 목록 등록 및 Action URL 생성, 연결 Workflow 와 기본 Parameter 저장
+// 비고: Workflow 를 고르면 파라미터가 그 Workflow 값으로 채워지고 NAMESPACE 는 상단 선택 Project(default)로 바뀐다 → 시트 값으로 다시 입력. 이미 있으면(재실행) 삭제 후 진행
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { openNewEventListener, setFormParam, collectToasts, gotoEventListeners, elRow, elByName, deleteEventListener, clean } from '../../lib/iv3-wf';
+
+export const EL_NAME = 'el-vm-mariadb-backup-import-data-init';
+export const EL_WF = 'vm-mariadb-backup-import-data-init';
+const DESC = 'VM MariaDB data init webhook';
+const PARAMS: Record<string, string> = { NAMESPACE: 'ns01', INFRA_ID: 'vm-mariadb-data-init', DB_NAME: 'testdb', DB_USER: 'mariadb_user', DB_PASSWORD: process.env.WF_DB_PASSWORD ?? 'mariadb_pass' };
+
+test('IV3_S40 TC-WF-015 신규 Event Listener 생성', async ({ page }) => {
+  await loginAsAdmin(page);
+  if (await elByName(page, EL_NAME)) test.info().annotations.push({ type: 'pre-clean', description: (await deleteEventListener(page, EL_NAME)).join(' | ') });
+
+  await test.step(`1. New Event Listener → ${EL_NAME} → Duplicate Check`, async () => {
+    const { f, m } = await openNewEventListener(page);
+    await m.getByPlaceholder('Enter Event Listener Name').fill(EL_NAME);
+    await m.getByRole('button', { name: 'Duplicate Check' }).click();
+    const t = await collectToasts(page, f, 2500);
+    test.info().annotations.push({ type: 'duplicate-check', description: t.join(' | ') });
+    expect(t.join(' ')).toMatch(/Name is available/);
+
+    await test.step(`2. Description · Workflow ${EL_WF} · Parameter 입력`, async () => {
+      await m.getByPlaceholder('Enter Event Listener Description').fill(DESC);
+      await m.locator('select').first().selectOption({ label: EL_WF });
+      await page.waitForTimeout(2000);
+      const missing: string[] = [];
+      for (const [k, v] of Object.entries(PARAMS)) if (!(await setFormParam(f, k, v))) missing.push(k);
+      test.info().annotations.push({ type: 'missing', description: missing.join(', ') || '없음' });
+      expect(missing, '입력란을 찾지 못한 Parameter').toEqual([]);
+    });
+
+    await test.step('3. Create', async () => {
+      await m.getByRole('button', { name: 'Create', exact: true }).click();
+      const t2 = await collectToasts(page, f, 5000);
+      test.info().annotations.push({ type: 'create', description: t2.join(' | ') || '(토스트 없음)' });
+      expect(t2.join(' ')).toMatch(/Registered successfully/);
+    });
+  });
+
+  await test.step('4. 목록 등록 · Action URL · 저장된 연결 Workflow/Parameter', async () => {
+    const fl = await gotoEventListeners(page);
+    const row = elRow(fl, EL_NAME);
+    await expect(row).toHaveCount(1);
+    const url = clean(await row.locator('[tabulator-field="eventListenerUrl"]').innerText());
+    const d = await elByName(page, EL_NAME);
+    const saved: Record<string, string> = {};
+    for (const p of d?.workflowParams ?? []) saved[p.paramKey] = p.paramValue;
+    test.info().annotations.push({ type: 'saved', description: `idx ${d?.eventListenerIdx} / workflow ${d?.workflowName ?? d?.workflowIdx} / desc ${d?.eventListenerDesc} / callUrl ${d?.eventListenerCallUrl} / 화면 URL ${url} / ${Object.keys(PARAMS).map((k) => `${k}=${k === 'DB_PASSWORD' ? '***' : saved[k]}`).join(', ')}` });
+    expect(url, '화면 Action URL').toContain(`/eventlistener/run/${d?.eventListenerIdx}`);
+    expect(d?.eventListenerDesc).toBe(DESC);
+    expect(clean(await row.locator('[tabulator-field="workflowName"]').innerText())).toBe(EL_WF);
+    for (const [k, v] of Object.entries(PARAMS)) expect(saved[k], `저장된 ${k}`).toBe(v);
+  });
+});
+````
+
+## IV3_S41
+
+`tests/iv3/IV3_S41.spec.ts` · 52줄 · 해시 `c6a5b759` · [시나리오 보기](Test-Scenarios-IV3#iv3_s41)
+
+````ts
+// IV3_S41: TC-WF-016 Event Listener 이름 중복 검사 [예외, 공통]
+// v0.6 TC-ID: TC-WF-EL-03 — 기존 spec(mcmp-e2e mc-web-console/specs/workflow/wf-el.spec.ts, deploy/tc/workflow/TC-WF-EL-03.spec.ts)은 절차만 참고. 셀렉터가 현재 화면과 맞지 않고 실패 시 warn 후 통과하는 구조라 동작 코드는 재사용하지 않음(사용자 결정 2026-10-14)
+// 화면: Workflows > Event Listeners → New Event Listener 모달
+// 시작 상태: admin(mcmp) 로그인, ws01/default. TC-WF-015(IV3_S40) 완료 → 기존 Listener 존재
+// 절차: 1.기존 이름으로 Duplicate Check 2.미사용 이름으로 바꿔 다시 Duplicate Check 3.이름을 다시 바꾼 뒤 검증 없이 Create 클릭
+// 입력값(시트): 기존 el-vm-mariadb-backup-import-data-init / 미사용 …-02 / 재변경 …-03
+// 기대결과: 기존 이름 중복 안내, 미사용 이름 통과, 재변경 후 미검증 Create 시 오류 안내 및 차단(Listener 미생성)
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { openNewEventListener, collectToasts, elByName, wfApi } from '../../lib/iv3-wf';
+
+const EXIST = 'el-vm-mariadb-backup-import-data-init';
+
+test('IV3_S41 TC-WF-016 Event Listener 이름 중복 검사', async ({ page }) => {
+  await loginAsAdmin(page);
+  test.skip(!(await elByName(page, EXIST)), `선행 IV3_S40 의 ${EXIST} 없음`);
+  const before = ((await wfApi(page, 'GET', '/eventlistener/list')).body?.data ?? []).length;
+  const { f, m } = await openNewEventListener(page);
+  const name = m.getByPlaceholder('Enter Event Listener Name');
+  const toastGone = () => f.locator('[class*="toast"]').first().waitFor({ state: 'detached', timeout: 8000 }).catch(() => {}); // 이전 단계 토스트가 섞이지 않게
+  const check = async () => { await toastGone(); await m.getByRole('button', { name: 'Duplicate Check' }).click(); return (await collectToasts(page, f, 2500)).join(' | '); };
+
+  await test.step(`1. 기존 이름 ${EXIST} → Duplicate Check → 중복 안내`, async () => {
+    await name.fill(EXIST);
+    const t = await check();
+    test.info().annotations.push({ type: 'exist', description: t });
+    expect(t).toMatch(/already in use/i);
+  });
+
+  await test.step(`2. 미사용 이름 ${EXIST}-02 → Duplicate Check 통과`, async () => {
+    await name.fill(`${EXIST}-02`);
+    const t = await check();
+    test.info().annotations.push({ type: 'unused', description: t });
+    expect(t).toMatch(/Name is available/);
+  });
+
+  await test.step(`3. 이름을 ${EXIST}-03 으로 바꾸고 검증 없이 Create → 오류 안내 · 미생성`, async () => {
+    await name.fill(`${EXIST}-03`);
+    await m.getByPlaceholder('Enter Event Listener Description').fill('duplicate check test');
+    await toastGone();
+    await m.getByRole('button', { name: 'Create', exact: true }).click();
+    const t = (await collectToasts(page, f, 4000)).join(' | ');
+    test.info().annotations.push({ type: 'create-unchecked', description: t || '(토스트 없음)' });
+    expect(t).toMatch(/perform duplicate check/i);
+    await expect(m, '모달 유지(저장 차단)').toBeVisible();
+    const after = ((await wfApi(page, 'GET', '/eventlistener/list')).body?.data ?? []) as any[];
+    expect(after.length, 'Listener 수 변화 없음').toBe(before);
+    expect(after.map((x) => x.eventListenerName)).not.toContain(`${EXIST}-03`);
+  });
+});
+````
+
+## IV3_S42
+
+`tests/iv3/IV3_S42.spec.ts` · 45줄 · 해시 `6970297e` · [시나리오 보기](Test-Scenarios-IV3#iv3_s42)
+
+````ts
+// IV3_S42: TC-WF-012 Event Listener 를 통한 Workflow 실행 (GET) [정상, AWS]
+// v0.6 TC-ID: TC-WF-EL-06 — 기존 spec(mcmp-e2e deploy/tc/workflow/TC-WF-EL-06.spec.ts, deploy/scenarios/C3-svc-wf/C3-07-wf-el-run.spec.ts, mc-web-console/specs/workflow/wf-el.spec.ts)은 절차만 참고. 실패 시 warn 후 통과하는 구조라 동작 코드는 재사용하지 않음(사용자 결정 2026-10-14)
+// 화면: Workflows > Event Listeners 의 Action URL(목록 표시값)을 외부에서 GET 호출 → Workflows 목록 Status · LOG
+// 시작 상태: admin(mcmp) 로그인, ws01/default. TC-WF-015(IV3_S40) 완료, 연결 Workflow 실행 가능, Jenkins 정상 연결
+// 절차: 1.Listener 의 Action URL 에 Query 를 붙여 GET 호출 2.접수 응답과 신규 Build 확인 3.Build LOG 에서 전달값 확인
+// 입력값(시트): GET /eventlistener/run/{eventListenerIdx}?NAMESPACE=ns01&INFRA_ID=vm-mariadb-data-init&REGION=ap-northeast-2&CONNECTION_NAME=aws-ap-northeast-2&DB_NAME=testdb_get
+// 기대결과: 응답 JSON code=200, data=true(요청 접수), 연결 Workflow 의 신규 Build 생성·상태 갱신, Query Parameter 가 해당 Build 에 반영
+// 비고: 접수 응답과 최종 Build 결과는 별도 판정(시트). 최종 결과·실패 원인은 annotation 으로 남긴다(최대 20분 관찰)
+//   💰 연결 Workflow 는 infra-create 로 AWS VM 을 만든다 → 테스트 후 vm-mariadb-data-init-cleanup 으로 정리(사용자 결정 2026-10-14)
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { elByName, callEventListener, failureLines, gotoWorkflows, workflowRows } from '../../lib/iv3-wf';
+
+const EL_NAME = 'el-vm-mariadb-backup-import-data-init';
+const QUERY = { NAMESPACE: 'ns01', INFRA_ID: 'vm-mariadb-data-init', REGION: 'ap-northeast-2', CONNECTION_NAME: 'aws-ap-northeast-2', DB_NAME: 'testdb_get' };
+
+test('IV3_S42_AWS TC-WF-012 Event Listener 를 통한 Workflow 실행 (GET)', async ({ page }) => {
+  test.setTimeout(30 * 60_000);
+  await loginAsAdmin(page);
+  const el = await elByName(page, EL_NAME);
+  test.skip(!el, `선행 IV3_S40 의 ${EL_NAME} 없음`);
+  const wfIdx = Number(el.workflowIdx);
+
+  let r!: Awaited<ReturnType<typeof callEventListener>>;
+  await test.step(`1~2. GET ${el.eventListenerCallUrl}?… → 접수 응답 · 신규 Build`, async () => {
+    r = await callEventListener(page, el.eventListenerIdx, wfIdx, 'GET', QUERY);
+    expect(r.res.status).toBe(200);
+    expect({ code: r.res.body?.code, data: r.res.body?.data }, '접수 응답').toEqual({ code: 200, data: true });
+    expect(r.build, '연결 Workflow 의 신규 Build').toBeTruthy();
+    const rows = await workflowRows(await gotoWorkflows(page));
+    test.info().annotations.push({ type: 'wf-status', description: `${el.workflowName}: ${rows[el.workflowName]?.status} / Last Run ${rows[el.workflowName]?.runDate}` });
+  });
+
+  await test.step('3. Build LOG: 전달값 반영 · 최종 결과/실패 원인', async () => {
+    const log = r.build!.buildLog;
+    const reflected = Object.entries(QUERY).filter(([, v]) => log.includes(v)).map(([k]) => k);
+    test.info().annotations.push({ type: 'reflected', description: `로그에 나타난 Query 값: ${reflected.join(', ') || '없음'} (DB_NAME 은 mariadb-install 이후 Stage 에서만 사용)` });
+    if (r.finished === 'FAILURE') test.info().annotations.push({ type: 'failure-cause', description: failureLines(log).join(' / ') });
+    test.info().annotations.push({ type: 'log-tail', description: log.slice(-1200) });
+    expect(reflected, 'NAMESPACE 반영(namespace-ensure 로그)').toContain('NAMESPACE');
+    // 시트: 접수 응답과 최종 Build 결과는 별도 판정 → 최종 결과는 판정에 넣지 않는다
+  });
+});
+````
+
+## IV3_S43
+
+`tests/iv3/IV3_S43.spec.ts` · 43줄 · 해시 `8a0f9a50` · [시나리오 보기](Test-Scenarios-IV3#iv3_s43)
+
+````ts
+// IV3_S43: TC-WF-013 Event Listener 를 통한 Workflow 실행 (POST) [정상, AWS]
+// v0.6 TC-ID: TC-WF-EL-07 — 기존 spec(mcmp-e2e deploy/tc/workflow/TC-WF-EL-07.spec.ts, deploy/scenarios/C3-svc-wf/C3-07-wf-el-run.spec.ts, mc-web-console/specs/workflow/wf-el.spec.ts)은 절차만 참고. 실패 시 warn 후 통과하는 구조라 동작 코드는 재사용하지 않음(사용자 결정 2026-10-14)
+// 화면: Workflows > Event Listeners 의 Action URL 을 외부에서 POST 호출 → Workflows 목록 Status · LOG
+// 시작 상태: admin(mcmp) 로그인, ws01/default. TC-WF-015(IV3_S40) 완료, 연결 Workflow 실행 가능, Jenkins 정상 연결
+// 절차: 1.Listener 의 Action URL 에 JSON Body 를 POST 2.접수 응답과 신규 Build 확인 3.Build 의 전달값과 최종 결과/실패 원인 확인
+// 입력값(시트): POST /eventlistener/run/{eventListenerIdx}, Content-Type application/json,
+//   Body {"NAMESPACE":"ns01","INFRA_ID":"vm-mariadb-data-init","REGION":"ap-northeast-2","CONNECTION_NAME":"aws-ap-northeast-2","DB_NAME":"testdb_post","INSERT_SQL":"INSERT INTO sample_data (id, name) VALUES (2, 'event row');"}
+// 기대결과: 응답 JSON code=200, data=true(요청 접수), Request Body 가 해당 Build 에 반영, 최종 실행 결과 또는 실패 원인 확인 가능
+// 비고: 접수 응답과 최종 Build 결과는 별도 판정(시트). 💰 연결 Workflow 는 AWS VM 을 만든다 → 테스트 후 정리
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { elByName, callEventListener, failureLines } from '../../lib/iv3-wf';
+
+const EL_NAME = 'el-vm-mariadb-backup-import-data-init';
+const BODY = { NAMESPACE: 'ns01', INFRA_ID: 'vm-mariadb-data-init', REGION: 'ap-northeast-2', CONNECTION_NAME: 'aws-ap-northeast-2', DB_NAME: 'testdb_post', INSERT_SQL: "INSERT INTO sample_data (id, name) VALUES (2, 'event row');" };
+
+test('IV3_S43_AWS TC-WF-013 Event Listener 를 통한 Workflow 실행 (POST)', async ({ page }) => {
+  test.setTimeout(30 * 60_000);
+  await loginAsAdmin(page);
+  const el = await elByName(page, EL_NAME);
+  test.skip(!el, `선행 IV3_S40 의 ${EL_NAME} 없음`);
+
+  let r!: Awaited<ReturnType<typeof callEventListener>>;
+  await test.step(`1~2. POST ${el.eventListenerCallUrl} (JSON Body) → 접수 응답 · 신규 Build`, async () => {
+    r = await callEventListener(page, el.eventListenerIdx, Number(el.workflowIdx), 'POST', BODY);
+    expect(r.res.status).toBe(200);
+    expect({ code: r.res.body?.code, data: r.res.body?.data }, '접수 응답').toEqual({ code: 200, data: true });
+    expect(r.build, '연결 Workflow 의 신규 Build').toBeTruthy();
+  });
+
+  await test.step('3. Build LOG: Body 값 반영 · 최종 결과 또는 실패 원인', async () => {
+    const log = r.build!.buildLog;
+    const reflected = Object.entries(BODY).filter(([, v]) => log.includes(v)).map(([k]) => k);
+    const cause = r.finished === 'FAILURE' ? failureLines(log) : [];
+    test.info().annotations.push({ type: 'reflected', description: `로그에 나타난 Body 값: ${reflected.join(', ') || '없음'} (DB_NAME·INSERT_SQL 은 DB Stage 에서만 사용)` });
+    test.info().annotations.push({ type: 'final', description: `${r.finished ?? '(진행 중)'}${cause.length ? ' / 원인: ' + cause.join(' / ') : ''}` });
+    test.info().annotations.push({ type: 'log-tail', description: log.slice(-1200) });
+    expect(reflected, 'NAMESPACE 반영').toContain('NAMESPACE');
+    expect(r.finished === 'SUCCESS' || cause.length > 0, '최종 결과 SUCCESS 또는 실패 원인 확인 가능').toBe(true);
+  });
+});
+````
+
+## IV3_S44
+
+`tests/iv3/IV3_S44.spec.ts` · 62줄 · 해시 `37b5dd5e` · [시나리오 보기](Test-Scenarios-IV3#iv3_s44)
+
+````ts
+// IV3_S44: TC-WF-017 Event Listener 상세 수정 [정상, AWS]
+// v0.6 TC-ID: TC-WF-EL-04 — 기존 spec(mcmp-e2e mc-web-console/specs/workflow/wf-el.spec.ts, deploy/tc/workflow/TC-WF-EL-04.spec.ts)은 절차만 참고. 셀렉터가 현재 화면과 맞지 않고 실패 시 warn 후 통과하는 구조라 동작 코드는 재사용하지 않음(사용자 결정 2026-10-14)
+// 화면: Workflows > Event Listeners → 대상 행 Edit → Event Listener Edit 모달
+// 시작 상태: admin(mcmp) 로그인, ws01/default. TC-WF-015(IV3_S40) 완료, 연결 Workflow 실행 가능, Jenkins 정상 연결
+// 절차: 1.Edit 에서 Description/Parameter 변경 후 저장 2.재조회하여 저장값 확인 3.Action URL 을 호출하여 수정값 반영 확인
+// 입력값(시트): Event Listener el-vm-mariadb-backup-import-data-init / Description updated webhook desc / DB_NAME testdb_updated
+//   INSERT_SQL INSERT INTO sample_data (id, name) VALUES (3, 'updated row');
+// 기대결과: 수정한 Description/Parameter 및 연결 Workflow 유지, 호출 Build 에 수정된 Parameter 반영
+// 비고: 3 의 호출은 Query/Body 없이 GET(저장된 Parameter 만으로 실행). 💰 연결 Workflow 는 AWS VM 을 만든다 → 테스트 후 정리
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { gotoEventListeners, elRow, elByName, wfFrame, setFormParam, collectToasts, callEventListener, failureLines } from '../../lib/iv3-wf';
+
+const EL_NAME = 'el-vm-mariadb-backup-import-data-init';
+const DESC = 'updated webhook desc';
+const PARAMS: Record<string, string> = { DB_NAME: 'testdb_updated', INSERT_SQL: "INSERT INTO sample_data (id, name) VALUES (3, 'updated row');" };
+
+test('IV3_S44_AWS TC-WF-017 Event Listener 상세 수정', async ({ page }) => {
+  test.setTimeout(30 * 60_000);
+  await loginAsAdmin(page);
+  const before = await elByName(page, EL_NAME);
+  test.skip(!before, `선행 IV3_S40 의 ${EL_NAME} 없음`);
+
+  await test.step(`1. Edit → Description "${DESC}" · DB_NAME · INSERT_SQL 변경 → Edit 저장`, async () => {
+    const fl = await gotoEventListeners(page);
+    await elRow(fl, EL_NAME).locator('#edit-btn').click();
+    const f = await wfFrame(page);
+    const m = f.locator('.modal.show');
+    await expect(m.getByText('Event Listener Edit')).toBeVisible();
+    await page.waitForTimeout(2000);
+    await m.getByPlaceholder('Enter Event Listener Description').fill(DESC);
+    const missing: string[] = [];
+    for (const [k, v] of Object.entries(PARAMS)) if (!(await setFormParam(f, k, v))) missing.push(k);
+    expect(missing, '입력란을 찾지 못한 Parameter').toEqual([]);
+    await m.getByRole('button', { name: 'Edit', exact: true }).click();
+    const t = await collectToasts(page, f, 5000);
+    test.info().annotations.push({ type: 'edit', description: t.join(' | ') || '(토스트 없음)' });
+    expect(t.join(' ')).toMatch(/Updated successfully/);
+  });
+
+  await test.step('2. 재조회: Description · Parameter · 연결 Workflow 유지', async () => {
+    const d = await elByName(page, EL_NAME);
+    const saved: Record<string, string> = {};
+    for (const p of d?.workflowParams ?? []) saved[p.paramKey] = p.paramValue;
+    test.info().annotations.push({ type: 'saved', description: `desc ${d?.eventListenerDesc} / workflow ${d?.workflowName} (${d?.workflowIdx}) / DB_NAME=${saved.DB_NAME} / INSERT_SQL=${saved.INSERT_SQL} / NAMESPACE=${saved.NAMESPACE}` });
+    expect(d?.eventListenerDesc).toBe(DESC);
+    expect(String(d?.workflowIdx)).toBe(String(before.workflowIdx));
+    for (const [k, v] of Object.entries(PARAMS)) expect(saved[k], `저장된 ${k}`).toBe(v);
+  });
+
+  await test.step('3. Action URL 호출(GET, Query 없음) → 신규 Build · 수정값 반영', async () => {
+    const r = await callEventListener(page, before.eventListenerIdx, Number(before.workflowIdx), 'GET', {});
+    expect({ code: r.res.body?.code, data: r.res.body?.data }, '접수 응답').toEqual({ code: 200, data: true });
+    expect(r.build, '신규 Build').toBeTruthy();
+    const log = r.build!.buildLog;
+    const reflected = Object.entries(PARAMS).filter(([, v]) => log.includes(v)).map(([k]) => k);
+    test.info().annotations.push({ type: 'reflected', description: `로그에 나타난 수정값: ${reflected.join(', ') || '없음'} / 결과 ${r.finished ?? '(진행 중)'}${r.finished === 'FAILURE' ? ' / 원인: ' + failureLines(log).join(' / ') : ''}` });
+    test.info().annotations.push({ type: 'log-tail', description: log.slice(-1200) });
+  });
+});
+````
+
+## IV3_S45
+
+`tests/iv3/IV3_S45.spec.ts` · 62줄 · 해시 `67c732ba` · [시나리오 보기](Test-Scenarios-IV3#iv3_s45)
+
+````ts
+// IV3_S45: TC-WF-018 Event Listener 삭제 [정상, 공통]
+// v0.6 TC-ID: TC-WF-EL-05 — 기존 spec(mcmp-e2e mc-web-console/specs/workflow/wf-el.spec.ts, deploy/tc/workflow/TC-WF-EL-05.spec.ts)은 절차만 참고. 셀렉터가 현재 화면과 맞지 않고 실패 시 warn 후 통과하는 구조라 동작 코드는 재사용하지 않음(사용자 결정 2026-10-14)
+// 화면: Workflows > Event Listeners → 대상 행 Delete → Delete Event Listener 확인 모달
+// 시작 상태: admin(mcmp) 로그인, ws01/default. TC-WF-015 절차로 삭제용 Listener 생성, 연결 Workflow 존재
+// 절차: 1.삭제용 Listener 의 Delete → Delete 실행 2.목록에서 제거된 뒤 기존 Action URL 호출 3.응답과 신규 Build 미생성 확인
+// 입력값(시트): Event Listener el-delete-test
+// 기대결과: Listener 목록에서 삭제, 삭제 URL 응답 data=false 및 신규 Build 미생성
+// 비고: 삭제용 Listener 의 연결 Workflow 는 IV3_S35 의 workflow-create-test(없으면 S35 선행 필요). 이 Workflow 는 Image 가 비어 있어 잘못 실행돼도 infra-create 에서 실패한다(자원 미생성)
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { openNewEventListener, collectToasts, elByName, deleteEventListener, gotoEventListeners, elRow, workflowBuilds, workflowDetailByName, wfApi } from '../../lib/iv3-wf';
+
+const EL_NAME = 'el-delete-test';
+const TARGET_WF = 'workflow-create-test';
+
+test('IV3_S45 TC-WF-018 Event Listener 삭제', async ({ page }) => {
+  await loginAsAdmin(page);
+  const wf = await workflowDetailByName(page, TARGET_WF);
+  test.skip(!wf, `연결할 Workflow ${TARGET_WF} 없음(IV3_S35 선행)`);
+  const wfIdx = Number(wf!.workflowInfo.workflowIdx);
+
+  await test.step(`0. 삭제용 Listener ${EL_NAME} 생성(→ ${TARGET_WF})`, async () => {
+    if (await elByName(page, EL_NAME)) return;
+    const { f, m } = await openNewEventListener(page);
+    await m.getByPlaceholder('Enter Event Listener Name').fill(EL_NAME);
+    await m.getByRole('button', { name: 'Duplicate Check' }).click();
+    await page.waitForTimeout(1500);
+    await m.getByPlaceholder('Enter Event Listener Description').fill('delete test');
+    await m.locator('select').first().selectOption({ label: TARGET_WF });
+    await page.waitForTimeout(1500);
+    await m.getByRole('button', { name: 'Create', exact: true }).click();
+    const t = await collectToasts(page, f, 5000);
+    test.info().annotations.push({ type: 'pre-create', description: t.join(' | ') });
+    expect(t.join(' ')).toMatch(/Registered successfully/);
+  });
+  const el = await elByName(page, EL_NAME);
+  const buildsBefore = (await workflowBuilds(page, wfIdx)).length;
+
+  await test.step('1. Delete → 확인 모달 Delete', async () => {
+    const t = await deleteEventListener(page, EL_NAME);
+    test.info().annotations.push({ type: 'delete', description: t.join(' | ') || '(토스트 없음)' });
+    expect(t.join(' ')).toMatch(/Deleted successfully/);
+  });
+
+  await test.step('2. 목록에서 제거', async () => {
+    const fl = await gotoEventListeners(page);
+    await expect(elRow(fl, EL_NAME)).toHaveCount(0);
+    expect(await elByName(page, EL_NAME)).toBeUndefined();
+  });
+
+  await test.step(`3. 삭제된 URL(${el.eventListenerCallUrl}) GET 호출 → data=false · 신규 Build 없음`, async () => {
+    const res = await wfApi(page, 'GET', el.eventListenerCallUrl);
+    test.info().annotations.push({ type: 'call-deleted', description: `HTTP ${res.status} ${JSON.stringify(res.body).slice(0, 200)}` });
+    expect(res.body?.data, '삭제 URL 응답 data').toBe(false);
+    await page.waitForTimeout(30_000);
+    const after = (await workflowBuilds(page, wfIdx)).length;
+    test.info().annotations.push({ type: 'builds', description: `${TARGET_WF} Build 수 ${buildsBefore} → ${after}` });
+    expect(after, '신규 Build 미생성').toBe(buildsBefore);
+  });
+});
+````
+
+## IV3_S46
+
+`tests/iv3/IV3_S46.spec.ts` · 107줄 · 해시 `452c47cb` · [시나리오 보기](Test-Scenarios-IV3#iv3_s46)
+
+````ts
+// IV3_S46: TC-WF-019 Workflow 로 오브젝트 스토리지 활용 [정상, AWS]
+// v0.6 TC-ID: 없음(mc-workflow-manager 시트에만 있는 TC, 2026-10-14 추가)
+// 화면: Workflows > Workflows → vm-object-storage-data-lab-init RUN → Run Workflow 팝업 → Workflows Status/LOG · Infra Workloads
+// 시작 상태: admin(mcmp) 로그인, ws01/default. TC-WF-001(IV3_S34) 완료, AWS 연결 및 VM/Object Storage 생성 권한, Infra ID·Bucket 논리 ID 미사용
+// 절차: 1.RUN 모달에 VM/Object Storage 값을 설정하고 Run 2.Jenkins 결과와 VM/Bucket 생성·연결 확인
+//   (시트 3.CSP 콘솔 S3 업로드 · 4.JupyterLab 접속은 mc-web-console 밖 작업이라 수행하지 않음 — 사용자 결정 2026-10-14, 지침 4-0)
+//   5.(정리) vm-object-storage-data-lab-cleanup RUN 으로 VM·Bucket 삭제
+// 입력값(시트): NAMESPACE <선택 Project 의 ns_id>=default / INFRA_ID wf-object-storage-test / CSP aws / REGION ap-northeast-2 / CONNECTION_NAME aws-ap-northeast-2
+//   ZONE 기본값 / SPEC_ID·IMAGE_ID 현재 목록에서 선택(t3.medium, Ubuntu 22.04 ami-012a353bb3afb92ee — IV3_S24 추천 확인값)
+//   OBJECT_STORAGE_PROVIDER aws / REGION ap-northeast-2 / NAMESPACE default / BUCKET bucket-aws-01 / JUPYTER_PORT 8888 / JUPYTER_ALLOWED_CIDR 0.0.0.0/0
+// 기대결과: Jenkins SUCCESS 및 VM Running, 지정 Bucket 생성·연결(시트의 적재·JupyterLab 항목은 화면 밖이라 판정 제외)
+// 비고: RUN 모달의 Image 칸은 기본이 빈 값(2026-10-14) → 상단 Image 검색 선택으로 지정. 💰 VM·Bucket 과금 → 5 에서 정리
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { gotoWorkflows, openRun, setParam, getParam, pickSearchable, runAndCollectToasts } from '../../lib/workflow';
+import { gotoInfraList, infraRow, rowCells, statusOf } from '../../lib/infra';
+import { showAllRows, workflowDetailByName, workflowBuilds, failureLines } from '../../lib/iv3-wf';
+
+const INIT = 'vm-object-storage-data-lab-init';
+const CLEANUP = 'vm-object-storage-data-lab-cleanup';
+const INFRA_ID = 'wf-object-storage-test';
+const BUCKET = 'bucket-aws-01';
+const NS = 'default';
+
+async function waitBuild(page: import('@playwright/test').Page, wfIdx: number, after: number, maxMs: number) {
+  const end = Date.now() + maxMs;
+  let b: { buildIdx: number; buildLog: string } | undefined;
+  while (Date.now() < end) {
+    await page.waitForTimeout(30_000);
+    b = (await workflowBuilds(page, wfIdx)).find((x) => Number(x.buildIdx) > after);
+    if (b && /Finished: \w+/.test(b.buildLog)) break;
+  }
+  return { build: b, finished: b?.buildLog.match(/Finished: (\w+)/)?.[1] };
+}
+
+test('IV3_S46_AWS TC-WF-019 Workflow 로 오브젝트 스토리지 활용', async ({ page }) => {
+  test.setTimeout(80 * 60_000);
+  await loginAsAdmin(page);
+  const init = await workflowDetailByName(page, INIT);
+  const cleanup = await workflowDetailByName(page, CLEANUP);
+  expect(init && cleanup, 'seed Workflow 2종 존재').toBeTruthy();
+  const initIdx = Number(init!.workflowInfo.workflowIdx);
+  const cleanIdx = Number(cleanup!.workflowInfo.workflowIdx);
+  const lastInit = Math.max(0, ...(await workflowBuilds(page, initIdx)).map((b) => Number(b.buildIdx)));
+  let ran = false;
+
+  try {
+    await test.step(`1. ${INIT} RUN → 입력값 설정 → Run`, async () => {
+      const f = await gotoWorkflows(page);
+      await showAllRows(f);
+      await openRun(f, INIT);
+      await pickSearchable(f, 'VM/K8s Spec', 't3.medium', 'aws+ap-northeast-2+t3.medium');
+      await pickSearchable(f, 'Image', 'ami-012a353bb3afb92ee', 'ami-012a353bb3afb92ee');
+      const vals: Record<string, string> = {
+        NAMESPACE: NS, INFRA_ID, CSP: 'aws', REGION: 'ap-northeast-2', CONNECTION_NAME: 'aws-ap-northeast-2',
+        OBJECT_STORAGE_PROVIDER: 'aws', OBJECT_STORAGE_REGION: 'ap-northeast-2', OBJECT_STORAGE_NAMESPACE: NS, OBJECT_STORAGE_BUCKET: BUCKET,
+        JUPYTER_PORT: '8888', JUPYTER_ALLOWED_CIDR: '0.0.0.0/0',
+      };
+      for (const [k, v] of Object.entries(vals)) await setParam(f, k, v);
+      const keys = [...Object.keys(vals), 'ZONE', 'SPEC_ID', 'IMAGE_ID'];
+      const shown: string[] = [];
+      for (const k of keys) shown.push(`${k}=${await getParam(f, k).catch(() => '?')}`);
+      test.info().annotations.push({ type: 'run-params', description: shown.join(', ') });
+      expect(await getParam(f, 'IMAGE_ID')).toBe('ami-012a353bb3afb92ee');
+      expect(await getParam(f, 'SPEC_ID')).toContain('t3.medium');
+      await runAndCollectToasts(page, f);
+      ran = true;
+    });
+
+    await test.step('2. Jenkins 결과 SUCCESS · VM Running · Bucket 생성/연결', async () => {
+      const { build, finished } = await waitBuild(page, initIdx, lastInit, 45 * 60_000);
+      const log = build?.buildLog ?? '';
+      test.info().annotations.push({ type: 'build', description: `#${build?.buildIdx ?? '(없음)'} ${finished ?? '(진행 중)'}${finished === 'FAILURE' ? ' / 원인: ' + failureLines(log).join(' / ') : ''}` });
+      const bucketLines = log.split(/\r?\n/).filter((l) => /object storage|bucket/i.test(l) && !/curl /.test(l)).slice(0, 6).map((l) => l.slice(0, 200));
+      test.info().annotations.push({ type: 'bucket-log', description: bucketLines.join(' / ') || '(없음)' });
+      const jupyter = log.split(/\r?\n/).filter((l) => /jupyter|:8888/i.test(l) && /http/i.test(l)).slice(-2).map((l) => l.replace(/token=\w+/g, 'token=***').slice(0, 200));
+      test.info().annotations.push({ type: 'jupyter-url', description: `${jupyter.join(' / ') || '(로그에 없음)'} — 접속 확인은 화면 밖 작업이라 수행하지 않음` });
+      test.info().annotations.push({ type: 'log-tail', description: log.slice(-1000).replace(/token=\w+/g, 'token=***') });
+      expect(finished, 'Jenkins 결과').toBe('SUCCESS');
+      await gotoInfraList(page);
+      const cells = await rowCells(infraRow(page, INFRA_ID).first());
+      test.info().annotations.push({ type: 'infra', description: JSON.stringify(cells) });
+      expect(statusOf(cells), `${INFRA_ID} 상태`).toMatch(/Running/i);
+      expect(log, `Bucket ${BUCKET} 생성/재사용 로그`).toContain(BUCKET);
+    });
+  } finally {
+    if (ran) {
+      await test.step(`5. (정리) ${CLEANUP} RUN → VM·Bucket 삭제`, async () => {
+        const lastClean = Math.max(0, ...(await workflowBuilds(page, cleanIdx)).map((b) => Number(b.buildIdx)));
+        const f = await gotoWorkflows(page);
+        await showAllRows(f);
+        await openRun(f, CLEANUP).catch(async () => { /* Tumblebug 선택 없는 Workflow 는 상단 선택 영역이 없을 수 있음 */ });
+        for (const [k, v] of Object.entries({ NAMESPACE: NS, INFRA_ID, OBJECT_STORAGE_BUCKET: BUCKET, OBJECT_STORAGE_NAMESPACE: NS, OBJECT_STORAGE_PROVIDER: 'aws', OBJECT_STORAGE_REGION: 'ap-northeast-2', OBJECT_STORAGE_DELETE_ENABLED: 'true' })) {
+          await setParam(f, k, v).catch(() => test.info().annotations.push({ type: 'cleanup-param-missing', description: k }));
+        }
+        await runAndCollectToasts(page, f);
+        const { build, finished } = await waitBuild(page, cleanIdx, lastClean, 25 * 60_000);
+        test.info().annotations.push({ type: 'cleanup', description: `#${build?.buildIdx ?? '(없음)'} ${finished ?? '(진행 중)'}${finished === 'FAILURE' ? ' / ' + failureLines(build!.buildLog).join(' / ') : ''}` });
+        await gotoInfraList(page);
+        const left = await infraRow(page, INFRA_ID).count();
+        test.info().annotations.push({ type: 'cleanup-check', description: `${INFRA_ID} 목록 잔존 ${left}건` });
+      });
+    }
+  }
+});
 ````
