@@ -3,30 +3,30 @@
 > 생성: 2026-10-14 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 23개 · 테스트 시나리오 있음 8 · ✅ PASS 3 · ❌ FAIL 5 · 📝 미작성 15
+TC 23개 · 테스트 시나리오 있음 23 · ✅ PASS 11 · ❌ FAIL 5 · 🚧 BLOCKED 4 · ⏭️ SKIP 1 · ⬜ 미실행 2
 
 ## 목록
 
 | TC-ID | 기능명 | 유형 | 분류 | 테스트 시나리오 | 판정 | 커버리지 | Provider 결과 |
 |---|---|---|---|---|---|---|---|
-| TC-APP-001 | Repository 목록 조회 | 정상 | C4 애플리케이션 배포 / Repository | 미작성 | 📝 미작성 | — |  |
-| TC-APP-002 | Repository 신규 생성 | 정상 | C4 애플리케이션 배포 / Repository | 미작성 | 📝 미작성 | — |  |
-| TC-APP-003 | Repository 상세 진입 | 정상 | C4 애플리케이션 배포 / Repository | 미작성 | 📝 미작성 | — |  |
-| TC-APP-004 | Repository 컴포넌트 삭제 | 정상 | C4 애플리케이션 배포 / Repository | 미작성 | 📝 미작성 | — |  |
-| TC-APP-005 | Repository 삭제 | 정상 | C4 애플리케이션 배포 / Repository | 미작성 | 📝 미작성 | — |  |
-| TC-APP-006 | 빌트인 Catalog 목록 표시 | 정상 | C4 애플리케이션 배포 / SW Catalog | 미작성 | 📝 미작성 | — |  |
-| TC-APP-007 | Catalog 상세 펼침/접힘 | 정상 | C4 애플리케이션 배포 / SW Catalog | 미작성 | 📝 미작성 | — |  |
-| TC-APP-008 | 외부 검색 결과 표시 (DockerHub/ArtifactHub) | 정상 | C4 애플리케이션 배포 / SW Catalog | 미작성 | 📝 미작성 | — |  |
-| TC-APP-009 | 외부 검색 결과 업로드 | 정상 | C4 애플리케이션 배포 / SW Catalog | 미작성 | 📝 미작성 | — |  |
-| TC-APP-010 | Catalog 신규 등록 (Regist) | 정상 | C4 애플리케이션 배포 / SW Catalog | 미작성 | 📝 미작성 | — |  |
-| TC-APP-011 | Catalog 수정 (Edit) | 정상 | C4 애플리케이션 배포 / SW Catalog | 미작성 | 📝 미작성 | — |  |
-| TC-APP-012 | Catalog 삭제 (Trash) | 정상 | C4 애플리케이션 배포 / SW Catalog | 미작성 | 📝 미작성 | — |  |
+| [TC-APP-001](#tc-app-001) | Repository 목록 조회 | 정상 | C4 애플리케이션 배포 / Repository | [IV5_S09](Test-Scenarios-IV5#iv5_s09) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-APP-002](#tc-app-002) | Repository 신규 생성 | 정상 | C4 애플리케이션 배포 / Repository | [IV5_S10](Test-Scenarios-IV5#iv5_s10) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-APP-003](#tc-app-003) | Repository 상세 진입 | 정상 | C4 애플리케이션 배포 / Repository | [IV5_S11](Test-Scenarios-IV5#iv5_s11) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-APP-004](#tc-app-004) | Repository 컴포넌트 삭제 | 정상 | C4 애플리케이션 배포 / Repository | [IV5_S18](Test-Scenarios-IV5#iv5_s18) | 🚧 BLOCKED | 0/1 | 🚧 공통 |
+| [TC-APP-005](#tc-app-005) | Repository 삭제 | 정상 | C4 애플리케이션 배포 / Repository | [IV5_S20](Test-Scenarios-IV5#iv5_s20) | ⬜ 미실행 | 0/1 | ⬜ 공통 |
+| [TC-APP-006](#tc-app-006) | 빌트인 Catalog 목록 표시 | 정상 | C4 애플리케이션 배포 / SW Catalog | [IV5_S12](Test-Scenarios-IV5#iv5_s12) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-APP-007](#tc-app-007) | Catalog 상세 펼침/접힘 | 정상 | C4 애플리케이션 배포 / SW Catalog | [IV5_S13](Test-Scenarios-IV5#iv5_s13) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-APP-008](#tc-app-008) | 외부 검색 결과 표시 (DockerHub/ArtifactHub) | 정상 | C4 애플리케이션 배포 / SW Catalog | [IV5_S14](Test-Scenarios-IV5#iv5_s14) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-APP-009](#tc-app-009) | 외부 검색 결과 업로드 | 정상 | C4 애플리케이션 배포 / SW Catalog | [IV5_S15](Test-Scenarios-IV5#iv5_s15) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-APP-010](#tc-app-010) | Catalog 신규 등록 (Regist) | 정상 | C4 애플리케이션 배포 / SW Catalog | [IV5_S16](Test-Scenarios-IV5#iv5_s16) | 🚧 BLOCKED | 0/1 | 🚧 공통 |
+| [TC-APP-011](#tc-app-011) | Catalog 수정 (Edit) | 정상 | C4 애플리케이션 배포 / SW Catalog | [IV5_S17](Test-Scenarios-IV5#iv5_s17) | 🚧 BLOCKED | 0/1 | 🚧 공통 |
+| [TC-APP-012](#tc-app-012) | Catalog 삭제 (Trash) | 정상 | C4 애플리케이션 배포 / SW Catalog | [IV5_S19](Test-Scenarios-IV5#iv5_s19) | 🚧 BLOCKED | 0/1 | 🚧 공통 |
 | [TC-APP-013](#tc-app-013) | SW Catalogs 에서 Infra 에 SW 설치 | 정상 | C4 애플리케이션 배포 / VM | [IV5_S01](Test-Scenarios-IV5#iv5_s01) | ❌ FAIL | 9/9 | ✅ 8건 · ❌ KT |
 | [TC-APP-014](#tc-app-014) | Infra 상세 Install SW 버튼으로 SW 설치 | 정상 | C4 애플리케이션 배포 / VM | [IV5_S03](Test-Scenarios-IV5#iv5_s03) | ❌ FAIL | 9/9 | ✅ 8건 · ❌ KT |
-| TC-APP-015 | VM 다중 배포 (Clustering) | 정상 | C4 애플리케이션 배포 / VM | 미작성 | 📝 미작성 | — |  |
+| [TC-APP-015](#tc-app-015) | VM 다중 배포 (Clustering) | 정상 | C4 애플리케이션 배포 / VM | [IV5_S23](Test-Scenarios-IV5#iv5_s23) | ⬜ 미실행 | 0/1 | ⬜ AWS |
 | [TC-APP-016](#tc-app-016) | SW Catalogs 에서 K8s 에 SW/workload 배포 (Helm) | 정상 | C4 애플리케이션 배포 / K8s | [IV5_S02](Test-Scenarios-IV5#iv5_s02) | ❌ FAIL | 8/9 | ✅ 7건 · ❌ Tencent · ⬜ KT |
-| TC-APP-017 | 애플리케이션 배포 상태 목록 갱신 (Refresh) | 정상 | C5 애플리케이션 접속 및 활용 / 공통 | 미작성 | 📝 미작성 | — |  |
-| TC-APP-018 | 애플리케이션 Rating 제출 | 정상 | C5 애플리케이션 접속 및 활용 / 공통 | 미작성 | 📝 미작성 | — |  |
+| [TC-APP-017](#tc-app-017) | 애플리케이션 배포 상태 목록 갱신 (Refresh) | 정상 | C5 애플리케이션 접속 및 활용 / 공통 | [IV5_S21](Test-Scenarios-IV5#iv5_s21) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-APP-018](#tc-app-018) | 애플리케이션 Rating 제출 | 정상 | C5 애플리케이션 접속 및 활용 / 공통 | [IV5_S22](Test-Scenarios-IV5#iv5_s22) | ⏭️ SKIP | 0/1 | ⏭️ 공통 |
 | [TC-APP-019](#tc-app-019) | Terminal 로 VM 접속·Docker 확인 (SW 설치 후) | 정상 | C5 애플리케이션 접속 및 활용 / VM | [IV5_S04](Test-Scenarios-IV5#iv5_s04) | ❌ FAIL | 9/9 | ✅ 8건 · ❌ KT |
 | [TC-APP-020](#tc-app-020) | 설치된 SW 호출 확인: Apache·Nginx HTTP 응답 | 정상 | C5 애플리케이션 접속 및 활용 / VM | [IV5_S05](Test-Scenarios-IV5#iv5_s05) | ❌ FAIL | 9/9 | ✅ 8건 · ❌ KT |
 | [TC-APP-021](#tc-app-021) | 설치 SW Uninstall → 삭제 확인 (Apache·Nginx) | 정상 | C5 애플리케이션 접속 및 활용 / VM | [IV5_S07](Test-Scenarios-IV5#iv5_s07) | ✅ PASS | 8/9 | ✅ 8건 · 🚧 KT |
@@ -34,6 +34,210 @@ TC 23개 · 테스트 시나리오 있음 8 · ✅ PASS 3 · ❌ FAIL 5 · 📝 
 | [TC-APP-023](#tc-app-023) | Nginx(Helm) Uninstall → 삭제 확인 | 정상 | C5 애플리케이션 접속 및 활용 / K8s | [IV5_S08](Test-Scenarios-IV5#iv5_s08) | ✅ PASS | 7/9 | ✅ 7건 · 🚧 Tencent · ⬜ KT |
 
 ## 상세 (테스트 시나리오가 있는 TC)
+
+### TC-APP-001
+
+**Repository 목록 조회**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C4 서비스 생성 및 활용 (WF 미활용) / 애플리케이션 배포 / Repository |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S09](Test-Scenarios-IV5#iv5_s09) Repository 목록 조회 |
+| spec | [IV5_S09](Test-Specs-IV5#iv5_s09) |
+| v0.6 TC-ID | TC-APP-REP-01 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv5app/v07_IV5_S09.webm`
+
+### TC-APP-002
+
+**Repository 신규 생성**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C4 서비스 생성 및 활용 (WF 미활용) / 애플리케이션 배포 / Repository |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S10](Test-Scenarios-IV5#iv5_s10) Repository 신규 생성 (am-test-docker-hosted, docker) |
+| spec | [IV5_S10](Test-Specs-IV5#iv5_s10) |
+| v0.6 TC-ID | TC-APP-REP-02 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv5app/v07_IV5_S10.webm`
+
+### TC-APP-003
+
+**Repository 상세 진입**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C4 서비스 생성 및 활용 (WF 미활용) / 애플리케이션 배포 / Repository |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S11](Test-Scenarios-IV5#iv5_s11) Repository 상세 진입 |
+| spec | [IV5_S11](Test-Specs-IV5#iv5_s11) |
+| v0.6 TC-ID | TC-APP-REP-03 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv5app/v07_IV5_S11.webm`
+
+### TC-APP-004
+
+**Repository 컴포넌트 삭제**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C4 서비스 생성 및 활용 (WF 미활용) / 애플리케이션 배포 / Repository |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S18](Test-Scenarios-IV5#iv5_s18) Repository 컴포넌트 삭제 |
+| spec | [IV5_S18](Test-Specs-IV5#iv5_s18) |
+| v0.6 TC-ID | TC-APP-REP-04 |
+| 판정 · 커버리지 | 🚧 BLOCKED · 0/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** 🚧 BLOCKED (2026-10-14)
+
+### TC-APP-005
+
+**Repository 삭제**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C4 서비스 생성 및 활용 (WF 미활용) / 애플리케이션 배포 / Repository |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S20](Test-Scenarios-IV5#iv5_s20) Repository 삭제 |
+| spec | [IV5_S20](Test-Specs-IV5#iv5_s20) |
+| v0.6 TC-ID | TC-APP-REP-05 |
+| 판정 · 커버리지 | ⬜ 미실행 · 0/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ⬜ 미실행
+
+### TC-APP-006
+
+**빌트인 Catalog 목록 표시**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C4 서비스 생성 및 활용 (WF 미활용) / 애플리케이션 배포 / SW Catalog |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S12](Test-Scenarios-IV5#iv5_s12) 빌트인 Catalog 목록 표시 |
+| spec | [IV5_S12](Test-Specs-IV5#iv5_s12) |
+| v0.6 TC-ID | TC-APP-CAT-01 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv5app/v07_IV5_S12.webm`
+
+### TC-APP-007
+
+**Catalog 상세 펼침/접힘**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C4 서비스 생성 및 활용 (WF 미활용) / 애플리케이션 배포 / SW Catalog |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S13](Test-Scenarios-IV5#iv5_s13) Catalog 상세 펼침/접힘 (Elasticsearch) |
+| spec | [IV5_S13](Test-Specs-IV5#iv5_s13) |
+| v0.6 TC-ID | TC-APP-CAT-02 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv5app/v07_IV5_S13.webm`
+
+### TC-APP-008
+
+**외부 검색 결과 표시 (DockerHub/ArtifactHub)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C4 서비스 생성 및 활용 (WF 미활용) / 애플리케이션 배포 / SW Catalog |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S14](Test-Scenarios-IV5#iv5_s14) 외부 검색 결과 표시 (Docker Hub / Artifact Hub) |
+| spec | [IV5_S14](Test-Specs-IV5#iv5_s14) |
+| v0.6 TC-ID | TC-APP-CAT-03 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv5app/v07_IV5_S14.webm`
+
+### TC-APP-009
+
+**외부 검색 결과 업로드**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C4 서비스 생성 및 활용 (WF 미활용) / 애플리케이션 배포 / SW Catalog |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S15](Test-Scenarios-IV5#iv5_s15) 외부 검색 결과 업로드 (Public Registry → Import & Create) |
+| spec | [IV5_S15](Test-Specs-IV5#iv5_s15) |
+| v0.6 TC-ID | TC-APP-CAT-04 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv5app/v07_IV5_S15.webm`
+
+### TC-APP-010
+
+**Catalog 신규 등록 (Regist)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C4 서비스 생성 및 활용 (WF 미활용) / 애플리케이션 배포 / SW Catalog |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S16](Test-Scenarios-IV5#iv5_s16) Catalog 신규 등록 (Register, Existing Package: Ghost CMS) |
+| spec | [IV5_S16](Test-Specs-IV5#iv5_s16) |
+| v0.6 TC-ID | TC-APP-CAT-05 |
+| 판정 · 커버리지 | 🚧 BLOCKED · 0/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** 🚧 BLOCKED (2026-10-14)
+
+### TC-APP-011
+
+**Catalog 수정 (Edit)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C4 서비스 생성 및 활용 (WF 미활용) / 애플리케이션 배포 / SW Catalog |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S17](Test-Scenarios-IV5#iv5_s17) Catalog 수정 (Edit) |
+| spec | [IV5_S17](Test-Specs-IV5#iv5_s17) |
+| v0.6 TC-ID | TC-APP-CAT-06 |
+| 판정 · 커버리지 | 🚧 BLOCKED · 0/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** 🚧 BLOCKED (2026-10-14)
+
+### TC-APP-012
+
+**Catalog 삭제 (Trash)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C4 서비스 생성 및 활용 (WF 미활용) / 애플리케이션 배포 / SW Catalog |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S19](Test-Scenarios-IV5#iv5_s19) Catalog 삭제 (Trash) |
+| spec | [IV5_S19](Test-Specs-IV5#iv5_s19) |
+| v0.6 TC-ID | TC-APP-CAT-07 |
+| 판정 · 커버리지 | 🚧 BLOCKED · 0/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** 🚧 BLOCKED (2026-10-14)
 
 ### TC-APP-013
 
@@ -85,6 +289,23 @@ TC 23개 · 테스트 시나리오 있음 8 · ✅ PASS 3 · ❌ FAIL 5 · 📝 
 - **IBM** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S03_IBM.webm`
 - **KT** ❌ FAIL (2026-10-12) · 녹화 `v07_IV5_S03_KT.webm`
 
+### TC-APP-015
+
+**VM 다중 배포 (Clustering)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C4 서비스 생성 및 활용 (WF 미활용) / 애플리케이션 배포 / VM |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S23](Test-Scenarios-IV5#iv5_s23) VM 다중 배포 (Clustering, Elasticsearch) |
+| spec | [IV5_S23](Test-Specs-IV5#iv5_s23) |
+| v0.6 TC-ID | TC-APP-DEP-02 |
+| 판정 · 커버리지 | ⬜ 미실행 · 0/1 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ⬜ 미실행
+
 ### TC-APP-016
 
 **SW Catalogs 에서 K8s 에 SW/workload 배포 (Helm)**
@@ -109,6 +330,40 @@ TC 23개 · 테스트 시나리오 있음 8 · ✅ PASS 3 · ❌ FAIL 5 · 📝 
 - **NCP** ✅ PASS (2026-10-13)
 - **IBM** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S02_IBM.webm`
 - **KT** ⬜ 미실행
+
+### TC-APP-017
+
+**애플리케이션 배포 상태 목록 갱신 (Refresh)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C5 운용 중 서비스 관리1 / 애플리케이션 접속 및 활용 / 공통 |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S21](Test-Scenarios-IV5#iv5_s21) 애플리케이션 배포 상태 목록 갱신 (Refresh) |
+| spec | [IV5_S21](Test-Specs-IV5#iv5_s21) |
+| v0.6 TC-ID | TC-APP-APPS-01 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv5app/v07_IV5_S21.webm`
+
+### TC-APP-018
+
+**애플리케이션 Rating 제출**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C5 운용 중 서비스 관리1 / 애플리케이션 접속 및 활용 / 공통 |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S22](Test-Scenarios-IV5#iv5_s22) 애플리케이션 Rating 제출 |
+| spec | [IV5_S22](Test-Specs-IV5#iv5_s22) |
+| v0.6 TC-ID | TC-APP-APPS-04 |
+| 판정 · 커버리지 | ⏭️ SKIP · 0/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ⏭️ SKIP (2026-10-14)
 
 ### TC-APP-019
 

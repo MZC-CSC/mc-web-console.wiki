@@ -15,6 +15,21 @@
 | [IV5_S06](#iv5_s06) | [TC-APP-022](Test-Cases-APP#tc-app-022) | [K8s] 설치된 Nginx(Helm) 동작 확인: 상태·Health Check·Pod | 정상 | ✅ 7건 · 🚧 Tencent · ⬜ KT | [IV5_S06](Test-Specs-IV5#iv5_s06) |
 | [IV5_S07](#iv5_s07) | [TC-APP-021](Test-Cases-APP#tc-app-021) | [Infra] 설치 SW Uninstall → 삭제 확인: Apache·Nginx | 정상 | ✅ 8건 · 🚧 KT | [IV5_S07](Test-Specs-IV5#iv5_s07) |
 | [IV5_S08](#iv5_s08) | [TC-APP-023](Test-Cases-APP#tc-app-023) | [K8s] Nginx(Helm) Uninstall → 삭제 확인 | 정상 | ✅ 7건 · 🚧 Tencent · ⬜ KT | [IV5_S08](Test-Specs-IV5#iv5_s08) |
+| [IV5_S09](#iv5_s09) | [TC-APP-001](Test-Cases-APP#tc-app-001) | Repository 목록 조회 | 정상 | ✅ 공통 | [IV5_S09](Test-Specs-IV5#iv5_s09) |
+| [IV5_S10](#iv5_s10) | [TC-APP-002](Test-Cases-APP#tc-app-002) | Repository 신규 생성 (am-test-docker-hosted, docker) | 정상 | ✅ 공통 | [IV5_S10](Test-Specs-IV5#iv5_s10) |
+| [IV5_S11](#iv5_s11) | [TC-APP-003](Test-Cases-APP#tc-app-003) | Repository 상세 진입 | 정상 | ✅ 공통 | [IV5_S11](Test-Specs-IV5#iv5_s11) |
+| [IV5_S12](#iv5_s12) | [TC-APP-006](Test-Cases-APP#tc-app-006) | 빌트인 Catalog 목록 표시 | 정상 | ✅ 공통 | [IV5_S12](Test-Specs-IV5#iv5_s12) |
+| [IV5_S13](#iv5_s13) | [TC-APP-007](Test-Cases-APP#tc-app-007) | Catalog 상세 펼침/접힘 (Elasticsearch) | 정상 | ✅ 공통 | [IV5_S13](Test-Specs-IV5#iv5_s13) |
+| [IV5_S14](#iv5_s14) | [TC-APP-008](Test-Cases-APP#tc-app-008) | 외부 검색 결과 표시 (Docker Hub / Artifact Hub) | 정상 | ✅ 공통 | [IV5_S14](Test-Specs-IV5#iv5_s14) |
+| [IV5_S15](#iv5_s15) | [TC-APP-009](Test-Cases-APP#tc-app-009) | 외부 검색 결과 업로드 (Public Registry → Import & Create) | 정상 | ✅ 공통 | [IV5_S15](Test-Specs-IV5#iv5_s15) |
+| [IV5_S16](#iv5_s16) | [TC-APP-010](Test-Cases-APP#tc-app-010) | Catalog 신규 등록 (Register, Existing Package: Ghost CMS) | 정상 | 🚧 공통 | [IV5_S16](Test-Specs-IV5#iv5_s16) |
+| [IV5_S17](#iv5_s17) | [TC-APP-011](Test-Cases-APP#tc-app-011) | Catalog 수정 (Edit) | 정상 | 🚧 공통 | [IV5_S17](Test-Specs-IV5#iv5_s17) |
+| [IV5_S18](#iv5_s18) | [TC-APP-004](Test-Cases-APP#tc-app-004) | Repository 컴포넌트 삭제 | 정상 | 🚧 공통 | [IV5_S18](Test-Specs-IV5#iv5_s18) |
+| [IV5_S19](#iv5_s19) | [TC-APP-012](Test-Cases-APP#tc-app-012) | Catalog 삭제 (Trash) | 정상 | 🚧 공통 | [IV5_S19](Test-Specs-IV5#iv5_s19) |
+| [IV5_S20](#iv5_s20) | [TC-APP-005](Test-Cases-APP#tc-app-005) | Repository 삭제 | 정상 | ⬜ 공통 | [IV5_S20](Test-Specs-IV5#iv5_s20) |
+| [IV5_S21](#iv5_s21) | [TC-APP-017](Test-Cases-APP#tc-app-017) | 애플리케이션 배포 상태 목록 갱신 (Refresh) | 정상 | ✅ 공통 | [IV5_S21](Test-Specs-IV5#iv5_s21) |
+| [IV5_S22](#iv5_s22) | [TC-APP-018](Test-Cases-APP#tc-app-018) | 애플리케이션 Rating 제출 | 정상 | ⏭️ 공통 | [IV5_S22](Test-Specs-IV5#iv5_s22) |
+| [IV5_S23](#iv5_s23) | [TC-APP-015](Test-Cases-APP#tc-app-015) | VM 다중 배포 (Clustering, Elasticsearch) | 정상 | ⬜ AWS | [IV5_S23](Test-Specs-IV5#iv5_s23) |
 
 ## 상세
 
@@ -270,3 +285,355 @@ Uninstall 후 App Status 에서 제거되고 Nginx Pod/서비스가 정리된다
 - **NHN Cloud** ✅ PASS (2026-10-13) — [default 프로젝트 k6] Nginx Uninstall → App Status Uninstalled(07:33:06 UTC)
 - **NCP** ✅ PASS (2026-10-13) — [default 프로젝트 k7] Nginx for Kubernetes Uninstall → App Status Uninstalled(07:57:02)
 - **IBM** ✅ PASS (2026-10-13) — [p8 생성 → p8 에 vNet v8k(ibm-jp-tok 10.18.0.0/16, subnet s8k-1)·SG sg8k(TCP 22/80)·SSH Key key8k 생성 → Expert Creation k8(1.35.9, VPC v8k/Subnet s8k-1/SG sg8k) + NodeGroup g8(bx2-4x16, key8k, node 1), 요청 후 약 21분 Active(Creating→Inactive→Creating→Active) → 실행 → k8 삭제] Nginx for Kube… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_IBM.webm`
+
+### IV5_S09
+
+**Repository 목록 조회**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-001](Test-Cases-APP#tc-app-001) Repository 목록 조회 |
+| 화면 | Applications > Repository (iframe :18084/web/applications/repository) |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. |
+| 자동화 | [IV5_S09](Test-Specs-IV5#iv5_s09) |
+
+**절차**
+
+1.Applications > Repository 진입 2.컬럼 Name/Format/URL/Type(hosted)/Action 3.화면 목록 = GET /oss/v1/repositories/nexus/list 4.목록 없음이면 오류 없이 빈 목록
+
+**기대결과**
+
+Repository 목록 화면 표시, 등록된 Nexus repository 정보 표시, 목록 없음 상태도 오류 없이 표시
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: 빈 목록(0건) = API 0건, 오류 없음 · 녹화 `results-v07/iv5app/v07_IV5_S09.webm`
+
+### IV5_S10
+
+**Repository 신규 생성 (am-test-docker-hosted, docker)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-002](Test-Cases-APP#tc-app-002) Repository 신규 생성 |
+| 화면 | Applications > Repository (iframe :18084/web/applications/repository) → New Repository |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV5_S09 완료 |
+| 자동화 | [IV5_S10](Test-Specs-IV5#iv5_s10) |
+
+**절차**
+
+1.New Repository 2.Repository Create 모달 3.Name am-test-docker-hosted · Format docker(Type hosted 고정) 4.Create 5.목록 · Nexus 목록 API
+
+**기대결과**
+
+Repository 생성 성공 메시지, 목록에 신규 항목, Nexus 에 동일 repository 생성
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: "Repository created successfully." → 목록 표시, Nexus docker/hosted, url …/repository/am-test-docker-hosted · 녹화 `results-v07/iv5app/v07_IV5_S10.webm`
+
+### IV5_S11
+
+**Repository 상세 진입**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-003](Test-Cases-APP#tc-app-003) Repository 상세 진입 |
+| 화면 | Applications > Repository (iframe :18084/web/applications/repository) → 행 이름 클릭 → Repository Detail |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV5_S10 완료 |
+| 자동화 | [IV5_S11](Test-Specs-IV5#iv5_s11) |
+
+**절차**
+
+1.am-test-docker-hosted 이름 셀 클릭 2.Repository Detail 3.Name/Format/URL(Path)/Type(hosted) · 컴포넌트 표
+
+**기대결과**
+
+Repository 상세 화면 표시(Name, Format, Type, URL)
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: Detail: am-test-docker-hosted \| docker \| …/repository/am-test-docker-hosted \| hosted · 녹화 `results-v07/iv5app/v07_IV5_S11.webm`
+
+### IV5_S12
+
+**빌트인 Catalog 목록 표시**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-006](Test-Cases-APP#tc-app-006) 빌트인 Catalog 목록 표시 |
+| 화면 | Applications > SW Catalogs (iframe :18084/web/applications/swcatalog) |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. Built-in Catalog seed 등록 |
+| 자동화 | [IV5_S12](Test-Specs-IV5#iv5_s12) |
+
+**절차**
+
+1.SW Catalogs 진입 2.목록 = GET /catalog/software 3.Elasticsearch·Grafana·Nginx·MariaDB 표시 4.이름·요약·Category·Rating
+
+**기대결과**
+
+Built-in Catalog 목록 표시, 이름·요약·Category·Rating 영역 표시
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: 12종 표시(API 13건, 1건 묶임), Rating 0 (0) · 녹화 `results-v07/iv5app/v07_IV5_S12.webm`
+
+### IV5_S13
+
+**Catalog 상세 펼침/접힘 (Elasticsearch)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-007](Test-Cases-APP#tc-app-007) Catalog 상세 펼침/접힘 |
+| 화면 | Applications > SW Catalogs (iframe :18084/web/applications/swcatalog) → 항목 이름 클릭 |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV5_S12 완료 |
+| 자동화 | [IV5_S13](Test-Specs-IV5#iv5_s13) |
+
+**절차**
+
+1.Elasticsearch 이름 클릭 → 펼침 2.Ref Information·TAGS·Recommended Spec·Deployment Status 3.다시 클릭 → 접힘 · 목록 유지
+
+**기대결과**
+
+상세 펼침, Ref Information·Recommended Spec·Deployment Status 표시, 접힘 후 목록 유지
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: Ref https://www.elastic.co/elasticsearch/, TAGS, CPU 4/MEM 8/DISK 4, Deployment Status → 접힘 후 12건 유지 · 녹화 `results-v07/iv5app/v07_IV5_S13.webm`
+
+### IV5_S14
+
+**외부 검색 결과 표시 (Docker Hub / Artifact Hub)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-008](Test-Cases-APP#tc-app-008) 외부 검색 결과 표시 (DockerHub/ArtifactHub) |
+| 화면 | Applications > SW Catalogs (iframe :18084/web/applications/swcatalog) → Register → Public Registry |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 외부망 접근 가능 |
+| 자동화 | [IV5_S14](Test-Specs-IV5#iv5_s14) |
+
+**절차**
+
+1.Register → Public Registry 2.VM(Docker Hub) ghost 검색 3.K8S(Artifact Hub) ghost 검색 4.Cancel
+
+**기대결과**
+
+외부 검색 결과 목록 표시
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: Docker Hub 8건(ghost, bitnami/ghost …), Artifact Hub 8건 · 녹화 `results-v07/iv5app/v07_IV5_S14.webm`
+
+### IV5_S15
+
+**외부 검색 결과 업로드 (Public Registry → Import & Create)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-009](Test-Cases-APP#tc-app-009) 외부 검색 결과 업로드 |
+| 화면 | Applications > SW Catalogs (iframe :18084/web/applications/swcatalog) → Register → Public Registry → Import & Create |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV5_S10 완료, Docker Hub 접근 가능 |
+| 자동화 | [IV5_S15](Test-Specs-IV5#iv5_s15) |
+
+**절차**
+
+1.Public Registry · VM 에서 ghost 검색 → ghost 선택 2.Version · Category CONTENT_MANAGEMENT_SYSTEM 3.General/Resource/Network 4.Import & Create 5.결과 메시지
+
+**기대결과**
+
+업로드(반입) 요청 접수, 성공 또는 실패 메시지 표시
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: 반입 요청(POST /catalog/docker/register) 접수 → 실패 메시지 표시. Nexus docker 레지스트리(:5000)가 403 "You must accept the End User License Agreement" 로 push 거부 → 반입 실패(콘솔 밖 사전 설정: Nexus EULA 수락 필요) · 녹화 `results-v07/iv5app/v07_IV5_S15.webm`
+
+### IV5_S16
+
+**Catalog 신규 등록 (Register, Existing Package: Ghost CMS)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-010](Test-Cases-APP#tc-app-010) Catalog 신규 등록 (Regist) |
+| 화면 | Applications > SW Catalogs (iframe :18084/web/applications/swcatalog) → Register → Existing Package |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV5_S15(ghost 반입) 완료 |
+| 자동화 | [IV5_S16](Test-Specs-IV5#iv5_s16) |
+
+**절차**
+
+1.Register 2.Existing Package · VM 3.Category → ghost → Version 4.Ghost CMS · Summary · Description · Reference 5.CPU 0.5/1 · Memory 1/2 · Storage 1/5 · Port 2368 6.Create → 목록 · 상세
+
+**기대결과**
+
+Catalog 등록 성공 메시지, Ghost CMS 목록 표시, 상세에 설명·spec·port
+
+**결과 (v07)**
+
+- **공통** 🚧 BLOCKED (2026-10-14) — v07 BLOCKED: 선행 IV5_S15 반입 실패로 Existing Package 의 Category 목록이 비어 진행 불가. Nexus docker 레지스트리(:5000)가 403 "You must accept the End User License Agreement" 로 push 거부 → 반입 실패(콘솔 밖 사전 설정: Nexus EULA 수락 필요)
+
+### IV5_S17
+
+**Catalog 수정 (Edit)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-011](Test-Cases-APP#tc-app-011) Catalog 수정 (Edit) |
+| 화면 | Applications > SW Catalogs (iframe :18084/web/applications/swcatalog) → 편집 아이콘 → Application Update |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV5_S16 완료 |
+| 자동화 | [IV5_S17](Test-Specs-IV5#iv5_s17) |
+
+**절차**
+
+1.Ghost CMS 편집 아이콘 2.Name·Summary·Description·Recommended Spec 수정 3.Update 4.재조회
+
+**기대결과**
+
+Catalog 수정 성공 메시지, 상세 재조회 시 수정값, 목록 갱신
+
+**결과 (v07)**
+
+- **공통** 🚧 BLOCKED (2026-10-14) — v07 BLOCKED: 선행 IV5_S16 BLOCKED(Ghost CMS 없음)
+
+### IV5_S18
+
+**Repository 컴포넌트 삭제**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-004](Test-Cases-APP#tc-app-004) Repository 컴포넌트 삭제 |
+| 화면 | Applications > Repository (iframe :18084/web/applications/repository) → 상세 → 컴포넌트 Delete |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV5_S11 완료, 삭제 검증용 Component(IV5_S15 반입분) |
+| 자동화 | [IV5_S18](Test-Specs-IV5#iv5_s18) |
+
+**절차**
+
+1.상세 이동 2.Component 확인 3.Delete 4.확인 모달 Delete 5.목록 갱신
+
+**기대결과**
+
+삭제 확인 모달, 삭제 성공 메시지, 대상 Component 제거
+
+**결과 (v07)**
+
+- **공통** 🚧 BLOCKED (2026-10-14) — v07 BLOCKED: am-test-docker-hosted 에 Component 0건(IV5_S15 반입 실패). Nexus docker 레지스트리(:5000)가 403 "You must accept the End User License Agreement" 로 push 거부 → 반입 실패(콘솔 밖 사전 설정: Nexus EULA 수락 필요)
+
+### IV5_S19
+
+**Catalog 삭제 (Trash)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-012](Test-Cases-APP#tc-app-012) Catalog 삭제 (Trash) |
+| 화면 | Applications > SW Catalogs (iframe :18084/web/applications/swcatalog) → 삭제 아이콘 → Confirm Catalog Deletion |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV5_S17 완료 |
+| 자동화 | [IV5_S19](Test-Specs-IV5#iv5_s19) |
+
+**절차**
+
+1.삭제 아이콘 2.확인 모달 3.Delete 4.목록에서 제거 5.(정리) ghost-import-test 도 삭제
+
+**기대결과**
+
+삭제 확인 모달, 삭제 성공 메시지, 목록에서 제거
+
+**결과 (v07)**
+
+- **공통** 🚧 BLOCKED (2026-10-14) — v07 BLOCKED: 선행 IV5_S16·S17 BLOCKED(삭제할 Ghost Catalog 없음)
+
+### IV5_S20
+
+**Repository 삭제**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-005](Test-Cases-APP#tc-app-005) Repository 삭제 |
+| 화면 | Applications > Repository (iframe :18084/web/applications/repository) → Delete → Delete Repository |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV5_S18 완료 |
+| 자동화 | [IV5_S20](Test-Specs-IV5#iv5_s20) |
+
+**절차**
+
+1.목록 2.am-test-docker-hosted Delete 3.확인 모달 Delete 4.목록·Nexus 목록 API 에서 제거
+
+**기대결과**
+
+Repository 삭제 성공 메시지, 목록에서 제거, Nexus 에서도 제거
+
+### IV5_S21
+
+**애플리케이션 배포 상태 목록 갱신 (Refresh)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-017](Test-Cases-APP#tc-app-017) 애플리케이션 배포 상태 목록 갱신 (Refresh) |
+| 화면 | Applications > App Status (iframe :18084/web/applications/status) → Refresh |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. VM/K8S 배포 이력(IV5_S01~S08) |
+| 자동화 | [IV5_S21](Test-Specs-IV5#iv5_s21) |
+
+**절차**
+
+1.App Status 2.Refresh → GET /api/applications/status/groups · 갱신 시각 변경 3.목록 전체 건수 = 응답
+
+**기대결과**
+
+배포 상태 목록 갱신
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: Refresh → GET 200, 갱신 시각 변경, 전체 20건 = 응답 20건(VM/K8S) · 녹화 `results-v07/iv5app/v07_IV5_S21.webm`
+
+### IV5_S22
+
+**애플리케이션 Rating 제출**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-018](Test-Cases-APP#tc-app-018) 애플리케이션 Rating 제출 |
+| 화면 | Applications > App Status (iframe :18084/web/applications/status) → Rating → Application Rating |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. Rating 대상(설치 상태) 배포 항목 |
+| 자동화 | [IV5_S22](Test-Specs-IV5#iv5_s22) |
+
+**절차**
+
+1.설치 상태 항목의 Rating 2.별점 4 3.Category·Comment·이름·이메일 4.Submit 5.Catalog Rating 점수·건수
+
+**기대결과**
+
+Rating 제출 성공 메시지, Rating 점수 또는 건수 갱신
+
+**결과 (v07)**
+
+- **공통** ⏭️ SKIP (2026-10-14) — v07 SKIP: App Status 20건이 모두 UNINSTALLED(18)·FAILED(2) → Rating 버튼 비활성, 대상 없음
+
+### IV5_S23
+
+**VM 다중 배포 (Clustering, Elasticsearch)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-015](Test-Cases-APP#tc-app-015) VM 다중 배포 (Clustering) |
+| 화면 | Applications > SW Catalogs (iframe :18084/web/applications/swcatalog) → Deploy → Application Installation → App Status |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. WF 로 만든 MCI(VM 2대 이상, Running) |
+| 자동화 | [IV5_S23](Test-Specs-IV5#iv5_s23) |
+
+**절차**
+
+1.Deploy 2.VM · Namespace · Infra ID 3.VM · Clustering 4.VM 2대 이상 5.Elasticsearch · Port 9200 6.Spec Check → Deploy 7.App Status Running
+
+**기대결과**
+
+Elasticsearch clustering 배포 요청 생성, 선택 VM 들에 node 구성, Apps Status 배포 성공

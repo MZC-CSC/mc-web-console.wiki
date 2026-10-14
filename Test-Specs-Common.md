@@ -24,6 +24,7 @@
 | [lib/iv3-wf.ts](#libiv3-wfts) | 314 | 475b2fb4 |
 | [lib/iv4-infra.ts](#libiv4-infrats) | 448 | 450851f7 |
 | [lib/iv4-k8s.ts](#libiv4-k8sts) | 70 | aac3d6e6 |
+| [lib/iv5-app.ts](#libiv5-appts) | 166 | 8046b305 |
 | [lib/iv5.ts](#libiv5ts) | 280 | 7ae5fb5b |
 | [lib/iv8-nrdb.ts](#libiv8-nrdbts) | 99 | 7a475762 |
 | [lib/iv8-os.ts](#libiv8-osts) | 245 | 93c3f995 |
@@ -2410,6 +2411,178 @@ export async function nodeGroupState(page: Page, ng: string) {
   const status = body.match(/NodeGroup Info .*?Status (\S+)/)?.[1] ?? '';
   return { exists: true, status, text: `card=${(await card.innerText()).trim()}(${cls}) status=${status} / ${body.slice(i, i + 300)}` };
 }
+````
+
+## lib/iv5-app.ts
+
+해시 `8046b305` · 166줄
+
+````ts
+import { test, expect } from '@playwright/test';
+import type { Page, Frame } from '@playwright/test';
+import { WORKSPACE, DEFAULT_PROJECT } from './data';
+import { selectWorkspaceProject } from './ui';
+
+// IV5 mc-application-manager 화면 TC(TC-APP-001~012, 015, 017, 018) 공용 헬퍼 — 2026-10-14 탐색(wsl/probe/app-explore.spec.ts) + applicationFE 소스 확인
+// - Repository: 콘솔 /webconsole/_view/apprepository → iframe :18084/web/applications/repository (Nexus hosted repo, 컬럼 Name/Format/URL/Type(hosted)/Action)
+//   New Repository 모달(#repositoryForm): Name, Format 라디오(helm/docker), Allow(allow/allow_once/deny), On/Offline → Create. 상세는 행의 셀 클릭(/repository/{name})
+//   상세 컴포넌트 표 Name/URL(Path)/Size/Action(Delete, Download). File Upload 버튼은 FE 에서 주석 처리(2026-10-14) → 화면 업로드 불가
+// - SW Catalogs: /webconsole/_view/swcatalogs → iframe :18084/web/applications/swcatalog. 목록 #sc-list-group .list-group-item, 이름 클릭 = 펼침/접힘(#accordion_{id})
+//   Register → #modal-wizard "Application Registration" 4단계. Source: Existing Package / Public Registry(Docker Hub·Artifact Hub 검색 → Import & Create)
+//   외부 검색 결과 업로드 전용 화면(uploadForm)은 FE 에서 쓰이지 않음 → Import & Create 가 업로드(Nexus 반입)를 겸함
+// - App Status: /webconsole/_view/appstatus → iframe :18084/web/applications/status. Refresh, 행 Rating(#rating-modal: 별 5개·Category·의견·이름·이메일 → Submit)
+export const REPO_URL = '/webconsole/_view/apprepository';
+export const CATALOG_URL = '/webconsole/_view/swcatalogs';
+export const STATUS_URL = '/webconsole/_view/appstatus';
+export const APP_ORIGIN = (process.env.BASE_URL ?? 'https://<STAGE_HOST>').replace(/:\d+\/?$/, ':18084');
+
+const note = (type: string, d: string) => test.info().annotations.push({ type, description: d.slice(0, 2000) });
+export const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
+
+/** 콘솔 메뉴 화면으로 이동 → :18084 iframe(Frame) 이 해당 경로를 띄울 때까지 */
+export async function gotoApp(page: Page, url: string, pathRe: RegExp, project = DEFAULT_PROJECT): Promise<Frame> {
+  for (let attempt = 1; ; attempt++) {
+    await page.goto(url);
+    await selectWorkspaceProject(page, WORKSPACE, project, true);
+    const end = Date.now() + 60_000;
+    while (Date.now() < end) {
+      const f = page.frames().find((x) => x.url().includes(':18084') && pathRe.test(x.url()));
+      if (f && (await f.locator('body').innerText().catch(() => '')).trim().length > 20) { await page.waitForTimeout(2500); return f; }
+      await page.waitForTimeout(1000);
+    }
+    if (attempt >= 3) throw new Error(`${url} iframe 이 3회 모두 로딩되지 않음`);
+    note('app-iframe-retry', `${url} 시도 ${attempt}`);
+  }
+}
+
+/** :18084 API 를 브라우저 컨텍스트로 호출 */
+export async function appApi(page: Page, method: 'GET' | 'POST' | 'DELETE', path: string, data?: unknown) {
+  const res = await page.request.fetch(APP_ORIGIN + path, { method, data, headers: data ? { 'Content-Type': 'application/json' } : undefined });
+  const text = await res.text();
+  let body: any = text; try { body = JSON.parse(text); } catch { /* 텍스트 */ }
+  return { status: res.status(), body };
+}
+
+/** 토스트(vue-toastification) 문구를 일정 시간 모은다 */
+export async function collectToasts(page: Page, f: Frame, ms = 6000) {
+  const seen = new Set<string>();
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    for (const t of await f.locator('[class*="toast"]').allInnerTexts().catch(() => [] as string[])) { const c = clean(t).replace(/\s*×\s*$/, ''); if (c) seen.add(c); }
+    await page.waitForTimeout(300);
+  }
+  return [...seen];
+}
+export const toastGone = (f: Frame) => f.locator('[class*="toast"]').first().waitFor({ state: 'detached', timeout: 8000 }).catch(() => {});
+
+/** Tabulator 목록 Page Size 를 가장 큰 값으로 */
+export async function showAllRows(f: Frame) {
+  const sel = f.locator('.tabulator-page-size').first();
+  if (await sel.count()) {
+    const last = await sel.locator('option').evaluateAll((os) => (os[os.length - 1] as HTMLOptionElement).value);
+    await sel.selectOption(last).catch(() => {});
+    await f.page().waitForTimeout(800);
+  }
+}
+
+// ---------------- Repository ----------------
+export const repoList = async (page: Page) => ((await appApi(page, 'GET', '/oss/v1/repositories/nexus/list')).body?.data ?? []) as any[];
+export const repoRow = (f: Frame, name: string) => f.locator('.tabulator-row').filter({ has: f.locator('.tabulator-cell', { hasText: new RegExp(`^${name}$`) }) });
+
+export async function createRepository(page: Page, name: string, format: 'docker' | 'helm') {
+  const f = await gotoApp(page, REPO_URL, /repository/);
+  await f.getByRole('button', { name: 'New Repository' }).click();
+  const m = f.locator('#repositoryForm');
+  await expect(m.getByText('Repository Create')).toBeVisible();
+  await m.getByPlaceholder('Enter repository name').fill(name);
+  await m.locator(`input[name="format"][value="${format}"]`).check();
+  await toastGone(f);
+  await m.getByRole('button', { name: 'Create', exact: true }).click();
+  return { f, toasts: await collectToasts(page, f, 6000) };
+}
+
+export async function deleteRepository(page: Page, name: string) {
+  const f = await gotoApp(page, REPO_URL, /repository/);
+  await showAllRows(f);
+  await repoRow(f, name).locator('#delete-btn').click();
+  const m = f.locator('#deleteRepository');
+  await expect(m.getByText(`Are you sure you want to delete ${name}?`)).toBeVisible();
+  await toastGone(f);
+  await m.getByText('Delete', { exact: true }).last().click();
+  return { f, toasts: await collectToasts(page, f, 6000) };
+}
+
+/** 목록에서 행의 Name 셀 클릭 → 상세(/repository/{name}) */
+export async function openRepositoryDetail(page: Page, name: string) {
+  const f = await gotoApp(page, REPO_URL, /repository/);
+  await showAllRows(f);
+  await repoRow(f, name).locator('.tabulator-cell').first().click();
+  await expect(f.getByText('Repository Detail').first()).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(2000);
+  return f;
+}
+
+// ---------------- SW Catalog ----------------
+export const catalogList = async (page: Page) => ((await appApi(page, 'GET', '/catalog/software?name=')).body?.data ?? []) as any[];
+export const catalogItem = (f: Frame, title: string) =>
+  f.locator('#sc-list-group .list-group-item').filter({ has: f.locator('.col-5', { hasText: new RegExp(`^\\s*${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`) }) }).first();
+
+/** Register 마법사 열기 */
+export async function openRegister(page: Page) {
+  const f = await gotoApp(page, CATALOG_URL, /swcatalog/);
+  await f.getByRole('button', { name: 'Register', exact: true }).click();
+  const m = f.locator('#modal-wizard');
+  await expect(m.getByText('Application Registration')).toBeVisible();
+  return { f, m };
+}
+
+/** Public Registry 검색(Target VM = Docker Hub). 반환: 결과 이름 목록 */
+export async function publicSearch(page: Page, m: ReturnType<Frame['locator']>, keyword: string) {
+  await m.locator('#sourcePublic').check();
+  await m.locator('#targetVM').check();
+  await m.locator('#registrySearchInput').fill(keyword);
+  await m.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect(m.locator('.registry-results button.list-group-item').first().or(m.getByText('No matching packages found.'))).toBeVisible({ timeout: 60_000 });
+  return (await m.locator('.registry-results button.list-group-item .fw-semibold').allInnerTexts()).map(clean);
+}
+
+/** select 의 옵션 중 정규식에 맞는 첫 옵션 선택. 반환: 선택한 옵션 글자 */
+export async function selectByText(sel: ReturnType<Frame['locator']>, re: RegExp) {
+  await expect.poll(async () => (await sel.locator('option').allInnerTexts()).some((o) => re.test(o)), { timeout: 60_000 }).toBe(true);
+  const label = (await sel.locator('option').allInnerTexts()).find((o) => re.test(o))!;
+  await sel.selectOption({ label });
+  return clean(label);
+}
+
+/** 마법사 2~4단계 입력 후 제출(Create / Import & Create) */
+export async function fillWizardRest(page: Page, f: Frame, m: ReturnType<Frame['locator']>, o: { name: string; summary: string; desc: string; ref?: [string, string]; cpu: [number, number]; mem: [number, number]; disk: [number, number]; port: string }, submit: RegExp) {
+  await m.getByRole('button', { name: 'Next', exact: true }).click();
+  await m.getByPlaceholder('Application name').fill(o.name);
+  await m.getByPlaceholder('Application summary').fill(o.summary);
+  await m.getByPlaceholder('Application description').fill(o.desc);
+  if (o.ref) { await m.locator('select').filter({ has: f.locator('option', { hasText: 'HOMEPAGE' }) }).first().selectOption({ label: o.ref[0] }); await m.getByPlaceholder('Ref Value').first().fill(o.ref[1]); }
+  await m.getByRole('button', { name: 'Next', exact: true }).click();
+  const nums: [string, number][] = [['1', o.cpu[0]], ['2', o.cpu[1]], ['4', o.mem[0]], ['8', o.mem[1]], ['10', o.disk[0]], ['20', o.disk[1]]];
+  for (const [ph, v] of nums) await m.getByPlaceholder(ph, { exact: true }).first().fill(String(v));
+  await m.getByRole('button', { name: 'Next', exact: true }).click();
+  await m.getByPlaceholder('80', { exact: true }).first().fill(o.port);
+  await toastGone(f);
+  await m.getByRole('button', { name: submit }).click();
+  return collectToasts(page, f, 30_000);
+}
+
+/** 카탈로그 행의 편집(첫 번째 svg)/삭제(두 번째 svg) 아이콘 */
+export async function catalogAction(f: Frame, title: string, which: 'edit' | 'delete') {
+  const item = catalogItem(f, title);
+  await item.hover();
+  const icons = item.locator('.mouse-hover svg');
+  await icons.nth(which === 'edit' ? 0 : 1).click();
+}
+
+// ---------------- App Status ----------------
+export const statusGroups = async (page: Page, ns = DEFAULT_PROJECT) => ((await appApi(page, 'GET', `/api/applications/status/groups?namespace=${ns}`)).body?.data ?? []) as any[];
+
+export { expect };
 ````
 
 ## lib/iv5.ts
