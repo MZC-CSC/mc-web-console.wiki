@@ -813,7 +813,7 @@ holder 목록 표시, 화면 = API
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS(17s, 2026-10-14 23시 stage 재실행): admin 행 Providers 9종·Connections 193·Verified 178·Default 표시, 화면 holder 목록(admin, test) = GetCredentialHolderList. 오전 IV10 세션(로컬 web front → stage API)도 PASS · 녹화 `results-v07/iv10c/v07_IV10_S01.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS(17s, 2026-10-14 23시 stage 재실행): admin 행 Providers 9종·Connections 193·Verified 178·Default 표시, 화면 holder 목록(admin, test) = GetCredentialHolderList. 오전 최초 실행(로컬 web front → stage API)도 PASS · 녹화 `results-v07/iv10c/v07_IV10_S01.webm`
 
 ### IV1_S33
 
@@ -837,7 +837,7 @@ holder 목록 표시, 화면 = API
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS(14s, 2026-10-14 23시 stage 재실행): admin 행 클릭 → 상세 패널 Providers 9종·193/178·Default = GetCredentialHolder(200). 오전 IV10 세션도 PASS. WEB-BUG-123(API 프록시 무인증) 수정은 별도 · 녹화 `results-v07/iv10c/v07_IV10_S02.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS(14s, 2026-10-14 23시 stage 재실행): admin 행 클릭 → 상세 패널 Providers 9종·193/178·Default = GetCredentialHolder(200). 오전 최초 실행도 PASS. WEB-BUG-123(API 프록시 무인증) 수정은 별도 · 녹화 `results-v07/iv10c/v07_IV10_S02.webm`
 
 ### IV1_S34
 
@@ -861,7 +861,7 @@ holder 목록 표시, 화면 = API
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS(2026-10-14, IV10 세션): RegisterCredential(holder test, aws, CSP 형식 키) HTTP 200, test holder aws 연결 33 / verified 18. stage 수정 배포 후 화면 자동 Key 도 같은 CSP 형식(aws_access_key_id/aws_secret_access_key)으로 바뀐 것 확인(23:26) — 사용자 지시로 PASS
+- **공통** ✅ PASS (2026-10-14) — v07 PASS(2026-10-14 오전 최초 실행): RegisterCredential(holder test, aws, CSP 형식 키) HTTP 200, test holder aws 연결 33 / verified 18. stage 수정 배포 후 화면 자동 Key 도 같은 CSP 형식(aws_access_key_id/aws_secret_access_key)으로 바뀐 것 확인(23:26) — 사용자 지시로 PASS
 
 ### IV1_S35
 
@@ -885,7 +885,7 @@ holder 목록 표시, 화면 = API
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 FAIL — 자동 Key ClientId/ClientSecret 로 HTTP 500 invalid credential key(s)(녹화 v07_IV10_S04.webm, IV10 세션). 수정(fix-web-credential-csp-keys) 로컬 검증 PASS — 자동 Key aws_access_key_id/aws_secret_access_key. 2026-10-14 23:26 stage(수정 배포 후) Reg… · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **AWS** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 FAIL — 자동 Key ClientId/ClientSecret 로 HTTP 500 invalid credential key(s)(2026-10-14 오전 최초 실행). 수정(fix-web-credential-csp-keys) 로컬 검증 PASS — 자동 Key aws_access_key_id/aws_secret_access_key. 2026-10-14 23:26 stage(수정 배포 후) Register Cred… · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
 
 ### IV1_S36
 
@@ -909,14 +909,14 @@ CSP 마다 등록 성공
 
 **결과 (v07)**
 
-- **Azure** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 FAIL(자동 Key ClientId 등 대문자, 500)(녹화 v07_IV10_S05_AZURE.webm, IV10 세션). 수정 검증 자동 Key: clientId, clientSecret, tenantId, subscriptionId. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 … · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
-- **Alibaba** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 FAIL(자동 Key ClientId/ClientSecret, 500)(녹화 v07_IV10_S05_ALIBABA.webm, IV10 세션). 수정 검증 자동 Key: AccessKeyId, AccessKeySecret. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것 확인 — 값 입력… · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
-- **GCP** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 FAIL(자동 Key ClientEmail/PrivateKey/ProjectID, 500)(녹화 v07_IV10_S05_GCP.webm, IV10 세션). 수정 검증 자동 Key: private_key, project_id, client_email. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으… · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
-- **Tencent** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 PASS(등록 성공, test 최종 연결 67 / verified 39)(녹화 v07_IV10_S05_TENCENT.webm, IV10 세션). 수정 검증 자동 Key: SecretId, SecretKey. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것 확인 — 값 입력·등록 없이 K… · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
-- **NHN Cloud** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 PASS(등록 성공, test 에 nhn)(녹화 v07_IV10_S05_NHN.webm, IV10 세션). 수정 검증 자동 Key: IdentityEndpoint, Username, Password, DomainName, TenantId. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것… · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
-- **NCP** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 FAIL(자동 Key ClientId/ClientSecret, 500)(녹화 v07_IV10_S05_NCP.webm, IV10 세션). 수정 검증 자동 Key: ncloud_access_key, ncloud_secret_key. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것 확인 — … · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
-- **IBM** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 PASS(등록 성공, test 에 ibm)(녹화 v07_IV10_S05_IBM.webm, IV10 세션). 수정 검증 자동 Key: ApiKey. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것 확인 — 값 입력·등록 없이 Key 이름만 확인(녹화 v07_IV10_S04-S05_Auto… · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
-- **KT** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 PASS(등록 성공, test 에 kt)(녹화 v07_IV10_S05_KT.webm, IV10 세션). 수정 검증 자동 Key: IdentityEndpoint, Username, Password, DomainName, ProjectID. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것 … · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **Azure** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 FAIL(자동 Key ClientId 등 대문자, 500)(2026-10-14 오전 최초 실행). 수정 검증 자동 Key: clientId, clientSecret, tenantId, subscriptionId. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것 확인 — 값 입력·등록 없… · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **Alibaba** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 FAIL(자동 Key ClientId/ClientSecret, 500)(2026-10-14 오전 최초 실행). 수정 검증 자동 Key: AccessKeyId, AccessKeySecret. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것 확인 — 값 입력·등록 없이 Key 이름만 확인(… · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **GCP** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 FAIL(자동 Key ClientEmail/PrivateKey/ProjectID, 500)(2026-10-14 오전 최초 실행). 수정 검증 자동 Key: private_key, project_id, client_email. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것 확인 — 값 … · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **Tencent** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 PASS(등록 성공, test 최종 연결 67 / verified 39)(2026-10-14 오전 최초 실행). 수정 검증 자동 Key: SecretId, SecretKey. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것 확인 — 값 입력·등록 없이 Key 이름만 확인(녹화 v07_I… · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **NHN Cloud** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 PASS(등록 성공, test 에 nhn)(2026-10-14 오전 최초 실행). 수정 검증 자동 Key: IdentityEndpoint, Username, Password, DomainName, TenantId. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것 확인 — 값 입력·등록 … · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **NCP** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 FAIL(자동 Key ClientId/ClientSecret, 500)(2026-10-14 오전 최초 실행). 수정 검증 자동 Key: ncloud_access_key, ncloud_secret_key. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것 확인 — 값 입력·등록 없이 Key… · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **IBM** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 PASS(등록 성공, test 에 ibm)(2026-10-14 오전 최초 실행). 수정 검증 자동 Key: ApiKey. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것 확인 — 값 입력·등록 없이 Key 이름만 확인(녹화 v07_IV10_S04-S05_AutoKeys_stage.web… · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
+- **KT** ✅ PASS (2026-10-14) — PASS(사용자 판정: WEB-TECH-108 수정 검증 PASS). 오전 v07 PASS(등록 성공, test 에 kt)(2026-10-14 오전 최초 실행). 수정 검증 자동 Key: IdentityEndpoint, Username, Password, DomainName, ProjectID. 2026-10-14 23:26 stage(수정 배포 후) Register Credential 모달에서 Provider 별 자동 Key(화면 입력 항목)가 CSP 형식으로 바뀐 것 확인 — 값 입력·등록 … · 녹화 `results-v07/iv10c/v07_IV10_S04-S05_AutoKeys_stage.webm`
 
 ### IV1_S37
 
@@ -940,4 +940,4 @@ holder·연결 삭제
 
 **결과 (v07)**
 
-- **공통** ⏭️ SKIP (2026-10-14) — v07 SKIP(2026-10-14, IV10 세션): Credentials 화면에 삭제 기능 없음(Delete 버튼 0개), mc-infra-manager 에 credential 삭제 API 없음 — 판정 불가(WEB-TECH-107). 녹화 v07_IV10_S06.webm(IV10 세션)
+- **공통** ⏭️ SKIP (2026-10-14) — v07 SKIP(2026-10-14 오전 최초 실행): Credentials 화면에 삭제 기능 없음(Delete 버튼 0개), mc-infra-manager 에 credential 삭제 API 없음 — 판정 불가(WEB-TECH-107)
