@@ -50,7 +50,7 @@ ADMIN_CLI_ALLOW_DESTRUCTIVE=1 ADMIN_CLI_SSH=ubuntu@<host> ADMIN_CLI_SSH_KEY=<key
 | [IV0_S05](#iv0_s05) | `tests/iv0/IV0_S05.spec.ts` | 33 | cb875115 |
 | [IV0_S06](#iv0_s06) | `tests/iv0/IV0_S06.spec.ts` | 27 | a84ddad3 |
 | [IV0_S07](#iv0_s07) | `tests/iv0/IV0_S07.spec.ts` | 33 | 79f3ea35 |
-| [IV0_S08](#iv0_s08) | `tests/iv0/IV0_S08.spec.ts` | 37 | b7d946a2 |
+| [IV0_S08](#iv0_s08) | `tests/iv0/IV0_S08.spec.ts` | 38 | fcc2a71a |
 | [IV0_S09](#iv0_s09) | `tests/iv0/IV0_S09.spec.ts` | 35 | b47701dd |
 | [IV0_S10](#iv0_s10) | `tests/iv0/IV0_S10.spec.ts` | 44 | 279c16b7 |
 | [IV0_S11](#iv0_s11) | `tests/iv0/IV0_S11.spec.ts` | 39 | 6b23b35d |
@@ -560,7 +560,7 @@ test(`IV0_S07 단일 서비스 타겟 기동 (-s ${TARGET})`, async ({}, testInf
 
 ## IV0_S08
 
-`tests/iv0/IV0_S08.spec.ts` · 37줄 · 해시 `b7d946a2` · [시나리오 보기](Test-Scenarios-IV0#iv0_s08)
+`tests/iv0/IV0_S08.spec.ts` · 38줄 · 해시 `fcc2a71a` · [시나리오 보기](Test-Scenarios-IV0#iv0_s08)
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -568,8 +568,9 @@ import { sh, inBin, attach, requireDestructive, waitHealthy } from './_cli';
 
 // IV0_S08 : 중지 → 재기동 → 이미지 업데이트 — TC-ADMIN-008
 // ADMIN_CLI_TARGET_SERVICE(기본 mc-data-manager)로 범위를 한정한다. 'all' 이면 전체 스택(-s 없이) 대상.
-// 참고: mcc infra update 는 pull 후 'docker compose up'(-d 없음)을 실행한다. -d 플래그가 update 에 없으므로
-//       명령이 포그라운드로 붙어 끝나지 않을 수 있다 → 15분 안에 끝나지 않으면 FAIL 로 기록한다.
+// 참고: v07 bin/mcc 의 update 는 pull 후 'docker compose up'(-d 없음)으로 포그라운드에 붙어 끝나지 않는다
+//       (MZC-CSC/mc-admin-cli#100 에서 항상 up -d 로 수정). 15분 timeout(124)·강제 종료(255 등) 모두 FAIL —
+//       명령이 스스로 exit 0 으로 끝나야 PASS.
 const TARGET = process.env.ADMIN_CLI_TARGET_SERVICE ?? 'mc-data-manager';
 const S = TARGET === 'all' ? '' : ` -s ${TARGET}`;
 // 중지 확인: 단일 서비스는 exited, 전체는 실행 중인 mc- 컨테이너 0
@@ -596,7 +597,7 @@ test(`IV0_S08 중지 → 재기동 → 이미지 업데이트 (${TARGET})`, asyn
     const r = await inBin(`timeout 900 ./mcc infra update${S} 2>&1`, '', 16 * 60_000);
     await attach(testInfo, 'update.log', r);
     expect(r.out).toContain('Install the latest Docker images');
-    expect(r.code, 'update 명령이 15분 안에 끝나지 않음(포그라운드 up)').not.toBe(124);
+    expect(r.code, r.code === 124 ? 'update 명령이 15분 안에 끝나지 않음(포그라운드 up)' : 'update 명령이 정상 종료(exit 0)하지 않음').toBe(0);
     await waitHealthy(targets);
   });
 });

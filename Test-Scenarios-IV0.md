@@ -17,7 +17,7 @@ TC 26개 = 시나리오 26개(IV0_Snn = TC-ADMIN-0nn) · 결과: ⬜ 미실행 7
 | [IV0_S05](#iv0_s05) | [TC-ADMIN-005](Test-Cases-ADMIN#tc-admin-005) | 환경 전체 정리: cleanAll.sh(y) → docker 이미지·컨테이너·볼륨·container-volume 삭제 | 정상 | ⬜ 공통 | [IV0_S05](Test-Specs-IV0#iv0_s05) |
 | [IV0_S06](#iv0_s06) | [TC-ADMIN-006](Test-Cases-ADMIN#tc-admin-006) | 풀스택 이미지 풀 및 기동: mcc infra pull → run -d → 전체 healthy | 정상 | ⬜ 공통 | [IV0_S06](Test-Specs-IV0#iv0_s06) |
 | [IV0_S07](#iv0_s07) | [TC-ADMIN-007](Test-Cases-ADMIN#tc-admin-007) | 단일 서비스 타겟 기동: mcc infra stop/run -d -s mc-data-manager → 대상만 재기동, 다른 서비스 영향 없음 | 정상 | ⬜ 공통 | [IV0_S07](Test-Specs-IV0#iv0_s07) |
-| [IV0_S08](#iv0_s08) | [TC-ADMIN-008](Test-Cases-ADMIN#tc-admin-008) | 중지 → 재기동 → 이미지 업데이트: mcc infra stop → run -d → update (-s 대상) | 정상 | ⬜ 공통 | [IV0_S08](Test-Specs-IV0#iv0_s08) |
+| [IV0_S08](#iv0_s08) | [TC-ADMIN-008](Test-Cases-ADMIN#tc-admin-008) | 중지 → 재기동 → 이미지 업데이트: mcc infra stop → run -d → update (-s 대상) | 정상 | ❌ 공통 | [IV0_S08](Test-Specs-IV0#iv0_s08) |
 | [IV0_S09](#iv0_s09) | [TC-ADMIN-009](Test-Cases-ADMIN#tc-admin-009) | 스택 정리: mcc infra remove -v -i → mcc 프로젝트 컨테이너·볼륨·compose 이미지 삭제 | 정상 | ⬜ 공통 | [IV0_S09](Test-Specs-IV0#iv0_s09) |
 | [IV0_S10](#iv0_s10) | [TC-ADMIN-010](Test-Cases-ADMIN#tc-admin-010) | Compose Variant 전환: mini(-f docker-compose.mini.yaml) 기동·healthy·정리 / cert(-f docker-compose.cert.yaml) 인증서 발급 | 정상 | ✅ 공통 | [IV0_S10](Test-Specs-IV0#iv0_s10) |
 | [IV0_S11](#iv0_s11) | [TC-ADMIN-011](Test-Cases-ADMIN#tc-admin-011) | K8s 배포: mcc k8s run -f values --k8sprovider (gke/eks/aks/minikube) → Pod Running | 정상 | ⏭️ 공통 | [IV0_S11](Test-Specs-IV0#iv0_s11) |
@@ -277,11 +277,12 @@ pull 오류 없음, run -d 종료 코드 0, 기대 컨테이너 전체 healthy
 
 **참고**
 
-update 에는 -d 플래그가 없어 docker compose up 이 포그라운드로 붙음 — 명령이 끝나지 않을 가능성(15분 제한으로 판정)
+v07 bin/mcc 의 update 는 -d 플래그가 없어 docker compose up 이 포그라운드로 붙어 끝나지 않음(MZC-CSC/mc-admin-cli#100 에서 항상 up -d 로 수정). 판정은 update 명령이 스스로 exit 0 으로 끝나야 PASS — 15분 timeout(124)·강제 종료 모두 FAIL. 대상의 의존 서비스(depends_on)도 compose 버전이 바뀌어 있으면 2단계 run -d 에서 함께 재생성됨
 
 **결과 (v07)**
 
-- **공통** ⬜ 미실행 — 서버 상태를 바꾸는 TC — 전용 테스트 서버에서 ADMIN_CLI_ALLOW_DESTRUCTIVE=1 로 실행
+- **공통** ❌ FAIL (2026-10-14) — stage, v07 bin/mcc(main 8c0786c), 대상 mc-data-manager: stop·run -d 는 PASS, update 는 pull 후 'Attaching to mc-data-manager' 로 10분 이상 미종료(강제 종료). 원인 src/cmd/docker/update.go 가 run 전용 detachFlag 를 참조 — -d 미등록
+- **공통** ✅ PASS (2026-10-14, 수정 검증) — MZC-CSC/mc-admin-cli#100 브랜치 bin/mcc: mc-data-manager(update exit 0, 6초), mc-application-manager 0.7.1→0.7.2(update exit 0, 8초)
 
 ### IV0_S09
 
