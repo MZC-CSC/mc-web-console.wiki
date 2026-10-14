@@ -21,7 +21,7 @@
 | [lib/groups.ts](#libgroupsts) | 206 | 22dfda0e |
 | [lib/infra.ts](#libinfrats) | 467 | dd95fb38 |
 | [lib/iv3-k8s.ts](#libiv3-k8sts) | 297 | 1c1b9e3e |
-| [lib/iv4-infra.ts](#libiv4-infrats) | 442 | 5275ad39 |
+| [lib/iv4-infra.ts](#libiv4-infrats) | 448 | 450851f7 |
 | [lib/iv4-k8s.ts](#libiv4-k8sts) | 70 | aac3d6e6 |
 | [lib/iv5.ts](#libiv5ts) | 280 | 7ae5fb5b |
 | [lib/iv8-nrdb.ts](#libiv8-nrdbts) | 99 | 7a475762 |
@@ -1563,7 +1563,7 @@ export async function fillExpertCluster(page: Page, inp: ExpertClusterInput) {
 
 ## lib/iv4-infra.ts
 
-해시 `5275ad39` · 442줄
+해시 `450851f7` · 448줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -1601,6 +1601,12 @@ export async function gotoInfraList(page: Page) {
   await closeConfirmModal(page);
   await page.getByText(/Showing \d+-\d+ of \d+ rows|Showing 0 rows/).first().waitFor({ timeout: 30_000 }).catch(() => {});
   await page.waitForTimeout(2000);
+  // Infra 가 5개를 넘으면 기본 page size 5 에서 대상(mc9 등)이 2페이지로 밀린다 → 가장 큰 page size 로(2026-10-14, lib/infra.ts 와 같은 처리)
+  const ps = page.locator('.tabulator-page-size').first();
+  if (await ps.count()) {
+    const last = await ps.locator('option').evaluateAll((os) => (os[os.length - 1] as HTMLOptionElement).value).catch(() => '');
+    if (last) { await ps.selectOption(last).catch(() => {}); await page.waitForTimeout(1000); }
+  }
 }
 
 /** 목록 새로고침. page.reload 는 fixtures.netRetry(goto 재시도) 대상이 아니라 ERR_NETWORK_CHANGED 에 취약 → goto 사용 */

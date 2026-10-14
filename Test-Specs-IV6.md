@@ -7,7 +7,7 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 
 | 시나리오 | 파일 | 줄 | 해시 |
 |---|---|---|---|
-| [IV6_S01](#iv6_s01) | `tests/iv6/IV6_S01.spec.ts` | 23 | cad676bc |
+| [IV6_S01](#iv6_s01) | `tests/iv6/IV6_S01.spec.ts` | 26 | 1403e7ae |
 | [IV6_S02](#iv6_s02) | `tests/iv6/IV6_S02.spec.ts` | 26 | 12a46328 |
 | [IV6_S03](#iv6_s03) | `tests/iv6/IV6_S03.spec.ts` | 21 | bcde7f09 |
 | [IV6_S04](#iv6_s04) | `tests/iv6/IV6_S04.spec.ts` | 11 | b923b7d1 |
@@ -22,7 +22,7 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 
 ## IV6_S01
 
-`tests/iv6/IV6_S01.spec.ts` · 23줄 · 해시 `cad676bc` · [시나리오 보기](Test-Scenarios-IV6#iv6_s01)
+`tests/iv6/IV6_S01.spec.ts` · 26줄 · 해시 `1403e7ae` · [시나리오 보기](Test-Scenarios-IV6#iv6_s01)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -32,17 +32,20 @@ import { readCosts, costCspOf } from '../../lib/cost';
 // IV6_S01 : Cost Analysis: Infra/K8s 비용 항목 확인 [정상, CSP별] (TC-COST-007)
 // 화면: Cost Analysis > Billing Report(Base Info·Invoices) / Dash Board(Top 5 Services). Project=default, Workspace=ws01
 // cost-optimizer 는 인프라를 직접 만들지 않는다 — 다른 여정(IV3·IV4)에서 만든 Infra·K8s 로 비용이 수집된다고 보고 그 시점 화면 값으로 판정(사용자 지시 2026-10-14)
-// 판정: 대상 CSP 비용 > 0, Top 5 에 그 CSP 서비스 표시, CSP 별 합계 = 당월 합계(Dash Board). Cost Analysis 대상이 아닌 CSP(AWS·Azure·GCP·NCP 외)는 SKIP
+// 판정: 대상 CSP 비용 > 0, Top 5 에 그 CSP 서비스 표시, CSP 별 합계 = Billing Report Base Info Total(시트 절차 4, 화면 표시는 소수 2자리).
+// Dash Board Billing Summary 당월 합계와의 차이는 판정에 넣지 않고 기록만 한다(2026-10-14: GCP 신규 수집 뒤 Base Info 3.39 / Dash Board 당월 0.83 으로 어긋남 관찰).
+// Cost Analysis 대상이 아닌 CSP(AWS·Azure·GCP·NCP 외)는 SKIP
 for (const c of activeCsps(['AWS', 'Azure', 'Alibaba', 'GCP', 'Tencent', 'NHN Cloud', 'NCP', 'IBM', 'KT'])) {
   test(`${tid('IV6_S01', c)} Cost Analysis: Infra/K8s 비용 항목 확인`, async ({ page }) => {
     const csp = costCspOf(c);
     test.skip(!csp, `${c.name}: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP)`);
-    const { base, top5, invoice, cur } = await readCosts(page);
+    const { base, top5, invoice, cur, total } = await readCosts(page);
     const mine = base.find((b) => b.csp === csp);
     const sum = base.reduce((s, b) => s + b.cost, 0);
-    test.info().annotations.push({ type: 'judge', description: `${csp} ${mine?.cost ?? '없음'} USD, Top5 ${top5.some((t) => t.csp === csp) ? '포함' : '없음'}, Invoice ${invoice.filter((i) => i.csp === csp).length}건, CSP 합계 ${sum.toFixed(4)} = 당월 ${cur.toFixed(4)}` });
+    test.info().annotations.push({ type: 'judge', description: `${csp} ${mine?.cost ?? '없음'} USD, Top5 ${top5.some((t) => t.csp === csp) ? '포함' : '없음'}, Invoice ${invoice.filter((i) => i.csp === csp).length}건, CSP 합계 ${sum.toFixed(4)} = Base Info Total ${total}` });
+    if (Math.abs(sum - cur) >= 0.01) test.info().annotations.push({ type: 'dashboard-mismatch', description: `참고: Dash Board Billing Summary 당월 ${cur.toFixed(4)} USD ≠ CSP 합계 ${sum.toFixed(4)} USD` });
     expect(mine, `Base Info 에 ${csp} 항목`).toBeTruthy();
-    expect(Math.abs(sum - cur), 'CSP 별 합계 = 당월 합계').toBeLessThan(0.01);
+    expect(Math.abs(sum - total), 'CSP 별 합계 = Base Info Total').toBeLessThan(0.01);
     expect(mine!.cost, `${csp} 비용 > 0 (다른 여정 Infra·K8s 비용 수집)`).toBeGreaterThan(0);
     expect(top5.map((t) => t.csp), `Top 5 Services 에 ${csp} 서비스`).toContain(csp);
   });

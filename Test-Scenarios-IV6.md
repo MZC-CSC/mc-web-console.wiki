@@ -7,7 +7,7 @@
 
 | 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
 |---|---|---|---|---|---|
-| [IV6_S01](#iv6_s01) | [TC-COST-007](Test-Cases-COST#tc-cost-007) | Cost Analysis: Infra/K8s 비용 항목 확인 | 정상 | ✅ Azure, GCP, NCP · ❌ AWS · ⏭️ 5건 | [IV6_S01](Test-Specs-IV6#iv6_s01) |
+| [IV6_S01](#iv6_s01) | [TC-COST-007](Test-Cases-COST#tc-cost-007) | Cost Analysis: Infra/K8s 비용 항목 확인 | 정상 | ✅ AWS, Azure, GCP, NCP · ⏭️ 5건 | [IV6_S01](Test-Specs-IV6#iv6_s01) |
 | [IV6_S02](#iv6_s02) | [TC-COST-001](Test-Cases-COST#tc-cost-001) | Cost Setup: CSP 탭 설정 상태 확인(설정 전/후 화면) | 정상 | ✅ AWS, GCP · ⏭️ 7건 | [IV6_S02](Test-Specs-IV6#iv6_s02) |
 | [IV6_S03](#iv6_s03) | [TC-COST-008](Test-Cases-COST#tc-cost-008) | Billing Report: 설정 CSP 기준 Base Info·Monthly Overview·Invoices 표시 확인 | 정상 | ✅ AWS, GCP · ⏭️ 7건 | [IV6_S03](Test-Specs-IV6#iv6_s03) |
 | [IV6_S04](#iv6_s04) | [TC-COST-009](Test-Cases-COST#tc-cost-009) | Dash Board(Home): Billing Summary·Top 5 Services 표시 확인 | 정상 | ✅ 공통 | [IV6_S04](Test-Specs-IV6#iv6_s04) |
@@ -44,15 +44,15 @@
 
 **결과 (v07)**
 
-- **AWS** ❌ FAIL (2026-10-14) — v07 FAIL(48s): AWS 0.00 USD — Cost Setup AWS Configured, AWS VM running 인데 Base Info 0, Top 5·Invoices 에 AWS 없음. CSP 합계 0.5337 = 당월(일관성 OK). t3.micro 프리 티어 가능성은 화면으로 확인 불가 · 녹화 `v07_IV6_S01_AWS.webm`
-- **Azure** ✅ PASS (2026-10-14) — v07 PASS(41s): AZURE 0.4309 USD, Top 5·Invoice, 합계 일치 · 녹화 `v07_IV6_S01_Azure.webm`
-- **Alibaba** ⏭️ SKIP (2026-10-14) — SKIP: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP) · 녹화 `v07_IV6_S01_Alibaba.webm`
-- **GCP** ✅ PASS (2026-10-14) — v07 PASS(41s): GCP 0.0386 USD, Top 5(Invoices 에는 없음), 합계 일치 · 녹화 `v07_IV6_S01_GCP.webm`
-- **Tencent** ⏭️ SKIP (2026-10-14) — SKIP: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP) · 녹화 `v07_IV6_S01_Tencent.webm`
-- **NHN Cloud** ⏭️ SKIP (2026-10-14) — SKIP: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP) · 녹화 `v07_IV6_S01_NHNCloud.webm`
-- **NCP** ✅ PASS (2026-10-14) — v07 PASS(39s): NCP 0.0643 USD, Top 5·Invoice, 합계 일치 · 녹화 `v07_IV6_S01_NCP.webm`
-- **IBM** ⏭️ SKIP (2026-10-14) — SKIP: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP) · 녹화 `v07_IV6_S01_IBM.webm`
-- **KT** ⏭️ SKIP (2026-10-14) — SKIP: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP) · 녹화 `v07_IV6_S01_KT.webm`
+- **AWS** ✅ PASS (2026-10-14) — v07 PASS(41s, 재실행 2026-10-14 오후): [cost-base-info] AWS 0.2962 / AZURE 0.4309 / GCP 2.5941 / NCP 0.0643 \| 화면 Total 3.39 USD \| 당월(Dash Board) 0.8299 USD / [judge] AWS 0.2962032583 USD, Top5 포함, Invoice 5건, CSP 합계 3.3855 = Base Info Total 3.39 · 녹화 `v07_IV6_S01_AWS.webm`
+- **Azure** ✅ PASS (2026-10-14) — v07 PASS(41s, 재실행 2026-10-14 오후): [cost-base-info] AWS 0.2962 / AZURE 0.4309 / GCP 2.5941 / NCP 0.0643 \| 화면 Total 3.39 USD \| 당월(Dash Board) 0.8299 USD / [judge] AZURE 0.43087107142857145 USD, Top5 포함, Invoice 1건, CSP 합계 3.3855 = Base Info Total 3.39 · 녹화 `v07_IV6_S01_Azure.webm`
+- **Alibaba** ⏭️ SKIP (2026-10-14) — v07 SKIP(1s, 재실행 2026-10-14 오후): [skip] Alibaba: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP) · 녹화 `v07_IV6_S01_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-14) — v07 PASS(40s, 재실행 2026-10-14 오후): [cost-base-info] AWS 0.2962 / AZURE 0.4309 / GCP 2.5941 / NCP 0.0643 \| 화면 Total 3.39 USD \| 당월(Dash Board) 0.8299 USD / [judge] GCP 2.59412149928572 USD, Top5 포함, Invoice 0건, CSP 합계 3.3855 = Base Info Total 3.39 · 녹화 `v07_IV6_S01_GCP.webm`
+- **Tencent** ⏭️ SKIP (2026-10-14) — v07 SKIP(1s, 재실행 2026-10-14 오후): [skip] Tencent: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP) · 녹화 `v07_IV6_S01_Tencent.webm`
+- **NHN Cloud** ⏭️ SKIP (2026-10-14) — v07 SKIP(1s, 재실행 2026-10-14 오후): [skip] NHN Cloud: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP) · 녹화 `v07_IV6_S01_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-14) — v07 PASS(39s, 재실행 2026-10-14 오후): [cost-base-info] AWS 0.2962 / AZURE 0.4309 / GCP 2.5941 / NCP 0.0643 \| 화면 Total 3.39 USD \| 당월(Dash Board) 0.8299 USD / [judge] NCP 0.06428571428571428 USD, Top5 포함, Invoice 1건, CSP 합계 3.3855 = Base Info Total 3.39 · 녹화 `v07_IV6_S01_NCP.webm`
+- **IBM** ⏭️ SKIP (2026-10-14) — v07 SKIP(1s, 재실행 2026-10-14 오후): [skip] IBM: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP) · 녹화 `v07_IV6_S01_IBM.webm`
+- **KT** ⏭️ SKIP (2026-10-14) — v07 SKIP(1s, 재실행 2026-10-14 오후): [skip] KT: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP) · 녹화 `v07_IV6_S01_KT.webm`
 
 ### IV6_S02
 
@@ -76,15 +76,15 @@ AWS 탭에 설정 상태가 표시된다(완료: Configured, S3 Bucket, CUR Repo
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) — v07 PASS(25s): [screen] Home Billing Report Alarm Budget Cost Setup Base Info Total Amount 0.01 USD AWS 0.00 USD AZURE 0.00 USD GCP 0.01 USD NCP 0.00 USD Monthly Overview 0.012 USD 0.01 USD 0.008 USD 0.006 USD 0.004 USD 0.002 USD 0 USD Nov 25 Feb 26 May 26 Aug 26 Oct 26 AZURE GC… · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_AWS.webm`
-- **Azure** ⏭️ SKIP — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
-- **Alibaba** ⏭️ SKIP — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
-- **GCP** ✅ PASS (2026-10-07) — v07 PASS(26s): [screen] Home Billing Report Alarm Budget Cost Setup Base Info Total Amount 0.01 USD AWS 0.00 USD AZURE 0.00 USD GCP 0.01 USD NCP 0.00 USD Monthly Overview 0.012 USD 0.01 USD 0.008 USD 0.006 USD 0.004 USD 0.002 USD 0 USD Nov 25 Feb 26 May 26 Aug 26 Oct 26 AZURE GC… · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_GCP.webm`
-- **Tencent** ⏭️ SKIP — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
-- **NHN Cloud** ⏭️ SKIP — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
-- **NCP** ⏭️ SKIP — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
-- **IBM** ⏭️ SKIP — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
-- **KT** ⏭️ SKIP (2026-10-08) — v07 SKIP(26s): [screen] Home Billing Report Alarm Budget Cost Setup Base Info Total Amount 0.01 USD AWS 0.00 USD AZURE 0.00 USD GCP 0.01 USD NCP 0.00 USD Monthly Overview 0.012 USD 0.01 USD 0.008 USD 0.006 USD 0.004 USD 0.002 USD 0 USD Nov 25 Feb 26 May 26 Aug 26 Oct 26 AZURE GC… · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_KT.webm`
+- **AWS** ✅ PASS (2026-10-14) — v07 PASS(27s, 재실행 2026-10-14 오후): [cost-setup-state] Cost Setup — AWS Complete AWS ✓ GCP Configured AWS CUR setup is complete. S3 BUCKET mcmp-costopti-cur-<ACCOUNT_ID> CUR REPORT mcmp-costopti Close Reconfigure · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_AWS.webm`
+- **Azure** ⏭️ SKIP (2026-10-14) — v07 SKIP(28s, 재실행 2026-10-14 오후): [skip] Cost Setup 탭 없음(현재 탭: AWS, GCP) - SKIP · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_Azure.webm`
+- **Alibaba** ⏭️ SKIP (2026-10-14) — v07 SKIP(30s, 재실행 2026-10-14 오후): [skip] Cost Setup 탭 없음(현재 탭: AWS, GCP) - SKIP · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-14) — v07 PASS(27s, 재실행 2026-10-14 오후): [cost-setup-state] GCP Setup — Waiting for Table AWS GCP ● ✓ Dataset ✓ Billing Export 3 Table Detection Dataset mcmp_billing_export Change ⏳ Waiting for billing table GCP will automatically create the table within 3 days after billing export is … · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_GCP.webm`
+- **Tencent** ⏭️ SKIP (2026-10-14) — v07 SKIP(27s, 재실행 2026-10-14 오후): [skip] Cost Setup 탭 없음(현재 탭: AWS, GCP) - SKIP · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_Tencent.webm`
+- **NHN Cloud** ⏭️ SKIP (2026-10-14) — v07 SKIP(26s, 재실행 2026-10-14 오후): [skip] Cost Setup 탭 없음(현재 탭: AWS, GCP) - SKIP · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_NHNCloud.webm`
+- **NCP** ⏭️ SKIP (2026-10-14) — v07 SKIP(26s, 재실행 2026-10-14 오후): [skip] Cost Setup 탭 없음(현재 탭: AWS, GCP) - SKIP · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_NCP.webm`
+- **IBM** ⏭️ SKIP (2026-10-14) — v07 SKIP(26s, 재실행 2026-10-14 오후): [skip] Cost Setup 탭 없음(현재 탭: AWS, GCP) - SKIP · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_IBM.webm`
+- **KT** ⏭️ SKIP (2026-10-14) — v07 SKIP(27s, 재실행 2026-10-14 오후): [skip] Cost Setup 탭 없음(현재 탭: AWS, GCP) - SKIP · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_KT.webm`
 
 ### IV6_S03
 
@@ -108,15 +108,15 @@ AWS 탭에 설정 상태가 표시된다(완료: Configured, S3 Bucket, CUR Repo
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) — v07 PASS(29s): [screen] Home Billing Report Alarm Budget Cost Setup Base Info Total Amount 0.01 USD AWS 0.00 USD AZURE 0.00 USD GCP 0.01 USD NCP 0.00 USD Monthly Overview 0.012 USD 0.01 USD 0.008 USD 0.006 USD 0.004 USD 0.002 USD 0 USD Nov 25 Feb 26 May 26 Aug 26 Oct 26 AZURE GC… · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_AWS.webm`
-- **Azure** ⏭️ SKIP — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
-- **Alibaba** ⏭️ SKIP — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
-- **GCP** ✅ PASS (2026-10-07) — v07 PASS(27s): [screen] Home Billing Report Alarm Budget Cost Setup Base Info Total Amount 0.01 USD AWS 0.00 USD AZURE 0.00 USD GCP 0.01 USD NCP 0.00 USD Monthly Overview 0.012 USD 0.01 USD 0.008 USD 0.006 USD 0.004 USD 0.002 USD 0 USD Nov 25 Feb 26 May 26 Aug 26 Oct 26 AZURE GC… · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_GCP.webm`
-- **Tencent** ⏭️ SKIP — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
-- **NHN Cloud** ⏭️ SKIP — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
-- **NCP** ⏭️ SKIP — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
-- **IBM** ⏭️ SKIP — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
-- **KT** ⏭️ SKIP (2026-10-08) — v07 SKIP(24s): [screen] Home Billing Report Alarm Budget Cost Setup Base Info Total Amount 0.01 USD AWS 0.00 USD AZURE 0.00 USD GCP 0.01 USD NCP 0.00 USD Monthly Overview 0.012 USD 0.01 USD 0.008 USD 0.006 USD 0.004 USD 0.002 USD 0 USD Nov 25 Feb 26 May 26 Aug 26 Oct 26 AZURE GC… · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_KT.webm`
+- **AWS** ✅ PASS (2026-10-14) — v07 PASS(32s, 재실행 2026-10-14 오후): [base-info] AWS 금액: 0.30 USD / Total: 0.83 USD · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_AWS.webm`
+- **Azure** ⏭️ SKIP (2026-10-14) — v07 SKIP(25s, 재실행 2026-10-14 오후): [skip] Cost Setup 탭 없음(현재 탭: AWS, GCP) - SKIP · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_Azure.webm`
+- **Alibaba** ⏭️ SKIP (2026-10-14) — v07 SKIP(25s, 재실행 2026-10-14 오후): [skip] Cost Setup 탭 없음(현재 탭: AWS, GCP) - SKIP · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-14) — v07 PASS(26s, 재실행 2026-10-14 오후): [base-info] GCP 금액: 0.04 USD / Total: 0.83 USD · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_GCP.webm`
+- **Tencent** ⏭️ SKIP (2026-10-14) — v07 SKIP(25s, 재실행 2026-10-14 오후): [skip] Cost Setup 탭 없음(현재 탭: AWS, GCP) - SKIP · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_Tencent.webm`
+- **NHN Cloud** ⏭️ SKIP (2026-10-14) — v07 SKIP(26s, 재실행 2026-10-14 오후): [skip] Cost Setup 탭 없음(현재 탭: AWS, GCP) - SKIP · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_NHNCloud.webm`
+- **NCP** ⏭️ SKIP (2026-10-14) — v07 SKIP(25s, 재실행 2026-10-14 오후): [skip] Cost Setup 탭 없음(현재 탭: AWS, GCP) - SKIP · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_NCP.webm`
+- **IBM** ⏭️ SKIP (2026-10-14) — v07 SKIP(27s, 재실행 2026-10-14 오후): [skip] Cost Setup 탭 없음(현재 탭: AWS, GCP) - SKIP · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_IBM.webm`
+- **KT** ⏭️ SKIP (2026-10-14) — v07 SKIP(26s, 재실행 2026-10-14 오후): [skip] Cost Setup 탭 없음(현재 탭: AWS, GCP) - SKIP · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_KT.webm`
 
 ### IV6_S04
 
@@ -140,7 +140,7 @@ Billing Summary 와 Top 5 서비스가 표시된다(데이터 없으면 0 표시
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-07) — v07 PASS(26s): [screen] Home Billing Report Alarm Budget Billing Summary (Oct 26) 0.010 USD Compared to last month 100.0% (0.0 USD) 0.01 USD 0.00 USD 0.01 Jul 26 Aug 26 Sep 26 Oct 26 Top 5 Services by Cost 100.0% Total 0.01 USD Compute Engine (GCP) Accumulated cost by Service Ot… · 녹화 `v07_IV6_S04_CostDashboard_Home.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS(24s, 재실행 2026-10-14 오후): [summary] Billing Summary (Oct 26) 0.830 USD Compared to last month 100.0% (0.8 USD) 1.00 USD 0.80 USD 0.60 USD 0.40 USD 0.20 USD 0.00 USD 0.83 J · 녹화 `v07_IV6_S04_CostDashboard_Home.webm`
 
 ### IV6_S05
 
@@ -164,7 +164,7 @@ Billing Summary 와 Top 5 서비스가 표시된다(데이터 없으면 0 표시
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-07) — v07 PASS(25s): [screen] Home Billing Report Alarm Budget Year 2026 2026 Budget vs Usage Comparison Show CSP Breakdown $0 USD Budget Usage Budget Usage Budget Usage Budget Usage Budget Usage Budget Usage Budget Usage Budget Usage Budget Usage Budget Usage Budget Usage Budget Usag… · 녹화 `v07_IV6_S05_Budget_View.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS(24s, 재실행 2026-10-14 오후): · 녹화 `v07_IV6_S05_Budget_View.webm`
 
 ### IV6_S06
 
@@ -188,7 +188,7 @@ Billing Summary 와 Top 5 서비스가 표시된다(데이터 없으면 0 표시
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-07) — v07 PASS(24s): [screen] Home Billing Report Alarm Budget Resource Recommendation History Resource Recommendation Request Select instances to get resizing recommendations. Provider No API key registered yet. Add one via "API Key Management" to enable recommendations. 🔑 API Key M… · 녹화 `v07_IV6_S06_Alarm_ResourceRecommendation.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS(24s, 재실행 2026-10-14 오후): [instances] 4건: i-02a6b2fa5b39e9f84 g1-1 AWS \| i-0443748b996a59088 g1b-1 AWS \| i-06c925d824face06e g1-2 AWS \| i-0933bead313d60913 g1-aws-1 AWS / [api-key] API Key 미등록 안내 표시 · 녹화 `v07_IV6_S06_Alarm_ResourceRecommendation.webm`
 
 ### IV6_S07
 
@@ -212,7 +212,7 @@ NCP 비용이 화면(Base Info·Top 5)에 반영된다. 금액이 없으면 사�
 
 **결과 (v07)**
 
-- **NCP** ✅ PASS (2026-10-14) — v07 PASS(40s): Base Info NCP 0.0643 USD, Top 5 Server(NCP), Invoices NCP Server(VPC) 1건 · 녹화 `v07_IV6_S07_NCP.webm`
+- **NCP** ✅ PASS (2026-10-14) — v07 PASS(41s, 재실행 2026-10-14 오후): [cost-base-info] AWS 0.2962 / AZURE 0.4309 / GCP 0.0386 / NCP 0.0643 \| 화면 Total 0.83 USD \| 당월(Dash Board) 0.8299 USD / [invoice-check] Invoices 에 NCP 1행 · 녹화 `v07_IV6_S07_NCP.webm`
 
 ### IV6_S08
 
@@ -236,7 +236,7 @@ Azure 비용이 화면(Base Info·Top 5)에 반영된다. 금액이 없으면 �
 
 **결과 (v07)**
 
-- **Azure** ✅ PASS (2026-10-14) — v07 PASS(40s): Base Info AZURE 0.4309 USD, Top 5 Virtual Machine(AZURE), Invoices 1건 · 녹화 `v07_IV6_S08_Azure.webm`
+- **Azure** ✅ PASS (2026-10-14) — v07 PASS(41s, 재실행 2026-10-14 오후): [cost-base-info] AWS 0.2962 / AZURE 0.4309 / GCP 0.0386 / NCP 0.0643 \| 화면 Total 0.83 USD \| 당월(Dash Board) 0.8299 USD / [invoice-check] Invoices 에 AZURE 1행 · 녹화 `v07_IV6_S08_Azure.webm`
 
 ### IV6_S09
 
@@ -260,7 +260,7 @@ GCP 비용이 화면(Base Info·Top 5)에 반영된다. 금액이 없으면 사�
 
 **결과 (v07)**
 
-- **GCP** ✅ PASS (2026-10-14) — v07 PASS(41s): Base Info GCP 0.0386 USD, Top 5 Compute Engine(GCP). Invoices 에는 GCP 행 없음(참고) · 녹화 `v07_IV6_S09_GCP.webm`
+- **GCP** ✅ PASS (2026-10-14) — v07 PASS(41s, 재실행 2026-10-14 오후): [cost-base-info] AWS 0.2962 / AZURE 0.4309 / GCP 0.0386 / NCP 0.0643 \| 화면 Total 0.83 USD \| 당월(Dash Board) 0.8299 USD / [invoice-check] Invoices 에 GCP 행 없음(Base Info·Top 5 에는 반영) — 참고 · 녹화 `v07_IV6_S09_GCP.webm`
 
 ### IV6_S10
 
@@ -284,7 +284,7 @@ GCP 비용이 화면(Base Info·Top 5)에 반영된다. 금액이 없으면 사�
 
 **결과 (v07)**
 
-- **공통** ⏭️ SKIP (2026-10-14) — SKIP: Alarm 화면에 Gmail/Slack 채널 설정 기능 없음(Resource Recommendation·History 탭만). 사전 설정도 없음 · 녹화 `v07_IV6_S10.webm`
+- **공통** ⏭️ SKIP (2026-10-14) — v07 SKIP(25s, 재실행 2026-10-14 오후): [mail-slack] Alarm 화면에 Gmail/Slack 채널 설정 버튼 없음 / [skip] Alarm 화면에 Gmail/Slack 채널 설정(Mailing/Slack Apply·Guide) 기능 없음 — 현 화면 미제공(SKIP) · 녹화 `v07_IV6_S10.webm`
 
 ### IV6_S11
 
@@ -308,7 +308,7 @@ GCP 비용이 화면(Base Info·Top 5)에 반영된다. 금액이 없으면 사�
 
 **결과 (v07)**
 
-- **공통** ⏭️ SKIP (2026-10-14) — SKIP: Gemini API 키 미등록(apikey/google/status registered:false, 화면 안내 "No API key registered yet") · 녹화 `v07_IV6_S11.webm`
+- **공통** ⏭️ SKIP (2026-10-14) — v07 SKIP(26s, 재실행 2026-10-14 오후): [api-key-modal] API Key Management Enter your API key for each provider. Keys are encrypted with AES-256-GCM before storage. Saved keys are displayed as masked and the original value will never be exposed again. OpenAI (GPT) Anthropic (Claude) G… · 녹화 `v07_IV6_S11.webm`
 
 ### IV6_S12
 
@@ -332,4 +332,4 @@ GCP 비용이 화면(Base Info·Top 5)에 반영된다. 금액이 없으면 사�
 
 **결과 (v07)**
 
-- **공통** ⏭️ SKIP (2026-10-14) — SKIP: 덤프 적재(cost DB 직접 import)는 화면 밖 사전 설정 — 미적재. 알람 채널도 화면에 없음 · 녹화 `v07_IV6_S12.webm`
+- **공통** ⏭️ SKIP (2026-10-14) — v07 SKIP(24s, 재실행 2026-10-14 오후): [skip] 덤프 데이터 적재(cost DB 직접 import)·알람 채널 설정은 화면 밖 사전 설정 — 미적재로 SKIP · 녹화 `v07_IV6_S12.webm`

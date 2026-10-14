@@ -25,7 +25,7 @@
 | [IV3_S16](#iv3_s16) | [TC-INFRA-043](Test-Cases-INFRA#tc-infra-043) | Data Disk detach (DetachDisk) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S16](Test-Specs-IV3#iv3_s16) |
 | [IV3_S17](#iv3_s17) | [TC-INFRA-022](Test-Cases-INFRA#tc-infra-022) | K8s 직접 생성 타입 A: Cluster 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ AWS · ⬜ 8건 | [IV3_S17](Test-Specs-IV3#iv3_s17) |
 | [IV3_S18](#iv3_s18) | [TC-INFRA-023](Test-Cases-INFRA#tc-infra-023) | K8s 직접 생성 타입 B: Cluster 와 NodeGroup 한 번에 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ⏭️ AWS · ⬜ 8건 | [IV3_S18](Test-Specs-IV3#iv3_s18) |
-| [IV3_S19](#iv3_s19) | [TC-INFRA-024](Test-Cases-INFRA#tc-infra-024) | K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ⏭️ AWS · ⬜ 8건 | [IV3_S19](Test-Specs-IV3#iv3_s19) |
+| [IV3_S19](#iv3_s19) | [TC-INFRA-024](Test-Cases-INFRA#tc-infra-024) | K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ Azure · ⏭️ AWS · ⬜ 7건 | [IV3_S19](Test-Specs-IV3#iv3_s19) |
 | [IV3_S20](#iv3_s20) | [TC-INFRA-034](Test-Cases-INFRA#tc-infra-034) | K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) | 정상 | ⬜ 9건 | [IV3_S20](Test-Specs-IV3#iv3_s20) |
 | [IV3_S21](#iv3_s21) | [TC-INFRA-033](Test-Cases-INFRA#tc-infra-033) | K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인 | 정상 | ✅ AWS · ⬜ 8건 | [IV3_S21](Test-Specs-IV3#iv3_s21) |
 | [IV3_S22](#iv3_s22) | [TC-INFRA-025](Test-Cases-INFRA#tc-infra-025) | K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패) | 예상실패 | ⬜ AWS | [IV3_S22](Test-Specs-IV3#iv3_s22) (stub) |
@@ -118,7 +118,7 @@ mc1 에 nodegroup 2개(g1, g1b) 표시, 신규 node g1b-1 Running, Node Info [ g
 
 - **AWS** ✅ PASS (2026-10-06) — v07 PASS(105s): [before] {"status":"Running","id":"mc1","systemLabel":"","name":"mc1","providerImg":"aws","provider":"aws","statusCount.countTotal":"1","statusCount.countRunning":"1","statusCount.countSuspended":"0","statusCount.countTerminated":"0","statusCount.countFailed":"0"… · 녹화 `v07_IV3_S03_InfraWorkloads_AddNodeGroup-ViewNodeInfo_AWS.webm`
 - **AWS** ✅ PASS (2026-10-07) — v07 PASS(207s): [before] {"status":"Running","id":"mc1","systemLabel":"","name":"mc1","providerImg":"aws","provider":"aws","statusCount.countTotal":"2","statusCount.countRunning":"2","statusCount.countSuspended":"0","statusCount.countTerminated":"0","statusCount.countFailed":"0"… · 녹화 `v07_IV3_S03_InfraWorkloads_AddNodeGroup-ViewNodeInfo_AWS-GCP.webm`
-- **KT** ✅ PASS (2026-10-12) — v07 PASS: [KT mc9] NodeGroup g9b(Spec 1x1.itl, Image 56e47487-…) 추가 → mc9 Running 2노드(g9-1, g9b-2, 공인 IP <PUBLIC_IP> / .111), Group 탭 g9(1)·g9b(1), Node Info [g9b / g9b-2] Running. 주의: 추가한 NodeGroup 의 node id 는 g9b-1 이 아니라 g9b-2(Infra 전체 번호를 이어서 부여) — 스펙은 카드 id 로 찾도록 수정. Nod… · 녹화 `v07_IV3_S03_InfraWorkloads_AddNodeGroup-ViewNodeInfo_KT.webm`
+- **KT** ✅ PASS (2026-10-14) — v07 PASS(111s, 2026-10-14): [before] {"status":"Running","id":"mc9","systemLabel":"","name":"mc9","providerImg":"kt","provider":"kt","statusCount.countTotal":"1","statusCount.countRunning":"1","statusCount.countSuspended":"0","statusCount.countTerm / [confirm-modal] NodeGroup Do… · 녹화 `v07_IV3_S03_InfraWorkloads_AddNodeGroup-ViewNodeInfo_KT.webm`
 
 ### IV3_S04
 
@@ -501,6 +501,7 @@ Cluster k1e(+NodeGroup g1e) 생성 요청이 접수되고 목록에 Creating 으
 **결과 (v07)**
 
 - **AWS** ⏭️ SKIP (2026-10-07) — SKIP(2026-10-07): Expert 모드 VPC 선택지가 p1-shared-aws-ap-northeast-2 하나뿐(현재 Project 의 vNet 만 표시)이라 지정한 vNet(v1 등)이 없음 → 선택할 것이 없어 스킵(사용자 기준) · 녹화 `v07_IV3_S19_K8sWorkloads_AddClusterExpert-Creating_AWS.webm`
+- **Azure** ✅ PASS (2026-10-06) — PASS(50s, 2026-10-06 13:57, IV3 세션 실행·사용자 지시로 2026-10-14 반영): Workspaces=ws01 / Project=p2 → K8s 직접 생성 Expert 모드 — cluster k2f, AZURE azure-koreacentral, VPC v2k / subnet s2k-1 → Create → 목록에 k2f Creating 확인. Security Group 은 지정한 sg2k 가 아니라 AKS 가 자동 생성한 NSG 가 적용됨(참고). 이전 기록의 쿼터 … · 녹화 `results-v07/iv3/IV3_S19_K8sWorkloads_AddClusterExpert-Creating_Azure.webm`
 
 ### IV3_S20
 
