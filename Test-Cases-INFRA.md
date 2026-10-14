@@ -3,7 +3,7 @@
 > 생성: 2026-10-14 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 61개 · 테스트 시나리오 있음 49 · ✅ PASS 38 · ❌ FAIL 3 · ⬜ 미실행 8 · 📝 미작성 11 (판정 집계는 기능목록 제외 1개 제외)
+TC 62개 · 테스트 시나리오 있음 50 · ✅ PASS 39 · ❌ FAIL 3 · ⬜ 미실행 8 · 📝 미작성 11 (판정 집계는 기능목록 제외 1개 제외)
 
 ## 목록
 
@@ -70,6 +70,7 @@ TC 61개 · 테스트 시나리오 있음 49 · ✅ PASS 38 · ❌ FAIL 3 · ⬜
 | [TC-INFRA-059](#tc-infra-059) | K8s 클러스터 삭제 (테스트 자원 정리) | 정상 | C7 VM/K8s 인프라 라이프 사이클 / K8s | [CL_S01](Test-Scenarios-CL#cl_s01) | ✅ PASS | 2/9 | ✅ Azure, Alibaba · ⬜ 7건 |
 | [TC-INFRA-060](#tc-infra-060) | Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 | 예외 | C5 인프라 자원 운용 / Data Disk | [IV3_S31](Test-Scenarios-IV3#iv3_s31) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-INFRA-061](#tc-infra-061) | NLB 삭제 | 정상 | C5 인프라 자원 운용 / NLB | [IV3_S32](Test-Scenarios-IV3#iv3_s32) | ✅ PASS | 1/1 | ✅ AWS |
+| [TC-INFRA-062](#tc-infra-062) | Disks 화면 action item 에서 Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 | 예외 | C5 인프라 자원 운용 / Data Disk | [IV3_S47](Test-Scenarios-IV3#iv3_s47) | ✅ PASS | 1/1 | ✅ AWS |
 
 ## 상세 (테스트 시나리오가 있는 TC)
 
@@ -1203,3 +1204,20 @@ TC 61개 · 테스트 시나리오 있음 49 · ✅ PASS 38 · ❌ FAIL 3 · ⬜
 **Provider 결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-12) · 녹화 `v07_IV3_S32_NLB_Delete_AWS.webm`
+
+### TC-INFRA-062
+
+**Disks 화면 action item 에서 Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C5 운용 중 서비스 관리1 / 인프라 자원 운용 / Data Disk |
+| 유형 | 예외 |
+| 테스트 시나리오 | [IV3_S47](Test-Scenarios-IV3#iv3_s47) Disks 화면 action item 에서 Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (예상실패) |
+| spec | [IV3_S47](Test-Specs-IV3#iv3_s47) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-14) · 녹화 `v07_IV3_S47_Disks_AttachDisk-AZMismatch_AWS_NG.webm`

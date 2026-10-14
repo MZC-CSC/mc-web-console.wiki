@@ -53,6 +53,7 @@
 | [IV3_S44](#iv3_s44) | [TC-WF-017](Test-Cases-WF#tc-wf-017) | Event Listener 상세 수정 → 호출 Build 에 수정값 반영 | 정상 | ✅ AWS | [IV3_S44](Test-Specs-IV3#iv3_s44) |
 | [IV3_S45](#iv3_s45) | [TC-WF-018](Test-Cases-WF#tc-wf-018) | Event Listener 삭제 → 삭제 URL 호출 거부 | 정상 | ✅ 공통 | [IV3_S45](Test-Specs-IV3#iv3_s45) |
 | [IV3_S46](#iv3_s46) | [TC-WF-019](Test-Cases-WF#tc-wf-019) | Workflow 로 오브젝트 스토리지 활용 (VM · Bucket 생성, 화면 확인 범위) | 정상 | ⬜ AWS | [IV3_S46](Test-Specs-IV3#iv3_s46) |
+| [IV3_S47](#iv3_s47) | [TC-INFRA-062](Test-Cases-INFRA#tc-infra-062) | Disks 화면 action item 에서 Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (예상실패) | 예상실패 | ✅ AWS | [IV3_S47](Test-Specs-IV3#iv3_s47) |
 
 ## 상세
 
@@ -1157,3 +1158,27 @@ Listener 목록에서 삭제, 삭제 URL 응답 data=false 및 신규 Build 미�
 **기대결과**
 
 Jenkins SUCCESS 및 VM Running, 지정 Bucket 생성·연결
+
+### IV3_S47
+
+**Disks 화면 action item 에서 Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (예상실패)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-INFRA-062](Test-Cases-INFRA#tc-infra-062) Disks 화면 action item 에서 Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 |
+| 화면 | Cloud Resources > Disks 목록 → disk 행 체크 → 'Attach selected Data Disk'(Infra / NodeGroup / Node 선택) / Infra Workloads > mt1 > Node List(Resume·Suspend) |
+| 구분 | 예상실패 · CSP별 |
+| 사전 조건 | admin 로그인, ws01 / default. Infra mt1, node g1-1(Zone ap-northeast-2d). Disks 에 node 와 다른 AZ 의 disk1c(ap-northeast-2a, Available). Attach 모달 Node 목록은 Running node 만 표시 → g1-1 이 Suspended 면 Resume 후 진행, 끝나면 Suspend |
+| 자동화 | [IV3_S47](Test-Specs-IV3#iv3_s47) |
+
+**절차**
+
+0.mt1 g1-1 이 Suspended 면 Node List ⌄ Resume 1.Disks 에서 disk1c Available 확인 2.disk1c 행 체크 → Attach selected Data Disk → Infra mt1 / NodeGroup g1 / Node g1-1 → Attach 3.오류 토스트·팝업 상태 기록(팝업이 남아 있으면 Cancel) 4.Disks 목록 disk1c Available·Attached To '-' 확인 5.0 에서 Resume 했으면 g1-1 Suspend
+
+**기대결과**
+
+AZ 가 달라 attach 가 거부되고 사용자에게 원인(AZ 불일치)을 알리는 오류가 표시됨. disk 는 Available 유지. 거부 후 팝업이 남는 것은 정상(다른 disk 선택·생성용)
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-14) — v07 PASS(117s, 2026-10-14): [node-info g1-1] csp=aws, region=aws:ap-northeast-2, zone=ap-northeast-2d, spec=t3.micro, status=Suspended, publicIp=Region, privateIp=10.35.20.84, os=Ubuntu 22.04 / [node-before] g1-1: Suspended / Zone ap-northeast-2d / [confirm-modal] VmResume / Wou… · 녹화 `v07_IV3_S47_Disks_AttachDisk-AZMismatch_AWS_NG.webm`

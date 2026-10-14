@@ -53,6 +53,7 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV3_S44](#iv3_s44) | `tests/iv3/IV3_S44.spec.ts` | 62 | 37b5dd5e |
 | [IV3_S45](#iv3_s45) | `tests/iv3/IV3_S45.spec.ts` | 62 | 67c732ba |
 | [IV3_S46](#iv3_s46) | `tests/iv3/IV3_S46.spec.ts` | 107 | 452c47cb |
+| [IV3_S47](#iv3_s47) | `tests/iv3/IV3_S47.spec.ts` | 95 | 1a6ba850 |
 
 ## IV3_S01
 
@@ -2673,4 +2674,105 @@ test('IV3_S46_AWS TC-WF-019 Workflow 로 오브젝트 스토리지 활용', asyn
     }
   }
 });
+````
+
+## IV3_S47
+
+`tests/iv3/IV3_S47.spec.ts` · 95줄 · 해시 `1a6ba850` · [시나리오 보기](Test-Scenarios-IV3#iv3_s47)
+
+````ts
+// IV3_S47: Disks 화면 action item 에서 Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (예상실패) [AWS] — 사용자 지시 2026-10-14
+// 화면: Cloud Resources > Disks 목록 → disk 행 체크 → 'Attach selected Data Disk'(Infra / NodeGroup / Node 선택) / Infra Workloads > mt1 > Node List(Resume·Suspend)
+// 시작 상태: admin 로그인, ws01 / default. Infra mt1, node g1-1(Zone ap-northeast-2d). Disks 에 node 와 다른 AZ 의 disk1c(ap-northeast-2a, Available)
+// 절차: 0.Attach 모달의 Node 목록은 Running node 만 표시 → g1-1 이 Suspended 면 Resume(사용자 지시, 끝나면 다시 Suspend)
+//   1.Disks 에서 disk1c Available 확인 2.disk1c 행 체크 → Attach selected Data Disk → Infra mt1 / NodeGroup g1 / Node g1-1 → Attach
+//   3.오류 토스트(autohide 5초 → Attach 전부터 기록)·attach API 응답·팝업 상태 기록 → 팝업이 남아 있으면 Cancel 4.disk1c Available·Attached To '-' 확인
+// 기대결과: AZ 가 달라 attach 가 거부되고 원인(AZ 불일치)을 알리는 오류가 표시됨. disk 는 Available 유지(거부 후 팝업이 남는 것은 정상 — 다른 disk 선택용)
+// 관련: IV3_S31(같은 거부를 Node Info '+ Attach Disk' 경로로 확인), IV3_S05(같은 화면의 정상 attach)
+import { test, expect } from '../../lib/fixtures';
+import { activeCsps, tid } from '../../lib/data';
+import { loginAsAdmin, toasts, watchToasts } from '../../lib/ui';
+import { diskCells, diskRow, gotoDisks } from '../../lib/infra';
+import { gotoInfraList, waitInfraListed, openInfraDetail, readNodeInfo, nodeMenuAction, waitAsyncRequest, waitNodeStatus } from '../../lib/iv4-infra';
+
+const INPUT: Record<string, { infra: string; ng: string; node: string; disk: string } | undefined> = {
+  AWS: { infra: 'mt1', ng: 'g1', node: 'g1-1', disk: process.env.TARGET_DISK ?? 'disk1c' },
+};
+
+for (const c of activeCsps(["AWS"])) {
+  test(`${tid("IV3_S47", c)} ` + "Disks 화면 Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부", async ({ page }) => {
+    test.setTimeout(40 * 60_000);
+    const inp = INPUT[c.code];
+    test.skip(!inp, `${c.name}: 대상 미지정`);
+    const { infra, ng, node, disk } = inp!;
+    let diskZone = '';
+    const api: string[] = [];
+    page.on('response', async (r) => {
+      if (/GetAllDataDisk|GetDataDisk/.test(r.url())) {
+        const t = await r.text().catch(() => ''); const i = t.indexOf(`"${disk}"`);
+        const z = i >= 0 ? t.slice(i, i + 3000).match(/"zone"\s*:\s*"([^"]*)"/) : null; if (z) diskZone = z[1];
+      } else if (r.request().method() === 'POST' && /attach|datadisk|disk/i.test(r.url())) {
+        api.push(`${r.status()} ${r.url().replace(/^https?:\/\/[^/]+/, '')} ${(await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 300)}`);
+      }
+    });
+    await loginAsAdmin(page);
+
+    // 0. 대상 node 를 Running 으로(Attach 모달 Node 목록은 Running node 만 표시)
+    await gotoInfraList(page);
+    expect(await waitInfraListed(page, infra), `Infra ${infra} 존재`).toBeTruthy();
+    await openInfraDetail(page, infra);
+    const n0 = await readNodeInfo(page, ng, node);
+    test.info().annotations.push({ type: 'node-before', description: `${node}: ${n0.status} / Zone ${n0.zone ?? ''}` });
+    let resumed = false;
+    if (!/^Running/i.test(n0.status)) {
+      const r = await nodeMenuAction(page, node, 'Resume');
+      await waitAsyncRequest(page, r, 15 * 60_000);
+      expect(await waitNodeStatus(page, infra, ng, node, /^Running/i), `${node} Running`).toMatch(/^Running/i);
+      resumed = true;
+    }
+
+    try {
+      // 1~2. Disks → disk 체크 → Attach selected Data Disk → 다른 AZ 의 node
+      const before = await diskCells(page, disk);
+      test.info().annotations.push({ type: 'disk-before', description: `${JSON.stringify(before)} zone(API)=${diskZone}` });
+      expect(before.status, `${disk} Available`).toMatch(/available/i);
+      await gotoDisks(page);
+      await diskRow(page, disk).first().getByRole('checkbox').check();
+      await page.locator('[title="Attach selected Data Disk"], [data-bs-original-title="Attach selected Data Disk"]').first().click();
+      const m = page.locator('.modal.show').last();
+      await expect(m).toBeVisible();
+      await m.locator('#attach-disk-mci').selectOption({ label: infra });
+      await m.locator('#attach-disk-nodegroup').selectOption({ label: ng });
+      const vmOpts = async () => (await m.locator('#attach-disk-vm option').allInnerTexts()).map((s) => s.trim());
+      await expect.poll(async () => (await vmOpts()).some((s) => s.startsWith(node)), { message: `Node 목록에 ${node}(Running)`, timeout: 30_000 }).toBe(true);
+      const vmLabel = (await vmOpts()).find((s) => s.startsWith(node))!;
+      test.info().annotations.push({ type: 'target', description: `${infra} / ${ng} / ${vmLabel} ← ${disk}(zone ${diskZone}) / node Zone ${n0.zone ?? ''}` });
+      await m.locator('#attach-disk-vm').selectOption({ label: vmLabel });
+
+      // 3. Attach → 오류 토스트(autohide 5초)는 클릭 전부터 기록
+      const readToasts = await watchToasts(page);
+      await m.locator('#attach-disk-execute-btn').click();
+      const closed = await m.waitFor({ state: 'hidden', timeout: 30_000 }).then(() => true, () => false);
+      const msgs = [...await readToasts(), ...(await toasts(page)).map((s) => s.replace(/\s+/g, ' ')).filter(Boolean)];
+      test.info().annotations.push({ type: 'attach-result', description: `팝업 ${closed ? '닫힘' : '30초 후에도 열림(거부 후 남는 것은 정상)'} / 토스트: ${msgs.join(' | ').slice(0, 400) || '(없음)'}` });
+      test.info().annotations.push({ type: 'attach-api', description: api.join(' | ').slice(0, 600) || '(요청 없음)' });
+      if (!closed) await m.getByRole('button', { name: 'Cancel' }).click();
+
+      // 4. disk 는 Available 유지 + 거부 사유 표시
+      const after = await diskCells(page, disk);
+      test.info().annotations.push({ type: 'disk-after', description: JSON.stringify(after) });
+      expect(after.status, 'attach 거부 → disk Available 유지').toMatch(/available/i);
+      expect(msgs.join(' '), '거부 사유(오류) 표시').toMatch(/fail|error|zone|availability|오류|실패/i);
+    } finally {
+      // 0 에서 Resume 했으면 원래대로 Suspend
+      if (resumed) {
+        await gotoInfraList(page);
+        await openInfraDetail(page, infra);
+        const r = await nodeMenuAction(page, node, 'Suspend');
+        await waitAsyncRequest(page, r, 15 * 60_000);
+        test.info().annotations.push({ type: 'node-after', description: `${node}: ${await waitNodeStatus(page, infra, ng, node, /^Suspended/i)}(테스트 후 Suspend)` });
+      }
+    }
+  });
+}
 ````
