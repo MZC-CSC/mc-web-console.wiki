@@ -13,8 +13,8 @@
 | [IV8_S04](#iv8_s04) | [TC-DATA-004](Test-Cases-DATA#tc-data-004) | Object Storage: 샘플 데이터 생성 (Generate) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S04](Test-Specs-IV8#iv8_s04) |
 | [IV8_S05](#iv8_s05) | [TC-DATA-005](Test-Cases-DATA#tc-data-005) | Object Storage 마이그레이션 (Migration) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S05](Test-Specs-IV8#iv8_s05) |
 | [IV8_S06](#iv8_s06) | [TC-DATA-006](Test-Cases-DATA#tc-data-006) | Object Storage 백업 (Back Up) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S06](Test-Specs-IV8#iv8_s06) |
-| [IV8_S07](#iv8_s07) | [TC-DATA-007](Test-Cases-DATA#tc-data-007) | Object Storage 복구 (Restore) | 정상 | ✅ 7건 · ❌ IBM · ⏭️ Azure | [IV8_S07](Test-Specs-IV8#iv8_s07) |
-| [IV8_S08](#iv8_s08) | [TC-DATA-017](Test-Cases-DATA#tc-data-017) | Object Storage: Bucket 삭제 (테스트 자원 정리) | 정상 | ✅ 7건 · ⏭️ Azure, IBM | [IV8_S08](Test-Specs-IV8#iv8_s08) |
+| [IV8_S07](#iv8_s07) | [TC-DATA-007](Test-Cases-DATA#tc-data-007) | Object Storage 복구 (Restore) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S07](Test-Specs-IV8#iv8_s07) |
+| [IV8_S08](#iv8_s08) | [TC-DATA-017](Test-Cases-DATA#tc-data-017) | Object Storage: Bucket 삭제 (테스트 자원 정리) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S08](Test-Specs-IV8#iv8_s08) |
 | [IV8_S09](#iv8_s09) | [TC-DATA-018](Test-Cases-DATA#tc-data-018) | SQL Database: RDBMS 인스턴스 생성 → Instance List 표시 | 정상 | ✅ AWS, GCP | [IV8_S09](Test-Specs-IV8#iv8_s09) |
 | [IV8_S10](#iv8_s10) | [TC-DATA-019](Test-Cases-DATA#tc-data-019) | SQL Database: RDBMS 인스턴스 삭제 (테스트 자원 정리) | 정상 | ✅ AWS, GCP | [IV8_S10](Test-Specs-IV8#iv8_s10) |
 | [IV8_S11](#iv8_s11) | [TC-DATA-008](Test-Cases-DATA#tc-data-008) | SQL Database: RDBMS 샘플 데이터 생성 (Generate) | 정상 | ✅ AWS | [IV8_S11](Test-Specs-IV8#iv8_s11) |
@@ -235,7 +235,7 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 - **Tencent** ✅ PASS (2026-10-12) — v07 PASS(59s, 14:43): bk5 선택 → Target TENCENT / ap-seoul / + Bucket mcmp-e2e-v07-os5r(tbhp5ekmk3uunqtievj7-1370592729) → Submit → POST /restore/objectstorage 200 'Successfully Restore data'(약 3s). Objects 10 = 원본 10, 복구 위치 'd2f16be3-…/'(백업 id) 접두 폴더 아래 datamold-dummy4064878797/ … · 녹화 `v07_IV8_S07_OS_Restore_Tencent.webm`
 - **NHN Cloud** ✅ PASS (2026-10-12) — v07 PASS(56s, 15:41): bk6 선택 → Target NHN / kr1 / + Bucket mcmp-e2e-v07-os6r(uid tbv82tq3d5173b5jj3v1) → Submit → POST /restore/objectstorage 200 'Successfully Restore data'(약 3s). Objects 10 = 원본 10, 복구 위치 '2ba3c52a-…/'(백업 id) 접두 폴더 아래 datamold-dummy2350718419/ 10 items(원본과 동일)… · 녹화 `v07_IV8_S07_OS_Restore_NHNCloud.webm`
 - **NCP** ✅ PASS (2026-10-12) — v07 PASS(56s, 14:53): bk7 선택 → Target NCP / kr / + Bucket mcmp-e2e-v07-os7r(uid tbjnj4k18k2irduoukal) → Submit → POST /restore/objectstorage 200 'Successfully Restore data'(약 3s). Objects 10 = 원본 10, 복구 위치 'b00bed3f-…/'(백업 id) 접두 폴더 아래 datamold-dummy4061013563/ 10 items(원본과 동일).… · 녹화 `v07_IV8_S07_OS_Restore_NCP.webm`
-- **IBM** ❌ FAIL (2026-10-12) — v07 FAIL(378s, 15:00): bk8 선택 → Target IBM / jp-tok / + Bucket mcmp-e2e-v07-os8r(uid tbm0pgqc1v6ft54ukfv1) → Submit → POST /restore/objectstorage 200, Result 'Restore objectstorage(06:00:49) → Successfully Restore data(06:05:52, 약 5분)' — **성공으로 표시되지만 데이터 일부 누락**: 복구 위치 '073b2323… · 녹화 `v07_IV8_S07_OS_Restore_IBM.webm`
+- **IBM** ✅ PASS (2026-10-14) — v07 PASS(109s, 재실행): 남아 있던 bk8·os8·os8r(2026-10-12) 정리 후 S03→S04→S06→S07 새로 실행 → "Successfully Restore data"(16s), 복구 os8r/f13e19ac-…/datamold-dummy3392016587/ 10 items = 원본 10 items(randomTxt_2·4·6 누락 재현 안 됨) · 녹화 `v07_IV8_S07_OS_Restore_IBM.webm`
 - **KT** ✅ PASS (2026-10-12) — v07 PASS(62s, 15:14): bk9 선택 → Target KT / kr1 / + Bucket mcmp-e2e-v07-os9r(uid tbm6j1a04d2oo852pk0j) → Submit → POST /restore/objectstorage 200 'Successfully Restore data'(약 6s). Objects 10 = 원본 10, 복구 위치 'b56dc3e2-…/'(백업 id) 접두 폴더 아래 datamold-dummy559476692/ 10 items(원본과 동일). … · 녹화 `v07_IV8_S07_OS_Restore_KT.webm`
 
 ### IV8_S08
@@ -267,7 +267,7 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 - **Tencent** ✅ PASS (2026-10-12) — v07 PASS(75s, 14:44): ①Backup List mcmp-e2e-v07-bk5 삭제 ②TENCENT(ap-seoul) os5, os5r 삭제 → DELETE 200 'Successfully deleted bucket'(객체 포함) ③AWS S05 대상 os1m 삭제 200 ④최종 확인: Tencent Bucket List [], Backup List 에 bk5 없음 · 녹화 `v07_IV8_S08_OS_BucketDelete_Tencent.webm`
 - **NHN Cloud** ✅ PASS (2026-10-12) — v07 PASS(61s, 15:42 재실행): ①Backup List mcmp-e2e-v07-bk6 삭제 ②NHN(kr1) os6, os6r 삭제 → DELETE 200 'Successfully deleted bucket'(객체 포함) ③AWS S05 대상 os1m 삭제 200 ④최종 확인: NHN Bucket List 에 테스트 bucket 없음(남은 것은 다른 사용자 레코드 mcmp-test-nhn-1012060219(Failed) — 손대지 않음), Backup List 에 bk6 없음. … · 녹화 `v07_IV8_S08_OS_BucketDelete_NHNCloud.webm`
 - **NCP** ✅ PASS (2026-10-12) — v07 PASS(61s, 14:54): ①Backup List mcmp-e2e-v07-bk7 삭제 ②NCP(kr) os7, os7r 삭제 → DELETE 200 'Successfully deleted bucket'(객체 포함) ③AWS S05 대상 os1m 삭제 200 ④최종 확인: NCP Bucket List [], Backup List 에 bk7 없음 · 녹화 `v07_IV8_S08_OS_BucketDelete_NCP.webm`
-- **IBM** ⏭️ SKIP (2026-10-12) — SKIP(미실행): IV8_S07_IBM FAIL(복구 시 randomTxt_2·4·6 누락) 결함을 사용자가 확인했고, IBM 테스트 자원(os8, os8r, 백업 bk8)은 사용자가 별도로 정리함(2026-10-12). 공용 Migration 대상 AWS os1m 은 15:09 삭제(probe dm-del). 이 시나리오의 화면 절차는 다른 CSP 행에서 검증됨
+- **IBM** ✅ PASS (2026-10-14) — v07 PASS(69s): 백업 bk8, IBM os8, os8r 삭제(재실행 후 정리). 재실행 전 남아 있던 2026-10-12 자원도 같은 방법으로 정리(65s) · 녹화 `v07_IV8_S08_OS_BucketDelete_IBM.webm`
 - **KT** ✅ PASS (2026-10-12) — v07 PASS(56s, 15:15 재실행): ①Backup List mcmp-e2e-v07-bk9 삭제(IBM bk8 은 보존) ②KT(kr1) os9, os9r 삭제 → DELETE 200 'Successfully deleted bucket'(객체 포함) ③AWS S05 대상 os1m 삭제 200 ④최종 확인: KT Bucket List [], Backup List 에 bk9 없음. 이력: 13:34·13:38 실행은 credential 보완 전 Failed 레코드 삭제 · 녹화 `v07_IV8_S08_OS_BucketDelete_KT.webm`
 
 ### IV8_S09

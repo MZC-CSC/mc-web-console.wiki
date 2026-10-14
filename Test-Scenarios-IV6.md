@@ -7,12 +7,18 @@
 
 | 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
 |---|---|---|---|---|---|
-| [IV6_S01](#iv6_s01) | [TC-COST-007](Test-Cases-COST#tc-cost-007) | Cost Analysis: Infra/K8s 비용 항목 확인 | 정상 | ⏭️ 7건 · ⬜ AWS, GCP | [IV6_S01](Test-Specs-IV6#iv6_s01) (stub) |
+| [IV6_S01](#iv6_s01) | [TC-COST-007](Test-Cases-COST#tc-cost-007) | Cost Analysis: Infra/K8s 비용 항목 확인 | 정상 | ✅ Azure, GCP, NCP · ❌ AWS · ⏭️ 5건 | [IV6_S01](Test-Specs-IV6#iv6_s01) |
 | [IV6_S02](#iv6_s02) | [TC-COST-001](Test-Cases-COST#tc-cost-001) | Cost Setup: CSP 탭 설정 상태 확인(설정 전/후 화면) | 정상 | ✅ AWS, GCP · ⏭️ 7건 | [IV6_S02](Test-Specs-IV6#iv6_s02) |
 | [IV6_S03](#iv6_s03) | [TC-COST-008](Test-Cases-COST#tc-cost-008) | Billing Report: 설정 CSP 기준 Base Info·Monthly Overview·Invoices 표시 확인 | 정상 | ✅ AWS, GCP · ⏭️ 7건 | [IV6_S03](Test-Specs-IV6#iv6_s03) |
 | [IV6_S04](#iv6_s04) | [TC-COST-009](Test-Cases-COST#tc-cost-009) | Dash Board(Home): Billing Summary·Top 5 Services 표시 확인 | 정상 | ✅ 공통 | [IV6_S04](Test-Specs-IV6#iv6_s04) |
 | [IV6_S05](#iv6_s05) | [TC-COST-010](Test-Cases-COST#tc-cost-010) | Budget: 연간 예산 대비 사용·CSP 예산 설정 표 표시 확인 | 정상 | ✅ 공통 | [IV6_S05](Test-Specs-IV6#iv6_s05) |
 | [IV6_S06](#iv6_s06) | [TC-COST-011](Test-Cases-COST#tc-cost-011) | Alarm: Resource Recommendation 인스턴스 목록 표시 확인 | 정상 | ✅ 공통 | [IV6_S06](Test-Specs-IV6#iv6_s06) |
+| [IV6_S07](#iv6_s07) | [TC-COST-002](Test-Cases-COST#tc-cost-002) | 비용 수집 결과 화면 반영: NCP | 정상 | ✅ NCP | [IV6_S07](Test-Specs-IV6#iv6_s07) |
+| [IV6_S08](#iv6_s08) | [TC-COST-003](Test-Cases-COST#tc-cost-003) | 비용 수집 결과 화면 반영: Azure | 정상 | ✅ Azure | [IV6_S08](Test-Specs-IV6#iv6_s08) |
+| [IV6_S09](#iv6_s09) | [TC-COST-004](Test-Cases-COST#tc-cost-004) | 비용 수집 결과 화면 반영: GCP | 정상 | ✅ GCP | [IV6_S09](Test-Specs-IV6#iv6_s09) |
+| [IV6_S10](#iv6_s10) | [TC-COST-005](Test-Cases-COST#tc-cost-005) | Alarm: 알림 채널 설정 (Gmail / Slack) | 정상 | ⏭️ 공통 | [IV6_S10](Test-Specs-IV6#iv6_s10) |
+| [IV6_S11](#iv6_s11) | [TC-COST-006](Test-Cases-COST#tc-cost-006) | Alarm: LLM 채널 설정 (Gemini) → Recommendation | 정상 | ⏭️ 공통 | [IV6_S11](Test-Specs-IV6#iv6_s11) |
+| [IV6_S12](#iv6_s12) | [TC-COST-012](Test-Cases-COST#tc-cost-012) | 덤프 데이터로 화면 확인 및 최적화 알람 수신 | 정상 | ⏭️ 공통 | [IV6_S12](Test-Specs-IV6#iv6_s12) |
 
 ## 상세
 
@@ -26,11 +32,11 @@
 | 화면 | Cost Analysis(iframe) 조회 화면 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra+K8s 존재 (중지 상태 가능, 과금 시차 허용) |
-| 자동화 | [IV6_S01](Test-Specs-IV6#iv6_s01) (stub) |
+| 자동화 | [IV6_S01](Test-Specs-IV6#iv6_s01) |
 
 **절차**
 
-[Cost 데이터 축적 후 확인] 1.Cost Analysis 진입 2.Billing Report Base Info / Dash Board 에서 CSP 금액 확인(Project=default, 대상 CSP 비용 > 0) 3.Dash Board Top 5 Services 에 대상 CSP 서비스 표시 확인 4.CSP 별 합계가 Base Info Total 과 일치하는지 확인
+1.Cost Analysis > Billing Report → Base Info 의 대상 CSP 금액 2.Dash Board Top 5 Services 에 대상 CSP 3.CSP 별 합계 = 당월 합계(Dash Board)
 
 **기대결과**
 
@@ -38,13 +44,15 @@
 
 **결과 (v07)**
 
-- **Azure** ⏭️ SKIP (2026-10-07) — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
-- **Alibaba** ⏭️ SKIP (2026-10-07) — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
-- **Tencent** ⏭️ SKIP (2026-10-07) — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
-- **NHN Cloud** ⏭️ SKIP (2026-10-07) — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
-- **NCP** ⏭️ SKIP (2026-10-07) — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
-- **IBM** ⏭️ SKIP (2026-10-07) — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
-- **KT** ⏭️ SKIP (2026-10-08) — Cost Setup 탭 없음(현재 AWS·GCP 탭만 제공) - SKIP
+- **AWS** ❌ FAIL (2026-10-14) — v07 FAIL(48s): AWS 0.00 USD — Cost Setup AWS Configured, AWS VM running 인데 Base Info 0, Top 5·Invoices 에 AWS 없음. CSP 합계 0.5337 = 당월(일관성 OK). t3.micro 프리 티어 가능성은 화면으로 확인 불가 · 녹화 `v07_IV6_S01_AWS.webm`
+- **Azure** ✅ PASS (2026-10-14) — v07 PASS(41s): AZURE 0.4309 USD, Top 5·Invoice, 합계 일치 · 녹화 `v07_IV6_S01_Azure.webm`
+- **Alibaba** ⏭️ SKIP (2026-10-14) — SKIP: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP) · 녹화 `v07_IV6_S01_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-14) — v07 PASS(41s): GCP 0.0386 USD, Top 5(Invoices 에는 없음), 합계 일치 · 녹화 `v07_IV6_S01_GCP.webm`
+- **Tencent** ⏭️ SKIP (2026-10-14) — SKIP: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP) · 녹화 `v07_IV6_S01_Tencent.webm`
+- **NHN Cloud** ⏭️ SKIP (2026-10-14) — SKIP: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP) · 녹화 `v07_IV6_S01_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-14) — v07 PASS(39s): NCP 0.0643 USD, Top 5·Invoice, 합계 일치 · 녹화 `v07_IV6_S01_NCP.webm`
+- **IBM** ⏭️ SKIP (2026-10-14) — SKIP: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP) · 녹화 `v07_IV6_S01_IBM.webm`
+- **KT** ⏭️ SKIP (2026-10-14) — SKIP: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP) · 녹화 `v07_IV6_S01_KT.webm`
 
 ### IV6_S02
 
@@ -181,3 +189,147 @@ Billing Summary 와 Top 5 서비스가 표시된다(데이터 없으면 0 표시
 **결과 (v07)**
 
 - **공통** ✅ PASS (2026-10-07) — v07 PASS(24s): [screen] Home Billing Report Alarm Budget Resource Recommendation History Resource Recommendation Request Select instances to get resizing recommendations. Provider No API key registered yet. Add one via "API Key Management" to enable recommendations. 🔑 API Key M… · 녹화 `v07_IV6_S06_Alarm_ResourceRecommendation.webm`
+
+### IV6_S07
+
+**비용 수집 결과 화면 반영: NCP**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-COST-002](Test-Cases-COST#tc-cost-002) Tumblebug 크레덴셜 설정 (암호화) |
+| 화면 | Cost Analysis > Billing Report(Base Info·Invoices) / Dash Board(Top 5 Services) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. NCP 비용 수집 사전 설정(NCP API 인증키·Billing 조회 권한) |
+| 자동화 | [IV6_S07](Test-Specs-IV6#iv6_s07) |
+
+**절차**
+
+1.Cost Analysis > Billing Report → Base Info 의 NCP 금액 확인 2.Invoices 의 NCP 행 확인(참고) 3.Dash Board → Top 5 Services 에 NCP 서비스 확인
+
+**기대결과**
+
+NCP 비용이 화면(Base Info·Top 5)에 반영된다. 금액이 없으면 사전 설정 미비로 SKIP
+
+**결과 (v07)**
+
+- **NCP** ✅ PASS (2026-10-14) — v07 PASS(40s): Base Info NCP 0.0643 USD, Top 5 Server(NCP), Invoices NCP Server(VPC) 1건 · 녹화 `v07_IV6_S07_NCP.webm`
+
+### IV6_S08
+
+**비용 수집 결과 화면 반영: Azure**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-COST-003](Test-Cases-COST#tc-cost-003) Tumblebug 초기화 및 MCI 생성 |
+| 화면 | Cost Analysis > Billing Report(Base Info·Invoices) / Dash Board(Top 5 Services) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. Azure 비용 수집 사전 설정(Entra ID 앱·Cost Management Reader) |
+| 자동화 | [IV6_S08](Test-Specs-IV6#iv6_s08) |
+
+**절차**
+
+1.Cost Analysis > Billing Report → Base Info 의 Azure 금액 확인 2.Invoices 의 Azure 행 확인(참고) 3.Dash Board → Top 5 Services 에 Azure 서비스 확인
+
+**기대결과**
+
+Azure 비용이 화면(Base Info·Top 5)에 반영된다. 금액이 없으면 사전 설정 미비로 SKIP
+
+**결과 (v07)**
+
+- **Azure** ✅ PASS (2026-10-14) — v07 PASS(40s): Base Info AZURE 0.4309 USD, Top 5 Virtual Machine(AZURE), Invoices 1건 · 녹화 `v07_IV6_S08_Azure.webm`
+
+### IV6_S09
+
+**비용 수집 결과 화면 반영: GCP**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-COST-004](Test-Cases-COST#tc-cost-004) 메트릭 수집 주기 설정 (1시간) |
+| 화면 | Cost Analysis > Billing Report(Base Info·Invoices) / Dash Board(Top 5 Services) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. GCP 비용 수집 사전 설정(BigQuery 비용 내보내기·서비스 계정) |
+| 자동화 | [IV6_S09](Test-Specs-IV6#iv6_s09) |
+
+**절차**
+
+1.Cost Analysis > Billing Report → Base Info 의 GCP 금액 확인 2.Invoices 의 GCP 행 확인(참고) 3.Dash Board → Top 5 Services 에 GCP 서비스 확인
+
+**기대결과**
+
+GCP 비용이 화면(Base Info·Top 5)에 반영된다. 금액이 없으면 사전 설정 미비로 SKIP
+
+**결과 (v07)**
+
+- **GCP** ✅ PASS (2026-10-14) — v07 PASS(41s): Base Info GCP 0.0386 USD, Top 5 Compute Engine(GCP). Invoices 에는 GCP 행 없음(참고) · 녹화 `v07_IV6_S09_GCP.webm`
+
+### IV6_S10
+
+**Alarm: 알림 채널 설정 (Gmail / Slack)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-COST-005](Test-Cases-COST#tc-cost-005) 알림 채널 설정 (Gmail / Slack) |
+| 화면 | Cost Analysis > Alarm |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. Gmail 앱 비밀번호·Slack 토큰(사전 설정) |
+| 자동화 | [IV6_S10](Test-Specs-IV6#iv6_s10) |
+
+**절차**
+
+1.Cost Analysis > Alarm 2.Gmail/Slack 채널 설정(Mailing/Slack Apply·Guide) 기능 확인 3.사전 설정이 있으면 저장·테스트 발송
+
+**기대결과**
+
+채널 설정 후 테스트 메일·메시지 수신. 화면 기능 또는 사전 설정이 없으면 SKIP
+
+**결과 (v07)**
+
+- **공통** ⏭️ SKIP (2026-10-14) — SKIP: Alarm 화면에 Gmail/Slack 채널 설정 기능 없음(Resource Recommendation·History 탭만). 사전 설정도 없음 · 녹화 `v07_IV6_S10.webm`
+
+### IV6_S11
+
+**Alarm: LLM 채널 설정 (Gemini) → Recommendation**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-COST-006](Test-Cases-COST#tc-cost-006) LLM 채널 설정 (Gemini) |
+| 화면 | Cost Analysis > Alarm > API Key Management |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. Gemini API 키(사전 설정) |
+| 자동화 | [IV6_S11](Test-Specs-IV6#iv6_s11) |
+
+**절차**
+
+1.Cost Analysis > Alarm 2.API Key Management 모달에서 Google (Gemini) 등록 상태 확인 3.등록돼 있으면 Provider=Google 로 인스턴스 선택 → Recommend → 결과 카드
+
+**기대결과**
+
+추천 결과 카드 표시. 키가 없으면 SKIP
+
+**결과 (v07)**
+
+- **공통** ⏭️ SKIP (2026-10-14) — SKIP: Gemini API 키 미등록(apikey/google/status registered:false, 화면 안내 "No API key registered yet") · 녹화 `v07_IV6_S11.webm`
+
+### IV6_S12
+
+**덤프 데이터로 화면 확인 및 최적화 알람 수신**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-COST-012](Test-Cases-COST#tc-cost-012) 덤프데이터를 통한 화면 확인 및 최적화 알람 수신 |
+| 화면 | Cost Analysis > Dash Board |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. cost DB 덤프 적재(사전 설정) |
+| 자동화 | [IV6_S12](Test-Specs-IV6#iv6_s12) |
+
+**절차**
+
+1.Cost Analysis 화면 상태 기록 2.덤프 적재 여부 — DB 직접 작업이라 화면 밖
+
+**기대결과**
+
+덤프 값으로 4화면 렌더·알람 수신. 덤프 미적재면 SKIP
+
+**결과 (v07)**
+
+- **공통** ⏭️ SKIP (2026-10-14) — SKIP: 덤프 적재(cost DB 직접 import)는 화면 밖 사전 설정 — 미적재. 알람 채널도 화면에 없음 · 녹화 `v07_IV6_S12.webm`

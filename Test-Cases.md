@@ -25,10 +25,10 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | mc-infra-manager | 60 | 49 | 37 | 3 | 0 | 0 | 9 | 11 | [Test-Cases-INFRA](Test-Cases-INFRA) |
 | mc-application-manager | 23 | 8 | 3 | 5 | 0 | 0 | 0 | 15 | [Test-Cases-APP](Test-Cases-APP) |
 | mc-workflow-manager | 18 | 5 | 2 | 0 | 0 | 0 | 3 | 13 | [Test-Cases-WF](Test-Cases-WF) |
-| mc-data-manager | 21 | 20 | 19 | 1 | 0 | 0 | 0 | 1 | [Test-Cases-DATA](Test-Cases-DATA) |
+| mc-data-manager | 21 | 20 | 20 | 0 | 0 | 0 | 0 | 1 | [Test-Cases-DATA](Test-Cases-DATA) |
 | mc-observability | 30 | 6 | 4 | 2 | 0 | 0 | 0 | 24 | [Test-Cases-OBS](Test-Cases-OBS) |
-| mc-cost-optimizer | 12 | 6 | 5 | 0 | 0 | 0 | 1 | 6 | [Test-Cases-COST](Test-Cases-COST) |
-| **합계** | 242 | 125 | 101 | 11 | 0 | 0 | 13 | 117 | |
+| mc-cost-optimizer | 12 | 12 | 8 | 1 | 0 | 3 | 0 | 0 | [Test-Cases-COST](Test-Cases-COST) |
+| **합계** | 242 | 131 | 105 | 11 | 0 | 3 | 12 | 111 | |
 
 ## 분류 (명칭 > 대분류 > 중분류 > 소분류)
 
@@ -81,8 +81,8 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C7 | 운용 중 서비스 관리2 | VM/K8s 인프라 라이프 사이클 | K8s | [TC-INFRA-057 ~ 059](Test-Cases-INFRA) | 3/3 | ✅ 2 ❌ 1 | 7/27 |
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | 사전 작업 | [TC-DATA-001](Test-Cases-DATA) | 0/1 | 📝 1 | 0/0 |
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | 콘솔 연동 | [TC-DATA-002 ~ 003](Test-Cases-DATA) | 2/2 | ✅ 2 | 2/2 |
-| C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | Object Storage | [TC-DATA-004 ~ 007<br>TC-DATA-016 ~ 017](Test-Cases-DATA) | 6/6 | ✅ 5 ❌ 1 | 47/54 |
+| C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | Object Storage | [TC-DATA-004 ~ 007<br>TC-DATA-016 ~ 017](Test-Cases-DATA) | 6/6 | ✅ 6 | 48/54 |
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | RDBMS | [TC-DATA-008 ~ 011<br>TC-DATA-018 ~ 019](Test-Cases-DATA) | 6/6 | ✅ 6 | 8/8 |
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | NRDBMS | [TC-DATA-012 ~ 015<br>TC-DATA-020 ~ 021](Test-Cases-DATA) | 6/6 | ✅ 6 | 6/6 |
-| C9 | 클라우드 비용 확인 | 클라우드 비용(사용량) 확인 | Test를 위한 설정 | [TC-COST-001 ~ 006](Test-Cases-COST) | 1/6 | ✅ 1 📝 5 | 2/9 |
-| C9 | 클라우드 비용 확인 | 클라우드 비용(사용량) 확인 | Operation | [TC-COST-007 ~ 012](Test-Cases-COST) | 5/6 | ✅ 4 ⬜ 1 📝 1 | 5/21 |
+| C9 | 클라우드 비용 확인 | 클라우드 비용(사용량) 확인 | Test를 위한 설정 | [TC-COST-001 ~ 006](Test-Cases-COST) | 6/6 | ✅ 4 ⏭️ 2 | 5/14 |
+| C9 | 클라우드 비용 확인 | 클라우드 비용(사용량) 확인 | Operation | [TC-COST-007 ~ 012](Test-Cases-COST) | 6/6 | ✅ 4 ❌ 1 ⏭️ 1 | 9/22 |

@@ -3,7 +3,7 @@
 > 생성: 2026-10-14 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 21개 · 테스트 시나리오 있음 20 · ✅ PASS 19 · ❌ FAIL 1 · 📝 미작성 1
+TC 21개 · 테스트 시나리오 있음 20 · ✅ PASS 20 · 📝 미작성 1
 
 ## 목록
 
@@ -15,7 +15,7 @@ TC 21개 · 테스트 시나리오 있음 20 · ✅ PASS 19 · ❌ FAIL 1 · �
 | [TC-DATA-004](#tc-data-004) | Object Storage 샘플 데이터 생성 (Generate) | 정상 | C8 Data Manager Service / Object Storage | [IV8_S04](Test-Scenarios-IV8#iv8_s04) | ✅ PASS | 8/9 | ✅ 8건 · ⏭️ Azure |
 | [TC-DATA-005](#tc-data-005) | Object Storage 마이그레이션 | 정상 | C8 Data Manager Service / Object Storage | [IV8_S05](Test-Scenarios-IV8#iv8_s05) | ✅ PASS | 8/9 | ✅ 8건 · ⏭️ Azure |
 | [TC-DATA-006](#tc-data-006) | Object Storage 백업 | 정상 | C8 Data Manager Service / Object Storage | [IV8_S06](Test-Scenarios-IV8#iv8_s06) | ✅ PASS | 8/9 | ✅ 8건 · ⏭️ Azure |
-| [TC-DATA-007](#tc-data-007) | Object Storage 복구 | 정상 | C8 Data Manager Service / Object Storage | [IV8_S07](Test-Scenarios-IV8#iv8_s07) | ❌ FAIL | 8/9 | ✅ 7건 · ❌ IBM · ⏭️ Azure |
+| [TC-DATA-007](#tc-data-007) | Object Storage 복구 | 정상 | C8 Data Manager Service / Object Storage | [IV8_S07](Test-Scenarios-IV8#iv8_s07) | ✅ PASS | 8/9 | ✅ 8건 · ⏭️ Azure |
 | [TC-DATA-008](#tc-data-008) | RDBMS 샘플 데이터 생성 (Generate) | 정상 | C8 Data Manager Service / RDBMS | [IV8_S11](Test-Scenarios-IV8#iv8_s11) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-DATA-009](#tc-data-009) | RDBMS 마이그레이션 | 정상 | C8 Data Manager Service / RDBMS | [IV8_S12](Test-Scenarios-IV8#iv8_s12) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-DATA-010](#tc-data-010) | RDBMS 백업 | 정상 | C8 Data Manager Service / RDBMS | [IV8_S13](Test-Scenarios-IV8#iv8_s13) | ✅ PASS | 1/1 | ✅ AWS |
@@ -25,7 +25,7 @@ TC 21개 · 테스트 시나리오 있음 20 · ✅ PASS 19 · ❌ FAIL 1 · �
 | [TC-DATA-014](#tc-data-014) | NRDBMS 백업 | 정상 | C8 Data Manager Service / NRDBMS | [IV8_S18](Test-Scenarios-IV8#iv8_s18) | ✅ PASS | 1/1 | ✅ GCP |
 | [TC-DATA-015](#tc-data-015) | NRDBMS 복구 | 정상 | C8 Data Manager Service / NRDBMS | [IV8_S19](Test-Scenarios-IV8#iv8_s19) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-DATA-016](#tc-data-016) | Object Storage Bucket 생성 → Bucket List 표시 | 정상 | C8 Data Manager Service / Object Storage | [IV8_S03](Test-Scenarios-IV8#iv8_s03) | ✅ PASS | 8/9 | ✅ 8건 · ⏭️ Azure |
-| [TC-DATA-017](#tc-data-017) | Object Storage Bucket 삭제 (테스트 자원 정리) | 정상 | C8 Data Manager Service / Object Storage | [IV8_S08](Test-Scenarios-IV8#iv8_s08) | ✅ PASS | 7/9 | ✅ 7건 · ⏭️ Azure, IBM |
+| [TC-DATA-017](#tc-data-017) | Object Storage Bucket 삭제 (테스트 자원 정리) | 정상 | C8 Data Manager Service / Object Storage | [IV8_S08](Test-Scenarios-IV8#iv8_s08) | ✅ PASS | 8/9 | ✅ 8건 · ⏭️ Azure |
 | [TC-DATA-018](#tc-data-018) | RDBMS 인스턴스 생성 | 정상 | C8 Data Manager Service / RDBMS | [IV8_S09](Test-Scenarios-IV8#iv8_s09) | ✅ PASS | 2/2 | ✅ AWS, GCP |
 | [TC-DATA-019](#tc-data-019) | RDBMS 인스턴스 삭제 (테스트 자원 정리) | 정상 | C8 Data Manager Service / RDBMS | [IV8_S10](Test-Scenarios-IV8#iv8_s10) | ✅ PASS | 2/2 | ✅ AWS, GCP |
 | [TC-DATA-020](#tc-data-020) | NRDB 인스턴스 생성 | 정상 | C8 Data Manager Service / NRDBMS | [IV8_S15](Test-Scenarios-IV8#iv8_s15) | ✅ PASS | 1/1 | ✅ GCP |
@@ -153,7 +153,7 @@ TC 21개 · 테스트 시나리오 있음 20 · ✅ PASS 19 · ❌ FAIL 1 · �
 | 테스트 시나리오 | [IV8_S07](Test-Scenarios-IV8#iv8_s07) Object Storage 복구 (Restore) |
 | spec | [IV8_S07](Test-Specs-IV8#iv8_s07) |
 | v0.6 TC-ID | TC-DATA-OS-04 |
-| 판정 · 커버리지 | ❌ FAIL · 8/9 |
+| 판정 · 커버리지 | ✅ PASS · 8/9 |
 
 **Provider 결과 (v07)**
 
@@ -164,7 +164,7 @@ TC 21개 · 테스트 시나리오 있음 20 · ✅ PASS 19 · ❌ FAIL 1 · �
 - **Tencent** ✅ PASS (2026-10-12) · 녹화 `v07_IV8_S07_OS_Restore_Tencent.webm`
 - **NHN Cloud** ✅ PASS (2026-10-12) · 녹화 `v07_IV8_S07_OS_Restore_NHNCloud.webm`
 - **NCP** ✅ PASS (2026-10-12) · 녹화 `v07_IV8_S07_OS_Restore_NCP.webm`
-- **IBM** ❌ FAIL (2026-10-12) · 녹화 `v07_IV8_S07_OS_Restore_IBM.webm`
+- **IBM** ✅ PASS (2026-10-14) · 녹화 `v07_IV8_S07_OS_Restore_IBM.webm`
 - **KT** ✅ PASS (2026-10-12) · 녹화 `v07_IV8_S07_OS_Restore_KT.webm`
 
 ### TC-DATA-008
@@ -339,7 +339,7 @@ TC 21개 · 테스트 시나리오 있음 20 · ✅ PASS 19 · ❌ FAIL 1 · �
 | 테스트 시나리오 | [IV8_S08](Test-Scenarios-IV8#iv8_s08) Object Storage: Bucket 삭제 (테스트 자원 정리) |
 | spec | [IV8_S08](Test-Specs-IV8#iv8_s08) |
 | v0.6 TC-ID | — |
-| 판정 · 커버리지 | ✅ PASS · 7/9 |
+| 판정 · 커버리지 | ✅ PASS · 8/9 |
 
 **Provider 결과 (v07)**
 
@@ -350,7 +350,7 @@ TC 21개 · 테스트 시나리오 있음 20 · ✅ PASS 19 · ❌ FAIL 1 · �
 - **Tencent** ✅ PASS (2026-10-12) · 녹화 `v07_IV8_S08_OS_BucketDelete_Tencent.webm`
 - **NHN Cloud** ✅ PASS (2026-10-12) · 녹화 `v07_IV8_S08_OS_BucketDelete_NHNCloud.webm`
 - **NCP** ✅ PASS (2026-10-12) · 녹화 `v07_IV8_S08_OS_BucketDelete_NCP.webm`
-- **IBM** ⏭️ SKIP (2026-10-12)
+- **IBM** ✅ PASS (2026-10-14) · 녹화 `v07_IV8_S08_OS_BucketDelete_IBM.webm`
 - **KT** ✅ PASS (2026-10-12) · 녹화 `v07_IV8_S08_OS_BucketDelete_KT.webm`
 
 ### TC-DATA-018

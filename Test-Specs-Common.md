@@ -14,7 +14,7 @@
 
 | 파일 | 줄 | 해시 |
 |---|---|---|
-| [lib/cost.ts](#libcostts) | 50 | 1e274b2f |
+| [lib/cost.ts](#libcostts) | 102 | 08a856e4 |
 | [lib/data.ts](#libdatats) | 138 | 2f346d65 |
 | [lib/fixtures.ts](#libfixturests) | 84 | a71f8f2b |
 | [lib/forms.ts](#libformsts) | 184 | 097a9dfb |
@@ -41,7 +41,7 @@
 
 ## lib/cost.ts
 
-해시 `1e274b2f` · 50줄
+해시 `08a856e4` · 102줄
 
 ````ts
 import { expect } from '@playwright/test';
@@ -89,6 +89,58 @@ export async function openCostSetupTab(page: Page, c: Csp) {
   const has = (await tab.count()) > 0;
   if (has) { await tab.click(); await page.waitForTimeout(1500); }
   return { f, modal, tabs, has };
+}
+
+// ── 비용 데이터(2026-10-14 점검) ───────────────────────────────────────────────
+// 화면이 부르는 BE API(:9090 /api/costopti/be/…) 응답으로 금액을 읽는다. 화면 문구는 반올림(0.43 USD)이라 API 값으로 합계를 맞춘다.
+//   Billing Report: invoice/getBillingBaseInfo → [{csp:'AWS'|'AZURE'|'GCP'|'NCP', cost}], invoice/getInvoice → {invoice:[{csp, productID, bill, resourceID}]}
+//   Dash Board   : getTop5Bill → {top5bill:[{csp, resourceNm, bill}]}, getCurMonthBill → {curMonthBill}
+// Cost Analysis 가 다루는 CSP 는 AWS·Azure·GCP·NCP 4개(요청 selectedCsps 기준). 나머지 CSP 는 비용 화면 대상이 아니다.
+export const COST_CSP: Record<string, string> = { AWS: 'AWS', Azure: 'AZURE', GCP: 'GCP', NCP: 'NCP' };
+export const costCspOf = (c: Csp) => COST_CSP[c.code] ?? null;
+
+/** 페이지에서 비용 BE API 응답을 모은다. 반환 함수로 이름(getTop5Bill 등) → 마지막 Data 를 꺼낸다. */
+export function costApi(page: Page) {
+  const data: Record<string, any> = {};
+  page.on('response', async (r) => {
+    const m = r.url().match(/\/api\/costopti\/be\/(?:invoice\/)?(\w+)/);
+    if (!m || r.request().resourceType() === 'document') return;
+    try { const j = await r.json(); data[m[1]] = j?.Data ?? j; } catch { /* JSON 아님 */ }
+  });
+  return (name: string) => data[name];
+}
+
+/** Billing Report·Dash Board 를 열어 CSP 별 금액·Top5·Invoice 를 모은다 */
+export async function readCosts(page: Page) {
+  const get = costApi(page);
+  const billing = await openCost(page, 'billing');
+  await expect.poll(() => !!get('getBillingBaseInfo') && !!get('getInvoice'), { timeout: 60_000 }).toBe(true);
+  const base: { csp: string; cost: number }[] = get('getBillingBaseInfo') ?? [];
+  const invoice: { csp: string; productID: string; bill: number; resourceID: string }[] = get('getInvoice')?.invoice ?? [];
+  const dashboard = await openCost(page, 'dashboard');
+  await expect.poll(() => !!get('getTop5Bill') && !!get('getCurMonthBill'), { timeout: 60_000 }).toBe(true);
+  const top5: { csp: string; resourceNm: string; bill: number }[] = get('getTop5Bill')?.top5bill ?? [];
+  const cur: number = get('getCurMonthBill')?.curMonthBill ?? NaN;
+  const total = Number(billing.match(/Total Amount\s*([\d.,]+)\s*USD/i)?.[1] ?? NaN);
+  note('cost-base-info', base.map((b) => `${b.csp} ${b.cost.toFixed(4)}`).join(' / ') + ` | 화면 Total ${total} USD | 당월(Dash Board) ${cur.toFixed(4)} USD`);
+  note('cost-top5', top5.map((t) => `${t.resourceNm}(${t.csp}) ${t.bill.toFixed(4)}`).join(' / ') || '(없음)');
+  note('cost-invoice', invoice.map((i) => `${i.csp} ${i.productID} ${i.bill.toFixed(4)}`).join(' / ') || '(없음)');
+  return { billing, dashboard, base, invoice, top5, cur, total };
+}
+
+/**
+ * 비용 수집 결과 화면 반영(IV6_S07~S09 공통) — 시트 기대결과 '대시보드 월비용/Top5/요약에 반영' 기준:
+ * Billing Report Base Info 금액 > 0, Dash Board Top 5 에 서비스. Invoices 행은 기록만 한다(2026-10-14: GCP 는 금액이 있어도 Invoices 에 행 없음).
+ * 금액이 없으면 수집 사전 설정(인증키·권한) 미비로 보고 SKIP(사용자 지시 2026-10-14).
+ */
+export async function checkCollected(page: Page, c: Csp) {
+  const csp = costCspOf(c)!;
+  const { base, invoice, top5 } = await readCosts(page);
+  const mine = base.find((b) => b.csp === csp);
+  test.skip(!mine || mine.cost <= 0, `${csp} 비용 없음 — 수집 사전 설정(인증키·권한) 미비로 판단(SKIP)`);
+  const inv = invoice.filter((i) => i.csp === csp);
+  note('invoice-check', inv.length ? `Invoices 에 ${csp} ${inv.length}행` : `Invoices 에 ${csp} 행 없음(Base Info·Top 5 에는 반영) — 참고`);
+  expect(top5.map((t) => t.csp), `Top 5 Services 에 ${csp}`).toContain(csp);
 }
 
 export async function closeModal(modal: import('@playwright/test').Locator) {
