@@ -25,8 +25,10 @@
 | [lib/iv3-wf.ts](#libiv3-wfts) | 314 | 475b2fb4 |
 | [lib/iv4-infra.ts](#libiv4-infrats) | 448 | 450851f7 |
 | [lib/iv4-k8s.ts](#libiv4-k8sts) | 70 | aac3d6e6 |
+| [lib/iv4-ssh.ts](#libiv4-sshts) | 40 | 53ca0beb |
 | [lib/iv5-app.ts](#libiv5-appts) | 166 | 8046b305 |
 | [lib/iv5.ts](#libiv5ts) | 280 | 7ae5fb5b |
+| [lib/iv7-obs-logs.ts](#libiv7-obs-logsts) | 24 | baf23c89 |
 | [lib/iv7-obs.ts](#libiv7-obsts) | 68 | c7e62ead |
 | [lib/iv8-nrdb.ts](#libiv8-nrdbts) | 99 | 7a475762 |
 | [lib/iv8-os.ts](#libiv8-osts) | 245 | 93c3f995 |
@@ -2540,6 +2542,51 @@ export async function nodeGroupState(page: Page, ng: string) {
 }
 ````
 
+## lib/iv4-ssh.ts
+
+해시 `53ca0beb` · 40줄
+
+````ts
+import { expect } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { selectWorkspaceProject } from './ui';
+import { WORKSPACE } from './data';
+import { gotoInfraList, openInfraDetail } from './iv4-infra';
+
+// IV4_S17·S18(TC-INFRA-026·027) SSH 접속 정보 헬퍼 — 2026-10-14 탐색(wsl/probe/infra-k8s-ssh-probe*.spec.ts)
+// - Node Info: Public IP(IPv4) · 'User ID / Pwd cb-user / ***' · Keypair Name
+// - Settings > Cloud Resources > SSH Keys → Keypair 행 클릭 → Private Key 마스킹 + Show / Copy. Show 는 녹화 노출 때문에 쓰지 않는다
+export const SSH_INFRA = process.env.SSH_INFRA ?? 'mc1';
+export const SSH_NODE = process.env.SSH_NODE ?? 'g1-1';
+
+/** Node Info 에서 Public IP · User ID · Keypair Name 을 읽는다 */
+export async function nodeSshInfo(page: Page) {
+  await gotoInfraList(page);
+  await openInfraDetail(page, SSH_INFRA);
+  await page.getByText(SSH_NODE, { exact: true }).first().click();
+  await expect(page.getByText(`[ g1 / ${SSH_NODE} ]`).or(page.getByText(new RegExp(`/ ${SSH_NODE} \\]`))).first()).toBeVisible({ timeout: 30_000 });
+  const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
+  return {
+    ip: body.match(/Public IP\(IPv4\) (\d+\.\d+\.\d+\.\d+)/)?.[1] ?? '',
+    user: body.match(/User ID \/ Pwd (\S+) \//)?.[1] ?? '',
+    keypair: body.match(/Keypair Name (\S+)/)?.[1] ?? '',
+  };
+}
+
+/** SSH Keys 화면에서 Keypair 상세 → Copy 로 Private Key 를 클립보드에서 읽는다(값은 반환만, 기록 금지) */
+export async function copyPrivateKey(page: Page, keypair: string) {
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(page.url()).origin });
+  await page.goto('/webconsole/settings/environment/cloudresources/sshkeys');
+  await selectWorkspaceProject(page, WORKSPACE, 'default', true);
+  const cell = page.getByRole('gridcell', { name: keypair, exact: true }).first();
+  await expect(cell).toBeVisible({ timeout: 60_000 });
+  await cell.click();
+  await page.getByRole('button', { name: 'Copy' }).first().click();
+  await page.waitForTimeout(1000);
+  return page.evaluate(() => navigator.clipboard.readText());
+}
+````
+
 ## lib/iv5-app.ts
 
 해시 `8046b305` · 166줄
@@ -2996,6 +3043,36 @@ export async function waitUninstalled(page: Page, t: AppTarget, app: string, wai
     if (Date.now() > deadline) return { done: false, seen };
     await page.waitForTimeout(15_000);
   }
+}
+````
+
+## lib/iv7-obs-logs.ts
+
+해시 `baf23c89` · 24줄
+
+````ts
+import type { Page, Frame } from '@playwright/test';
+import { test, expect } from './fixtures';
+import { collectResponses, clean } from './iv7-obs';
+
+// IV7_S31~S34(TC-OBS-031~034, '테스트 시나리오' 시트의 로그 TC — Framework 시트 026·027 과 정의가 달라 별도 번호, 사용자 결정 2026-10-15) 공통 본문
+// Logs 화면: Workload(Infra / Cluster) · Server · Keyword → Search → GET /api/o11y/log/query_range?query=LogQL
+export async function logSearch(page: Page, f: Frame, workload: string, keyword: string) {
+  const q = collectResponses(page, /\/api\/o11y\/log\/query_range/);
+  await f.locator('select').first().selectOption({ label: workload });
+  await page.waitForTimeout(2000);
+  await f.locator('select').nth(1).selectOption({ label: 'All' }).catch(() => {});
+  await f.getByPlaceholder(/keyword/i).first().or(f.locator('input[type="text"], input[type="search"]').first()).fill(keyword);
+  await f.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect.poll(() => q.length, { timeout: 30_000 }).toBeGreaterThan(0);
+  await page.waitForTimeout(2000);
+  const r = q.at(-1)!;
+  const query = decodeURIComponent(r.url.match(/query=([^&]+)/)?.[1] ?? '').replace(/\+/g, ' ');
+  const rows: any[] = r.json?.data?.data ?? [];
+  const body = clean(await f.locator('body').innerText());
+  test.info().annotations.push({ type: 'logql', description: `${query} → HTTP ${r.status} ${rows.length}건` });
+  test.info().annotations.push({ type: 'first-row', description: JSON.stringify(rows[0] ?? {}).slice(0, 300) });
+  return { r, query, rows, body };
 }
 ````
 

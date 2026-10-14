@@ -37,10 +37,10 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV7_S28](#iv7_s28) | `tests/iv7/IV7_S28.spec.ts` | 44 | ee5cfc00 |
 | [IV7_S29](#iv7_s29) | `tests/iv7/IV7_S29.spec.ts` | 35 | 1067e8f8 |
 | [IV7_S30](#iv7_s30) | `tests/iv7/IV7_S30.spec.ts` | 32 | 211db6a2 |
-| [IV7_S31](#iv7_s31) | `tests/iv7/IV7_S31.spec.ts` | 25 | 20914346 |
-| [IV7_S32](#iv7_s32) | `tests/iv7/IV7_S32.spec.ts` | 23 | 73ef6d18 |
-| [IV7_S33](#iv7_s33) | `tests/iv7/IV7_S33.spec.ts` | 26 | 6100e46f |
-| [IV7_S34](#iv7_s34) | `tests/iv7/IV7_S34.spec.ts` | 26 | e620ddf0 |
+| [IV7_S31](#iv7_s31) | `tests/iv7/IV7_S31.spec.ts` | 25 | 146ac1b8 |
+| [IV7_S32](#iv7_s32) | `tests/iv7/IV7_S32.spec.ts` | 23 | 6e53aa33 |
+| [IV7_S33](#iv7_s33) | `tests/iv7/IV7_S33.spec.ts` | 26 | 9f7c09e6 |
+| [IV7_S34](#iv7_s34) | `tests/iv7/IV7_S34.spec.ts` | 26 | f311da97 |
 
 ## IV7_S01
 
@@ -1255,7 +1255,7 @@ test('IV7_S30 TC-OBS-030 Grafana 임베드 (Trace 임베드 화면)', async ({ p
 
 ## IV7_S31
 
-`tests/iv7/IV7_S31.spec.ts` · 25줄 · 해시 `20914346` · [시나리오 보기](Test-Scenarios-IV7#iv7_s31)
+`tests/iv7/IV7_S31.spec.ts` · 25줄 · 해시 `146ac1b8` · [시나리오 보기](Test-Scenarios-IV7#iv7_s31)
 
 ````ts
 // IV7_S31: TC-OBS-031 Infra / NS 레벨 키워드 없이 전체 로그 조회 [정상, 공통]
@@ -1267,7 +1267,7 @@ test('IV7_S30 TC-OBS-030 Grafana 임베드 (Trace 임베드 화면)', async ({ p
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
 import { openObs, OBS_NS, OBS_INFRA } from '../../lib/iv7-obs';
-import { logSearch } from './_logs';
+import { logSearch } from '../../lib/iv7-obs-logs';
 
 test('IV7_S31 TC-OBS-031 Infra / NS 레벨 키워드 없이 전체 로그 조회', async ({ page }) => {
   await loginAsAdmin(page);
@@ -1286,7 +1286,7 @@ test('IV7_S31 TC-OBS-031 Infra / NS 레벨 키워드 없이 전체 로그 조회
 
 ## IV7_S32
 
-`tests/iv7/IV7_S32.spec.ts` · 23줄 · 해시 `73ef6d18` · [시나리오 보기](Test-Scenarios-IV7#iv7_s32)
+`tests/iv7/IV7_S32.spec.ts` · 23줄 · 해시 `6e53aa33` · [시나리오 보기](Test-Scenarios-IV7#iv7_s32)
 
 ````ts
 // IV7_S32: TC-OBS-032 Infra / NS 레벨 키워드 기반 로그 조회 [정상, 공통]
@@ -1298,7 +1298,7 @@ test('IV7_S31 TC-OBS-031 Infra / NS 레벨 키워드 없이 전체 로그 조회
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
 import { openObs, OBS_INFRA } from '../../lib/iv7-obs';
-import { logSearch } from './_logs';
+import { logSearch } from '../../lib/iv7-obs-logs';
 
 const KW = process.env.OBS_LOG_KEYWORD ?? 'error';
 test('IV7_S32 TC-OBS-032 Infra / NS 레벨 키워드 기반 로그 조회', async ({ page }) => {
@@ -1315,7 +1315,7 @@ test('IV7_S32 TC-OBS-032 Infra / NS 레벨 키워드 기반 로그 조회', asyn
 
 ## IV7_S33
 
-`tests/iv7/IV7_S33.spec.ts` · 26줄 · 해시 `6100e46f` · [시나리오 보기](Test-Scenarios-IV7#iv7_s33)
+`tests/iv7/IV7_S33.spec.ts` · 26줄 · 해시 `9f7c09e6` · [시나리오 보기](Test-Scenarios-IV7#iv7_s33)
 
 ````ts
 // IV7_S33: TC-OBS-033 K8s Cluster 키워드 없이 전체 로그 조회 [정상, 공통]
@@ -1328,7 +1328,7 @@ test('IV7_S32 TC-OBS-032 Infra / NS 레벨 키워드 기반 로그 조회', asyn
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
 import { openObs, clean } from '../../lib/iv7-obs';
-import { logSearch } from './_logs';
+import { logSearch } from '../../lib/iv7-obs-logs';
 
 const NS = process.env.OBS_K8S_NS ?? 'p1';
 const CLUSTER = process.env.OBS_K8S_CLUSTER ?? '';
@@ -1347,7 +1347,7 @@ test('IV7_S33 TC-OBS-033 K8s Cluster 키워드 없이 전체 로그 조회', asy
 
 ## IV7_S34
 
-`tests/iv7/IV7_S34.spec.ts` · 26줄 · 해시 `e620ddf0` · [시나리오 보기](Test-Scenarios-IV7#iv7_s34)
+`tests/iv7/IV7_S34.spec.ts` · 26줄 · 해시 `f311da97` · [시나리오 보기](Test-Scenarios-IV7#iv7_s34)
 
 ````ts
 // IV7_S34: TC-OBS-034 K8s Cluster 키워드 기반 로그 조회 [정상, 공통]
@@ -1360,7 +1360,7 @@ test('IV7_S33 TC-OBS-033 K8s Cluster 키워드 없이 전체 로그 조회', asy
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
 import { openObs, clean } from '../../lib/iv7-obs';
-import { logSearch } from './_logs';
+import { logSearch } from '../../lib/iv7-obs-logs';
 
 const NS = process.env.OBS_K8S_NS ?? 'p1';
 const CLUSTER = process.env.OBS_K8S_CLUSTER ?? '';
