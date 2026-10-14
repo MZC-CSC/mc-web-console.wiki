@@ -1,6 +1,6 @@
 # Test Scenarios — IV4 Infra / K8s 제어
 
-> 생성: 2026-10-13 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-14 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약

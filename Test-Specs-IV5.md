@@ -1,6 +1,6 @@
 # Test Specs — IV5 SW 설치 (SW Catalog / App Status)
 
-> 생성: 2026-10-13 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-14 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리오번호>` 섹션이 있고 앵커는 `#<시나리오번호 소문자>` 입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
@@ -8,13 +8,13 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | 시나리오 | 파일 | 줄 | 해시 |
 |---|---|---|---|
 | [IV5_S01](#iv5_s01) | `tests/iv5/IV5_S01.spec.ts` | 32 | 4c203285 |
-| [IV5_S02](#iv5_s02) | `tests/iv5/IV5_S02.spec.ts` | 42 | 52a708e5 |
+| [IV5_S02](#iv5_s02) | `tests/iv5/IV5_S02.spec.ts` | 42 | eb84b3c2 |
 | [IV5_S03](#iv5_s03) | `tests/iv5/IV5_S03.spec.ts` | 28 | 93f828e5 |
 | [IV5_S04](#iv5_s04) | `tests/iv5/IV5_S04.spec.ts` | 37 | 86135518 |
 | [IV5_S05](#iv5_s05) | `tests/iv5/IV5_S05.spec.ts` | 69 | 87f17b3d |
-| [IV5_S06](#iv5_s06) | `tests/iv5/IV5_S06.spec.ts` | 47 | f14fafca |
+| [IV5_S06](#iv5_s06) | `tests/iv5/IV5_S06.spec.ts` | 47 | 987d3a9b |
 | [IV5_S07](#iv5_s07) | `tests/iv5/IV5_S07.spec.ts` | 67 | d1ef508b |
-| [IV5_S08](#iv5_s08) | `tests/iv5/IV5_S08.spec.ts` | 27 | b45f839f |
+| [IV5_S08](#iv5_s08) | `tests/iv5/IV5_S08.spec.ts` | 27 | b95cdfad |
 
 ## IV5_S01
 
@@ -56,7 +56,7 @@ for (const c of activeCsps()) {
 
 ## IV5_S02
 
-`tests/iv5/IV5_S02.spec.ts` · 42줄 · 해시 `52a708e5` · [시나리오 보기](Test-Scenarios-IV5#iv5_s02)
+`tests/iv5/IV5_S02.spec.ts` · 42줄 · 해시 `eb84b3c2` · [시나리오 보기](Test-Scenarios-IV5#iv5_s02)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -75,7 +75,7 @@ const CLUSTER: Record<string, string> = { Azure: 'k2e' };
 
 for (const c of activeCsps()) {
   test(`${tid('IV5_S02', c)} SW Catalogs: K8s에 SW/workload 배포`, async ({ page, dialogs }) => {
-    const prj = k8sProject(c);
+    const prj = process.env.K8S_PROJECT || k8sProject(c); // K8S_PROJECT 로 프로젝트 지정 가능(2026-10-13 NHN: default 의 기존 vNet 사용)
     const cluster = process.env.K8S_CLUSTER || CLUSTER[c.code] || k8sName(c);
     await loginAsAdmin(page, 'ws01', prj);
 
@@ -256,7 +256,7 @@ for (const c of activeCsps()) {
 
 ## IV5_S06
 
-`tests/iv5/IV5_S06.spec.ts` · 47줄 · 해시 `f14fafca` · [시나리오 보기](Test-Scenarios-IV5#iv5_s06)
+`tests/iv5/IV5_S06.spec.ts` · 47줄 · 해시 `987d3a9b` · [시나리오 보기](Test-Scenarios-IV5#iv5_s06)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -274,7 +274,7 @@ const APP = 'Nginx for Kubernetes';
 
 for (const c of activeCsps()) {
   test(`${tid('IV5_S06', c)} [K8s] 설치된 Nginx(Helm) 동작 확인: 상태·Health Check·Pod`, async ({ page, request }) => {
-    const prj = k8sProject(c);
+    const prj = process.env.K8S_PROJECT || k8sProject(c); // K8S_PROJECT 로 프로젝트 지정 가능(2026-10-13 NHN: default 의 기존 vNet 사용)
     const cluster = process.env.K8S_CLUSTER || k8sName(c);
     test.info().annotations.push({ type: 'target', description: `K8s cluster (Infra 아님): ${prj} / ${cluster}` });
     await loginAsAdmin(page, 'ws01', prj);
@@ -383,7 +383,7 @@ for (const c of activeCsps()) {
 
 ## IV5_S08
 
-`tests/iv5/IV5_S08.spec.ts` · 27줄 · 해시 `b45f839f` · [시나리오 보기](Test-Scenarios-IV5#iv5_s08)
+`tests/iv5/IV5_S08.spec.ts` · 27줄 · 해시 `b95cdfad` · [시나리오 보기](Test-Scenarios-IV5#iv5_s08)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -400,7 +400,7 @@ const APP = 'Nginx for Kubernetes';
 for (const c of activeCsps()) {
   test(`${tid('IV5_S08', c)} [K8s] Nginx(Helm) Uninstall → 삭제 확인`, async ({ page }) => {
     test.setTimeout(30 * 60_000);
-    const prj = k8sProject(c);
+    const prj = process.env.K8S_PROJECT || k8sProject(c); // K8S_PROJECT 로 프로젝트 지정 가능(2026-10-13 NHN: default 의 기존 vNet 사용)
     const cluster = process.env.K8S_CLUSTER || k8sName(c);
     const t = { key: cluster, project: prj };
     test.info().annotations.push({ type: 'target', description: `K8s cluster (Infra 아님): ${prj} / ${cluster}` });

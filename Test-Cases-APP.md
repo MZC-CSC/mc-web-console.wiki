@@ -1,6 +1,6 @@
 # Test Cases — mc-application-manager (TC-APP)
 
-> 생성: 2026-10-13 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
+> 생성: 2026-10-14 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
 TC 23개 · 테스트 시나리오 있음 8 · ✅ PASS 3 · ❌ FAIL 5 · 📝 미작성 15
@@ -24,14 +24,14 @@ TC 23개 · 테스트 시나리오 있음 8 · ✅ PASS 3 · ❌ FAIL 5 · 📝 
 | [TC-APP-013](#tc-app-013) | SW Catalogs 에서 Infra 에 SW 설치 | 정상 | C4 애플리케이션 배포 / VM | [IV5_S01](Test-Scenarios-IV5#iv5_s01) | ❌ FAIL | 9/9 | ✅ 8건 · ❌ KT |
 | [TC-APP-014](#tc-app-014) | Infra 상세 Install SW 버튼으로 SW 설치 | 정상 | C4 애플리케이션 배포 / VM | [IV5_S03](Test-Scenarios-IV5#iv5_s03) | ❌ FAIL | 9/9 | ✅ 8건 · ❌ KT |
 | TC-APP-015 | VM 다중 배포 (Clustering) | 정상 | C4 애플리케이션 배포 / VM | 미작성 | 📝 미작성 | — |  |
-| [TC-APP-016](#tc-app-016) | SW Catalogs 에서 K8s 에 SW/workload 배포 (Helm) | 정상 | C4 애플리케이션 배포 / K8s | [IV5_S02](Test-Scenarios-IV5#iv5_s02) | ❌ FAIL | 6/9 | ✅ 5건 · ❌ Tencent · 🚧 NHN Cloud, NCP · ⬜ KT |
+| [TC-APP-016](#tc-app-016) | SW Catalogs 에서 K8s 에 SW/workload 배포 (Helm) | 정상 | C4 애플리케이션 배포 / K8s | [IV5_S02](Test-Scenarios-IV5#iv5_s02) | ❌ FAIL | 8/9 | ✅ 7건 · ❌ Tencent · ⬜ KT |
 | TC-APP-017 | 애플리케이션 배포 상태 목록 갱신 (Refresh) | 정상 | C5 애플리케이션 접속 및 활용 / 공통 | 미작성 | 📝 미작성 | — |  |
 | TC-APP-018 | 애플리케이션 Rating 제출 | 정상 | C5 애플리케이션 접속 및 활용 / 공통 | 미작성 | 📝 미작성 | — |  |
 | [TC-APP-019](#tc-app-019) | Terminal 로 VM 접속·Docker 확인 (SW 설치 후) | 정상 | C5 애플리케이션 접속 및 활용 / VM | [IV5_S04](Test-Scenarios-IV5#iv5_s04) | ❌ FAIL | 9/9 | ✅ 8건 · ❌ KT |
 | [TC-APP-020](#tc-app-020) | 설치된 SW 호출 확인: Apache·Nginx HTTP 응답 | 정상 | C5 애플리케이션 접속 및 활용 / VM | [IV5_S05](Test-Scenarios-IV5#iv5_s05) | ❌ FAIL | 9/9 | ✅ 8건 · ❌ KT |
 | [TC-APP-021](#tc-app-021) | 설치 SW Uninstall → 삭제 확인 (Apache·Nginx) | 정상 | C5 애플리케이션 접속 및 활용 / VM | [IV5_S07](Test-Scenarios-IV5#iv5_s07) | ✅ PASS | 8/9 | ✅ 8건 · 🚧 KT |
-| [TC-APP-022](#tc-app-022) | 설치된 Nginx(Helm) 동작 확인: 상태·Health Check·Pod | 정상 | C5 애플리케이션 접속 및 활용 / K8s | [IV5_S06](Test-Scenarios-IV5#iv5_s06) | ✅ PASS | 5/9 | ✅ 5건 · 🚧 Tencent, NHN Cloud, NCP · ⬜ KT |
-| [TC-APP-023](#tc-app-023) | Nginx(Helm) Uninstall → 삭제 확인 | 정상 | C5 애플리케이션 접속 및 활용 / K8s | [IV5_S08](Test-Scenarios-IV5#iv5_s08) | ✅ PASS | 5/9 | ✅ 5건 · 🚧 Tencent, NHN Cloud, NCP · ⬜ KT |
+| [TC-APP-022](#tc-app-022) | 설치된 Nginx(Helm) 동작 확인: 상태·Health Check·Pod | 정상 | C5 애플리케이션 접속 및 활용 / K8s | [IV5_S06](Test-Scenarios-IV5#iv5_s06) | ✅ PASS | 7/9 | ✅ 7건 · 🚧 Tencent · ⬜ KT |
+| [TC-APP-023](#tc-app-023) | Nginx(Helm) Uninstall → 삭제 확인 | 정상 | C5 애플리케이션 접속 및 활용 / K8s | [IV5_S08](Test-Scenarios-IV5#iv5_s08) | ✅ PASS | 7/9 | ✅ 7건 · 🚧 Tencent · ⬜ KT |
 
 ## 상세 (테스트 시나리오가 있는 TC)
 
@@ -96,7 +96,7 @@ TC 23개 · 테스트 시나리오 있음 8 · ✅ PASS 3 · ❌ FAIL 5 · 📝 
 | 테스트 시나리오 | [IV5_S02](Test-Scenarios-IV5#iv5_s02) SW Catalogs: K8s에 SW/workload 배포 |
 | spec | [IV5_S02](Test-Specs-IV5#iv5_s02) |
 | v0.6 TC-ID | TC-APP-DEP-03 |
-| 판정 · 커버리지 | ❌ FAIL · 6/9 |
+| 판정 · 커버리지 | ❌ FAIL · 8/9 |
 
 **Provider 결과 (v07)**
 
@@ -105,8 +105,8 @@ TC 23개 · 테스트 시나리오 있음 8 · ✅ PASS 3 · ❌ FAIL 5 · 📝 
 - **Alibaba** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S02_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S02_GCP.webm`
 - **Tencent** ❌ FAIL (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S02_Tencent.webm`
-- **NHN Cloud** 🚧 BLOCKED (2026-10-13)
-- **NCP** 🚧 BLOCKED (2026-10-13)
+- **NHN Cloud** ✅ PASS (2026-10-13)
+- **NCP** ✅ PASS (2026-10-13)
 - **IBM** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S02_IBM.webm`
 - **KT** ⬜ 미실행
 
@@ -196,7 +196,7 @@ TC 23개 · 테스트 시나리오 있음 8 · ✅ PASS 3 · ❌ FAIL 5 · 📝 
 | 테스트 시나리오 | [IV5_S06](Test-Scenarios-IV5#iv5_s06) [K8s] 설치된 Nginx(Helm) 동작 확인: 상태·Health Check·Pod |
 | spec | [IV5_S06](Test-Specs-IV5#iv5_s06) |
 | v0.6 TC-ID | TC-APP-APPS-02 |
-| 판정 · 커버리지 | ✅ PASS · 5/9 |
+| 판정 · 커버리지 | ✅ PASS · 7/9 |
 
 **Provider 결과 (v07)**
 
@@ -205,8 +205,8 @@ TC 23개 · 테스트 시나리오 있음 8 · ✅ PASS 3 · ❌ FAIL 5 · 📝 
 - **Alibaba** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S06_AppStatus_CheckK8sSw_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S06_AppStatus_CheckK8sSw_GCP.webm`
 - **Tencent** 🚧 BLOCKED (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S06_AppStatus_CheckK8sSw_Tencent.webm`
-- **NHN Cloud** 🚧 BLOCKED (2026-10-13)
-- **NCP** 🚧 BLOCKED (2026-10-13)
+- **NHN Cloud** ✅ PASS (2026-10-13)
+- **NCP** ✅ PASS (2026-10-13)
 - **IBM** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S06_AppStatus_CheckK8sSw_IBM.webm`
 - **KT** ⬜ 미실행
 
@@ -221,7 +221,7 @@ TC 23개 · 테스트 시나리오 있음 8 · ✅ PASS 3 · ❌ FAIL 5 · 📝 
 | 테스트 시나리오 | [IV5_S08](Test-Scenarios-IV5#iv5_s08) [K8s] Nginx(Helm) Uninstall → 삭제 확인 |
 | spec | [IV5_S08](Test-Specs-IV5#iv5_s08) |
 | v0.6 TC-ID | TC-APP-APPS-03 |
-| 판정 · 커버리지 | ✅ PASS · 5/9 |
+| 판정 · 커버리지 | ✅ PASS · 7/9 |
 
 **Provider 결과 (v07)**
 
@@ -230,7 +230,7 @@ TC 23개 · 테스트 시나리오 있음 8 · ✅ PASS 3 · ❌ FAIL 5 · 📝 
 - **Alibaba** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_GCP.webm`
 - **Tencent** 🚧 BLOCKED (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_Tencent.webm`
-- **NHN Cloud** 🚧 BLOCKED (2026-10-13)
-- **NCP** 🚧 BLOCKED (2026-10-13)
+- **NHN Cloud** ✅ PASS (2026-10-13)
+- **NCP** ✅ PASS (2026-10-13)
 - **IBM** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_IBM.webm`
 - **KT** ⬜ 미실행
