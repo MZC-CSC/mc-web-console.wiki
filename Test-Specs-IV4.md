@@ -23,6 +23,8 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV4_S14](#iv4_s14) | `tests/iv4/IV4_S14.spec.ts` | 54 | afbc3978 |
 | [IV4_S15](#iv4_s15) | `tests/iv4/IV4_S15.spec.ts` | 47 | 72fbae64 |
 | [IV4_S16](#iv4_s16) | `tests/iv4/IV4_S16.spec.ts` | 46 | fb5d3f76 |
+| [IV4_S17](#iv4_s17) | `tests/iv4/IV4_S17.spec.ts` | 33 | 70952fab |
+| [IV4_S18](#iv4_s18) | `tests/iv4/IV4_S18.spec.ts` | 45 | 07d046aa |
 
 ## IV4_S01
 
@@ -1032,4 +1034,94 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     expect(st.info, 'NodeGroup Active 복귀').toMatch(/Status Active/i);
   });
 }
+````
+
+## IV4_S17
+
+`tests/iv4/IV4_S17.spec.ts` · 33줄 · 해시 `70952fab` · [시나리오 보기](Test-Scenarios-IV4#iv4_s17)
+
+````ts
+// IV4_S17: TC-INFRA-026 SSH 접속 정보 확인 [정상, AWS]
+// v0.6 TC-ID: TC-INFRA-SSH-01 (Drive v0.6: 접속 정보 획득) — 레거시 registry 의 TC-INFRA-SSH-01 은 'SSH 키 목록 조회'로 다른 기능(혼동 주의).
+//   기존 spec(mcmp-e2e integration/specs/02-use/infra/use-flow-infra-03-ssh-access.spec.ts, 05-scenarios/c5-service-management-infra.spec.ts)은 절차만 참고(사용자 결정 2026-10-14)
+// 화면: Workloads > Infra Workloads → Infra(OBS 공용 mc1) → node g1-1 Node Info / Settings > Cloud Resources > SSH Keys → 해당 Keypair 상세
+// 시작 상태: admin(mcmp) 로그인, ws01/default. IV3 로 만든 Infra mc1 Running(읽기만)
+// 절차: 1.Node Info 의 Public IP · User ID(cb-user) · Keypair Name 확인 2.SSH Keys 에서 Keypair 선택 → 상세: 연결된 node(associatedObjectList) · Private Key 마스킹 3.Private Key Copy → 클립보드에 PEM
+// 기대결과: SSH 접속에 필요한 공인 IP · 사용자 · 개인키를 화면에서 얻을 수 있다
+// 비고: Private Key 는 Show 를 누르지 않고(녹화 노출 방지) Copy 로만 확인하며 값은 기록하지 않는다
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { nodeSshInfo, copyPrivateKey, SSH_INFRA, SSH_NODE } from '../../lib/iv4-ssh';
+
+test('IV4_S17_AWS TC-INFRA-026 SSH 접속 정보 확인', async ({ page }) => {
+  const key = { assoc: [] as string[] };
+  page.on('response', async (r) => {
+    if (/GetSshKey$/.test(r.url())) { try { key.assoc = (await r.json())?.responseData?.associatedObjectList ?? []; } catch { /* */ } }
+  });
+  await loginAsAdmin(page);
+  const info = await test.step(`1. ${SSH_INFRA}/${SSH_NODE} Node Info: Public IP · User · Keypair`, () => nodeSshInfo(page));
+  test.info().annotations.push({ type: 'node', description: `ip=${info.ip} user=${info.user} keypair=${info.keypair}` });
+  expect(info.ip).toMatch(/^\d+\.\d+\.\d+\.\d+$/);
+  expect(info.user).toBe('cb-user');
+  expect(info.keypair).not.toBe('');
+  await test.step(`2~3. SSH Keys → ${info.keypair} 상세 · Private Key Copy`, async () => {
+    const pem = await copyPrivateKey(page, info.keypair);
+    const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
+    test.info().annotations.push({ type: 'keypair', description: `연결 node: ${key.assoc.join(', ')} / 화면 마스킹: ${/\*{4,}/.test(body)} / 클립보드: ${pem.split('\n')[0]} … (${pem.length}자, 값 기록 안 함)` });
+    expect(key.assoc.some((a) => a.endsWith(`/infra/${SSH_INFRA}/node/${SSH_NODE}`)), 'Keypair 가 대상 node 에 연결').toBe(true);
+    expect(pem).toMatch(/^-----BEGIN [A-Z ]*PRIVATE KEY-----/);
+  });
+});
+````
+
+## IV4_S18
+
+`tests/iv4/IV4_S18.spec.ts` · 45줄 · 해시 `07d046aa` · [시나리오 보기](Test-Scenarios-IV4#iv4_s18)
+
+````ts
+// IV4_S18: TC-INFRA-027 SSH 클라이언트로 노드 접속 [정상, AWS]
+// v0.6 TC-ID: TC-INFRA-SSH-02 (Drive v0.6: SSH 클라이언트 접속) — 레거시 registry 의 TC-INFRA-SSH-02 는 'SSH 키 생성'으로 다른 기능.
+//   기존 spec 에는 외부 SSH 클라이언트 접속 코드가 없음(웹 Terminal 만: TC-WORKLOAD-MCI-01, IV4_S06)
+// 화면: IV4_S17 로 얻은 접속 정보(Node Info · SSH Keys Copy) → 테스트 PC 의 ssh 클라이언트
+// 시작 상태: admin(mcmp) 로그인, ws01/default. IV4_S17(접속 정보 획득), node Running, 보안그룹 22 허용
+// 절차: 1.Node Info 에서 공인 IP · 사용자 2.SSH Keys Copy 로 개인키 3.개인키를 임시 파일(600)로 저장 4.ssh -i <키> cb-user@<공인 IP> 'hostname; whoami' 5.임시 키 파일 삭제
+// 입력값(시트): 공인 IP · SSH 사용자 · 개인키 파일
+// 기대결과: SSH 접속 성공, 노드 hostname · 사용자 출력
+// 비고: 시트 절차가 콘솔 밖(SSH 클라이언트) 동작이라 테스트 실행 PC 의 ssh 로 수행. 22 포트가 막혀 있으면 원인(보안그룹)을 기록. 개인키 값은 기록하지 않음
+
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { nodeSshInfo, copyPrivateKey, SSH_INFRA, SSH_NODE } from '../../lib/iv4-ssh';
+
+test('IV4_S18_AWS TC-INFRA-027 SSH 클라이언트로 노드 접속', async ({ page }) => {
+  await loginAsAdmin(page);
+  const info = await test.step(`1. ${SSH_INFRA}/${SSH_NODE} 공인 IP · 사용자`, () => nodeSshInfo(page));
+  const pem = await test.step('2. SSH Keys Copy 로 개인키', () => copyPrivateKey(page, info.keypair));
+  expect(pem).toMatch(/PRIVATE KEY/);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'iv4s18-'));
+  const keyFile = path.join(dir, 'id');
+  try {
+    await test.step(`3~4. ssh -i <임시키> ${info.user}@${info.ip} 'hostname; whoami'`, async () => {
+      fs.writeFileSync(keyFile, pem.endsWith('\n') ? pem : pem + '\n', { mode: 0o600 });
+      let out = '';
+      try {
+        out = execFileSync('ssh', ['-i', keyFile, '-o', 'StrictHostKeyChecking=no', '-o', 'UserKnownHostsFile=/dev/null', '-o', 'ConnectTimeout=20', '-o', 'BatchMode=yes',
+          `${info.user}@${info.ip}`, 'hostname; whoami'], { encoding: 'utf-8', timeout: 60_000, stdio: ['ignore', 'pipe', 'pipe'] });
+      } catch (e: any) {
+        test.info().annotations.push({ type: 'ssh-error', description: String(e.stderr || e.message).replace(/\s+/g, ' ').slice(0, 400) });
+        throw e;
+      }
+      test.info().annotations.push({ type: 'ssh', description: out.replace(/\s+/g, ' ').trim() });
+      expect(out).toContain(info.user);
+      expect(out.trim().split(/\s+/)[0]).toMatch(/^ip-|^[\w-]+$/);
+    });
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true }); // 5. 임시 키 삭제
+  }
+});
 ````

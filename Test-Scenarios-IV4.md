@@ -23,6 +23,8 @@
 | [IV4_S14](#iv4_s14) | [TC-INFRA-058](Test-Cases-INFRA#tc-infra-058) | K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) | 정상 | ✅ AWS · ❌ Alibaba · ⏭️ Azure, KT · ⬜ 5건 | [IV4_S14](Test-Specs-IV4#iv4_s14) |
 | [IV4_S15](#iv4_s15) | [TC-INFRA-051](Test-Cases-INFRA#tc-infra-051) | [Infra] Infra Node 라이프사이클 ②-2: Resume → Running 확인  (IV4_S04 Suspend 의 후속) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV4_S15](Test-Specs-IV4#iv4_s15) |
 | [IV4_S16](#iv4_s16) | [TC-INFRA-036](Test-Cases-INFRA#tc-infra-036) | [K8s] K8s NodeGroup(K8s node) Scale in (2→1)  (IV4_S02 Scale out 의 후속) | 정상 | ✅ AWS · ⏭️ KT · ⬜ 7건 | [IV4_S16](Test-Specs-IV4#iv4_s16) |
+| [IV4_S17](#iv4_s17) | [TC-INFRA-026](Test-Cases-INFRA#tc-infra-026) | SSH 접속 정보 확인 (Node Info · SSH Keys Private Key Copy) | 정상 | ✅ AWS | [IV4_S17](Test-Specs-IV4#iv4_s17) |
+| [IV4_S18](#iv4_s18) | [TC-INFRA-027](Test-Cases-INFRA#tc-infra-027) | SSH 클라이언트로 노드 접속 | 정상 | ✅ AWS | [IV4_S18](Test-Specs-IV4#iv4_s18) |
 
 ## 상세
 
@@ -413,3 +415,51 @@ K8s node 수가 2→1 로 줄고 NodeGroup 은 Active 로 복귀한다
 
 - **AWS** ✅ PASS (2026-10-07) — [K8s NodeGroup / K8s node] v07 PASS(2026-10-07, 상태 확인): g1s node 2개 → Desired 2→1 Apply → 토스트 'Scaling updated K8s NG autoscale size: g1s — completed(desired 1, min 1, max 1)'. node 가 줄어드는 데 14분 이상 걸려 spec 의 15분 대기 한도를 넘겨 테스트는 실패로 끝났으나(953s), 이후 상태 확인에서 Node List 1개(i-0278…), No… · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_AWS.webm`
 - **KT** ⏭️ SKIP (2026-10-12) — SKIP(사용자 결정 2026-10-12): KT credential 은 있음(Credentials holder admin 에 kt, KT connection 220 중 verified 31, kt-kr1 선택 가능). 그러나 KT K8s 는 미구현 — cb-tumblebug assets/k8sclusterinfo.yaml 에 kt 없음, cb-spider KTDriver.go 의 ClusterHandler = false(사용자 확인). 화면에서도 Add cluster 에서 KT/kt-kr1 선…
+
+### IV4_S17
+
+**SSH 접속 정보 확인 (Node Info · SSH Keys Private Key Copy)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-INFRA-026](Test-Cases-INFRA#tc-infra-026) SSH 접속 정보 확인 |
+| 화면 | Infra Workloads → mc1 → node g1-1 Node Info / Cloud Resources > SSH Keys 상세 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. Infra mc1 Running(읽기만) |
+| 자동화 | [IV4_S17](Test-Specs-IV4#iv4_s17) |
+
+**절차**
+
+1.Node Info: Public IP · User ID · Keypair Name 2.SSH Keys → Keypair 상세: 연결 node · Private Key 마스킹 3.Copy → 클립보드 PEM
+
+**기대결과**
+
+SSH 접속에 필요한 공인 IP · 사용자 · 개인키를 화면에서 얻을 수 있다
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-15) — v07 PASS: Public IP 확인, user cb-user, keypair mc1-aws-ap-northeast-2(연결 g1-1·g1-2), 화면 마스킹, Copy → RSA PRIVATE KEY(값 미기록) · 녹화 `results-v07/iv4infra/v07_IV4_S17_AWS.webm`
+
+### IV4_S18
+
+**SSH 클라이언트로 노드 접속**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-INFRA-027](Test-Cases-INFRA#tc-infra-027) SSH 클라이언트로 노드 접속 |
+| 화면 | IV4_S17 접속 정보 → 테스트 PC ssh 클라이언트 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV4_S17, node Running, 보안그룹 22 허용 |
+| 자동화 | [IV4_S18](Test-Specs-IV4#iv4_s18) |
+
+**절차**
+
+1.Node Info 공인 IP·사용자 2.SSH Keys Copy 개인키 3.임시 키 파일(600) 4.ssh -i … cb-user@IP 'hostname; whoami' 5.임시 키 삭제
+
+**기대결과**
+
+SSH 접속 성공, hostname · 사용자 출력
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-15) — v07 PASS: ssh 접속 성공 → ip-10-35-57-49 / cb-user · 녹화 `results-v07/iv4infra/v07_IV4_S18_AWS.webm`

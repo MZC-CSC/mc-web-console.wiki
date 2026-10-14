@@ -54,6 +54,8 @@
 | [IV3_S45](#iv3_s45) | [TC-WF-018](Test-Cases-WF#tc-wf-018) | Event Listener 삭제 → 삭제 URL 호출 거부 | 정상 | ✅ 공통 | [IV3_S45](Test-Specs-IV3#iv3_s45) |
 | [IV3_S46](#iv3_s46) | [TC-WF-019](Test-Cases-WF#tc-wf-019) | Workflow 로 오브젝트 스토리지 활용 (VM · Bucket 생성, 화면 확인 범위) | 정상 | ⬜ AWS | [IV3_S46](Test-Specs-IV3#iv3_s46) |
 | [IV3_S47](#iv3_s47) | [TC-INFRA-062](Test-Cases-INFRA#tc-infra-062) | Disks 화면 action item 에서 Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (예상실패) | 예상실패 | ✅ AWS | [IV3_S47](Test-Specs-IV3#iv3_s47) |
+| [IV3_S48](#iv3_s48) | [TC-INFRA-020](Test-Cases-INFRA#tc-infra-020) | CSP별 K8s 지원 현황 확인 (지원 버전 · 이미지 지정 방식) | 정상 | ✅ 공통 | [IV3_S48](Test-Specs-IV3#iv3_s48) |
+| [IV3_S49](#iv3_s49) | [TC-INFRA-021](Test-Cases-INFRA#tc-infra-021) | K8s 이미지 선택 (이미지 지정 필요 CSP, NHN) | 정상 | ✅ NHN Cloud | [IV3_S49](Test-Specs-IV3#iv3_s49) |
 
 ## 상세
 
@@ -1182,3 +1184,51 @@ AZ 가 달라 attach 가 거부되고 사용자에게 원인(AZ 불일치)을 �
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-14) — v07 PASS(117s, 2026-10-14): [node-info g1-1] csp=aws, region=aws:ap-northeast-2, zone=ap-northeast-2d, spec=t3.micro, status=Suspended, publicIp=Region, privateIp=10.35.20.84, os=Ubuntu 22.04 / [node-before] g1-1: Suspended / Zone ap-northeast-2d / [confirm-modal] VmResume / Wou… · 녹화 `v07_IV3_S47_Disks_AttachDisk-AZMismatch_AWS_NG.webm`
+
+### IV3_S48
+
+**CSP별 K8s 지원 현황 확인 (지원 버전 · 이미지 지정 방식)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-INFRA-020](Test-Cases-INFRA#tc-infra-020) CSP별 K8s 지원 현황 확인 |
+| 화면 | Workloads > K8s Workloads → Add cluster(기본 폼) → Cloud Provider / Region |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=p1 선택된 상태에서 시작. CSP Connection 등록 |
+| 자동화 | [IV3_S48](Test-Specs-IV3#iv3_s48) |
+
+**절차**
+
+1.Add cluster 2.Provider 9종별 Region 선택 3.GetAvailableK8sVersion 응답·버전 기록 4.NodeGroup 이미지 칸 표시 여부 기록 5.Deploy 안 함
+
+**기대결과**
+
+Provider 별 지원 K8s 버전 목록 조회(2xx), 이미지 지정 방식 표시
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-15) — v07 PASS: 버전 조회 오류 없음. 지원 버전: Azure 1.36/1.35/1.34, GCP 1.35/1.34, Alibaba 1.36/1.35, NCP·IBM 조회. AWS·Tencent 는 버전 조회 호출 없음, KT 미구현. 이미지 칸: Azure·GCP 등 타입 B 표시 · 녹화 `results-v07/iv4infra/v07_IV3_S48.webm`
+
+### IV3_S49
+
+**K8s 이미지 선택 (이미지 지정 필요 CSP, NHN)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-INFRA-021](Test-Cases-INFRA#tc-infra-021) K8s 이미지 선택 (이미지 지정 필요 CSP) |
+| 화면 | K8s Workloads → Add cluster → NodeGroup Image 검색 모달(#image-search-pmk) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=p1 선택된 상태에서 시작. NHN Connection nhn-kr1 |
+| 자동화 | [IV3_S49](Test-Specs-IV3#iv3_s49) |
+
+**절차**
+
+1.NHN · nhn-kr1 2.Spec r2.c4m16 적용 3.Image 검색 → 목록 4.행 선택 → Apply → Image 칸 반영 5.Deploy 안 함
+
+**기대결과**
+
+이미지 검색 2xx, 선택 가능한 이미지 목록, 선택 이미지 반영
+
+**결과 (v07)**
+
+- **NHN Cloud** ✅ PASS (2026-10-15) — v07 PASS: SearchImage 200 · 38건 → Ubuntu Server 24.04.3 LTS 선택 → Image 칸 5c38715f-0375-4167-af4e-56f75ba8b252 · 녹화 `results-v07/iv4infra/v07_IV3_S49_NHNCloud.webm`

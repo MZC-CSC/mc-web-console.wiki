@@ -54,6 +54,8 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV3_S45](#iv3_s45) | `tests/iv3/IV3_S45.spec.ts` | 62 | 67c732ba |
 | [IV3_S46](#iv3_s46) | `tests/iv3/IV3_S46.spec.ts` | 107 | 452c47cb |
 | [IV3_S47](#iv3_s47) | `tests/iv3/IV3_S47.spec.ts` | 95 | 1a6ba850 |
+| [IV3_S48](#iv3_s48) | `tests/iv3/IV3_S48.spec.ts` | 52 | 9c5cc10c |
+| [IV3_S49](#iv3_s49) | `tests/iv3/IV3_S49.spec.ts` | 60 | 333eb26c |
 
 ## IV3_S01
 
@@ -2775,4 +2777,128 @@ for (const c of activeCsps(["AWS"])) {
     }
   });
 }
+````
+
+## IV3_S48
+
+`tests/iv3/IV3_S48.spec.ts` · 52줄 · 해시 `9c5cc10c` · [시나리오 보기](Test-Scenarios-IV3#iv3_s48)
+
+````ts
+// IV3_S48: TC-INFRA-020 CSP별 K8s 지원 현황 확인 [정상, 공통] (기능목록 제외 TC)
+// v0.6 TC-ID: TC-INFRA-K8S-00 — 기존 정의(mcmp-e2e definitions/01-unit-tests/infra.md, TODO)는 절차만 참고(사용자 결정 2026-10-14)
+// 화면: Workloads > K8s Workloads → Add cluster(기본 폼) → Cloud Provider / Region
+// 시작 상태: admin(mcmp) 로그인, Workspace=ws01 / Project=p1. CSP Connection 등록
+// 절차: 1.Add cluster 2.Provider 별로 한국(또는 기본) Region 선택 3.화면이 부르는 지원 버전 조회(GetAvailableK8sVersion) 응답과 Cluster Version 후보 기록
+//   4.노드 이미지 지정 필요 여부: NodeGroup 이미지 칸(Use Default / 검색) 표시 기록 5.Deploy 는 누르지 않음
+// 기대결과: Provider 별 지원 K8s 버전 목록 조회(2xx), 이미지 지정 방식 표시
+// 비고: 레거시 정의의 k8sClusterInfo · checkK8sNodeImageDesignation 은 2026-10-14 화면에서 호출되지 않음(호출 여부를 기록). KT 는 K8s 미구현(IV4 K8s SKIP 결정)
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { gotoK8s } from '../../lib/iv3-k8s';
+
+const CONN: Record<string, string> = { AWS: 'aws-ap-northeast-2', AZURE: 'azure-koreacentral', GCP: 'gcp-asia-northeast3', ALIBABA: 'alibaba-ap-northeast-2', TENCENT: 'tencent-ap-seoul', NHN: 'nhn-kr1', NCP: 'ncp-kr', IBM: 'ibm-jp-tok', KT: 'kt-kr1' };
+
+test('IV3_S48 TC-INFRA-020 CSP별 K8s 지원 현황 확인', async ({ page }) => {
+  test.setTimeout(15 * 60_000);
+  const calls: { url: string; req: string; status: number; body: string }[] = [];
+  page.on('response', async (r) => {
+    if (!/AvailableK8sVersion|K8sClusterInfo|K8sNodeImageDesignation/i.test(r.url())) return;
+    calls.push({ url: r.url().replace(/^https?:\/\/[^/]+/, ''), req: r.request().postData() ?? '', status: r.status(), body: (await r.text().catch(() => '')).slice(0, 600) });
+  });
+  await loginAsAdmin(page);
+  await gotoK8s(page, 'p1');
+  await page.getByText('Add cluster').first().click();
+  await page.locator('#cluster_name_dynamic').waitFor({ timeout: 30_000 });
+  const results: Record<string, string> = {};
+  for (const [p, conn] of Object.entries(CONN)) {
+    await test.step(`${p}: Region [${p}] ${conn} → 지원 버전`, async () => {
+      const n0 = calls.length;
+      await page.locator('#cluster_provider_dynamic').selectOption(p);
+      const region = `[${p}] ${conn}`;
+      const has = await expect.poll(() => page.locator('#cluster_region_dynamic').evaluate((s, v) => [...(s as HTMLSelectElement).options].some((o) => o.value === v), region), { timeout: 30_000 }).toBe(true).then(() => true, () => false);
+      if (!has) { results[p] = `Region ${region} 없음`; return; }
+      await page.locator('#cluster_region_dynamic').selectOption(region);
+      await expect.poll(() => calls.slice(n0).some((c) => /AvailableK8sVersion/.test(c.url)), { timeout: 30_000 }).toBe(true).catch(() => {});
+      const c = calls.slice(n0).filter((x) => /AvailableK8sVersion/.test(x.url)).at(-1);
+      let versions: string[] = [];
+      try { versions = (JSON.parse(c?.body ?? '{}').responseData ?? []).map((v: any) => v.name || v.id).filter(Boolean); } catch { /* */ }
+      const img = await page.locator('#nodegroup_image_dynamic').isVisible().catch(() => false);
+      results[p] = `HTTP ${c?.status ?? '-'} 버전 ${versions.length ? versions.join(',') : '(없음)'} / NodeGroup 이미지 칸 ${img ? '표시(Use Default·검색)' : '없음(클러스터만 생성)'}`;
+    });
+  }
+  test.info().annotations.push({ type: 'support', description: Object.entries(results).map(([k, v]) => `${k}: ${v}`).join(' || ') });
+  test.info().annotations.push({ type: 'other-apis', description: calls.filter((c) => !/AvailableK8sVersion/.test(c.url)).map((c) => `${c.status} ${c.url}`).join(', ') || 'k8sClusterInfo · checkK8sNodeImageDesignation 호출 없음' });
+  const failed = calls.filter((c) => c.status >= 400);
+  expect(failed.map((c) => `${c.status} ${c.req}`), '지원 버전 조회 오류 없음').toEqual([]);
+  const supported = Object.entries(results).filter(([k, v]) => k !== 'KT' && /버전 (?!\(없음\))/.test(v)).map(([k]) => k);
+  test.info().annotations.push({ type: 'supported', description: supported.join(', ') });
+  expect(supported.length, 'K8s 지원 버전이 조회된 CSP').toBeGreaterThan(0);
+});
+````
+
+## IV3_S49
+
+`tests/iv3/IV3_S49.spec.ts` · 60줄 · 해시 `333eb26c` · [시나리오 보기](Test-Scenarios-IV3#iv3_s49)
+
+````ts
+// IV3_S49: TC-INFRA-021 K8s 이미지 선택 (이미지 지정 필요 CSP) [정상, NHN Cloud]
+// v0.6 TC-ID: TC-INFRA-K8S-02 — 기존 spec(mcmp-e2e mc-web-console/specs/web-bug-092-k8s-image-selection.spec.ts)은 절차만 참고(사용자 결정 2026-10-14)
+// 화면: Workloads > K8s Workloads → Add cluster → NodeGroup 의 Image 칸 검색(돋보기) → 이미지 검색 모달 → 이미지 선택
+// 시작 상태: admin(mcmp) 로그인, Workspace=ws01 / Project=p1. NHN Cloud Connection(nhn-kr1)
+// 절차: 1.Add cluster → Provider NHN · Region nhn-kr1 2.NodeGroup Spec 검색 → r2.c4m16 적용 3.Image 검색 모달 → 검색 → 이미지 목록 4.이미지 행 선택 → 적용 → Image 칸에 반영 5.Deploy 는 누르지 않음(과금 없음)
+// 입력값: provider NHN, region nhn-kr1, Spec r2.c4m16(4 vCPU / 16 GB, lib/data NHN K8s)
+// 기대결과: 이미지 검색 2xx, 선택 가능한 이미지 목록 표시, 선택한 이미지가 NodeGroup Image 에 반영
+// 비고: NHN 은 노드 이미지 지정이 필요한 CSP(WEB-BUG-092 이력). 이미지 모달은 Spec 선택 후 열린다(validateAndOpenImageModalPmk)
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { gotoK8s, pickSpecInModal } from '../../lib/iv3-k8s';
+
+test('IV3_S49_NHNCloud TC-INFRA-021 K8s 이미지 선택 (이미지 지정 필요 CSP)', async ({ page }) => {
+  test.setTimeout(15 * 60_000);
+  const img: { status: number; url: string; n: number }[] = [];
+  page.on('response', async (r) => {
+    if (!/Image/i.test(r.url()) || !/mc-infra-manager/.test(r.url())) return;
+    let n = -1; try { const j = await r.json(); n = (j?.responseData?.imageList ?? j?.responseData ?? []).length; } catch { /* */ }
+    img.push({ status: r.status(), url: r.url().replace(/^https?:\/\/[^/]+/, ''), n });
+  });
+  await loginAsAdmin(page);
+  await gotoK8s(page, 'p1');
+  await test.step('1. Add cluster → NHN · nhn-kr1', async () => {
+    await page.getByText('Add cluster').first().click();
+    await page.locator('#cluster_provider_dynamic').selectOption('NHN');
+    await expect.poll(() => page.locator('#cluster_region_dynamic').evaluate((s) => [...(s as HTMLSelectElement).options].some((o) => o.value === '[NHN] nhn-kr1')), { timeout: 30_000 }).toBe(true);
+    await page.locator('#cluster_region_dynamic').selectOption('[NHN] nhn-kr1');
+    await page.waitForTimeout(3000);
+  });
+  await test.step('2. NodeGroup Spec r2.c4m16 적용', async () => {
+    await page.locator('#nodegroup_spec_dynamic').locator('xpath=../..').locator('a[data-bs-target="#spec-search-pmk"]').click();
+    expect(await pickSpecInModal(page, { spec: 'r2.c4m16', mem: 16, cpu: 4 }), 'Spec r2.c4m16 검색').toBe(true);
+    await page.locator('#spec-search-pmk button[onclick*="applySpecInfoPmk"]').click();
+    await expect(page.locator('#nodegroup_spec_dynamic')).toHaveValue(/r2\.c4m16/, { timeout: 10_000 });
+  });
+  await test.step('3. Image 검색 모달 → 검색 → 목록', async () => {
+    await page.locator('a[onclick*="validateAndOpenImageModalPmk"]').first().click();
+    await page.locator('#image-search-pmk.show').waitFor({ state: 'visible', timeout: 20_000 });
+    await page.locator('#image-search-pmk a[onclick*="getRecommendImageInfoPmk"]').first().click();
+    const rows = page.locator('#image-table-pmk .tabulator-tableholder .tabulator-row');
+    await expect(rows.first()).toBeVisible({ timeout: 120_000 });
+    test.info().annotations.push({ type: 'images', description: `API ${img.map((i) => `${i.status} ${i.url.split('/').pop()} ${i.n}건`).join(', ')} / 화면 ${(await page.locator('#image-table-pmk .tabulator-page-counter').textContent().catch(() => '')) ?? ''} / 첫 행 ${(await rows.first().innerText()).replace(/\s+/g, ' ').slice(0, 200)}` });
+    expect(img.some((i) => i.status < 300)).toBe(true);
+  });
+  await test.step('4. 이미지 행 선택 → Apply → Image 칸 반영', async () => {
+    const row = page.locator('#image-table-pmk .tabulator-tableholder .tabulator-row').first();
+    const rowText = (await row.innerText()).replace(/\s+/g, ' ');
+    const imageId = rowText.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/)?.[0] ?? '';
+    await row.click();
+    // 모달 하단 버튼은 Use Default(applyDefaultImagePmk) · Apply(applyImageInfoPmk) — Apply 를 정확히 지정(2026-10-14)
+    await page.locator('#image-search-pmk button[onclick*="applyImageInfoPmk"]').click();
+    await expect(page.locator('#nodegroup_image_dynamic')).not.toHaveValue('', { timeout: 15_000 });
+    const v = await page.locator('#nodegroup_image_dynamic').inputValue();
+    test.info().annotations.push({ type: 'selected', description: `행 ${rowText.slice(0, 120)} → Image 칸 ${v}` });
+    expect(v, '선택한 이미지(Use Default 아님)').not.toBe('default');
+    if (imageId) expect(v).toContain(imageId);
+  });
+});
 ````

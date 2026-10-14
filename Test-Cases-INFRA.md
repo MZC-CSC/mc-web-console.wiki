@@ -3,7 +3,7 @@
 > 생성: 2026-10-14 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 62개 · 테스트 시나리오 있음 56 · ✅ PASS 44 · ❌ FAIL 3 · ⏭️ SKIP 1 · ⬜ 미실행 8 · 📝 미작성 5 (판정 집계는 기능목록 제외 1개 제외)
+TC 62개 · 테스트 시나리오 있음 60 · ✅ PASS 47 · ❌ FAIL 3 · ⏭️ SKIP 1 · ⬜ 미실행 8 · 📝 미작성 2 (판정 집계는 기능목록 제외 1개 제외)
 
 ## 목록
 
@@ -28,14 +28,14 @@ TC 62개 · 테스트 시나리오 있음 56 · ✅ PASS 44 · ❌ FAIL 3 · ⏭
 | [TC-INFRA-017](#tc-infra-017) | Infra Image Recommendation (Spec 조회 선행) | 정상 | C4 Infra/K8s 생성 / Infra | [IV3_S24](Test-Scenarios-IV3#iv3_s24) | ✅ PASS | 3/9 | ✅ AWS, GCP, KT · ⬜ 6건 |
 | [TC-INFRA-018](#tc-infra-018) | 직접 Infra 생성 (Add Infra) | 정상 | C4 Infra/K8s 생성 / Infra | [IV3_S02](Test-Scenarios-IV3#iv3_s02) | ✅ PASS | 9/9 | ✅ 9건 |
 | [TC-INFRA-019](#tc-infra-019) | 직접 Infra 생성 이름 중복 거부 | 예외 | C4 Infra/K8s 생성 / Infra | [IV3_S10](Test-Scenarios-IV3#iv3_s10) | ✅ PASS | 1/1 | ✅ AWS |
-| TC-INFRA-020 (기능목록 제외) | CSP별 K8s 지원 현황 확인 | 정상 | C4 Infra/K8s 생성 / K8s | 미작성 | 📝 미작성 | — |  |
-| TC-INFRA-021 | K8s 이미지 선택 (이미지 지정 필요 CSP) | 정상 | C4 Infra/K8s 생성 / K8s | 미작성 | 📝 미작성 | — |  |
+| [TC-INFRA-020](#tc-infra-020) (기능목록 제외) | CSP별 K8s 지원 현황 확인 | 정상 | C4 Infra/K8s 생성 / K8s | [IV3_S48](Test-Scenarios-IV3#iv3_s48) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-INFRA-021](#tc-infra-021) | K8s 이미지 선택 (이미지 지정 필요 CSP) | 정상 | C4 Infra/K8s 생성 / K8s | [IV3_S49](Test-Scenarios-IV3#iv3_s49) | ✅ PASS | 1/1 | ✅ NHN Cloud |
 | [TC-INFRA-022](#tc-infra-022) | K8s 직접 생성 타입 A: Cluster 생성 → Creating 확인 | 정상 | C4 Infra/K8s 생성 / K8s | [IV3_S17](Test-Scenarios-IV3#iv3_s17) | ✅ PASS | 1/9 | ✅ AWS · ⬜ 8건 |
 | [TC-INFRA-023](#tc-infra-023) | K8s 직접 생성 타입 B: Cluster + NodeGroup 한 번에 생성 | 정상 | C4 Infra/K8s 생성 / K8s | [IV3_S18](Test-Scenarios-IV3#iv3_s18) | ⬜ 미실행 | 0/9 | ⏭️ AWS · ⬜ 8건 |
 | [TC-INFRA-024](#tc-infra-024) | K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 | 정상 | C4 Infra/K8s 생성 / K8s | [IV3_S19](Test-Scenarios-IV3#iv3_s19) | ✅ PASS | 1/9 | ✅ Azure · ⏭️ AWS · ⬜ 7건 |
 | [TC-INFRA-025](#tc-infra-025) | K8s Expert 생성 Subnet 1개(단일 AZ) 선택 시 오류 | 예외 | C4 Infra/K8s 생성 / K8s | [IV3_S22](Test-Scenarios-IV3#iv3_s22) | ⬜ 미실행 | 0/1 | ⬜ AWS |
-| TC-INFRA-026 | SSH 접속 정보 확인 | 정상 | C5 서비스 확인 및 확장 / Infra | 미작성 | 📝 미작성 | — |  |
-| TC-INFRA-027 | SSH 클라이언트로 노드 접속 | 정상 | C5 서비스 확인 및 확장 / Infra | 미작성 | 📝 미작성 | — |  |
+| [TC-INFRA-026](#tc-infra-026) | SSH 접속 정보 확인 | 정상 | C5 서비스 확인 및 확장 / Infra | [IV4_S17](Test-Scenarios-IV4#iv4_s17) | ✅ PASS | 1/1 | ✅ AWS |
+| [TC-INFRA-027](#tc-infra-027) | SSH 클라이언트로 노드 접속 | 정상 | C5 서비스 확인 및 확장 / Infra | [IV4_S18](Test-Scenarios-IV4#iv4_s18) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-INFRA-028](#tc-infra-028) | Infra Terminal 접속·원격 커맨드 (Infra/Node) | 정상 | C5 서비스 확인 및 확장 / Infra | [IV4_S06](Test-Scenarios-IV4#iv4_s06) | ⬜ 미실행 | 0/9 | ⬜ 9건 |
 | [TC-INFRA-029](#tc-infra-029) | Terminal 파일 전송 (Public IP Terminal) | 정상 | C5 서비스 확인 및 확장 / Infra | [IV4_S12](Test-Scenarios-IV4#iv4_s12) | ❌ FAIL | 2/9 | ✅ AWS · ❌ KT · ⬜ 7건 |
 | [TC-INFRA-030](#tc-infra-030) | 생성된 Infra 에 NodeGroup 추가 | 정상 | C5 서비스 확인 및 확장 / Infra | [IV3_S03](Test-Scenarios-IV3#iv3_s03) | ✅ PASS | 3/10 | ✅ AWS, AWS, KT · ⬜ 7건 |
@@ -469,6 +469,40 @@ TC 62개 · 테스트 시나리오 있음 56 · ✅ PASS 44 · ❌ FAIL 3 · ⏭
 
 - **AWS** ✅ PASS (2026-10-08) · 녹화 `v07_IV3_S10_InfraWorkloads_CreateDuplicateName_AWS_NG.webm`
 
+### TC-INFRA-020
+
+**CSP별 K8s 지원 현황 확인** (기능목록 제외)
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C4 서비스 생성 및 활용 (WF 미활용) / Infra/K8s 생성 / K8s |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV3_S48](Test-Scenarios-IV3#iv3_s48) CSP별 K8s 지원 현황 확인 (지원 버전 · 이미지 지정 방식) |
+| spec | [IV3_S48](Test-Specs-IV3#iv3_s48) |
+| v0.6 TC-ID | TC-INFRA-K8S-00 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-15) · 녹화 `results-v07/iv4infra/v07_IV3_S48.webm`
+
+### TC-INFRA-021
+
+**K8s 이미지 선택 (이미지 지정 필요 CSP)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C4 서비스 생성 및 활용 (WF 미활용) / Infra/K8s 생성 / K8s |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV3_S49](Test-Scenarios-IV3#iv3_s49) K8s 이미지 선택 (이미지 지정 필요 CSP, NHN) |
+| spec | [IV3_S49](Test-Specs-IV3#iv3_s49) |
+| v0.6 TC-ID | TC-INFRA-K8S-02 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **NHN Cloud** ✅ PASS (2026-10-15) · 녹화 `results-v07/iv4infra/v07_IV3_S49_NHNCloud.webm`
+
 ### TC-INFRA-022
 
 **K8s 직접 생성 타입 A: Cluster 생성 → Creating 확인**
@@ -560,6 +594,40 @@ TC 62개 · 테스트 시나리오 있음 56 · ✅ PASS 44 · ❌ FAIL 3 · ⏭
 **Provider 결과 (v07)**
 
 - **AWS** ⬜ 미실행
+
+### TC-INFRA-026
+
+**SSH 접속 정보 확인**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C5 운용 중 서비스 관리1 / 서비스 확인 및 확장 / Infra |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV4_S17](Test-Scenarios-IV4#iv4_s17) SSH 접속 정보 확인 (Node Info · SSH Keys Private Key Copy) |
+| spec | [IV4_S17](Test-Specs-IV4#iv4_s17) |
+| v0.6 TC-ID | TC-INFRA-SSH-01 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-15) · 녹화 `results-v07/iv4infra/v07_IV4_S17_AWS.webm`
+
+### TC-INFRA-027
+
+**SSH 클라이언트로 노드 접속**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C5 운용 중 서비스 관리1 / 서비스 확인 및 확장 / Infra |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV4_S18](Test-Scenarios-IV4#iv4_s18) SSH 클라이언트로 노드 접속 |
+| spec | [IV4_S18](Test-Specs-IV4#iv4_s18) |
+| v0.6 TC-ID | TC-INFRA-SSH-02 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-15) · 녹화 `results-v07/iv4infra/v07_IV4_S18_AWS.webm`
 
 ### TC-INFRA-028
 
