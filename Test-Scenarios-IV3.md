@@ -37,7 +37,7 @@
 | [IV3_S28](#iv3_s28) | [TC-IAM-056](Test-Cases-IAM#tc-iam-056) | Project 삭제: 할당 해제된 Project 삭제 | 정상 | ✅ 공통 | [IV3_S28](Test-Specs-IV3#iv3_s28) |
 | [IV3_S29](#iv3_s29) | [TC-INFRA-046](Test-Cases-INFRA#tc-infra-046) | NLB Edit: NLB 대상 node 할당 해제 / 재할당 | 정상 | ✅ AWS | [IV3_S29](Test-Specs-IV3#iv3_s29) |
 | [IV3_S30](#iv3_s30) | [TC-INFRA-044](Test-Cases-INFRA#tc-infra-044) | Disks 화면에서 Data Disk Detach (Data Disk Detail 의 Detach) | 정상 | ✅ AWS | [IV3_S30](Test-Specs-IV3#iv3_s30) |
-| [IV3_S31](#iv3_s31) | [TC-INFRA-060](Test-Cases-INFRA#tc-infra-060) | Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (예상실패) | 예상실패 | ❌ AWS | [IV3_S31](Test-Specs-IV3#iv3_s31) |
+| [IV3_S31](#iv3_s31) | [TC-INFRA-060](Test-Cases-INFRA#tc-infra-060) | Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (예상실패) | 예상실패 | ✅ AWS | [IV3_S31](Test-Specs-IV3#iv3_s31) |
 | [IV3_S32](#iv3_s32) | [TC-INFRA-061](Test-Cases-INFRA#tc-infra-061) | NLB 삭제 | 정상 | ✅ AWS | [IV3_S32](Test-Specs-IV3#iv3_s32) |
 | [IV3_S33](#iv3_s33) | [TC-WF-004](Test-Cases-WF#tc-wf-004) | Workflow 목록 조회 (기본 Workflow 10종 · 컬럼 · Action 버튼) | 정상 | ✅ 공통 | [IV3_S33](Test-Specs-IV3#iv3_s33) |
 | [IV3_S34](#iv3_s34) | [TC-WF-001](Test-Cases-WF#tc-wf-001) | Workflow Engine(Jenkins) 수정 및 연동 확인 (SampleOss EDIT → Connection Check → Edit) | 정상 | ✅ 공통 | [IV3_S34](Test-Specs-IV3#iv3_s34) |
@@ -800,7 +800,7 @@ AZ 가 달라 attach 가 거부되고 사용자에게 원인(AZ 불일치)을 �
 
 **결과 (v07)**
 
-- **AWS** ❌ FAIL (2026-10-12) — FAIL(2026-10-12 11:17, stage, ws01/default, Infra mt1 / node g1-1, Playwright 녹화). 전제: disk1c Available, Zone ap-northeast-2a(API GetAllDataDisk/GetDataDisk 의 zone 값 — Disks 목록·Data Disk Detail 화면에는 Zone 미표시), g1-1 Zone ap-northeast-2d. 절차: Node Info > + Attach Disk > Existing D… · 녹화 `v07_IV3_S31_InfraWorkloads_AttachDisk-AZMismatch_AWS_NG.webm`
+- **AWS** ✅ PASS (2026-10-14) — 10-12 FAIL(오류 표시 없음) 정정: 오류 토스트는 autohide 5초인데 spec 이 팝업 대기(최대 90초) 뒤에 읽어 놓쳤음 → lib/ui.ts watchToasts 로 Attach 직후부터 기록. Attach 거부 후 팝업이 남는 것은 정상(다른 disk 선택·생성용, Cancel 로 닫음). v07 PASS(159s, 2026-10-14): [disk-before] {"name":"disk1c","_provider":"aws","_region":"ap-northeast-2",… · 녹화 `v07_IV3_S31_InfraWorkloads_AttachDisk-AZMismatch_AWS_NG.webm`
 
 ### IV3_S32
 

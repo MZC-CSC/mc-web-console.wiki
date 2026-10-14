@@ -35,7 +35,7 @@
 | [lib/roles.ts](#librolests) | 94 | 9c919115 |
 | [lib/runtag.ts](#libruntagts) | 7 | d6bac09c |
 | [lib/sync.ts](#libsyncts) | 118 | f0046219 |
-| [lib/ui.ts](#libuits) | 114 | a05de17f |
+| [lib/ui.ts](#libuits) | 137 | bab45566 |
 | [lib/workflow.ts](#libworkflowts) | 151 | bf9f5da6 |
 | [tests/iv7/monitoring.ts](#testsiv7monitoringts) | 168 | 5f35b1cd |
 | [playwright.config.ts](#playwrightconfigts) | 33 | 4d3a401d |
@@ -4010,7 +4010,7 @@ export async function listProviderRows(page: Page, url: string, prov: string) {
 
 ## lib/ui.ts
 
-해시 `a05de17f` · 114줄
+해시 `bab45566` · 137줄
 
 ````ts
 import { test } from '@playwright/test';
@@ -4122,6 +4122,29 @@ export async function menuSnapshot(page: Page): Promise<string[]> {
 /** 화면에 떠 있는 토스트(빨간 오류 등) 텍스트. */
 export async function toasts(page: Page): Promise<string[]> {
   return page.locator('[class*="toast"], [role="alert"]').allInnerTexts();
+}
+
+/**
+ * 토스트 기록 시작 — 이후 나타난 토스트를 사라져도(autohide 5초) 모두 모은다. 반환 함수로 읽는다(시각 ms·텍스트).
+ * 화면 이동(페이지 로드)이 있으면 기록이 끊기므로 같은 화면 안의 동작에만 쓴다(2026-10-14, IV3_S31).
+ */
+export async function watchToasts(page: Page): Promise<() => Promise<string[]>> {
+  await page.evaluate(() => {
+    const w = window as any; const t0 = Date.now();
+    w.__toastLog = [] as string[];
+    const sel = '[class*="toast"], [role="alert"]';
+    // 기록 시작 시 이미 떠 있던 토스트는 제외, 이후 새 텍스트만(같은 컨테이너를 재사용해도 텍스트가 바뀌면 기록)
+    const seen = new Set<string>();
+    const texts = () => [...document.querySelectorAll(sel)].map((e) => (e as HTMLElement).innerText?.replace(/\s+/g, ' ').trim()).filter(Boolean) as string[];
+    texts().forEach((s) => seen.add(s));
+    const grab = () => texts().forEach((s) => {
+      if (!seen.has(s)) { seen.add(s); w.__toastLog.push(`+${((Date.now() - t0) / 1000).toFixed(1)}s ${s}`); }
+    });
+    w.__toastObs?.disconnect();
+    w.__toastObs = new MutationObserver(grab);
+    w.__toastObs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  });
+  return () => page.evaluate(() => [...((window as any).__toastLog ?? [])]).catch(() => []);
 }
 
 /** 알럿이 발생할 때까지 대기하지 않고, fixtures 의 dialogs 로그를 검사한다. */

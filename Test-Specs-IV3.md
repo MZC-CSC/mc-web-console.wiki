@@ -37,7 +37,7 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV3_S28](#iv3_s28) | `tests/iv3/IV3_S28.spec.ts` | 29 | b83116eb |
 | [IV3_S29](#iv3_s29) | `tests/iv3/IV3_S29.spec.ts` | 75 | f51fe929 |
 | [IV3_S30](#iv3_s30) | `tests/iv3/IV3_S30.spec.ts` | 54 | ea5e9d7f |
-| [IV3_S31](#iv3_s31) | `tests/iv3/IV3_S31.spec.ts` | 59 | 87e048ee |
+| [IV3_S31](#iv3_s31) | `tests/iv3/IV3_S31.spec.ts` | 70 | 44a868e3 |
 | [IV3_S32](#iv3_s32) | `tests/iv3/IV3_S32.spec.ts` | 48 | eac94caf |
 | [IV3_S33](#iv3_s33) | `tests/iv3/IV3_S33.spec.ts` | 44 | 1ee4b36d |
 | [IV3_S34](#iv3_s34) | `tests/iv3/IV3_S34.spec.ts` | 82 | a0673427 |
@@ -1599,7 +1599,7 @@ for (const c of activeCsps(['AWS'])) {
 
 ## IV3_S31
 
-`tests/iv3/IV3_S31.spec.ts` · 59줄 · 해시 `87e048ee` · [시나리오 보기](Test-Scenarios-IV3#iv3_s31)
+`tests/iv3/IV3_S31.spec.ts` · 70줄 · 해시 `44a868e3` · [시나리오 보기](Test-Scenarios-IV3#iv3_s31)
 
 ````ts
 // IV3_S31: Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (예상실패) [AWS] — 사용자 지시 2026-10-12
@@ -1610,7 +1610,7 @@ for (const c of activeCsps(['AWS'])) {
 // 참고(2026-10-12 S04/S05/S15 실행): 거부 시 팝업이 닫히지 않고 오류 표시 없음. Disks 화면·상세에는 Zone 이 표시되지 않음(API GetDataDisk 에는 zone 있음)
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
-import { loginAsAdmin, toasts } from '../../lib/ui';
+import { loginAsAdmin, toasts, watchToasts } from '../../lib/ui';
 import { blockDevice, diskCells, nodeField, openInfraDetail, openNodeInfo } from '../../lib/infra';
 
 const INPUT: Record<string, { infra: string; ng: string; node: string; disk: string } | undefined> = {
@@ -1635,7 +1635,15 @@ for (const c of activeCsps(["AWS"])) {
     await openInfraDetail(page, inp!.infra);
     let info = await openNodeInfo(page, inp!.ng, inp!.node);
     const nodeZone = nodeField(info, 'Zone');
-    test.info().annotations.push({ type: 'zones', description: `node ${inp!.node}=${nodeZone} / disk ${inp!.disk}=${diskZone}` });
+    test.info().annotations.push({ type: 'zones', description: `node ${inp!.node}=${nodeZone} (Node Status ${nodeField(info, 'Node Status')}) / disk ${inp!.disk}=${diskZone}` });
+    // Attach 요청 응답 기록(2026-10-14): 화면에 오류가 없어도 서버가 무엇을 돌려주는지 남긴다
+    const api: string[] = [];
+    page.on('response', async (r) => {
+      if (r.request().method() === 'POST' && /attach|datadisk|disk/i.test(r.url()) && !/GetAllDataDisk|GetDataDisk/.test(r.url())) {
+        const t = (await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 300);
+        api.push(`${r.status()} ${r.url().replace(/^https?:\/\/[^/]+/, '')} ${t}`);
+      }
+    });
     expect(diskZone && nodeZone && diskZone !== nodeZone, 'disk 와 node 의 AZ 가 다름(전제)').toBeTruthy();
 
     await page.getByText('+ Attach Disk').first().click();
@@ -1643,11 +1651,14 @@ for (const c of activeCsps(["AWS"])) {
     await expect(m).toBeVisible();
     await m.locator('#node-attach-mode-existing').check();
     await m.locator('#node-attach-disk-select').selectOption({ label: inp!.disk });
+    // 오류 토스트는 autohide 5초 → 팝업 대기(최대 90초) 뒤에 읽으면 놓친다. Attach 전에 기록을 걸어 둔다(2026-10-14)
+    const readToasts = await watchToasts(page);
     await m.locator('#node-attach-disk-execute-btn').click();
     const closed = await m.waitFor({ state: 'hidden', timeout: 90_000 }).then(() => true, () => false);
-    const msgs = (await toasts(page)).map((s) => s.replace(/\s+/g, ' ')).filter(Boolean);
+    const msgs = [...await readToasts(), ...(await toasts(page)).map((s) => s.replace(/\s+/g, ' ')).filter(Boolean)];
     const modalText = closed ? '' : (await m.innerText()).replace(/\s+/g, ' ').slice(0, 300);
     test.info().annotations.push({ type: 'attach-result', description: `팝업 ${closed ? '닫힘' : '90초 후에도 열림'} / 토스트: ${msgs.join(' | ').slice(0, 400) || '(없음)'} / 팝업: ${modalText}` });
+    test.info().annotations.push({ type: 'attach-api', description: api.join(' | ').slice(0, 600) || '(요청 없음)' });
     if (!closed) await m.getByRole('button', { name: 'Cancel' }).click();
 
     const after = await diskCells(page, inp!.disk);
