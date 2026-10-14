@@ -14,7 +14,7 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 
 - TC 판정: 커버리지 항목 중 FAIL 1건 이상 → ❌ FAIL / 아니면 PASS 1건 이상 → ✅ PASS / BLOCKED → 🚧 / 전부 SKIP → ⏭️ / 그 밖 → ⬜ 미실행 / 테스트 시나리오 없음 → 📝 미작성
 - 커버리지 = PASS·FAIL 이 난 Provider 수 / 대상 Provider 수
-- 아래 표는 기능목록 제외 TC 5개(TC-IAM-044, TC-IAM-045, TC-IAM-046, TC-IAM-047, TC-INFRA-020)를 뺀 242개 기준입니다. 제외 TC 도 Framework 페이지에는 있습니다.
+- 아래 표는 기능목록 제외 TC 5개(TC-IAM-044, TC-IAM-045, TC-IAM-046, TC-IAM-047, TC-INFRA-020)를 뺀 243개 기준입니다. 제외 TC 도 Framework 페이지에는 있습니다.
 
 ## Framework 별
 
@@ -24,11 +24,11 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | mc-iam-manager | 52 | 31 | 31 | 0 | 0 | 0 | 0 | 21 | [Test-Cases-IAM](Test-Cases-IAM) |
 | mc-infra-manager | 60 | 49 | 37 | 4 | 0 | 0 | 8 | 11 | [Test-Cases-INFRA](Test-Cases-INFRA) |
 | mc-application-manager | 23 | 8 | 3 | 5 | 0 | 0 | 0 | 15 | [Test-Cases-APP](Test-Cases-APP) |
-| mc-workflow-manager | 18 | 5 | 2 | 0 | 0 | 0 | 3 | 13 | [Test-Cases-WF](Test-Cases-WF) |
+| mc-workflow-manager | 19 | 19 | 15 | 0 | 0 | 0 | 4 | 0 | [Test-Cases-WF](Test-Cases-WF) |
 | mc-data-manager | 21 | 20 | 20 | 0 | 0 | 0 | 0 | 1 | [Test-Cases-DATA](Test-Cases-DATA) |
 | mc-observability | 30 | 6 | 4 | 2 | 0 | 0 | 0 | 24 | [Test-Cases-OBS](Test-Cases-OBS) |
 | mc-cost-optimizer | 12 | 12 | 9 | 0 | 0 | 3 | 0 | 0 | [Test-Cases-COST](Test-Cases-COST) |
-| **합계** | 242 | 131 | 106 | 11 | 0 | 3 | 11 | 111 | |
+| **합계** | 243 | 145 | 119 | 11 | 0 | 3 | 12 | 98 | |
 
 ## 분류 (명칭 > 대분류 > 중분류 > 소분류)
 
@@ -39,7 +39,7 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C1 | 환경구성 | 시스템 구동 및 환경 설정 | K8s Helm 배포 (mcc k8s) | [TC-ADMIN-011 ~ 013](Test-Cases-ADMIN) | 0/3 | 📝 3 | 0/0 |
 | C1 | 환경구성 | 시스템 구동 및 환경 설정 | CLI REST 클라이언트 (mcc rest) | [TC-ADMIN-014 ~ 018](Test-Cases-ADMIN) | 0/5 | 📝 5 | 0/0 |
 | C1 | 환경구성 | 시스템 구동 및 환경 설정 | CLI 서비스 API 호출 (mcc api) | [TC-ADMIN-019 ~ 023](Test-Cases-ADMIN) | 0/5 | 📝 5 | 0/0 |
-| C1 | 환경구성 | 시스템 구동 및 환경 설정 | 초기화 (INIT) | [TC-ADMIN-024 ~ 026](Test-Cases-ADMIN)<br>[TC-IAM-001 ~ 004](Test-Cases-IAM)<br>[TC-WF-001](Test-Cases-WF) | 0/8 | 📝 8 | 0/0 |
+| C1 | 환경구성 | 시스템 구동 및 환경 설정 | 초기화 (INIT) | [TC-ADMIN-024 ~ 026](Test-Cases-ADMIN)<br>[TC-IAM-001 ~ 004](Test-Cases-IAM)<br>[TC-WF-001](Test-Cases-WF) | 1/8 | ✅ 1 📝 7 | 1/1 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 인증 | [TC-IAM-005 ~ 012](Test-Cases-IAM) | 5/8 | ✅ 5 📝 3 | 5/5 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 사용자 | [TC-IAM-013 ~ 018](Test-Cases-IAM) | 3/6 | ✅ 3 📝 3 | 3/3 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 회사(법인) | [TC-IAM-019 ~ 020](Test-Cases-IAM) | 0/2 | 📝 2 | 0/0 |
@@ -47,12 +47,12 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 역할·권한 | [TC-IAM-033 ~ 043<br>TC-IAM-048](Test-Cases-IAM) | 7/12 | ✅ 7 📝 5 | 7/7 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 워크스페이스·프로젝트 | [TC-IAM-049 ~ 056](Test-Cases-IAM) | 4/8 | ✅ 4 📝 4 | 4/4 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | CSP Credential | [TC-INFRA-001 ~ 006](Test-Cases-INFRA) | 0/6 | 📝 6 | 0/0 |
-| C3 | [사용자]서비스 생성 및 활용 (WF 활용) | WF 등록 | Workflow | [TC-WF-002 ~ 003](Test-Cases-WF) | 0/2 | 📝 2 | 0/0 |
-| C3 | [사용자]서비스 생성 및 활용 (WF 활용) | 등록된 WF 조회 및 수정 | Workflow | [TC-WF-004 ~ 006](Test-Cases-WF) | 0/3 | 📝 3 | 0/0 |
-| C3 | [사용자]서비스 생성 및 활용 (WF 활용) | 서비스 생성용 WF 실행 | Infra | [TC-WF-007 ~ 010](Test-Cases-WF) | 4/4 | ✅ 1 ⬜ 3 | 1/12 |
+| C3 | [사용자]서비스 생성 및 활용 (WF 활용) | WF 등록 | Workflow | [TC-WF-002 ~ 003](Test-Cases-WF) | 2/2 | ✅ 2 | 2/2 |
+| C3 | [사용자]서비스 생성 및 활용 (WF 활용) | 등록된 WF 조회 및 수정 | Workflow | [TC-WF-004 ~ 006](Test-Cases-WF) | 3/3 | ✅ 3 | 3/3 |
+| C3 | [사용자]서비스 생성 및 활용 (WF 활용) | 서비스 생성용 WF 실행 | Infra | [TC-WF-007<br>TC-WF-019<br>TC-WF-008 ~ 010](Test-Cases-WF) | 5/5 | ✅ 1 ⬜ 4 | 1/13 |
 | C3 | [사용자]서비스 생성 및 활용 (WF 활용) | 서비스 생성용 WF 실행 | K8s | [TC-WF-011](Test-Cases-WF) | 1/1 | ✅ 1 | 1/9 |
-| C3 | [사용자]서비스 생성 및 활용 (WF 활용) | 서비스 생성용 WF 실행 | Event Listener | [TC-WF-012 ~ 013](Test-Cases-WF) | 0/2 | 📝 2 | 0/0 |
-| C3 | [사용자]서비스 생성 및 활용 (WF 활용) | Event Listener 관리 | Event Listener | [TC-WF-014 ~ 018](Test-Cases-WF) | 0/5 | 📝 5 | 0/0 |
+| C3 | [사용자]서비스 생성 및 활용 (WF 활용) | 서비스 생성용 WF 실행 | Event Listener | [TC-WF-012 ~ 013](Test-Cases-WF) | 2/2 | ✅ 2 | 2/2 |
+| C3 | [사용자]서비스 생성 및 활용 (WF 활용) | Event Listener 관리 | Event Listener | [TC-WF-014 ~ 018](Test-Cases-WF) | 5/5 | ✅ 5 | 5/5 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | Infra/K8s 생성 | 인프라 자원 | [TC-INFRA-007 ~ 015](Test-Cases-INFRA) | 9/9 | ✅ 9 | 43/50 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | Infra/K8s 생성 | Infra | [TC-INFRA-016 ~ 019](Test-Cases-INFRA) | 4/4 | ✅ 4 | 16/28 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | Infra/K8s 생성 | K8s | [TC-INFRA-021 ~ 025](Test-Cases-INFRA) | 4/5 | ✅ 2 ⬜ 2 📝 1 | 2/28 |
