@@ -26,9 +26,9 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | mc-application-manager | 23 | 23 | 11 | 5 | 4 | 1 | 2 | 0 | [Test-Cases-APP](Test-Cases-APP) |
 | mc-workflow-manager | 19 | 19 | 15 | 0 | 0 | 0 | 4 | 0 | [Test-Cases-WF](Test-Cases-WF) |
 | mc-data-manager | 21 | 20 | 20 | 0 | 0 | 0 | 0 | 1 | [Test-Cases-DATA](Test-Cases-DATA) |
-| mc-observability | 30 | 30 | 16 | 4 | 2 | 0 | 8 | 0 | [Test-Cases-OBS](Test-Cases-OBS) |
+| mc-observability | 34 | 34 | 18 | 4 | 4 | 0 | 8 | 0 | [Test-Cases-OBS](Test-Cases-OBS) |
 | mc-cost-optimizer | 12 | 12 | 9 | 0 | 0 | 3 | 0 | 0 | [Test-Cases-COST](Test-Cases-COST) |
-| **합계** | 244 | 194 | 149 | 12 | 6 | 5 | 22 | 50 | |
+| **합계** | 248 | 198 | 151 | 12 | 8 | 5 | 22 | 50 | |
 
 ## 분류 (명칭 > 대분류 > 중분류 > 소분류)
 
@@ -75,7 +75,7 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C6 | 인프라 모니터링/트레이싱/로깅 | 모니터링 | NS·Infra·Node | [TC-OBS-014 ~ 021](Test-Cases-OBS) | 8/8 | ✅ 8 | 8/8 |
 | C6 | 인프라 모니터링/트레이싱/로깅 | 모니터링 | K8s | [TC-OBS-022](Test-Cases-OBS) | 1/1 | 🚧 1 | 0/1 |
 | C6 | 인프라 모니터링/트레이싱/로깅 | 인사이트 | 이상 탐지·예측 | [TC-OBS-023 ~ 025](Test-Cases-OBS) | 3/3 | ❌ 1 ⬜ 2 | 1/3 |
-| C6 | 인프라 모니터링/트레이싱/로깅 | 트레이싱/로깅 | 로깅 | [TC-OBS-026 ~ 027](Test-Cases-OBS) | 2/2 | ✅ 1 ❌ 1 | 2/2 |
+| C6 | 인프라 모니터링/트레이싱/로깅 | 트레이싱/로깅 | 로깅 | [TC-OBS-026 ~ 027<br>TC-OBS-031 ~ 034](Test-Cases-OBS) | 6/6 | ✅ 3 ❌ 1 🚧 2 | 4/6 |
 | C6 | 인프라 모니터링/트레이싱/로깅 | 트레이싱/로깅 | 트레이싱 | [TC-OBS-028 ~ 030](Test-Cases-OBS) | 3/3 | ✅ 3 | 3/3 |
 | C7 | 운용 중 서비스 관리2 | VM/K8s 인프라 라이프 사이클 | Infra | [TC-INFRA-048 ~ 056](Test-Cases-INFRA) | 9/9 | ✅ 6 ⬜ 3 | 13/65 |
 | C7 | 운용 중 서비스 관리2 | VM/K8s 인프라 라이프 사이클 | K8s | [TC-INFRA-057 ~ 059](Test-Cases-INFRA) | 3/3 | ✅ 2 ❌ 1 | 7/27 |

@@ -3,7 +3,7 @@
 > 생성: 2026-10-14 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 30개 · 테스트 시나리오 있음 30 · ✅ PASS 16 · ❌ FAIL 4 · 🚧 BLOCKED 2 · ⬜ 미실행 8
+TC 34개 · 테스트 시나리오 있음 34 · ✅ PASS 18 · ❌ FAIL 4 · 🚧 BLOCKED 4 · ⬜ 미실행 8
 
 ## 목록
 
@@ -39,6 +39,10 @@ TC 30개 · 테스트 시나리오 있음 30 · ✅ PASS 16 · ❌ FAIL 4 · �
 | [TC-OBS-028](#tc-obs-028) | manager trace 조회 (Tempo) | 정상 | C6 트레이싱/로깅 / 트레이싱 | [IV7_S28](Test-Scenarios-IV7#iv7_s28) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-OBS-029](#tc-obs-029) | Grafana Explore 트레이싱 | 정상 | C6 트레이싱/로깅 / 트레이싱 | [IV7_S29](Test-Scenarios-IV7#iv7_s29) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-OBS-030](#tc-obs-030) | Grafana 임베드 | 정상 | C6 트레이싱/로깅 / 트레이싱 | [IV7_S30](Test-Scenarios-IV7#iv7_s30) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-OBS-031](#tc-obs-031) | Infra / NS 레벨 키워드 없이 전체 로그 조회 | 정상 | C6 트레이싱/로깅 / 로깅 | [IV7_S31](Test-Scenarios-IV7#iv7_s31) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-OBS-032](#tc-obs-032) | Infra / NS 레벨 키워드 기반 로그 조회 | 정상 | C6 트레이싱/로깅 / 로깅 | [IV7_S32](Test-Scenarios-IV7#iv7_s32) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-OBS-033](#tc-obs-033) | K8s Cluster 키워드 없이 전체 로그 조회 | 정상 | C6 트레이싱/로깅 / 로깅 | [IV7_S33](Test-Scenarios-IV7#iv7_s33) | 🚧 BLOCKED | 0/1 | 🚧 공통 |
+| [TC-OBS-034](#tc-obs-034) | K8s Cluster 키워드 기반 로그 조회 | 정상 | C6 트레이싱/로깅 / 로깅 | [IV7_S34](Test-Scenarios-IV7#iv7_s34) | 🚧 BLOCKED | 0/1 | 🚧 공통 |
 
 ## 상세 (테스트 시나리오가 있는 TC)
 
@@ -309,7 +313,7 @@ TC 30개 · 테스트 시나리오 있음 30 · ✅ PASS 16 · ❌ FAIL 4 · �
 
 **Provider 결과 (v07)**
 
-- **공통** 🚧 BLOCKED (2026-10-14)
+- **공통** 🚧 BLOCKED (2026-10-14) · 녹화 `v07_IV7_S13.webm`
 
 ### TC-OBS-014
 
@@ -326,7 +330,7 @@ TC 30개 · 테스트 시나리오 있음 30 · ✅ PASS 16 · ❌ FAIL 4 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv7obs/v07_IV7_S14.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV7_S14.webm`
 
 ### TC-OBS-015
 
@@ -343,7 +347,7 @@ TC 30개 · 테스트 시나리오 있음 30 · ✅ PASS 16 · ❌ FAIL 4 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv7obs/v07_IV7_S15.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV7_S15.webm`
 
 ### TC-OBS-016
 
@@ -360,7 +364,7 @@ TC 30개 · 테스트 시나리오 있음 30 · ✅ PASS 16 · ❌ FAIL 4 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv7obs/v07_IV7_S16.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV7_S16.webm`
 
 ### TC-OBS-017
 
@@ -377,7 +381,7 @@ TC 30개 · 테스트 시나리오 있음 30 · ✅ PASS 16 · ❌ FAIL 4 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv7obs/v07_IV7_S17.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV7_S17.webm`
 
 ### TC-OBS-018
 
@@ -394,7 +398,7 @@ TC 30개 · 테스트 시나리오 있음 30 · ✅ PASS 16 · ❌ FAIL 4 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv7obs/v07_IV7_S18.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV7_S18.webm`
 
 ### TC-OBS-019
 
@@ -411,7 +415,7 @@ TC 30개 · 테스트 시나리오 있음 30 · ✅ PASS 16 · ❌ FAIL 4 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv7obs/v07_IV7_S19.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV7_S19.webm`
 
 ### TC-OBS-020
 
@@ -428,7 +432,7 @@ TC 30개 · 테스트 시나리오 있음 30 · ✅ PASS 16 · ❌ FAIL 4 · �
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv7obs/v07_IV7_S20_AWS.webm`
+- **AWS** ✅ PASS (2026-10-14) · 녹화 `v07_IV7_S20_AWS.webm`
 
 ### TC-OBS-021
 
@@ -445,7 +449,7 @@ TC 30개 · 테스트 시나리오 있음 30 · ✅ PASS 16 · ❌ FAIL 4 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv7obs/v07_IV7_S21.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV7_S21.webm`
 
 ### TC-OBS-022
 
@@ -462,7 +466,7 @@ TC 30개 · 테스트 시나리오 있음 30 · ✅ PASS 16 · ❌ FAIL 4 · �
 
 **Provider 결과 (v07)**
 
-- **AWS** 🚧 BLOCKED (2026-10-14)
+- **AWS** 🚧 BLOCKED (2026-10-14) · 녹화 `v07_IV7_S22_AWS.webm`
 
 ### TC-OBS-023
 
@@ -496,7 +500,7 @@ TC 30개 · 테스트 시나리오 있음 30 · ✅ PASS 16 · ❌ FAIL 4 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-14) · 녹화 `results-v07/iv7obs/v07_IV7_S24.webm`
+- **공통** ❌ FAIL (2026-10-14) · 녹화 `v07_IV7_S24.webm`
 
 ### TC-OBS-025
 
@@ -530,7 +534,7 @@ TC 30개 · 테스트 시나리오 있음 30 · ✅ PASS 16 · ❌ FAIL 4 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv7obs/v07_IV7_S26.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV7_S26.webm`
 
 ### TC-OBS-027
 
@@ -547,7 +551,7 @@ TC 30개 · 테스트 시나리오 있음 30 · ✅ PASS 16 · ❌ FAIL 4 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-14) · 녹화 `results-v07/iv7obs/v07_IV7_S27.webm`
+- **공통** ❌ FAIL (2026-10-14) · 녹화 `v07_IV7_S27.webm`
 
 ### TC-OBS-028
 
@@ -564,7 +568,7 @@ TC 30개 · 테스트 시나리오 있음 30 · ✅ PASS 16 · ❌ FAIL 4 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv7obs/v07_IV7_S28.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV7_S28.webm`
 
 ### TC-OBS-029
 
@@ -581,7 +585,7 @@ TC 30개 · 테스트 시나리오 있음 30 · ✅ PASS 16 · ❌ FAIL 4 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv7obs/v07_IV7_S29.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV7_S29.webm`
 
 ### TC-OBS-030
 
@@ -598,4 +602,72 @@ TC 30개 · 테스트 시나리오 있음 30 · ✅ PASS 16 · ❌ FAIL 4 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv7obs/v07_IV7_S30.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV7_S30.webm`
+
+### TC-OBS-031
+
+**Infra / NS 레벨 키워드 없이 전체 로그 조회**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C6 인프라 모니터링/트레이싱/로깅 / 트레이싱/로깅 / 로깅 |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV7_S31](Test-Scenarios-IV7#iv7_s31) Infra / NS 레벨 키워드 없이 전체 로그 조회 |
+| spec | [IV7_S31](Test-Specs-IV7#iv7_s31) |
+| v0.6 TC-ID | TC-OBS-LOG-01 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-15) · 녹화 `v07_IV7_S31.webm`
+
+### TC-OBS-032
+
+**Infra / NS 레벨 키워드 기반 로그 조회**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C6 인프라 모니터링/트레이싱/로깅 / 트레이싱/로깅 / 로깅 |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV7_S32](Test-Scenarios-IV7#iv7_s32) Infra / NS 레벨 키워드 기반 로그 조회 |
+| spec | [IV7_S32](Test-Specs-IV7#iv7_s32) |
+| v0.6 TC-ID | TC-OBS-LOG-02 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-15) · 녹화 `v07_IV7_S32.webm`
+
+### TC-OBS-033
+
+**K8s Cluster 키워드 없이 전체 로그 조회**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C6 인프라 모니터링/트레이싱/로깅 / 트레이싱/로깅 / 로깅 |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV7_S33](Test-Scenarios-IV7#iv7_s33) K8s Cluster 키워드 없이 전체 로그 조회 |
+| spec | [IV7_S33](Test-Specs-IV7#iv7_s33) |
+| v0.6 TC-ID | TC-OBS-LOG-03 |
+| 판정 · 커버리지 | 🚧 BLOCKED · 0/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** 🚧 BLOCKED (2026-10-15) · 녹화 `v07_IV7_S33.webm`
+
+### TC-OBS-034
+
+**K8s Cluster 키워드 기반 로그 조회**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C6 인프라 모니터링/트레이싱/로깅 / 트레이싱/로깅 / 로깅 |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV7_S34](Test-Scenarios-IV7#iv7_s34) K8s Cluster 키워드 기반 로그 조회 |
+| spec | [IV7_S34](Test-Specs-IV7#iv7_s34) |
+| v0.6 TC-ID | TC-OBS-LOG-04 |
+| 판정 · 커버리지 | 🚧 BLOCKED · 0/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** 🚧 BLOCKED (2026-10-15) · 녹화 `v07_IV7_S34.webm`

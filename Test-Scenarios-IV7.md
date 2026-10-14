@@ -37,6 +37,10 @@
 | [IV7_S28](#iv7_s28) | [TC-OBS-028](Test-Cases-OBS#tc-obs-028) | manager trace 조회 (Tempo) | 정상 | ✅ 공통 | [IV7_S28](Test-Specs-IV7#iv7_s28) |
 | [IV7_S29](#iv7_s29) | [TC-OBS-029](Test-Cases-OBS#tc-obs-029) | Grafana Explore 트레이싱 (Call Sequence) | 정상 | ✅ 공통 | [IV7_S29](Test-Specs-IV7#iv7_s29) |
 | [IV7_S30](#iv7_s30) | [TC-OBS-030](Test-Cases-OBS#tc-obs-030) | Grafana 임베드 (Trace 임베드 화면) | 정상 | ✅ 공통 | [IV7_S30](Test-Specs-IV7#iv7_s30) |
+| [IV7_S31](#iv7_s31) | [TC-OBS-031](Test-Cases-OBS#tc-obs-031) | Infra / NS 레벨 키워드 없이 전체 로그 조회 | 정상 | ✅ 공통 | [IV7_S31](Test-Specs-IV7#iv7_s31) |
+| [IV7_S32](#iv7_s32) | [TC-OBS-032](Test-Cases-OBS#tc-obs-032) | Infra / NS 레벨 키워드 기반 로그 조회 | 정상 | ✅ 공통 | [IV7_S32](Test-Specs-IV7#iv7_s32) |
+| [IV7_S33](#iv7_s33) | [TC-OBS-033](Test-Cases-OBS#tc-obs-033) | K8s Cluster 키워드 없이 전체 로그 조회 | 정상 | 🚧 공통 | [IV7_S33](Test-Specs-IV7#iv7_s33) |
+| [IV7_S34](#iv7_s34) | [TC-OBS-034](Test-Cases-OBS#tc-obs-034) | K8s Cluster 키워드 기반 로그 조회 | 정상 | 🚧 공통 | [IV7_S34](Test-Specs-IV7#iv7_s34) |
 
 ## 상세
 
@@ -328,7 +332,7 @@ Log Agent 설치 요청이 접수되고 Log Agent 만 설치된다
 
 **결과 (v07)**
 
-- **공통** 🚧 BLOCKED (2026-10-14) — v07 BLOCKED: 정책 0 · 트리거 이력 0 · 알림 이력 0 — 선행 TC-OBS-010~012 미실행(보류)
+- **공통** 🚧 BLOCKED (2026-10-14) — v07 BLOCKED: 정책 0 · 트리거 이력 0 · 알림 이력 0 — 선행 TC-OBS-010~012 미실행(보류) · 녹화 `v07_IV7_S13.webm`
 
 ### IV7_S14
 
@@ -352,7 +356,7 @@ ns 배열(id, name), NS 목록 표시
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: NS 11개(default, ns01, p1~p8, system) = 콘솔 Project 11개, iframe Namespace — default · 녹화 `results-v07/iv7obs/v07_IV7_S14.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: NS 11개(default, ns01, p1~p8, system) = 콘솔 Project 11개, iframe Namespace — default · 녹화 `v07_IV7_S14.webm`
 
 ### IV7_S15
 
@@ -376,7 +380,7 @@ infra 배열, Infra 셀렉터 표시
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: Infra 11개(mc1~mc9, mt1, mw1) = 화면 "12 Nodes / 11 Infras" = Logs Workload 목록 · 녹화 `results-v07/iv7obs/v07_IV7_S15.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: Infra 11개(mc1~mc9, mt1, mw1) = 화면 "12 Nodes / 11 Infras" = Logs Workload 목록 · 녹화 `v07_IV7_S15.webm`
 
 ### IV7_S16
 
@@ -400,7 +404,7 @@ node 배열, 노드별 agent 상태
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: mc1: g1-1·g1-2 Running, Monitoring/Log Agent SUCCESS = 응답 · 녹화 `results-v07/iv7obs/v07_IV7_S16.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: mc1: g1-1·g1-2 Running, Monitoring/Log Agent SUCCESS = 응답 · 녹화 `v07_IV7_S16.webm`
 
 ### IV7_S17
 
@@ -424,7 +428,7 @@ node 배열, 노드별 agent 상태
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: 측정항목 9종(cpu, disk, diskio, mem, net, processes, procstat, swap, system), 컨트롤·Start Monitoring 표시 · 녹화 `results-v07/iv7obs/v07_IV7_S17.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: 측정항목 9종(cpu, disk, diskio, mem, net, processes, procstat, swap, system), 컨트롤·Start Monitoring 표시 · 녹화 `v07_IV7_S17.webm`
 
 ### IV7_S18
 
@@ -448,7 +452,7 @@ node 배열, 노드별 agent 상태
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: 6개 경로 모두 /embed/…/default, nav·sidebar 0, 화면별 핵심 문구 표시 · 녹화 `results-v07/iv7obs/v07_IV7_S18.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: 6개 경로 모두 /embed/…/default, nav·sidebar 0, 화면별 핵심 문구 표시 · 녹화 `v07_IV7_S18.webm`
 
 ### IV7_S19
 
@@ -472,7 +476,7 @@ MetricDTO[], 시계열 차트
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: cpu/usage_idle 값 12개, 차트(CPU Used·Memory Used …) 표시 · 녹화 `results-v07/iv7obs/v07_IV7_S19.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: cpu/usage_idle 값 12개, 차트(CPU Used·Memory Used …) 표시 · 녹화 `v07_IV7_S19.webm`
 
 ### IV7_S20
 
@@ -496,7 +500,7 @@ SpiderMonitoringInfo.Data, CSP 차트
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-14) — v07 PASS: cpu_usage(aws-ap-northeast-2) 값 3개, 차트 표시. memory_usage unsupported · 녹화 `results-v07/iv7obs/v07_IV7_S20_AWS.webm`
+- **AWS** ✅ PASS (2026-10-14) — v07 PASS: cpu_usage(aws-ap-northeast-2) 값 3개, 차트 표시. memory_usage unsupported · 녹화 `v07_IV7_S20_AWS.webm`
 
 ### IV7_S21
 
@@ -520,7 +524,7 @@ SpiderMonitoringInfo.Data, CSP 차트
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: NS·Infra 오버뷰 카드(CPU/Memory/Disk), API 토글 csp/node 15건. 비고의 node 이름 충돌 관찰 · 녹화 `results-v07/iv7obs/v07_IV7_S21.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: NS·Infra 오버뷰 카드(CPU/Memory/Disk), API 토글 csp/node 15건. 비고의 node 이름 충돌 관찰 · 녹화 `v07_IV7_S21.webm`
 
 ### IV7_S22
 
@@ -544,7 +548,7 @@ SpiderMonitoringInfo.Data, 차트
 
 **결과 (v07)**
 
-- **AWS** 🚧 BLOCKED (2026-10-14) — v07 BLOCKED: default NS 에 K8s 클러스터 0개(IV3 K8s 미존재) — "0 Nodes / 0 Clusters"
+- **AWS** 🚧 BLOCKED (2026-10-14) — v07 BLOCKED: default NS 에 K8s 클러스터 0개(IV3 K8s 미존재) — "0 Nodes / 0 Clusters" · 녹화 `v07_IV7_S22_AWS.webm`
 
 ### IV7_S23
 
@@ -588,7 +592,7 @@ SpiderMonitoringInfo.Data, 차트
 
 **결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-14) — v07 FAIL: 설정(2026-10-14 06:23, 30m) 후 17시간 지났으나 last_execution 이 생성 시각 그대로이고 이력 0건(insight 엔진 미실행 의심) · 녹화 `results-v07/iv7obs/v07_IV7_S24.webm`
+- **공통** ❌ FAIL (2026-10-14) — v07 FAIL: 설정(2026-10-14 06:23, 30m) 후 17시간 지났으나 last_execution 이 생성 시각 그대로이고 이력 0건(insight 엔진 미실행 의심) · 녹화 `v07_IV7_S24.webm`
 
 ### IV7_S25
 
@@ -632,7 +636,7 @@ SpiderMonitoringInfo.Data, 차트
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: Server = g1-1, g1-2(= mc1 node). labels API 호출 없음 · 녹화 `results-v07/iv7obs/v07_IV7_S26.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: Server = g1-1, g1-2(= mc1 node). labels API 호출 없음 · 녹화 `v07_IV7_S26.webm`
 
 ### IV7_S27
 
@@ -656,7 +660,7 @@ ResultDto(data[], stats), 로그 표(시간 로컬)
 
 **결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-14) — v07 FAIL: LogQL 정상·19건 조회. 표 Timestamp 연도가 2001 로 표시(응답 2026-10-14T14:56:36Z → 화면 2001-10-14 14:56:36) — 시간 표시 결함 · 녹화 `results-v07/iv7obs/v07_IV7_S27.webm`
+- **공통** ❌ FAIL (2026-10-14) — v07 FAIL: LogQL 정상·19건 조회. 표 Timestamp 연도가 2001 로 표시(응답 2026-10-14T14:56:36Z → 화면 2001-10-14 14:56:36) — 시간 표시 결함 · 녹화 `v07_IV7_S27.webm`
 
 ### IV7_S28
 
@@ -680,7 +684,7 @@ TraceSummary[], 표
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: services 2종, search 500건(rootService manager), 표 컬럼 표시 · 녹화 `results-v07/iv7obs/v07_IV7_S28.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: services 2종, search 500건(rootService manager), 표 컬럼 표시 · 녹화 `v07_IV7_S28.webm`
 
 ### IV7_S29
 
@@ -704,7 +708,7 @@ TraceDetail(spans[]), 인라인 Call Sequence
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: traceId 일치, spans 1+, Call Sequence 표시 → 재클릭 접힘 · 녹화 `results-v07/iv7obs/v07_IV7_S29.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: traceId 일치, spans 1+, Call Sequence 표시 → 재클릭 접힘 · 녹화 `v07_IV7_S29.webm`
 
 ### IV7_S30
 
@@ -728,4 +732,100 @@ TraceDetail(spans[]), 인라인 Call Sequence
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: /embed/trace/default, nav·sidebar 0, VM↔Framework 전환·검색·Call Sequence 동작 · 녹화 `results-v07/iv7obs/v07_IV7_S30.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: /embed/trace/default, nav·sidebar 0, VM↔Framework 전환·검색·Call Sequence 동작 · 녹화 `v07_IV7_S30.webm`
+
+### IV7_S31
+
+**Infra / NS 레벨 키워드 없이 전체 로그 조회**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-OBS-031](Test-Cases-OBS#tc-obs-031) Infra / NS 레벨 키워드 없이 전체 로그 조회 |
+| 화면 | Monitorings > Logs (iframe /embed/logs/{ns}) |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 대상 Infra mc1 Log Agent 수집 |
+| 자동화 | [IV7_S31](Test-Specs-IV7#iv7_s31) |
+
+**절차**
+
+1.Logs 2.Workload mc1 · Server All · Keyword 없이 Search 3.LogQL {NS_ID,INFRA_ID}(필터 없음) 4.로그 표
+
+**기대결과**
+
+Infra 범위 전체 로그가 키워드 필터 없이 표시
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-15) — v07 PASS: LogQL {NS_ID="default", INFRA_ID="mc1"} → 50건(g1-1·g1-2), 표 컬럼 표시 · 녹화 `v07_IV7_S31.webm`
+
+### IV7_S32
+
+**Infra / NS 레벨 키워드 기반 로그 조회**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-OBS-032](Test-Cases-OBS#tc-obs-032) Infra / NS 레벨 키워드 기반 로그 조회 |
+| 화면 | Monitorings > Logs (iframe /embed/logs/{ns}) |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 대상 Infra mc1 Log Agent 수집 |
+| 자동화 | [IV7_S32](Test-Specs-IV7#iv7_s32) |
+
+**절차**
+
+1.Workload mc1 · Server All · Keyword error → Search 2.LogQL \|~ "(?i)error" 3.결과 모두 키워드 포함
+
+**기대결과**
+
+키워드 포함 로그만 표시
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-15) — v07 PASS: \|~ "(?i)error" → 41건, 키워드 미포함 0건 · 녹화 `v07_IV7_S32.webm`
+
+### IV7_S33
+
+**K8s Cluster 키워드 없이 전체 로그 조회**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-OBS-033](Test-Cases-OBS#tc-obs-033) K8s Cluster 키워드 없이 전체 로그 조회 |
+| 화면 | Monitorings > Logs (iframe /embed/logs/{ns}) |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. K8s 클러스터(Project p1) |
+| 자동화 | [IV7_S33](Test-Specs-IV7#iv7_s33) |
+
+**절차**
+
+1.Logs(Project p1) 2.Workload K8s Cluster · Keyword 없이 Search 3.LogQL · 표
+
+**기대결과**
+
+클러스터 범위 전체 로그 표시
+
+**결과 (v07)**
+
+- **공통** 🚧 BLOCKED (2026-10-15) — v07 BLOCKED: p1 Workload 에 K8s 클러스터 없음(stage 클러스터 0개) · 녹화 `v07_IV7_S33.webm`
+
+### IV7_S34
+
+**K8s Cluster 키워드 기반 로그 조회**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-OBS-034](Test-Cases-OBS#tc-obs-034) K8s Cluster 키워드 기반 로그 조회 |
+| 화면 | Monitorings > Logs (iframe /embed/logs/{ns}) |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. K8s 클러스터(Project p1) |
+| 자동화 | [IV7_S34](Test-Specs-IV7#iv7_s34) |
+
+**절차**
+
+1.Logs(Project p1) 2.Workload K8s Cluster · Keyword error → Search 3.LogQL · 표
+
+**기대결과**
+
+클러스터 범위 키워드 로그 표시
+
+**결과 (v07)**
+
+- **공통** 🚧 BLOCKED (2026-10-15) — v07 BLOCKED: p1 Workload 에 K8s 클러스터 없음(stage 클러스터 0개) · 녹화 `v07_IV7_S34.webm`

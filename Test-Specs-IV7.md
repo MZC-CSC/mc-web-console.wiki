@@ -37,6 +37,10 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV7_S28](#iv7_s28) | `tests/iv7/IV7_S28.spec.ts` | 44 | ee5cfc00 |
 | [IV7_S29](#iv7_s29) | `tests/iv7/IV7_S29.spec.ts` | 35 | 1067e8f8 |
 | [IV7_S30](#iv7_s30) | `tests/iv7/IV7_S30.spec.ts` | 32 | 211db6a2 |
+| [IV7_S31](#iv7_s31) | `tests/iv7/IV7_S31.spec.ts` | 25 | 20914346 |
+| [IV7_S32](#iv7_s32) | `tests/iv7/IV7_S32.spec.ts` | 23 | 73ef6d18 |
+| [IV7_S33](#iv7_s33) | `tests/iv7/IV7_S33.spec.ts` | 26 | 6100e46f |
+| [IV7_S34](#iv7_s34) | `tests/iv7/IV7_S34.spec.ts` | 26 | e620ddf0 |
 
 ## IV7_S01
 
@@ -1246,5 +1250,129 @@ test('IV7_S30 TC-OBS-030 Grafana 임베드 (Trace 임베드 화면)', async ({ p
     await expect(f.getByText('API Call Sequence').first()).toBeVisible({ timeout: 30_000 });
     test.info().annotations.push({ type: 'screen', description: clean(await f.locator('body').innerText()).match(/List of Trace.{0,250}/)?.[0] ?? '' });
   });
+});
+````
+
+## IV7_S31
+
+`tests/iv7/IV7_S31.spec.ts` · 25줄 · 해시 `20914346` · [시나리오 보기](Test-Scenarios-IV7#iv7_s31)
+
+````ts
+// IV7_S31: TC-OBS-031 Infra / NS 레벨 키워드 없이 전체 로그 조회 [정상, 공통]
+// v0.6 TC-ID: TC-OBS-LOG-01 — '테스트 시나리오' 시트의 로그 TC(원래 TC-OBS-026). Framework 시트 TC-OBS-026(Loki 라벨 조회)과 정의가 달라 TC-OBS-031 로 별도 부여(사용자 결정 2026-10-15)
+// 화면: Monitorings > Logs (iframe /embed/logs/{ns}) → Workload(Infra) · Server All · Keyword 비움 → Search
+// 시작 상태: admin(mcmp) 로그인, ws01/default. 대상 Infra(OBS_INFRA, 기본 mc1) Log Agent 수집
+// 절차: 1.Logs 진입 2.Workload mc1 · Server All · Keyword 없이 Search 3.LogQL {NS_ID,INFRA_ID} (키워드 필터 없음) 4.로그 표(Timestamp/Level/Node/Service/Message) · 여러 node 로그
+// 기대결과: Infra 범위의 전체 로그가 키워드 필터 없이 표시된다
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { openObs, OBS_NS, OBS_INFRA } from '../../lib/iv7-obs';
+import { logSearch } from './_logs';
+
+test('IV7_S31 TC-OBS-031 Infra / NS 레벨 키워드 없이 전체 로그 조회', async ({ page }) => {
+  await loginAsAdmin(page);
+  const f = await openObs(page, 'logs');
+  const { query, rows, body } = await logSearch(page, f, OBS_INFRA, '');
+  expect(query).toContain(`NS_ID="${OBS_NS}"`);
+  expect(query).toContain(`INFRA_ID="${OBS_INFRA}"`);
+  expect(query, '키워드 필터 없음').not.toMatch(/\|~/);
+  expect(rows.length).toBeGreaterThan(0);
+  for (const h of ['Timestamp', 'Level', 'Node', 'Service', 'Message']) expect(body).toContain(h);
+  const nodes = [...new Set(rows.map((x) => x.labels?.NODE_ID).filter(Boolean))];
+  test.info().annotations.push({ type: 'nodes', description: nodes.join(', ') });
+  expect(rows.every((x) => x.labels?.INFRA_ID === OBS_INFRA), '모두 대상 Infra 로그').toBe(true);
+});
+````
+
+## IV7_S32
+
+`tests/iv7/IV7_S32.spec.ts` · 23줄 · 해시 `73ef6d18` · [시나리오 보기](Test-Scenarios-IV7#iv7_s32)
+
+````ts
+// IV7_S32: TC-OBS-032 Infra / NS 레벨 키워드 기반 로그 조회 [정상, 공통]
+// v0.6 TC-ID: TC-OBS-LOG-02 — '테스트 시나리오' 시트의 로그 TC(원래 TC-OBS-027). Framework 시트 TC-OBS-027(Loki LogQL 키워드 검색)과 정의가 달라 TC-OBS-032 로 별도 부여(사용자 결정 2026-10-15)
+// 화면: Monitorings > Logs → Workload(Infra) · Server All · Keyword → Search
+// 시작 상태: admin(mcmp) 로그인, ws01/default. 대상 Infra Log Agent 수집
+// 절차: 1.Workload mc1 · Server All · Keyword error → Search 2.LogQL |~ "(?i)error" 3.결과 로그가 모두 키워드를 포함
+// 기대결과: Infra 범위 로그 중 키워드를 포함한 로그만 표시된다
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { openObs, OBS_INFRA } from '../../lib/iv7-obs';
+import { logSearch } from './_logs';
+
+const KW = process.env.OBS_LOG_KEYWORD ?? 'error';
+test('IV7_S32 TC-OBS-032 Infra / NS 레벨 키워드 기반 로그 조회', async ({ page }) => {
+  await loginAsAdmin(page);
+  const f = await openObs(page, 'logs');
+  const { query, rows } = await logSearch(page, f, OBS_INFRA, KW);
+  expect(query).toMatch(new RegExp(`\\|~ "\\(\\?i\\)${KW}"`));
+  expect(rows.length, `키워드 ${KW} 결과`).toBeGreaterThan(0);
+  const miss = rows.filter((x) => !new RegExp(KW, 'i').test(JSON.stringify(x.value ?? x.line ?? x)));
+  test.info().annotations.push({ type: 'keyword', description: `${rows.length}건 중 키워드 미포함 ${miss.length}건` });
+  expect(miss.length, '모든 결과가 키워드 포함').toBe(0);
+});
+````
+
+## IV7_S33
+
+`tests/iv7/IV7_S33.spec.ts` · 26줄 · 해시 `6100e46f` · [시나리오 보기](Test-Scenarios-IV7#iv7_s33)
+
+````ts
+// IV7_S33: TC-OBS-033 K8s Cluster 키워드 없이 전체 로그 조회 [정상, 공통]
+// v0.6 TC-ID: TC-OBS-LOG-03 — '테스트 시나리오' 시트의 로그 TC. Framework 시트와 번호가 겹쳐 TC-OBS-033 으로 별도 부여(사용자 결정 2026-10-15)
+// 화면: Monitorings > Logs → Workload 에서 K8s Cluster 선택 · Keyword → Search
+// 시작 상태: admin(mcmp) 로그인, ws01/{K8s Project}. K8s 클러스터 존재 · 로그 수집(K8s Log Agent, TC-OBS-005)
+// 절차: 1.Logs 진입 2.Workload 에 K8s Cluster(OBS_K8S_CLUSTER) 선택 → Search 3.LogQL · 로그 표
+// 기대결과: 클러스터 범위 로그가 표시된다
+// 비고: K8s 클러스터가 없으면 SKIP(선행 미충족, 2026-10-15 stage 클러스터 0개)
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { openObs, clean } from '../../lib/iv7-obs';
+import { logSearch } from './_logs';
+
+const NS = process.env.OBS_K8S_NS ?? 'p1';
+const CLUSTER = process.env.OBS_K8S_CLUSTER ?? '';
+test('IV7_S33 TC-OBS-033 K8s Cluster 키워드 없이 전체 로그 조회', async ({ page }) => {
+  await loginAsAdmin(page);
+  const f = await openObs(page, 'logs', NS);
+  const opts = (await f.locator('select').first().locator('option').allInnerTexts()).map(clean).filter((o) => !/^Select/.test(o));
+  test.info().annotations.push({ type: 'workloads', description: `${NS}: ${opts.join(', ') || '(없음)'}` });
+  const target = CLUSTER || opts[0];
+  test.skip(!target, `${NS} 에 K8s 클러스터 없음(선행 미충족)`);
+  const { query, rows } = await logSearch(page, f, target, '');
+  expect(query).toContain('CLUSTER');
+  expect(rows.length).toBeGreaterThan(0);
+});
+````
+
+## IV7_S34
+
+`tests/iv7/IV7_S34.spec.ts` · 26줄 · 해시 `e620ddf0` · [시나리오 보기](Test-Scenarios-IV7#iv7_s34)
+
+````ts
+// IV7_S34: TC-OBS-034 K8s Cluster 키워드 기반 로그 조회 [정상, 공통]
+// v0.6 TC-ID: TC-OBS-LOG-04 — '테스트 시나리오' 시트의 로그 TC. Framework 시트와 번호가 겹쳐 TC-OBS-034 으로 별도 부여(사용자 결정 2026-10-15)
+// 화면: Monitorings > Logs → Workload 에서 K8s Cluster 선택 · Keyword error → Search
+// 시작 상태: admin(mcmp) 로그인, ws01/{K8s Project}. K8s 클러스터 존재 · 로그 수집(K8s Log Agent, TC-OBS-005)
+// 절차: 1.Logs 진입 2.Workload 에 K8s Cluster(OBS_K8S_CLUSTER) 선택 · Keyword error → Search 3.LogQL · 로그 표
+// 기대결과: 클러스터 범위 로그가 키워드 필터로 표시된다
+// 비고: K8s 클러스터가 없으면 SKIP(선행 미충족, 2026-10-15 stage 클러스터 0개)
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { openObs, clean } from '../../lib/iv7-obs';
+import { logSearch } from './_logs';
+
+const NS = process.env.OBS_K8S_NS ?? 'p1';
+const CLUSTER = process.env.OBS_K8S_CLUSTER ?? '';
+test('IV7_S34 TC-OBS-034 K8s Cluster 키워드 기반 로그 조회', async ({ page }) => {
+  await loginAsAdmin(page);
+  const f = await openObs(page, 'logs', NS);
+  const opts = (await f.locator('select').first().locator('option').allInnerTexts()).map(clean).filter((o) => !/^Select/.test(o));
+  test.info().annotations.push({ type: 'workloads', description: `${NS}: ${opts.join(', ') || '(없음)'}` });
+  const target = CLUSTER || opts[0];
+  test.skip(!target, `${NS} 에 K8s 클러스터 없음(선행 미충족)`);
+  const { query, rows } = await logSearch(page, f, target, 'error');
+  expect(query).toContain('CLUSTER');
+  expect(rows.length).toBeGreaterThan(0);
 });
 ````
