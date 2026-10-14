@@ -26,9 +26,9 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | mc-application-manager | 23 | 23 | 11 | 5 | 4 | 1 | 2 | 0 | [Test-Cases-APP](Test-Cases-APP) |
 | mc-workflow-manager | 19 | 19 | 15 | 0 | 0 | 0 | 4 | 0 | [Test-Cases-WF](Test-Cases-WF) |
 | mc-data-manager | 21 | 20 | 20 | 0 | 0 | 0 | 0 | 1 | [Test-Cases-DATA](Test-Cases-DATA) |
-| mc-observability | 30 | 6 | 4 | 2 | 0 | 0 | 0 | 24 | [Test-Cases-OBS](Test-Cases-OBS) |
+| mc-observability | 30 | 30 | 16 | 4 | 2 | 0 | 8 | 0 | [Test-Cases-OBS](Test-Cases-OBS) |
 | mc-cost-optimizer | 12 | 12 | 9 | 0 | 0 | 3 | 0 | 0 | [Test-Cases-COST](Test-Cases-COST) |
-| **합계** | 244 | 167 | 134 | 10 | 4 | 5 | 14 | 77 | |
+| **합계** | 244 | 191 | 146 | 12 | 6 | 5 | 22 | 53 | |
 
 ## 분류 (명칭 > 대분류 > 중분류 > 소분류)
 
@@ -70,13 +70,13 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C5 | 운용 중 서비스 관리1 | 애플리케이션 접속 및 활용 | K8s | [TC-APP-022 ~ 023](Test-Cases-APP) | 2/2 | ✅ 2 | 14/18 |
 | C6 | 인프라 모니터링/트레이싱/로깅 | 모니터링 사전 설정 | Agent — Infra node | [TC-OBS-001 ~ 003](Test-Cases-OBS) | 3/3 | ✅ 1 ❌ 2 | 5/27 |
 | C6 | 인프라 모니터링/트레이싱/로깅 | 모니터링 사전 설정 | Agent — K8s node | [TC-OBS-004 ~ 006](Test-Cases-OBS) | 3/3 | ✅ 3 | 3/27 |
-| C6 | 인프라 모니터링/트레이싱/로깅 | 모니터링 사전 설정 | Agent — 공통 | [TC-OBS-007 ~ 009](Test-Cases-OBS) | 0/3 | 📝 3 | 0/0 |
-| C6 | 인프라 모니터링/트레이싱/로깅 | 모니터링 사전 설정 | Trigger·알림 | [TC-OBS-010 ~ 013](Test-Cases-OBS) | 0/4 | 📝 4 | 0/0 |
-| C6 | 인프라 모니터링/트레이싱/로깅 | 모니터링 | NS·Infra·Node | [TC-OBS-014 ~ 021](Test-Cases-OBS) | 0/8 | 📝 8 | 0/0 |
-| C6 | 인프라 모니터링/트레이싱/로깅 | 모니터링 | K8s | [TC-OBS-022](Test-Cases-OBS) | 0/1 | 📝 1 | 0/0 |
-| C6 | 인프라 모니터링/트레이싱/로깅 | 인사이트 | 이상 탐지·예측 | [TC-OBS-023 ~ 025](Test-Cases-OBS) | 0/3 | 📝 3 | 0/0 |
-| C6 | 인프라 모니터링/트레이싱/로깅 | 트레이싱/로깅 | 로깅 | [TC-OBS-026 ~ 027](Test-Cases-OBS) | 0/2 | 📝 2 | 0/0 |
-| C6 | 인프라 모니터링/트레이싱/로깅 | 트레이싱/로깅 | 트레이싱 | [TC-OBS-028 ~ 030](Test-Cases-OBS) | 0/3 | 📝 3 | 0/0 |
+| C6 | 인프라 모니터링/트레이싱/로깅 | 모니터링 사전 설정 | Agent — 공통 | [TC-OBS-007 ~ 009](Test-Cases-OBS) | 3/3 | ⬜ 3 | 0/3 |
+| C6 | 인프라 모니터링/트레이싱/로깅 | 모니터링 사전 설정 | Trigger·알림 | [TC-OBS-010 ~ 013](Test-Cases-OBS) | 4/4 | 🚧 1 ⬜ 3 | 0/4 |
+| C6 | 인프라 모니터링/트레이싱/로깅 | 모니터링 | NS·Infra·Node | [TC-OBS-014 ~ 021](Test-Cases-OBS) | 8/8 | ✅ 8 | 8/8 |
+| C6 | 인프라 모니터링/트레이싱/로깅 | 모니터링 | K8s | [TC-OBS-022](Test-Cases-OBS) | 1/1 | 🚧 1 | 0/1 |
+| C6 | 인프라 모니터링/트레이싱/로깅 | 인사이트 | 이상 탐지·예측 | [TC-OBS-023 ~ 025](Test-Cases-OBS) | 3/3 | ❌ 1 ⬜ 2 | 1/3 |
+| C6 | 인프라 모니터링/트레이싱/로깅 | 트레이싱/로깅 | 로깅 | [TC-OBS-026 ~ 027](Test-Cases-OBS) | 2/2 | ✅ 1 ❌ 1 | 2/2 |
+| C6 | 인프라 모니터링/트레이싱/로깅 | 트레이싱/로깅 | 트레이싱 | [TC-OBS-028 ~ 030](Test-Cases-OBS) | 3/3 | ✅ 3 | 3/3 |
 | C7 | 운용 중 서비스 관리2 | VM/K8s 인프라 라이프 사이클 | Infra | [TC-INFRA-048 ~ 056](Test-Cases-INFRA) | 9/9 | ✅ 6 ⬜ 3 | 13/65 |
 | C7 | 운용 중 서비스 관리2 | VM/K8s 인프라 라이프 사이클 | K8s | [TC-INFRA-057 ~ 059](Test-Cases-INFRA) | 3/3 | ✅ 2 ❌ 1 | 7/27 |
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | 사전 작업 | [TC-DATA-001](Test-Cases-DATA) | 0/1 | 📝 1 | 0/0 |

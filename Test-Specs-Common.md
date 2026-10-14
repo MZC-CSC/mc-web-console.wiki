@@ -27,6 +27,7 @@
 | [lib/iv4-k8s.ts](#libiv4-k8sts) | 70 | aac3d6e6 |
 | [lib/iv5-app.ts](#libiv5-appts) | 166 | 8046b305 |
 | [lib/iv5.ts](#libiv5ts) | 280 | 7ae5fb5b |
+| [lib/iv7-obs.ts](#libiv7-obsts) | 68 | c7e62ead |
 | [lib/iv8-nrdb.ts](#libiv8-nrdbts) | 99 | 7a475762 |
 | [lib/iv8-os.ts](#libiv8-osts) | 245 | 93c3f995 |
 | [lib/iv8-rdb.ts](#libiv8-rdbts) | 254 | 5ff294e5 |
@@ -2996,6 +2997,80 @@ export async function waitUninstalled(page: Page, t: AppTarget, app: string, wai
     await page.waitForTimeout(15_000);
   }
 }
+````
+
+## lib/iv7-obs.ts
+
+해시 `c7e62ead` · 68줄
+
+````ts
+import { test, expect } from '@playwright/test';
+import type { Page, Frame, Response } from '@playwright/test';
+import { WORKSPACE } from './data';
+import { selectWorkspaceProject } from './ui';
+
+// IV7 mc-observability 화면 TC(TC-OBS-007~030) 공용 헬퍼 — 2026-10-14 탐색(wsl/probe/obs-explore*.spec.ts)으로 확인
+// - Monitorings 메뉴 6개 → iframe :18081/embed/{monitoring|logs|config|insight|alerts|trace}/{ns}
+//   콘솔 메뉴: Monitoring(mco11ymonitorings) · Logs(mc011ylogs) · Config(mc011yconfig) · Insight(mc011yinsight) · Alert(mc011yalerts) · Tracing(mc011ytracing)
+// - 임베드 화면에는 NS 셀렉터가 없고 콘솔 Project 가 NS(ns_id)로 전달된다
+// - node 대시보드는 카드 클릭으로 열리지 않아 iframe 을 /embed/monitoring/{ns}/{infra}/{node} 로 이동(시트 경로). ?source=csp 는 API(CSP) 메트릭
+// - 대상(읽기 전용): 환경변수 OBS_NS/OBS_INFRA/OBS_NODE(기본 default/mc1/g1-1, IV3·IV7 이 만든 Agent 설치 node — 상태를 바꾸지 않음)
+export const OBS_NS = process.env.OBS_NS ?? 'default';
+export const OBS_INFRA = process.env.OBS_INFRA ?? 'mc1';
+export const OBS_NODE = process.env.OBS_NODE ?? 'g1-1';
+export const OBS_MENU = {
+  monitoring: '/webconsole/_view/mco11ymonitorings', logs: '/webconsole/_view/mc011ylogs', config: '/webconsole/_view/mc011yconfig',
+  insight: '/webconsole/_view/mc011yinsight', alerts: '/webconsole/_view/mc011yalerts', trace: '/webconsole/_view/mc011ytracing',
+} as const;
+export type ObsMenu = keyof typeof OBS_MENU;
+export const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
+const note = (type: string, d: string) => test.info().annotations.push({ type, description: d.slice(0, 2500) });
+
+/** 콘솔 메뉴 진입 → :18081 iframe(Frame). 본문이 채워질 때까지 */
+export async function openObs(page: Page, menu: ObsMenu, project = OBS_NS): Promise<Frame> {
+  for (let attempt = 1; ; attempt++) {
+    await page.goto(OBS_MENU[menu]);
+    await selectWorkspaceProject(page, WORKSPACE, project, true);
+    const end = Date.now() + 60_000;
+    while (Date.now() < end) {
+      const f = page.frames().find((x) => x.url().includes(':18081') && x.url().includes(`/embed/${menu === 'trace' ? 'trace' : menu}`));
+      if (f && clean(await f.locator('body').innerText().catch(() => '')).length > 30) { await page.waitForTimeout(3000); return f; }
+      await page.waitForTimeout(1000);
+    }
+    if (attempt >= 3) throw new Error(`${menu} iframe 이 3회 모두 로딩되지 않음`);
+    note('obs-iframe-retry', `${menu} 시도 ${attempt}`);
+  }
+}
+
+/** iframe 을 같은 출처의 다른 embed 경로로 이동 */
+export async function obsGoto(page: Page, f: Frame, path: string) {
+  await f.goto(new URL(f.url()).origin + path);
+  await page.waitForTimeout(6000);
+  return page.frames().find((x) => x.url().includes(':18081'))!;
+}
+
+/** 조건에 맞는 응답들을 모은다(화면이 부른 API 의 응답을 판정 근거로 쓰기 위해) */
+export function collectResponses(page: Page, re: RegExp) {
+  const list: { url: string; status: number; method: string; json: any }[] = [];
+  page.on('response', async (r: Response) => {
+    if (!re.test(r.url()) || r.request().method() === 'OPTIONS') return;
+    let json: any; try { json = await r.json(); } catch { json = undefined; }
+    list.push({ url: r.url().replace(/^https?:\/\/[^/]+/, ''), status: r.status(), method: r.request().method(), json });
+  });
+  return list;
+}
+
+/** select(라벨 텍스트 옆) 선택: label 문구로 찾은 다음 select */
+export async function selectNear(f: Frame, label: string, option: string | RegExp) {
+  const sel = f.locator(`xpath=//label[normalize-space()="${label}"]/following::select[1]`).first();
+  const opts = (await sel.locator('option').allInnerTexts()).map((o) => o.trim());
+  const pick = typeof option === 'string' ? opts.find((o) => o === option) : opts.find((o) => option.test(o));
+  if (!pick) throw new Error(`${label} 옵션 ${option} 없음: ${opts.join('|')}`);
+  await sel.selectOption({ label: pick });
+  return pick;
+}
+
+export { expect };
 ````
 
 ## lib/iv8-nrdb.ts
