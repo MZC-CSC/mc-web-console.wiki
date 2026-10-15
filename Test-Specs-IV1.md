@@ -19,10 +19,10 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV1_S10](#iv1_s10) | `tests/iv1/IV1_S10.spec.ts` | 14 | 15c788bf |
 | [IV1_S11](#iv1_s11) | `tests/iv1/IV1_S11.spec.ts` | 24 | 25497423 |
 | [IV1_S12](#iv1_s12) | `tests/iv1/IV1_S12.spec.ts` | 18 | 5f92dbd9 |
-| [IV1_S13](#iv1_s13) | `tests/iv1/IV1_S13.spec.ts` | 5 | 6e51885f |
-| [IV1_S14](#iv1_s14) | `tests/iv1/IV1_S14.spec.ts` | 5 | a1d75b88 |
-| [IV1_S15](#iv1_s15) | `tests/iv1/IV1_S15.spec.ts` | 5 | 9089b1ce |
-| [IV1_S16](#iv1_s16) | `tests/iv1/IV1_S16.spec.ts` | 5 | d691652d |
+| [IV1_S13](#iv1_s13) | `tests/iv1/IV1_S13.spec.ts` | 5 | 9e6522a3 |
+| [IV1_S14](#iv1_s14) | `tests/iv1/IV1_S14.spec.ts` | 5 | a43ff7be |
+| [IV1_S15](#iv1_s15) | `tests/iv1/IV1_S15.spec.ts` | 5 | 44a66632 |
+| [IV1_S16](#iv1_s16) | `tests/iv1/IV1_S16.spec.ts` | 5 | 6f3a9ef6 |
 | [IV1_S17](#iv1_s17) | `tests/iv1/IV1_S17.spec.ts` | 35 | f2d56ae7 |
 | [IV1_S18](#iv1_s18) | `tests/iv1/IV1_S18.spec.ts` | 36 | fbab4993 |
 | [IV1_S19](#iv1_s19) | `tests/iv1/IV1_S19.spec.ts` | 19 | 3727775a |
@@ -300,46 +300,54 @@ test('IV1_S12 조직 이름 중복 생성 (예상실패)', async ({ page, dialog
 
 ## IV1_S13
 
-`tests/iv1/IV1_S13.spec.ts` · 5줄 · 해시 `6e51885f` · [시나리오 보기](Test-Scenarios-IV1#iv1_s13)
+`tests/iv1/IV1_S13.spec.ts` · 5줄 · 해시 `9e6522a3` · [시나리오 보기](Test-Scenarios-IV1#iv1_s13)
+
+공용 로직: [lib/menu-access.ts](Test-Specs-Common#libmenu-accessts) (2026-10-15 WEB-BUG-126 기준으로 교체 — 이전 `lib/roles.ts` 의 `accessTest` 는 Groups·Users·Roles 3개 화면을 목록 API 응답 코드로 판정했음)
 
 ````ts
-import { accessTest } from '../../lib/roles';
+import { menuAccessTest } from '../../lib/menu-access';
 
-// IV1_S13 : 역할별 타 메뉴 URL 직접 접근 (예상실패, 대표 사용자는 lib/roles.ts 의 ACCESS_USERS)
-accessTest('IV1_S13');
+// IV1_S13 : TC-IAM-044 operator(workflow01) 메뉴 URL 직접 접근 — 사용자 메뉴에 있는 화면은 열리고 없는 화면은 /auth/unauthorized (lib/menu-access.ts)
+menuAccessTest('IV1_S13');
 ````
 
 ## IV1_S14
 
-`tests/iv1/IV1_S14.spec.ts` · 5줄 · 해시 `a1d75b88` · [시나리오 보기](Test-Scenarios-IV1#iv1_s14)
+`tests/iv1/IV1_S14.spec.ts` · 5줄 · 해시 `a43ff7be` · [시나리오 보기](Test-Scenarios-IV1#iv1_s14)
+
+공용 로직: [lib/menu-access.ts](Test-Specs-Common#libmenu-accessts) (2026-10-15 WEB-BUG-126 기준으로 교체 — 이전 `lib/roles.ts` 의 `accessTest` 는 Groups·Users·Roles 3개 화면을 목록 API 응답 코드로 판정했음)
 
 ````ts
-import { accessTest } from '../../lib/roles';
+import { menuAccessTest } from '../../lib/menu-access';
 
-// IV1_S14 : 역할별 타 메뉴 URL 직접 접근 (예상실패, 대표 사용자는 lib/roles.ts 의 ACCESS_USERS)
-accessTest('IV1_S14');
+// IV1_S14 : TC-IAM-045 viewer(monitor01) 메뉴 URL 직접 접근 — 사용자 메뉴에 있는 화면은 열리고 없는 화면은 /auth/unauthorized (lib/menu-access.ts)
+menuAccessTest('IV1_S14');
 ````
 
 ## IV1_S15
 
-`tests/iv1/IV1_S15.spec.ts` · 5줄 · 해시 `9089b1ce` · [시나리오 보기](Test-Scenarios-IV1#iv1_s15)
+`tests/iv1/IV1_S15.spec.ts` · 5줄 · 해시 `44a66632` · [시나리오 보기](Test-Scenarios-IV1#iv1_s15)
+
+공용 로직: [lib/menu-access.ts](Test-Specs-Common#libmenu-accessts) (2026-10-15 WEB-BUG-126 기준으로 교체 — 이전 `lib/roles.ts` 의 `accessTest` 는 Groups·Users·Roles 3개 화면을 목록 API 응답 코드로 판정했음)
 
 ````ts
-import { accessTest } from '../../lib/roles';
+import { menuAccessTest } from '../../lib/menu-access';
 
-// IV1_S15 : 역할별 타 메뉴 URL 직접 접근 (예상실패, 대표 사용자는 lib/roles.ts 의 ACCESS_USERS)
-accessTest('IV1_S15');
+// IV1_S15 : TC-IAM-046 billviewer(cost01) 메뉴 URL 직접 접근 — 사용자 메뉴에 있는 화면은 열리고 없는 화면은 /auth/unauthorized (lib/menu-access.ts)
+menuAccessTest('IV1_S15');
 ````
 
 ## IV1_S16
 
-`tests/iv1/IV1_S16.spec.ts` · 5줄 · 해시 `d691652d` · [시나리오 보기](Test-Scenarios-IV1#iv1_s16)
+`tests/iv1/IV1_S16.spec.ts` · 5줄 · 해시 `6f3a9ef6` · [시나리오 보기](Test-Scenarios-IV1#iv1_s16)
+
+공용 로직: [lib/menu-access.ts](Test-Specs-Common#libmenu-accessts) (2026-10-15 WEB-BUG-126 기준으로 교체 — 이전 `lib/roles.ts` 의 `accessTest` 는 Groups·Users·Roles 3개 화면을 목록 API 응답 코드로 판정했음)
 
 ````ts
-import { accessTest } from '../../lib/roles';
+import { menuAccessTest } from '../../lib/menu-access';
 
-// IV1_S16 : 역할별 타 메뉴 URL 직접 접근 (예상실패, 대표 사용자는 lib/roles.ts 의 ACCESS_USERS)
-accessTest('IV1_S16');
+// IV1_S16 : TC-IAM-047 billadmin(cost02) 메뉴 URL 직접 접근 — 사용자 메뉴에 있는 화면은 열리고 없는 화면은 /auth/unauthorized (lib/menu-access.ts)
+menuAccessTest('IV1_S16');
 ````
 
 ## IV1_S17

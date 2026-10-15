@@ -34,6 +34,7 @@
 | [lib/iv8-os.ts](#libiv8-osts) | 245 | 93c3f995 |
 | [lib/iv8-rdb.ts](#libiv8-rdbts) | 254 | 5ff294e5 |
 | [lib/k8s.ts](#libk8sts) | 75 | 30879d5b |
+| [lib/menu-access.ts](#libmenu-accessts) | 128 | 1aab1499 |
 | [lib/projects.ts](#libprojectsts) | 52 | 92fbb0b8 |
 | [lib/reco.ts](#librecots) | 76 | fb58a69b |
 | [lib/resources.ts](#libresourcests) | 229 | c011a892 |
@@ -3844,6 +3845,142 @@ export async function deleteClusterFromList(page: Page, name: string): Promise<s
   const after = (await row.count()) ? squash(await row.first().innerText()) : '(행 없음)';
   test.info().annotations.push({ type: 'k8s-row-after-request', description: after });
   return after;
+}
+````
+
+## lib/menu-access.ts
+
+해시 `1aab1499` · 128줄
+
+메뉴 URL 직접 접근 점검 (IV1_S13~S16 / TC-IAM-044~047). 로그인한 세션으로 사용자 메뉴(`GetAllAvailableMenus`)·전체 메뉴(`Getmenuresources`)를 조회해 사이드바와 같은 규칙으로 화면 URL 을 계산하고, 로그인 직후 화면과 전체 화면 메뉴의 직접 접근 결과(열림 / `/auth/unauthorized#menuNotAllowed` / 첫 메뉴 이동)를 판정한다. 기대값을 하드코딩하지 않아 역할 메뉴가 바뀌어도 그대로 쓴다.
+
+````ts
+import type { Page } from '@playwright/test';
+import { test, expect } from './fixtures';
+import { loginAndSettle } from './ui';
+import { USERS, pwOf } from './data';
+
+/**
+ * 메뉴 URL 직접 접근 (IV1_S13~S16 / TC-IAM-044~047, WEB-BUG-126 수정 기준 2026-10-15).
+ * 기준: 사용자 메뉴(GetAllAvailableMenus)에 있는 화면은 URL 직접 입력으로 열리고,
+ *       전체 메뉴(Getmenuresources)에는 있지만 사용자 메뉴에 없는 화면은 /auth/unauthorized#menuNotAllowed 로 이동한다.
+ *       로그인 직후 기본 화면(Infra Workloads)이 사용자 메뉴에 없으면 사이드바 순서상 첫 메뉴 화면으로 이동한다.
+ * 기대값은 하드코딩하지 않고 로그인한 세션으로 메뉴를 조회해 계산한다(역할 메뉴가 바뀌어도 그대로 쓸 수 있다).
+ * 화면 안 버튼·IAM API 권한(예: operator 의 GetRoleList 조회)은 이 시나리오 범위가 아니다.
+ */
+export const MENU_ACCESS_USERS: Record<string, { id: string; tc: string }> = {
+  IV1_S13: { id: 'workflow01', tc: 'TC-IAM-044' },
+  IV1_S14: { id: 'monitor01', tc: 'TC-IAM-045' },
+  IV1_S15: { id: 'cost01', tc: 'TC-IAM-046' },
+  IV1_S16: { id: 'cost02', tc: 'TC-IAM-047' },
+};
+
+export const DEFAULT_PAGE = '/webconsole/operations/manage/workloads/infraworkloads';
+export const DENIED_PAGE = '/auth/unauthorized';
+
+interface IamMenu {
+  id: string; parentId?: string; displayName?: string; path?: string; viewType?: string;
+  isAction?: boolean | string; priority?: number; menuNumber?: number;
+}
+export interface MenuPage { id: string; name: string; href: string; trail: string }
+
+async function iamMenus(page: Page, operationId: string): Promise<IamMenu[]> {
+  const r = await page.request.post(`/api/mc-iam-manager/${operationId}`, { data: {} });
+  expect(r.ok(), `${operationId} HTTP ${r.status()}`).toBe(true);
+  return (await r.json()).responseData ?? [];
+}
+
+/** 사이드바(sidebar.js resolveMenuHref)와 같은 규칙으로 화면 메뉴의 URL 을 사이드바 순서대로 만든다. popup·그룹 메뉴는 제외 */
+export function menuPages(menus: IamMenu[]): MenuPage[] {
+  const byId = new Map(menus.map((m) => [m.id, m]));
+  const parentOf = (m: IamMenu) => (m.parentId && m.parentId !== 'home' && byId.has(m.parentId) ? m.parentId : '');
+  const chain = (m: IamMenu) => {
+    const ids = [m.id];
+    for (let p = parentOf(m); p && !ids.includes(p); p = parentOf(byId.get(p)!)) ids.unshift(p);
+    return ids;
+  };
+  const hrefOf = (m: IamMenu) => {
+    const view = (m.viewType || 'local').toLowerCase();
+    if (view === 'popup') return '';
+    if (view === 'iframe') return `/webconsole/_view/${m.id}`;
+    return m.path ? `/webconsole/${m.path.replace(/^\/+|\/+$/g, '')}` : `/webconsole/${chain(m).join('/')}`;
+  };
+  const children = new Map<string, IamMenu[]>();
+  for (const m of menus) children.set(parentOf(m), [...(children.get(parentOf(m)) ?? []), m]);
+  const pages: MenuPage[] = [];
+  const walk = (parent: string) => {
+    const list = [...(children.get(parent) ?? [])].sort((a, b) => (a.priority ?? 0) - (b.priority ?? 0) || (a.menuNumber ?? 0) - (b.menuNumber ?? 0));
+    for (const m of list) {
+      const href = hrefOf(m);
+      if (href && String(m.isAction).toLowerCase() === 'true') {
+        pages.push({ id: m.id, name: m.displayName ?? m.id, href, trail: chain(m).map((id) => byId.get(id)?.displayName ?? id).join(' > ') });
+      }
+      walk(m.id);
+    }
+  };
+  walk('');
+  return pages;
+}
+
+/** URL 을 직접 입력했을 때 도착한 곳: 'open'(그대로) / 'blocked'(Unauthorized) / 그 밖의 도착 경로 */
+async function visit(page: Page, href: string): Promise<string> {
+  await page.goto(href, { waitUntil: 'domcontentloaded' });
+  const u = new URL(page.url());
+  if (u.pathname.replace(/\/$/, '') === href) return 'open';
+  if (u.pathname.startsWith(DENIED_PAGE)) return u.hash === '#menuNotAllowed' ? 'blocked' : `unauthorized${u.hash}`;
+  return u.pathname;
+}
+
+export function menuAccessTest(scn: keyof typeof MENU_ACCESS_USERS) {
+  const { id, tc } = MENU_ACCESS_USERS[scn];
+  const role = USERS.find((u) => u.id === id)?.role ?? '';
+  test(`${scn} ${tc} 역할 ${role}: ${id} 메뉴 URL 직접 접근 — 메뉴에 있는 화면만 열림`, async ({ page }) => {
+    test.setTimeout(10 * 60_000);
+    let pages: MenuPage[] = [];
+    let mine = new Set<string>();
+
+    await test.step(`1. ${id} 로그인`, () => loginAndSettle(page, id, pwOf(id)));
+
+    await test.step('2. 사용자 메뉴(GetAllAvailableMenus)·전체 메뉴(Getmenuresources) 조회 → 화면 URL 계산', async () => {
+      mine = new Set((await iamMenus(page, 'GetAllAvailableMenus')).map((m) => m.id));
+      pages = menuPages(await iamMenus(page, 'Getmenuresources'));
+      expect(pages.length, '화면 메뉴').toBeGreaterThan(0);
+      const allowed = pages.filter((p) => mine.has(p.id)).length;
+      test.info().annotations.push({ type: 'menus', description: `화면 메뉴 ${pages.length}개 중 사용자 메뉴 ${allowed}개 (사용자 메뉴 항목 ${mine.size}개)` });
+    });
+
+    // Infra Workloads(기본 화면)가 메뉴에 없는 사용자는 Unauthorized 대신 사이드바 첫 메뉴 화면으로 이동한다
+    let firstPage = '';
+
+    await test.step('3. 로그인 직후 화면: Infra Workloads, 메뉴에 없으면 사이드바 첫 메뉴 화면 (Unauthorized 아님)', async () => {
+      firstPage = pages.find((p) => mine.has(p.id))?.href ?? '';
+      const expected = mine.has('infraworkloads') ? DEFAULT_PAGE : firstPage;
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
+      const landed = new URL(page.url()).pathname;
+      test.info().annotations.push({ type: 'landing', description: `${landed} (기대 ${expected})` });
+      await page.screenshot({ path: test.info().outputPath(`${scn}-landing.png`) });
+      expect(landed).toBe(expected);
+    });
+
+    await test.step('4. 화면 메뉴 URL 을 하나씩 직접 입력 → 메뉴에 있으면 열림, 없으면 /auth/unauthorized#menuNotAllowed (기본 화면은 첫 메뉴로 이동)', async () => {
+      const rows: string[] = [];
+      for (const p of pages) {
+        const expected = mine.has(p.id) ? 'open' : p.href === DEFAULT_PAGE ? firstPage : 'blocked';
+        const actual = await visit(page, p.href);
+        const label = expected === 'open' ? '열림' : expected === 'blocked' ? '막힘' : '첫 메뉴';
+        rows.push(`${actual === expected ? 'OK' : 'NG'} ${label} ${p.trail} ${p.href}${actual === expected ? '' : ` → ${actual}`}`);
+        expect.soft(actual, `${p.trail} (${p.href})`).toBe(expected);
+        if (expected === 'blocked' && actual === 'blocked' && !rows.some((r) => r.startsWith('SHOT'))) {
+          await page.screenshot({ path: test.info().outputPath(`${scn}-blocked.png`) });
+          rows.push(`SHOT ${p.href}`);
+        }
+      }
+      const result = rows.filter((r) => !r.startsWith('SHOT'));
+      const count = (label: string) => result.filter((r) => r.includes(` ${label} `)).length;
+      test.info().annotations.push({ type: 'access', description: `열림 ${count('열림')} · 막힘 ${count('막힘')} · 첫 메뉴 이동 ${count('첫 메뉴')} · 불일치 ${result.filter((r) => r.startsWith('NG')).length}` });
+      await test.info().attach(`${scn}-access.txt`, { body: result.join('\n'), contentType: 'text/plain' });
+    });
+  });
 }
 ````
 

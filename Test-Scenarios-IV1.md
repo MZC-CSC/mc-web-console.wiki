@@ -19,10 +19,10 @@
 | [IV1_S10](#iv1_s10) | [TC-IAM-008](Test-Cases-IAM#tc-iam-008) | 잘못된 비밀번호로 로그인 | 예상실패 | ✅ 공통 | [IV1_S10](Test-Specs-IV1#iv1_s10) |
 | [IV1_S11](#iv1_s11) | [TC-IAM-009](Test-Cases-IAM#tc-iam-009) | 미승인 유저 가입 후 로그인 | 예상실패 | ✅ 공통 | [IV1_S11](Test-Specs-IV1#iv1_s11) |
 | [IV1_S12](#iv1_s12) | [TC-IAM-023](Test-Cases-IAM#tc-iam-023) | 조직 이름 중복 생성 | 예상실패 | ✅ 공통 | [IV1_S12](Test-Specs-IV1#iv1_s12) |
-| [IV1_S13](#iv1_s13) | [TC-IAM-044](Test-Cases-IAM#tc-iam-044) | 역할 operator: workflow01 타 메뉴 URL 직접 접근 | 예상실패 | ❌ 공통 | [IV1_S13](Test-Specs-IV1#iv1_s13) |
-| [IV1_S14](#iv1_s14) | [TC-IAM-045](Test-Cases-IAM#tc-iam-045) | 역할 viewer: monitor01 타 메뉴 URL 직접 접근 | 예상실패 | ❌ 공통 | [IV1_S14](Test-Specs-IV1#iv1_s14) |
-| [IV1_S15](#iv1_s15) | [TC-IAM-046](Test-Cases-IAM#tc-iam-046) | 역할 billviewer: cost01 타 메뉴 URL 직접 접근 | 예상실패 | ❌ 공통 | [IV1_S15](Test-Specs-IV1#iv1_s15) |
-| [IV1_S16](#iv1_s16) | [TC-IAM-047](Test-Cases-IAM#tc-iam-047) | 역할 billadmin: cost02 타 메뉴 URL 직접 접근 | 예상실패 | ❌ 공통 | [IV1_S16](Test-Specs-IV1#iv1_s16) |
+| [IV1_S13](#iv1_s13) | [TC-IAM-044](Test-Cases-IAM#tc-iam-044) | 역할 operator: workflow01 메뉴 URL 직접 접근 (메뉴에 없는 화면 차단) | 예외 | ❌ 공통 → 🔧 수정 검증 PASS(stage 배포 후 재실행) | [IV1_S13](Test-Specs-IV1#iv1_s13) |
+| [IV1_S14](#iv1_s14) | [TC-IAM-045](Test-Cases-IAM#tc-iam-045) | 역할 viewer: monitor01 메뉴 URL 직접 접근 (메뉴에 없는 화면 차단) | 예외 | ❌ 공통 → 🔧 수정 검증 PASS(stage 배포 후 재실행) | [IV1_S14](Test-Specs-IV1#iv1_s14) |
+| [IV1_S15](#iv1_s15) | [TC-IAM-046](Test-Cases-IAM#tc-iam-046) | 역할 billviewer: cost01 메뉴 URL 직접 접근 (메뉴에 없는 화면 차단) | 예외 | ❌ 공통 → 🔧 수정 검증 PASS(stage 배포 후 재실행) | [IV1_S15](Test-Specs-IV1#iv1_s15) |
+| [IV1_S16](#iv1_s16) | [TC-IAM-047](Test-Cases-IAM#tc-iam-047) | 역할 billadmin: cost02 메뉴 URL 직접 접근 (메뉴에 없는 화면 차단) | 예외 | ❌ 공통 → 🔧 수정 검증 PASS(stage 배포 후 재실행) | [IV1_S16](Test-Specs-IV1#iv1_s16) |
 | [IV1_S17](#iv1_s17) | [TC-IAM-029](Test-Cases-IAM#tc-iam-029) | admin: Groups 조직도 Export JSON | 정상 | ✅ 공통 | [IV1_S17](Test-Specs-IV1#iv1_s17) |
 | [IV1_S18](#iv1_s18) | [TC-IAM-030](Test-Cases-IAM#tc-iam-030) | admin: Groups 조직도 Import JSON (Export 파일 재적용) | 정상 | ✅ 공통 | [IV1_S18](Test-Specs-IV1#iv1_s18) |
 | [IV1_S19](#iv1_s19) | [TC-IAM-031](Test-Cases-IAM#tc-iam-031) | admin: Groups Import JSON 잘못된 파일 | 예상실패 | ✅ 공통 | [IV1_S19](Test-Specs-IV1#iv1_s19) |
@@ -337,99 +337,115 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 
 ### IV1_S13
 
-**역할 operator: workflow01 타 메뉴 URL 직접 접근**
+**역할 operator: workflow01 메뉴 URL 직접 접근 (메뉴에 없는 화면 차단)**
 
 | 항목 | 내용 |
 |---|---|
 | 기능 TC | [TC-IAM-044](Test-Cases-IAM#tc-iam-044) 권한 없는 메뉴 URL 직접 접근 차단 — operator |
-| 화면 | 로그인 → 권한 없는 메뉴 URL 직접 입력 (Organizations > Groups/Users, Workspaces > Roles) |
-| 구분 | 예상실패 · 공통 |
+| 화면 | 로그인 직후 화면 + 전체 메뉴 화면 URL 직접 입력 (local·iframe, stage 기준 44개) |
+| 구분 | 예외 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
 | 자동화 | [IV1_S13](Test-Specs-IV1#iv1_s13) |
 
 **절차**
 
-1.workflow01 로그인 2.Organizations > Groups, Users 주소 직접 접근 3.Workspaces > Roles 주소 직접 접근
+1.workflow01 로그인 2.사용자 메뉴(GetAllAvailableMenus)·전체 메뉴(Getmenuresources) 조회로 화면 URL 계산 3.로그인 직후 화면 확인 4.전체 메뉴 화면 URL 을 하나씩 주소창에 직접 입력
 
 **기대결과**
 
-Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient permissions. Please contact your administrator.", 목록 비어 있음
+로그인 직후: Infra Workloads / 사용자 메뉴에 있는 화면: 그대로 열림 / 메뉴에 없는 화면: `/auth/unauthorized#menuNotAllowed`(Unauthorized) 로 이동 — stage 기준 열림 23 · 막힘 21
 
 **결과 (v07)**
 
 - **공통** ❌ FAIL (2026-10-06) — v07 FAIL(19s): [access-Groups] 메뉴 없음 → 차단 (Getorganizations 403, toast: Error Insufficient permissions. Please contact your administrator. Error Group tree query error: Forbidden Error Insuffi) / [access-Users] 메뉴 없음 → 차단 (Listusers 403, toast: Error Insufficient permissions. Pl… · 녹화 `v07_IV1_S13_DirectURL_operator_NG.webm`
 
+**결과 (수정 검증 — WEB-BUG-126, 브랜치 `fix-web-menu-url-access-guard`)**
+
+- **공통** 🔧 PASS (2026-10-15, 로컬 front → stage API·IAM) — 로그인 직후 Infra Workloads, 화면 44개 중 열림 23 · 막힘 21, 불일치 0. 같은 spec 2회 연속 PASS. stage 배포 후 재실행 예정
+
 ### IV1_S14
 
-**역할 viewer: monitor01 타 메뉴 URL 직접 접근**
+**역할 viewer: monitor01 메뉴 URL 직접 접근 (메뉴에 없는 화면 차단)**
 
 | 항목 | 내용 |
 |---|---|
 | 기능 TC | [TC-IAM-045](Test-Cases-IAM#tc-iam-045) 권한 없는 메뉴 URL 직접 접근 차단 — viewer |
-| 화면 | 로그인 → 권한 없는 메뉴 URL 직접 입력 (Organizations > Groups/Users, Workspaces > Roles) |
-| 구분 | 예상실패 · 공통 |
+| 화면 | 로그인 직후 화면 + 전체 메뉴 화면 URL 직접 입력 (local·iframe, stage 기준 44개) |
+| 구분 | 예외 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
 | 자동화 | [IV1_S14](Test-Specs-IV1#iv1_s14) |
 
 **절차**
 
-1.monitor01 로그인 2.Organizations > Groups, Users 주소 직접 접근 3.Workspaces > Roles 주소 직접 접근
+1.monitor01 로그인 2.사용자 메뉴(GetAllAvailableMenus)·전체 메뉴(Getmenuresources) 조회로 화면 URL 계산 3.로그인 직후 화면 확인 4.전체 메뉴 화면 URL 을 하나씩 주소창에 직접 입력
 
 **기대결과**
 
-Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient permissions. Please contact your administrator.", 목록 비어 있음
+로그인 직후: Infra Workloads 메뉴가 없으므로 첫 메뉴 화면 `/webconsole/_view/mco11ymonitorings` (Unauthorized 아님) / 사용자 메뉴에 있는 화면: 그대로 열림 / 메뉴에 없는 화면: `/auth/unauthorized#menuNotAllowed`(Unauthorized) 로 이동 / Infra Workloads 직접 입력: 첫 메뉴 화면으로 이동 — stage 기준 열림 4 · 막힘 39 · 첫 메뉴 이동 1
 
 **결과 (v07)**
 
 - **공통** ❌ FAIL (2026-10-06) — v07 FAIL(20s): [access-Groups] 메뉴 없음 → 차단 (Getorganizations 403, toast: Error Insufficient permissions. Please contact your administrator. Error Group tree query error: Forbidden Error Insuffi) / [access-Users] 메뉴 없음 → 차단 (Listusers 403, toast: Error Insufficient permissions. Pl… · 녹화 `v07_IV1_S14_DirectURL_viewer_NG.webm`
 
+**결과 (수정 검증 — WEB-BUG-126, 브랜치 `fix-web-menu-url-access-guard`)**
+
+- **공통** 🔧 PASS (2026-10-15, 로컬 front → stage API·IAM) — 로그인 직후 /webconsole/_view/mco11ymonitorings, 화면 44개 중 열림 4 · 막힘 39 · 첫 메뉴 이동 1, 불일치 0. 같은 spec 2회 연속 PASS. stage 배포 후 재실행 예정
+
 ### IV1_S15
 
-**역할 billviewer: cost01 타 메뉴 URL 직접 접근**
+**역할 billviewer: cost01 메뉴 URL 직접 접근 (메뉴에 없는 화면 차단)**
 
 | 항목 | 내용 |
 |---|---|
 | 기능 TC | [TC-IAM-046](Test-Cases-IAM#tc-iam-046) 권한 없는 메뉴 URL 직접 접근 차단 — billviewer |
-| 화면 | 로그인 → 권한 없는 메뉴 URL 직접 입력 (Organizations > Groups/Users, Workspaces > Roles) |
-| 구분 | 예상실패 · 공통 |
+| 화면 | 로그인 직후 화면 + 전체 메뉴 화면 URL 직접 입력 (local·iframe, stage 기준 44개) |
+| 구분 | 예외 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
 | 자동화 | [IV1_S15](Test-Specs-IV1#iv1_s15) |
 
 **절차**
 
-1.cost01 로그인 2.Organizations > Groups, Users 주소 직접 접근 3.Workspaces > Roles 주소 직접 접근
+1.cost01 로그인 2.사용자 메뉴(GetAllAvailableMenus)·전체 메뉴(Getmenuresources) 조회로 화면 URL 계산 3.로그인 직후 화면 확인 4.전체 메뉴 화면 URL 을 하나씩 주소창에 직접 입력
 
 **기대결과**
 
-Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient permissions. Please contact your administrator.", 목록 비어 있음
+로그인 직후: Infra Workloads 메뉴가 없으므로 첫 메뉴 화면 `/webconsole/_view/costdashboard` (Unauthorized 아님) / 사용자 메뉴에 있는 화면: 그대로 열림 / 메뉴에 없는 화면: `/auth/unauthorized#menuNotAllowed`(Unauthorized) 로 이동 / Infra Workloads 직접 입력: 첫 메뉴 화면으로 이동 — stage 기준 열림 2 · 막힘 41 · 첫 메뉴 이동 1
 
 **결과 (v07)**
 
 - **공통** ❌ FAIL (2026-10-06) — v07 FAIL(19s): [access-Groups] 메뉴 없음 → 차단 (Getorganizations 403, toast: Error Insufficient permissions. Please contact your administrator. Error Group tree query error: Forbidden Error Insuffi) / [access-Users] 메뉴 없음 → 차단 (Listusers 403, toast: Error Insufficient permissions. Pl… · 녹화 `v07_IV1_S15_DirectURL_billviewer_NG.webm`
 
+**결과 (수정 검증 — WEB-BUG-126, 브랜치 `fix-web-menu-url-access-guard`)**
+
+- **공통** 🔧 PASS (2026-10-15, 로컬 front → stage API·IAM) — 로그인 직후 /webconsole/_view/costdashboard, 화면 44개 중 열림 2 · 막힘 41 · 첫 메뉴 이동 1, 불일치 0. 같은 spec 2회 연속 PASS. stage 배포 후 재실행 예정
+
 ### IV1_S16
 
-**역할 billadmin: cost02 타 메뉴 URL 직접 접근**
+**역할 billadmin: cost02 메뉴 URL 직접 접근 (메뉴에 없는 화면 차단)**
 
 | 항목 | 내용 |
 |---|---|
 | 기능 TC | [TC-IAM-047](Test-Cases-IAM#tc-iam-047) 권한 없는 메뉴 URL 직접 접근 차단 — billadmin |
-| 화면 | 로그인 → 권한 없는 메뉴 URL 직접 입력 (Organizations > Groups/Users, Workspaces > Roles) |
-| 구분 | 예상실패 · 공통 |
+| 화면 | 로그인 직후 화면 + 전체 메뉴 화면 URL 직접 입력 (local·iframe, stage 기준 44개) |
+| 구분 | 예외 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
 | 자동화 | [IV1_S16](Test-Specs-IV1#iv1_s16) |
 
 **절차**
 
-1.cost02 로그인 2.Organizations > Groups, Users 주소 직접 접근 3.Workspaces > Roles 주소 직접 접근
+1.cost02 로그인 2.사용자 메뉴(GetAllAvailableMenus)·전체 메뉴(Getmenuresources) 조회로 화면 URL 계산 3.로그인 직후 화면 확인 4.전체 메뉴 화면 URL 을 하나씩 주소창에 직접 입력
 
 **기대결과**
 
-Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient permissions. Please contact your administrator.", 목록 비어 있음
+로그인 직후: Infra Workloads / 사용자 메뉴에 있는 화면: 그대로 열림 / 메뉴에 없는 화면: `/auth/unauthorized#menuNotAllowed`(Unauthorized) 로 이동 — stage 기준 열림 5 · 막힘 39
 
 **결과 (v07)**
 
 - **공통** ❌ FAIL (2026-10-06) — v07 FAIL(18s): [access-Groups] 메뉴 없음 → 차단 (Getorganizations 403, toast: Error Insufficient permissions. Please contact your administrator. Error Group tree query error: Forbidden Error Insuffi) / [access-Users] 메뉴 없음 → 차단 (Listusers 403, toast: Error Insufficient permissions. Pl… · 녹화 `v07_IV1_S16_DirectURL_billadmin_NG.webm`
+
+**결과 (수정 검증 — WEB-BUG-126, 브랜치 `fix-web-menu-url-access-guard`)**
+
+- **공통** 🔧 PASS (2026-10-15, 로컬 front → stage API·IAM) — 로그인 직후 Infra Workloads, 화면 44개 중 열림 5 · 막힘 39, 불일치 0. 같은 spec 2회 연속 PASS. stage 배포 후 재실행 예정
 
 ### IV1_S17
 
