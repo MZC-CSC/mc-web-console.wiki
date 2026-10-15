@@ -1,6 +1,6 @@
 # Test Cases — mc-iam-manager (TC-IAM)
 
-> 생성: 2026-10-14 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
+> 생성: 2026-10-15 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
 TC 56개 · 테스트 시나리오 있음 35 · ✅ PASS 31 · 📝 미작성 21 (판정 집계는 기능목록 제외 4개 제외)
@@ -52,10 +52,10 @@ TC 56개 · 테스트 시나리오 있음 35 · ✅ PASS 31 · 📝 미작성 21
 | [TC-IAM-041](#tc-iam-041) | 역할별 메뉴 노출 — viewer | 정상 | C2 플랫폼 온보딩 / 역할·권한 | [IV1_S07](Test-Scenarios-IV1#iv1_s07) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-IAM-042](#tc-iam-042) | 역할별 메뉴 노출 — billviewer | 정상 | C2 플랫폼 온보딩 / 역할·권한 | [IV1_S08](Test-Scenarios-IV1#iv1_s08) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-IAM-043](#tc-iam-043) | 역할별 메뉴 노출 — billadmin | 정상 | C2 플랫폼 온보딩 / 역할·권한 | [IV1_S09](Test-Scenarios-IV1#iv1_s09) | ✅ PASS | 1/1 | ✅ 공통 |
-| [TC-IAM-044](#tc-iam-044) (기능목록 제외) | 권한 없는 메뉴 URL 직접 접근 차단 — operator | 예외 | C2 플랫폼 온보딩 / 역할·권한 | [IV1_S13](Test-Scenarios-IV1#iv1_s13) | ❌ FAIL | 1/1 | ❌ 공통 |
-| [TC-IAM-045](#tc-iam-045) (기능목록 제외) | 권한 없는 메뉴 URL 직접 접근 차단 — viewer | 예외 | C2 플랫폼 온보딩 / 역할·권한 | [IV1_S14](Test-Scenarios-IV1#iv1_s14) | ❌ FAIL | 1/1 | ❌ 공통 |
-| [TC-IAM-046](#tc-iam-046) (기능목록 제외) | 권한 없는 메뉴 URL 직접 접근 차단 — billviewer | 예외 | C2 플랫폼 온보딩 / 역할·권한 | [IV1_S15](Test-Scenarios-IV1#iv1_s15) | ❌ FAIL | 1/1 | ❌ 공통 |
-| [TC-IAM-047](#tc-iam-047) (기능목록 제외) | 권한 없는 메뉴 URL 직접 접근 차단 — billadmin | 예외 | C2 플랫폼 온보딩 / 역할·권한 | [IV1_S16](Test-Scenarios-IV1#iv1_s16) | ❌ FAIL | 1/1 | ❌ 공통 |
+| [TC-IAM-044](#tc-iam-044) (기능목록 제외) | 권한 없는 메뉴 URL 직접 접근 차단 — operator | 예외 | C2 플랫폼 온보딩 / 역할·권한 | [IV1_S13](Test-Scenarios-IV1#iv1_s13) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-IAM-045](#tc-iam-045) (기능목록 제외) | 권한 없는 메뉴 URL 직접 접근 차단 — viewer | 예외 | C2 플랫폼 온보딩 / 역할·권한 | [IV1_S14](Test-Scenarios-IV1#iv1_s14) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-IAM-046](#tc-iam-046) (기능목록 제외) | 권한 없는 메뉴 URL 직접 접근 차단 — billviewer | 예외 | C2 플랫폼 온보딩 / 역할·권한 | [IV1_S15](Test-Scenarios-IV1#iv1_s15) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-IAM-047](#tc-iam-047) (기능목록 제외) | 권한 없는 메뉴 URL 직접 접근 차단 — billadmin | 예외 | C2 플랫폼 온보딩 / 역할·권한 | [IV1_S16](Test-Scenarios-IV1#iv1_s16) | ✅ PASS | 1/1 | ✅ 공통 |
 | TC-IAM-048 | MCMP API 동기화 | 정상 | C2 플랫폼 온보딩 / 역할·권한 | 미작성 | 📝 미작성 | — |  |
 | TC-IAM-049 | 워크스페이스 목록 조회 | 정상 | C2 플랫폼 온보딩 / 워크스페이스·프로젝트 | 미작성 | 📝 미작성 | — |  |
 | TC-IAM-050 | 워크스페이스 생성 | 정상 | C2 플랫폼 온보딩 / 워크스페이스·프로젝트 | 미작성 | 📝 미작성 | — |  |
@@ -538,11 +538,11 @@ TC 56개 · 테스트 시나리오 있음 35 · ✅ PASS 31 · 📝 미작성 21
 | 테스트 시나리오 | [IV1_S13](Test-Scenarios-IV1#iv1_s13) 역할 operator: workflow01 타 메뉴 URL 직접 접근 |
 | spec | [IV1_S13](Test-Specs-IV1#iv1_s13) |
 | v0.6 TC-ID | TC-IAM-RBAC-06 |
-| 판정 · 커버리지 | ❌ FAIL · 1/1 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
 
 **Provider 결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-06) · 녹화 `v07_IV1_S13_DirectURL_operator_NG.webm`
+- **공통** ✅ PASS (2026-10-15) · 녹화 `v07_IV1_S13_DirectURL_operator_NG.webm`
 
 ### TC-IAM-045
 
@@ -555,11 +555,11 @@ TC 56개 · 테스트 시나리오 있음 35 · ✅ PASS 31 · 📝 미작성 21
 | 테스트 시나리오 | [IV1_S14](Test-Scenarios-IV1#iv1_s14) 역할 viewer: monitor01 타 메뉴 URL 직접 접근 |
 | spec | [IV1_S14](Test-Specs-IV1#iv1_s14) |
 | v0.6 TC-ID | TC-IAM-RBAC-06 |
-| 판정 · 커버리지 | ❌ FAIL · 1/1 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
 
 **Provider 결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-06) · 녹화 `v07_IV1_S14_DirectURL_viewer_NG.webm`
+- **공통** ✅ PASS (2026-10-15) · 녹화 `v07_IV1_S14_DirectURL_viewer_NG.webm`
 
 ### TC-IAM-046
 
@@ -572,11 +572,11 @@ TC 56개 · 테스트 시나리오 있음 35 · ✅ PASS 31 · 📝 미작성 21
 | 테스트 시나리오 | [IV1_S15](Test-Scenarios-IV1#iv1_s15) 역할 billviewer: cost01 타 메뉴 URL 직접 접근 |
 | spec | [IV1_S15](Test-Specs-IV1#iv1_s15) |
 | v0.6 TC-ID | TC-IAM-RBAC-06 |
-| 판정 · 커버리지 | ❌ FAIL · 1/1 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
 
 **Provider 결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-06) · 녹화 `v07_IV1_S15_DirectURL_billviewer_NG.webm`
+- **공통** ✅ PASS (2026-10-15) · 녹화 `v07_IV1_S15_DirectURL_billviewer_NG.webm`
 
 ### TC-IAM-047
 
@@ -589,11 +589,11 @@ TC 56개 · 테스트 시나리오 있음 35 · ✅ PASS 31 · 📝 미작성 21
 | 테스트 시나리오 | [IV1_S16](Test-Scenarios-IV1#iv1_s16) 역할 billadmin: cost02 타 메뉴 URL 직접 접근 |
 | spec | [IV1_S16](Test-Specs-IV1#iv1_s16) |
 | v0.6 TC-ID | TC-IAM-RBAC-06 |
-| 판정 · 커버리지 | ❌ FAIL · 1/1 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
 
 **Provider 결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-06) · 녹화 `v07_IV1_S16_DirectURL_billadmin_NG.webm`
+- **공통** ✅ PASS (2026-10-15) · 녹화 `v07_IV1_S16_DirectURL_billadmin_NG.webm`
 
 ### TC-IAM-052
 

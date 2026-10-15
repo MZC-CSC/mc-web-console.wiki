@@ -7,7 +7,7 @@
 
 | 여정 | 제목(위키 정의) | v07 실행 범위 | 시나리오 | ✅ PASS | ❌ FAIL | 🚧 BLOCKED | ⏭️ SKIP | ⬜ 미실행 | 페이지 |
 |---|---|---|---|---|---|---|---|---|
-| IV1 | 로그인 & RBAC 초기 설정 | 조직·사용자·역할 (IAM) | 37 | 39 | 4 | 0 | 1 | 0 | [시나리오](Test-Scenarios-IV1) · [spec](Test-Specs-IV1) |
+| IV1 | 로그인 & RBAC 초기 설정 | 조직·사용자·역할 (IAM) | 37 | 43 | 0 | 0 | 1 | 0 | [시나리오](Test-Scenarios-IV1) · [spec](Test-Specs-IV1) |
 | IV2 | Cloud Resources 제어 | Cloud Resources 제어 (vNet/SG/SSH Key/Disk/Resource Sync) | 8 | 41 | 0 | 0 | 0 | 0 | [시나리오](Test-Scenarios-IV2) · [spec](Test-Specs-IV2) |
 | IV3 | Workflows로 Infra/K8s 제어 | Infra / K8s 생성 | 49 | 62 | 1 | 0 | 2 | 137 | [시나리오](Test-Scenarios-IV3) · [spec](Test-Specs-IV3) |
 | IV4 | Infra/K8s 제어 | Infra / K8s 제어 | 18 | 26 | 2 | 1 | 5 | 104 | [시나리오](Test-Scenarios-IV4) · [spec](Test-Specs-IV4) |
@@ -16,4 +16,4 @@
 | IV7 | Monitoring 제어 (인프라가 있는 상태에서) | Monitoring (에이전트 설치) | 34 | 20 | 4 | 4 | 0 | 54 | [시나리오](Test-Scenarios-IV7) · [spec](Test-Specs-IV7) |
 | IV8 | Data Migrations 제어 | Data Migrations | 20 | 98 | 0 | 0 | 6 | 0 | [시나리오](Test-Scenarios-IV8) · [spec](Test-Specs-IV8) |
 | CL | 정리 (v07 실행 후 자원 삭제) | 정리 (자원 삭제) | 2 | 2 | 0 | 0 | 0 | 8 | [시나리오](Test-Scenarios-CL) · [spec](Test-Specs-CL) |
-| **합계** | | | 203 | 371 | 16 | 12 | 37 | 308 | [공용 코드](Test-Specs-Common) |
+| **합계** | | | 203 | 375 | 12 | 12 | 37 | 308 | [공용 코드](Test-Specs-Common) |
