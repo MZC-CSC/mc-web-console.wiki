@@ -1,6 +1,6 @@
 # Test Cases — 기능 TC 체계 (v0.7)
 
-> 생성: 2026-10-14 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
+> 생성: 2026-10-15 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
 TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 실행은 TC 아래의 **커버리지 항목**입니다.
@@ -82,7 +82,7 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | 사전 작업 | [TC-DATA-001](Test-Cases-DATA) | 0/1 | 📝 1 | 0/0 |
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | 콘솔 연동 | [TC-DATA-002 ~ 003](Test-Cases-DATA) | 2/2 | ✅ 2 | 2/2 |
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | Object Storage | [TC-DATA-004 ~ 007<br>TC-DATA-016 ~ 017](Test-Cases-DATA) | 6/6 | ✅ 6 | 48/54 |
-| C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | RDBMS | [TC-DATA-008 ~ 011<br>TC-DATA-018 ~ 019](Test-Cases-DATA) | 6/6 | ✅ 6 | 8/8 |
-| C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | NRDBMS | [TC-DATA-012 ~ 015<br>TC-DATA-020 ~ 021](Test-Cases-DATA) | 6/6 | ✅ 6 | 6/6 |
+| C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | RDBMS | [TC-DATA-008 ~ 011<br>TC-DATA-018 ~ 019](Test-Cases-DATA) | 6/6 | ✅ 6 | 25/25 |
+| C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | NRDBMS | [TC-DATA-012 ~ 015<br>TC-DATA-020 ~ 021](Test-Cases-DATA) | 6/6 | ✅ 6 | 23/23 |
 | C9 | 클라우드 비용 확인 | 클라우드 비용(사용량) 확인 | Test를 위한 설정 | [TC-COST-001 ~ 006](Test-Cases-COST) | 6/6 | ✅ 4 ⏭️ 2 | 5/14 |
 | C9 | 클라우드 비용 확인 | 클라우드 비용(사용량) 확인 | Operation | [TC-COST-007 ~ 012](Test-Cases-COST) | 6/6 | ✅ 5 ⏭️ 1 | 9/22 |

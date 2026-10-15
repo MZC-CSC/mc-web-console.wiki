@@ -1,6 +1,6 @@
 # Test Scenarios — IV8 Data Migrations
 
-> 생성: 2026-10-14 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
@@ -15,18 +15,18 @@
 | [IV8_S06](#iv8_s06) | [TC-DATA-006](Test-Cases-DATA#tc-data-006) | Object Storage 백업 (Back Up) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S06](Test-Specs-IV8#iv8_s06) |
 | [IV8_S07](#iv8_s07) | [TC-DATA-007](Test-Cases-DATA#tc-data-007) | Object Storage 복구 (Restore) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S07](Test-Specs-IV8#iv8_s07) |
 | [IV8_S08](#iv8_s08) | [TC-DATA-017](Test-Cases-DATA#tc-data-017) | Object Storage: Bucket 삭제 (테스트 자원 정리) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S08](Test-Specs-IV8#iv8_s08) |
-| [IV8_S09](#iv8_s09) | [TC-DATA-018](Test-Cases-DATA#tc-data-018) | SQL Database: RDBMS 인스턴스 생성 → Instance List 표시 | 정상 | ✅ AWS, GCP | [IV8_S09](Test-Specs-IV8#iv8_s09) |
-| [IV8_S10](#iv8_s10) | [TC-DATA-019](Test-Cases-DATA#tc-data-019) | SQL Database: RDBMS 인스턴스 삭제 (테스트 자원 정리) | 정상 | ✅ AWS, GCP | [IV8_S10](Test-Specs-IV8#iv8_s10) |
-| [IV8_S11](#iv8_s11) | [TC-DATA-008](Test-Cases-DATA#tc-data-008) | SQL Database: RDBMS 샘플 데이터 생성 (Generate) | 정상 | ✅ AWS | [IV8_S11](Test-Specs-IV8#iv8_s11) |
-| [IV8_S12](#iv8_s12) | [TC-DATA-009](Test-Cases-DATA#tc-data-009) | SQL Database: RDBMS 마이그레이션 (Migration) | 정상 | ✅ AWS | [IV8_S12](Test-Specs-IV8#iv8_s12) |
-| [IV8_S13](#iv8_s13) | [TC-DATA-010](Test-Cases-DATA#tc-data-010) | SQL Database: RDBMS 백업 (Back Up) | 정상 | ✅ AWS | [IV8_S13](Test-Specs-IV8#iv8_s13) |
-| [IV8_S14](#iv8_s14) | [TC-DATA-011](Test-Cases-DATA#tc-data-011) | SQL Database: RDBMS 복구 (Restore, AWS 백업 → GCP) | 정상 | ✅ GCP | [IV8_S14](Test-Specs-IV8#iv8_s14) |
-| [IV8_S15](#iv8_s15) | [TC-DATA-020](Test-Cases-DATA#tc-data-020) | No-SQL: NRDB 인스턴스 생성 → Instance List 표시 | 정상 | ✅ GCP | [IV8_S15](Test-Specs-IV8#iv8_s15) |
-| [IV8_S16](#iv8_s16) | [TC-DATA-012](Test-Cases-DATA#tc-data-012) | No-SQL: NRDBMS 샘플 데이터 생성 (Generate) | 정상 | ✅ GCP | [IV8_S16](Test-Specs-IV8#iv8_s16) |
-| [IV8_S17](#iv8_s17) | [TC-DATA-013](Test-Cases-DATA#tc-data-013) | No-SQL: NRDBMS 마이그레이션 (Migration) | 정상 | ✅ GCP | [IV8_S17](Test-Specs-IV8#iv8_s17) |
-| [IV8_S18](#iv8_s18) | [TC-DATA-014](Test-Cases-DATA#tc-data-014) | No-SQL: NRDBMS 백업 (Back Up) | 정상 | ✅ GCP | [IV8_S18](Test-Specs-IV8#iv8_s18) |
-| [IV8_S19](#iv8_s19) | [TC-DATA-015](Test-Cases-DATA#tc-data-015) | No-SQL: NRDBMS 복구 (Restore, GCP 백업 → AWS) | 정상 | ✅ AWS | [IV8_S19](Test-Specs-IV8#iv8_s19) |
-| [IV8_S20](#iv8_s20) | [TC-DATA-021](Test-Cases-DATA#tc-data-021) | No-SQL: NRDB 인스턴스 삭제 (테스트 자원 정리) | 정상 | ✅ GCP | [IV8_S20](Test-Specs-IV8#iv8_s20) |
+| [IV8_S09](#iv8_s09) | [TC-DATA-018](Test-Cases-DATA#tc-data-018) | SQL Database: RDBMS 인스턴스 생성 → Instance List 표시 | 정상 | ✅ AWS, GCP, NCP, Alibaba | [IV8_S09](Test-Specs-IV8#iv8_s09) |
+| [IV8_S10](#iv8_s10) | [TC-DATA-019](Test-Cases-DATA#tc-data-019) | SQL Database: RDBMS 인스턴스 삭제 (테스트 자원 정리) | 정상 | ✅ AWS, GCP, NCP, Alibaba | [IV8_S10](Test-Specs-IV8#iv8_s10) |
+| [IV8_S11](#iv8_s11) | [TC-DATA-008](Test-Cases-DATA#tc-data-008) | SQL Database: RDBMS 샘플 데이터 생성 (Generate) | 정상 | ✅ AWS, GCP, NCP, Alibaba | [IV8_S11](Test-Specs-IV8#iv8_s11) |
+| [IV8_S12](#iv8_s12) | [TC-DATA-009](Test-Cases-DATA#tc-data-009) | SQL Database: RDBMS 마이그레이션 (Migration) | 정상 | ✅ AWS, GCP, NCP, Alibaba | [IV8_S12](Test-Specs-IV8#iv8_s12) |
+| [IV8_S13](#iv8_s13) | [TC-DATA-010](Test-Cases-DATA#tc-data-010) | SQL Database: RDBMS 백업 (Back Up) | 정상 | ✅ AWS, GCP, NCP, Alibaba | [IV8_S13](Test-Specs-IV8#iv8_s13) |
+| [IV8_S14](#iv8_s14) | [TC-DATA-011](Test-Cases-DATA#tc-data-011) | SQL Database: RDBMS 복구 (Restore, AWS 백업 → GCP) | 정상 | ✅ 5건 | [IV8_S14](Test-Specs-IV8#iv8_s14) |
+| [IV8_S15](#iv8_s15) | [TC-DATA-020](Test-Cases-DATA#tc-data-020) | No-SQL: NRDB 인스턴스 생성 → Instance List 표시 | 정상 | ✅ GCP, Alibaba, NCP | [IV8_S15](Test-Specs-IV8#iv8_s15) |
+| [IV8_S16](#iv8_s16) | [TC-DATA-012](Test-Cases-DATA#tc-data-012) | No-SQL: NRDBMS 샘플 데이터 생성 (Generate) | 정상 | ✅ GCP, AWS, Alibaba, NCP | [IV8_S16](Test-Specs-IV8#iv8_s16) |
+| [IV8_S17](#iv8_s17) | [TC-DATA-013](Test-Cases-DATA#tc-data-013) | No-SQL: NRDBMS 마이그레이션 (Migration) | 정상 | ✅ GCP, AWS, Alibaba, NCP | [IV8_S17](Test-Specs-IV8#iv8_s17) |
+| [IV8_S18](#iv8_s18) | [TC-DATA-014](Test-Cases-DATA#tc-data-014) | No-SQL: NRDBMS 백업 (Back Up) | 정상 | ✅ GCP, AWS, Alibaba, NCP | [IV8_S18](Test-Specs-IV8#iv8_s18) |
+| [IV8_S19](#iv8_s19) | [TC-DATA-015](Test-Cases-DATA#tc-data-015) | No-SQL: NRDBMS 복구 (Restore, GCP 백업 → AWS) | 정상 | ✅ 5건 | [IV8_S19](Test-Specs-IV8#iv8_s19) |
+| [IV8_S20](#iv8_s20) | [TC-DATA-021](Test-Cases-DATA#tc-data-021) | No-SQL: NRDB 인스턴스 삭제 (테스트 자원 정리) | 정상 | ✅ GCP, Alibaba, NCP | [IV8_S20](Test-Specs-IV8#iv8_s20) |
 
 ## 상세
 
@@ -293,7 +293,9 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-14) — v07 PASS(604s): rdb1aws·rdb3aws 생성 → 333s 후 둘 다 available · 녹화 `v07_IV8_S09_RDB_InstanceCreate_AWS.webm`
-- **GCP** ✅ PASS (2026-10-14) — v07 PASS(395s): rdb2gpc 생성(db-g1-small) → 195s 후 available · 녹화 `v07_IV8_S09_RDB_InstanceCreate_GCP.webm`
+- **GCP** ✅ PASS (2026-10-15) — v07 PASS(483s, 사본 rf-data2): rdb2gpc·rdb4gcp 생성 → 174s 후 둘 다 available. 이전 2026-10-14 PASS(rdb2gpc 단독, 395s) · 녹화 `v07_IV8_S09_RDB_InstanceCreate_GCP.webm`
+- **NCP** ✅ PASS (2026-10-15) — v07 PASS(413s, 사본 rf-data4): mcmprdb1·mcmprdb2 생성(MYSQL 8.4.11 / HICPU C002.M004) → 166s 후 둘 다 available. 1차: Instance ID 21자로 Create 비활성 → 8자 이하로 수정, settingup 상태 대기 판정 보정 · 녹화 `v07_IV8_S09_NCP.webm`
+- **Alibaba** ✅ PASS (2026-10-15) — v07 PASS(601s, 사본 rf-data3): rdb1ali·rdb2ali 생성(MySQL 8.4 / mysql.n2.medium.1) → 166s 후 둘 다 available. 1차~3차 FAIL: mysql.n1.micro.1·mysql.n2.small.1 Create 시 'The specified instance type is no longer provided' + Throttling.User · 녹화 `v07_IV8_S09_Alibaba.webm`
 
 ### IV8_S10
 
@@ -318,7 +320,9 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-14) — v07 PASS(362s): bk2 삭제(DELETE 200) → rdb1aws·rdb3aws 삭제 → 110s·189s 후 목록에서 제거 · 녹화 `v07_IV8_S10_RDB_InstanceDelete_AWS.webm`
-- **GCP** ✅ PASS (2026-10-14) — v07 PASS(208s): rdb2gpc 삭제 → 110s 후 목록에서 제거 · 녹화 `v07_IV8_S10_RDB_InstanceDelete_GCP.webm`
+- **GCP** ✅ PASS (2026-10-15) — v07 PASS(404s, 사본 rf-data2): bk2gcp 삭제(DELETE 200) → rdb2gpc·rdb4gcp 삭제 → 111s·193s 후 목록에서 제거. 이전 2026-10-14 PASS(rdb2gpc 단독) · 녹화 `v07_IV8_S10_RDB_InstanceDelete_GCP.webm`
+- **NCP** ✅ PASS (2026-10-15) — v07 PASS(385s, 사본 rf-data4): bk2ncp 삭제(DELETE 200 "backup deleted") → mcmprdb1·mcmprdb2 삭제(DELETE 200 deleting) → Instance List 에서 제거 · 녹화 `v07_IV8_S10_NCP.webm`
+- **Alibaba** ✅ PASS (2026-10-15) — v07 PASS(390s, 사본 rf-data3): bk2ali 삭제(DELETE 200 "backup deleted") → rdb1ali·rdb2ali 삭제 → 111s·191s 후 Instance List 에서 제거 · 녹화 `v07_IV8_S10_Alibaba.webm`
 
 ### IV8_S11
 
@@ -343,6 +347,9 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-14) — v07 PASS(151s): Sample Data → "Dummy creation and import successful with SQLDB"(POST /generate/rdbms 200, 약 28s). Back Up 에서 rdb1aws Load Databases → LibraryManagement_0 · 녹화 `v07_IV8_S11_AWS.webm`
+- **GCP** ✅ PASS (2026-10-15) — v07 PASS(180s, 사본 rf-data2): rdb2gpc Sample Data(root) → POST /generate/rdbms 200 → Back Up 에서 Load Databases → LibraryManagement_0 · 녹화 `v07_IV8_S11_GCP.webm`
+- **NCP** ✅ PASS (2026-10-15) — v07 PASS(152s, 사본 rf-data4): mcmprdb1 Sample Data → POST /generate/rdbms 200 → Load Databases → LibraryManagement_0, mcmp_default. 1차: Public Domain 미할당으로 Host '-' → 사용자 할당 후 Refresh Host · 녹화 `v07_IV8_S11_NCP.webm`
+- **Alibaba** ✅ PASS (2026-10-15) — v07 PASS(134s, 사본 rf-data3): rdb1ali Sample Data → POST /generate/rdbms 200 → Load Databases → librarymanagement_0 · 녹화 `v07_IV8_S11_Alibaba.webm`
 
 ### IV8_S12
 
@@ -367,6 +374,9 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-14) — v07 PASS(192s): Verify → Diagnose Source(/diagnose/status) → Target rdb3aws Verify → Diagnose(sysbench queries 36,739) → "Successfully migrated data"(29s) → rdb3aws 에 LibraryManagement_0 · 녹화 `v07_IV8_S12_AWS.webm`
+- **GCP** ✅ PASS (2026-10-15) — v07 PASS(211s, 사본 rf-data2): Verify → Diagnose(/diagnose/status 200) → Target rdb4gcp Verify → Submit → "Successfully migrated data"(POST /migrate/rdbms 200, 9s) → rdb4gcp 에 LibraryManagement_0 · 녹화 `v07_IV8_S12_GCP.webm`
+- **NCP** ✅ PASS (2026-10-15) — v07 PASS(181s, 사본 rf-data4): Verify → Diagnose → Target mcmprdb2 Verify → Submit → "Successfully migrated data"(POST /migrate/rdbms 200, 7s) → mcmprdb2 에 LibraryManagement_0 · 녹화 `v07_IV8_S12_NCP.webm`
+- **Alibaba** ✅ PASS (2026-10-15) — v07 PASS(177s, 사본 rf-data3): Verify → Diagnose → Target rdb2ali → Submit → "Successfully migrated data"(11s) → rdb2ali 에 librarymanagement_0 · 녹화 `v07_IV8_S12_Alibaba.webm`
 
 ### IV8_S13
 
@@ -391,6 +401,9 @@ Backup List 에 생성된 백업이 표시된다(completed)
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-14) — v07 PASS(32s): "Successfully Backup data" → Backup List: bk2 · aws · ap-northeast-2 · LibraryManagement_0 · completed · 녹화 `v07_IV8_S13_AWS.webm`
+- **GCP** ✅ PASS (2026-10-15) — v07 PASS(43s, 사본 rf-data2): "Successfully Backup data" → Backup List: bk2gcp · gcp · asia-northeast3 · LibraryManagement_0 · completed · 녹화 `v07_IV8_S13_GCP.webm`
+- **NCP** ✅ PASS (2026-10-15) — v07 PASS(37s, 사본 rf-data4): "Successfully Backup data" → Backup List: bk2ncp · ncp · KR · mcmprdb1 · LibraryManagement_0 · completed · 녹화 `v07_IV8_S13_NCP.webm`
+- **Alibaba** ✅ PASS (2026-10-15) — v07 PASS(33s, 사본 rf-data3): "Successfully Backup data" → Backup List: bk2ali · alibaba · ap-northeast-2 · librarymanagement_0 · completed · 녹화 `v07_IV8_S13_Alibaba.webm`
 
 ### IV8_S14
 
@@ -415,6 +428,10 @@ Backup List 에 생성된 백업이 표시된다(completed)
 **결과 (v07)**
 
 - **GCP** ✅ PASS (2026-10-14) — v07 PASS(64s): "Successfully Restore data"(7s) → rdb2gpc 에 LibraryManagement_0. Log: SQL Database restore gcp 7.4 s success · 녹화 `v07_IV8_S14_GCP.webm`
+- **GCP** ✅ PASS (2026-10-15) — v07 PASS(209s, 2026-10-15 10:44, 사본 rf-data2): Backup List bk2gcp(원본 rdb2gpc 의 LibraryManagement_0 백업) 선택 → Target GCP / asia-northeast3 / rdb4gcp → Submit → "Successfully Restore data"(POST /restore/rdbms 200, 6.8s) → rdb4gcp Load Databases 에 LibraryManagement_0 · 녹화 `v07_IV8_S14_GCP.webm`
+- **AWS** ✅ PASS (2026-10-15) — v07 PASS(92s, 사본 rf-data): bk2aws → rdb3aws "Successfully Restore data"(POST /restore/rdbms 200, 28.1s) → rdb3aws 에 LibraryManagement_0 · 녹화 `v07_IV8_S14_AWS.webm`
+- **NCP** ✅ PASS (2026-10-15) — v07 PASS(61s, 사본 rf-data4): bk2ncp → mcmprdb2 "Successfully Restore data"(POST /restore/rdbms 200, 4.3s) → mcmprdb2 에 LibraryManagement_0 · 녹화 `v07_IV8_S14_NCP.webm`
+- **Alibaba** ✅ PASS (2026-10-15) — v07 PASS(70s, 사본 rf-data3): bk2ali → rdb2ali "Successfully Restore data"(9s) → rdb2ali 에 librarymanagement_0 · 녹화 `v07_IV8_S14_Alibaba.webm`
 
 ### IV8_S15
 
@@ -439,6 +456,8 @@ Backup List 에 생성된 백업이 표시된다(completed)
 **결과 (v07)**
 
 - **GCP** ✅ PASS (2026-10-14) — v07 PASS(359s): (재시도) nrdb1gcp·nrdb2gcp 생성 → 138s 후 available. 1차(11:35) PUT /db/nrdbms 500 Firestore 403 → GCP 권한 부여 후 재시도 · 녹화 `v07_IV8_S15_GCP.webm`
+- **Alibaba** ✅ PASS (2026-10-15) — v07 PASS(1242s, 사본 rf-ns2): nrdb1ali·nrdb2ali 생성(7.0 / mdb.shard.4x.large.d) → 964s 후 둘 다 available(공인 host:3717) · 녹화 `v07_IV8_S15_Alibaba.webm`
+- **NCP** ✅ PASS (2026-10-15) — v07 PASS(619s, 사본 rf-ns3): mcmpndb1·mcmpndb2 생성(MongoDB 7.0.28 Enterprise) → 398s 후 settingup(이후 available), Instance List 표시 · 녹화 `v07_IV8_S15_NCP.webm`
 
 ### IV8_S16
 
@@ -463,6 +482,9 @@ Backup List 에 생성된 백업이 표시된다(completed)
 **결과 (v07)**
 
 - **GCP** ✅ PASS (2026-10-14) — v07 PASS(164s): 성공 로그(POST /generate/nrdbms 200). Log: No-SQL generate gcp 48.1 s success · 녹화 `v07_IV8_S16_GCP.webm`
+- **AWS** ✅ PASS (2026-10-15) — v07 PASS(186s, 사본 rf-ns): Sample Data → POST /generate/nrdbms 200 "Create dummy data and import to NoSQLDB" 성공(684ms) · 녹화 `v07_IV8_S16_AWS.webm`
+- **Alibaba** ✅ PASS (2026-10-15) — v07 PASS(190s, 사본 rf-ns2): nrdb1ali Sample Data(root / mcmpe2e) → POST /generate/nrdbms 200 성공(11:03). 이후 13:34 대상 nrdb2ali 에도 Sample Data(mcmpe2e) 생성(013·015 사전 조건) · 녹화 `v07_IV8_S16_Alibaba.webm`
+- **NCP** ✅ PASS (2026-10-15) — v07 PASS(145s, 사본 rf-ns3): mcmpndb1 Sample Data → POST /generate/nrdbms 200 성공. 1차: Public Domain 미할당으로 Host '-' → 사용자 할당 후 Refresh Host · 녹화 `v07_IV8_S16_NCP.webm`
 
 ### IV8_S17
 
@@ -487,6 +509,9 @@ Backup List 에 생성된 백업이 표시된다(completed)
 **결과 (v07)**
 
 - **GCP** ✅ PASS (2026-10-14) — v07 PASS(126s): Diagnose 비활성 → "Successfully migrated data"(4s). Log: No-SQL migrate gcp 4.0 s success · 녹화 `v07_IV8_S17_GCP.webm`
+- **AWS** ✅ PASS (2026-10-15) — v07 PASS(190s, 사본 rf-ns): Diagnose(/diagnose/ycsb 200) → Submit → "Successfully migrated data"(58s). 1차: 같은 Region 대상이면 500 BatchWriteItem ValidationException → Target ap-northeast-1 로 실행 · 녹화 `v07_IV8_S17_AWS.webm`
+- **Alibaba** ✅ PASS (2026-10-15) — v07 PASS(155s, 사본 rf-ns2): 대상 DB mcmpe2e 선택 → Submit → "Successfully migrated data"(POST /migrate/nrdbms 200). 1차(2회): 대상에 Database 없어 대상 DB 옵션 없음 → Submit 해도 요청 미전송 → 대상 Sample Data 생성(사전 조건) 후 PASS · 녹화 `v07_IV8_S17_Alibaba.webm`
+- **NCP** ✅ PASS (2026-10-15) — v07 PASS(158s, 사본 rf-ns3): 대상 DB mcmpe2e 선택 → Submit → "Successfully migrated data"(POST /migrate/nrdbms 200). 1차(2회): 대상에 Database 없어 요청 미전송 → 대상 Sample Data 생성(사전 조건) 후 PASS · 녹화 `v07_IV8_S17_NCP.webm`
 
 ### IV8_S18
 
@@ -511,6 +536,9 @@ Backup List 에 생성된 백업이 표시된다(completed)
 **결과 (v07)**
 
 - **GCP** ✅ PASS (2026-10-14) — v07 PASS(30s): "Successfully Backup data" → Backup List: bk3 · gcp · asia-northeast3 · completed · 녹화 `v07_IV8_S18_GCP.webm`
+- **AWS** ✅ PASS (2026-10-15) — v07 PASS(24s, 사본 rf-ns): "Successfully Backup data"(POST /backup/nrdbms 200) → Backup List: bk3aws · aws · ap-northeast-2 · completed · 녹화 `v07_IV8_S18_AWS.webm`
+- **Alibaba** ✅ PASS (2026-10-15) — v07 PASS(31s, 사본 rf-ns2): "Successfully Backup data"(POST /backup/nrdbms 200) → Backup List: bk3ali · alibaba · nrdb1ali · mcmpe2e · completed · 녹화 `v07_IV8_S18_Alibaba.webm`
+- **NCP** ✅ PASS (2026-10-15) — v07 PASS(31s, 사본 rf-ns3): "Successfully Backup data"(POST /backup/nrdbms 200) → Backup List: bk3ncp · ncp · KR · mcmpndb1 · mcmpe2e · completed · 녹화 `v07_IV8_S18_NCP.webm`
 
 ### IV8_S19
 
@@ -535,6 +563,10 @@ Backup List 에 생성된 백업이 표시된다(completed)
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-14) — v07 PASS(100s): "Successfully Restore data"(1m 1s). Log: No-SQL restore aws success · 녹화 `v07_IV8_S19_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) — v07 PASS(35s, 2026-10-15 12:02, 사본 rf-ns): Backup List bk3aws(AWS DynamoDB ap-northeast-2 백업) 선택 → Target AWS / ap-northeast-2(DynamoDB, 인스턴스 없음) → Submit → "Successfully Restore data"(POST /restore/nrdbms 200) · 녹화 `v07_IV8_S19_AWS.webm`
+- **GCP** ✅ PASS (2026-10-15) — v07 PASS(45s, 사본 rf-ns4): bk3 → nrdb2gcp "Successfully Restore data"(POST /restore/nrdbms 200, 3s) · 녹화 `v07_IV8_S19_GCP.webm`
+- **Alibaba** ✅ PASS (2026-10-15) — v07 PASS(41s, 사본 rf-ns2): bk3ali → nrdb2ali(mcmpe2e) "Successfully Restore data"(POST /restore/nrdbms 200) · 녹화 `v07_IV8_S19_Alibaba.webm`
+- **NCP** ✅ PASS (2026-10-15) — v07 PASS(42s, 사본 rf-ns3): bk3ncp → mcmpndb2(mcmpe2e) "Successfully Restore data"(POST /restore/nrdbms 200) · 녹화 `v07_IV8_S19_NCP.webm`
 
 ### IV8_S20
 
@@ -559,3 +591,5 @@ Backup List 에 생성된 백업이 표시된다(completed)
 **결과 (v07)**
 
 - **GCP** ✅ PASS (2026-10-14) — v07 PASS(396s): (재실행) bk3 삭제(DELETE 200) → nrdb1gcp 삭제 → nrdb1gcp·nrdb2gcp 목록에서 제거 · 녹화 `v07_IV8_S20_GCP.webm`
+- **Alibaba** ✅ PASS (2026-10-15) — v07 PASS(380s, 사본 rf-ns2): bk3ali 삭제(DELETE 200 "backup deleted") → nrdb1ali·nrdb2ali 삭제 → Instance List 에서 제거 · 녹화 `v07_IV8_S20_Alibaba.webm`
+- **NCP** ✅ PASS (2026-10-15) — v07 PASS(383s, 사본 rf-ns3): bk3ncp 삭제(DELETE 200) → mcmpndb1·mcmpndb2 삭제(DELETE 200 deleting) → Instance List 에서 제거 · 녹화 `v07_IV8_S20_NCP.webm`

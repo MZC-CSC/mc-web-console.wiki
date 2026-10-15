@@ -3153,14 +3153,15 @@ export { expect };
 
 ## lib/iv8-nrdb.ts
 
-해시 `7a475762` · 99줄
+해시 `d4d2856a` · 225줄
 
 ````ts
 import { test, expect } from '@playwright/test';
 import type { Page, Frame } from '@playwright/test';
 import type { Csp } from './data';
 import { openDm, selectCred } from './iv8-os';
-import { rdbRowText, PENDING } from './iv8-rdb';
+import { rdbRowText, pickClass, refreshHostIfNeeded, PENDING, RDB_PW } from './iv8-rdb';
+import type { RdbSpec } from './iv8-rdb';
 
 // IV8 No-SQL(NRDBMS) 공통 동작. Data Migrations(iframe :3300) > Generate > No-SQL 탭. (2026-10-14 DOM 점검)
 //   GCP(Firestore): + Instance #openCreateBtn → Create Instance 패널은 Instance ID(#dbi-instanceId) 하나 → #dbi-createBtn
@@ -3172,6 +3173,106 @@ export const NRDB_SRC = 'mcmp-e2e-v07-nrdb1gcp'; // Generate·Migration 원본·
 export const NRDB_MIG = 'mcmp-e2e-v07-nrdb2gcp'; // Migration 대상
 export const NRDB_IDS = [NRDB_SRC, NRDB_MIG];
 export const NRDB_BACKUP = 'mcmp-e2e-v07-bk3';
+
+/**
+ * 2026-10-15 사용자 대상표(NRDB = AWS·GCP·Alibaba·NCP) — 인스턴스 생성·삭제(TC-DATA-020/021)는 인스턴스가 있는 GCP·Alibaba·NCP.
+ * AWS(DynamoDB)는 화면에 Instance List·+ Instance 가 없어 020/021 비대상.
+ * Alibaba·NCP 는 MongoDB — 생성 폼에 Version / Instance Class / (Alibaba 만 Storage) / Username / Password 가 있다. 최소 사양(사용자 지시):
+ *   Alibaba 7.0 / mdb.shard.4x.large.d (기본값은 mdb.shard.2x.16xlarge.s2.d 라 반드시 바꿔야 함), 계정 root(Alibaba MongoDB 는 root 계정)
+ *   NCP 7.0.28 / SVR.VMGDB.AMD.MNGOD.HICPU.C002.M004.NET.SSD.B050.G003(기본값), 계정 mcmp, Instance ID 8자 이하(NCP SQL 과 같은 제한 — mcmpndb1·2)
+ */
+export interface NrdbSpec { id: string; version?: string; family?: string; size?: string; classText?: string; user?: string }
+export const NRDBS: Record<string, NrdbSpec[]> = {
+  GCP: [{ id: NRDB_SRC }, { id: NRDB_MIG }],
+  Alibaba: [
+    { id: 'mcmp-e2e-v07-nrdb1ali', version: '7.0', family: 'mdb.shard', size: '4x.large.d', classText: 'mdb.shard.4x.large.d', user: 'root' },
+    { id: 'mcmp-e2e-v07-nrdb2ali', version: '7.0', family: 'mdb.shard', size: '4x.large.d', classText: 'mdb.shard.4x.large.d', user: 'root' },
+  ],
+  NCP: [
+    { id: 'mcmpndb1', version: '7.0.28', family: 'SVR.VMGDB.AMD.MNGOD', size: 'HICPU.C002.M004.NET.SSD.B050.G003', classText: 'SVR.VMGDB.AMD.MNGOD.HICPU.C002.M004.NET.SSD.B050.G003', user: 'mcmp' },
+    { id: 'mcmpndb2', version: '7.0.28', family: 'SVR.VMGDB.AMD.MNGOD', size: 'HICPU.C002.M004.NET.SSD.B050.G003', classText: 'SVR.VMGDB.AMD.MNGOD.HICPU.C002.M004.NET.SSD.B050.G003', user: 'mcmp' },
+  ],
+};
+export const nrdbsOf = (c: Csp) => NRDBS[c.code];
+/** CSP 단독 흐름: src 에 샘플 → src→mig 마이그레이션 → src 백업 → 같은 CSP 의 rst(= mig) 로 복구 */
+export interface NrdbFlow { src: NrdbSpec; mig: NrdbSpec; rst: NrdbSpec; backup: string }
+export const NRDB_FLOW: Record<string, NrdbFlow> = {
+  GCP: { src: NRDBS.GCP[0], mig: NRDBS.GCP[1], rst: NRDBS.GCP[1], backup: NRDB_BACKUP },
+  Alibaba: { src: NRDBS.Alibaba[0], mig: NRDBS.Alibaba[1], rst: NRDBS.Alibaba[1], backup: 'mcmp-e2e-v07-bk3ali' },
+  NCP: { src: NRDBS.NCP[0], mig: NRDBS.NCP[1], rst: NRDBS.NCP[1], backup: 'mcmp-e2e-v07-bk3ncp' },
+};
+export const nrdbFlowOf = (c: Csp) => NRDB_FLOW[c.code];
+/** 인스턴스 생성·삭제 대상 CSP(NRDB) */
+export const NRDB_CSPS = ['GCP', 'Alibaba', 'NCP'];
+/** 샘플·마이그레이션·백업·복구(TC-DATA-012~015) 대상 CSP — AWS(DynamoDB)는 인스턴스 없이 credential·Region 만으로 진행 */
+export const NRDB_FLOW_CSPS = ['AWS', 'GCP', 'Alibaba', 'NCP'];
+NRDB_FLOW.AWS = { src: { id: '' }, mig: { id: '' }, rst: { id: '' }, backup: 'mcmp-e2e-v07-bk3aws' };
+/** 화면 종류: AWS DynamoDB / GCP Firestore / Alibaba·NCP MongoDB (2026-10-15 탐색) */
+export const nrdbKind = (c: Csp) => (c.code === 'AWS' ? 'dynamo' : c.code === 'GCP' ? 'firestore' : 'mongo');
+/** MongoDB Sample Data 패널의 Database Name(#nsp-database) — 마이그레이션·백업에서 이 DB 를 고른다 */
+export const NRDB_DB = 'mcmpe2e';
+
+// ── MongoDB(Alibaba·NCP) 화면 (2026-10-15 탐색, Alibaba nrdb1ali 선택 상태) ─────────────────────────
+//   Generate: 행 클릭 → 'Sample Data'(#openCreateBtn) → 패널 #nsp-username(Alibaba 는 root 만) / #nsp-password / #nsp-database → #nsp-submitBtn
+//   Migration 원본: 행 클릭 → #mig-source-mongodb-host·port 자동 → #mig-source-mongodb-username·password → Load Databases(#src-nrdb-load-db-btn)
+//   Back Up 원본·Restore 대상: 행 클릭 → #nosql-srcHost·Port 자동 → #nosql-srcUsername·Password → Load Databases(#nrdb-load-db-btn)
+//   AWS DynamoDB: 인스턴스 목록 없이 Generate '#nrdb-aws-sampleBtn', Migration '#src-nrdb-aws-sampleBtn'/'#tgt-…', Back Up '#bak-…', Restore '#res-…'
+
+/** 보이는 select 중 option 에 name 이 있는 것을 골라 선택. 고른 select id 를 돌려준다(없으면 ''). */
+export async function selectDbOption(page: Page, f: Frame, name: string, scope = 'body') {
+  let id = '';
+  await expect.poll(async () => {
+    id = await f.locator(scope).first().evaluate((root, n) => {
+      const s = [...root.querySelectorAll('select')].find((e) => (e as HTMLElement).offsetParent && [...(e as HTMLSelectElement).options].some((o) => o.value === n || (o.textContent || '').trim() === n));
+      return s ? (s.id || '(id 없음)') : '';
+    }, name);
+    return id;
+  }, { timeout: 60_000, intervals: [2000, 3000] }).not.toBe('').catch(() => {});
+  if (id && id !== '(id 없음)') await f.locator(`select#${id}`).selectOption(name);
+  note('db-select', id ? `select#${id} = ${name}` : `${name} 을 가진 select 없음`);
+  return id;
+}
+
+/** MongoDB 접속정보(Username·Password) 입력 → Load Databases → DB 선택 */
+export async function mongoLoadDb(page: Page, f: Frame, s: NrdbSpec, prefix: string, btn: string, api: () => string, scope = 'body') {
+  await f.locator(`#${prefix}username, #${prefix}Username`).first().fill(s.user!);
+  await f.locator(`#${prefix}password, #${prefix}Password`).first().fill(RDB_PW);
+  await f.locator(btn).click();
+  const id = await selectDbOption(page, f, NRDB_DB, scope);
+  note('load-db-api', api() || '(API 기록 없음)');
+  return id;
+}
+
+/** MongoDB Sample Data 패널: Username·Password·Database Name → Submit → Result */
+export async function createMongoSample(page: Page, f: Frame, s: NrdbSpec, api: () => string) {
+  const { resultText, waitResult } = await import('./iv8-rdb');
+  await expect(f.locator('#openCreateBtn')).toHaveText(/Sample Data/i, { timeout: 15_000 });
+  await f.locator('#openCreateBtn').click();
+  await expect(f.locator('#nsp-database')).toBeVisible({ timeout: 15_000 });
+  note('sample-panel', (await f.locator('.offcanvas.show').innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 300));
+  await f.locator('#nsp-username').fill(s.user!);
+  await f.locator('#nsp-password').fill(RDB_PW);
+  await f.locator('#nsp-database').fill(NRDB_DB);
+  const before = await resultText(page, f);
+  await f.locator('#nsp-submitBtn').click();
+  const txt = await waitResult(page, f, before, 15 * 60_000);
+  note('sample-api', api() || '(API 기록 없음)');
+  return txt;
+}
+
+/** AWS DynamoDB 'Sample Data' 버튼(#{prefix}-aws-sampleBtn) → 열린 패널 기록 → Submit(있으면) → Result */
+export async function createDynamoSample(page: Page, f: Frame, btn: string, api: () => string) {
+  const { resultText, waitResult } = await import('./iv8-rdb');
+  await f.locator(btn).click();
+  await page.waitForTimeout(2500);
+  note('sample-panel', (await f.locator('.offcanvas.show, .modal.show').first().innerText().catch(() => '(패널 없음)')).replace(/\s+/g, ' ').slice(0, 400));
+  const before = await resultText(page, f);
+  const submit = f.locator('.offcanvas.show button, .modal.show button').filter({ hasText: /submit|create|confirm/i }).first();
+  if (await submit.isVisible().catch(() => false)) await submit.click();
+  const txt = await waitResult(page, f, before, 15 * 60_000);
+  note('sample-api', api() || '(API 기록 없음)');
+  return txt;
+}
 
 const note = (type: string, d: string) => test.info().annotations.push({ type, description: d.slice(0, 1500) });
 
@@ -3196,13 +3297,37 @@ export async function refreshNrdb(page: Page, c: Csp, id: string): Promise<strin
   return '';
 }
 
-/** + Instance 로 생성(Instance ID 만 입력). 이미 있으면 건너뛴다(멱등). */
-export async function ensureNrdb(page: Page, f: Frame, id: string, api: () => string) {
+/**
+ * + Instance 로 생성. 이미 있으면 건너뛴다(멱등).
+ * GCP(Firestore)는 Instance ID 만, MongoDB(Alibaba·NCP)는 Version·Instance Class·Username·Password 도 입력하고
+ * Create 직전에 실제 전송값(숨은 #dbi-instanceClass)이 지정 Class 인지 확인한다(비용 안전장치).
+ */
+export async function ensureNrdb(page: Page, f: Frame, spec: string | NrdbSpec, api: () => string) {
+  const s: NrdbSpec = typeof spec === 'string' ? { id: spec } : spec;
+  const id = s.id;
   const before = await rdbRowText(f, id);
   if (before) { note('nrdb-exists', `${id} 이미 있음 → 생성 건너뜀: ${before}`); return before; }
   await f.locator('#openCreateBtn').click();
   await expect(f.locator('#dbi-instanceId')).toBeVisible({ timeout: 15_000 });
+  if (s.version) {
+    await expect.poll(() => f.locator('select#dbi-engineVersion option').allTextContents().then((o) => o.map((x) => x.trim())), { timeout: 30_000 }).toContain(s.version);
+    await f.locator('select#dbi-engineVersion').selectOption(s.version);
+    await page.waitForTimeout(4000); // 버전 변경 후 Class 기본값이 다시 채워질 때까지
+    await pickClass(f, s as RdbSpec);
+  }
   await f.locator('#dbi-instanceId').fill(id);
+  if (s.user) {
+    await f.locator('#dbi-username').fill(s.user);
+    await f.locator('#dbi-password').fill(RDB_PW);
+    note('nrdb-username-help', await f.locator('#dbi-username-help').innerText().catch(() => ''));
+  }
+  if (s.classText) {
+    await page.waitForTimeout(1500);
+    const sent = await f.locator('#dbi-instanceClass').inputValue();
+    note('nrdb-class-hidden', sent);
+    expect(sent, `Create 전 Instance Class 값(지정 ${s.classText})`).toBe(s.classText);
+    note('nrdb-form', `version=${s.version} class=${s.classText} id=${id} user=${s.user} storage=${await f.locator('#dbi-storage').inputValue().catch(() => '(없음)')}`);
+  }
   await f.locator('#dbi-createBtn').click();
   try {
     await expect.poll(() => rdbRowText(f, id), { timeout: 180_000, intervals: [3000, 5000] }).not.toBe('');
@@ -3222,6 +3347,7 @@ export async function ensureNrdb(page: Page, f: Frame, id: string, api: () => st
 export async function pickNrdbRow(page: Page, f: Frame, id: string, filledSel?: string) {
   const row = f.locator('table tbody tr').filter({ has: f.locator('td', { hasText: new RegExp(`^\\s*${id}\\s*$`) }) }).first();
   await expect(row, `${id} Instance List 행`).toBeVisible({ timeout: 60_000 });
+  await refreshHostIfNeeded(page, f, id); // NCP Public Domain(콘솔에서 할당) 후 Host 갱신
   await row.locator('td').nth(2).click();
   await page.waitForTimeout(1500);
   if (filledSel) await expect(f.locator(filledSel), `${id} 선택 후 자동 입력`).not.toHaveValue('', { timeout: 15_000 });
@@ -3509,7 +3635,7 @@ export async function logHistory(page: Page, service: 'Object Storage' | 'SQL Da
 
 ## lib/iv8-rdb.ts
 
-해시 `5ff294e5` · 254줄
+해시 `0da9732e` · 327줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -3520,7 +3646,7 @@ import { openDm, selectCred } from './iv8-os';
 // IV8 SQL Database(RDBMS) 공통 동작. Data Migrations(iframe :3300) > Generate > SQL Database 탭. (2026-10-13 DOM 점검)
 //   + Instance #openCreateBtn → #dbi-engine, #dbi-engineVersion, Instance Class 선택기(#dbi-icTrigger → #dbi-icFamilyList → #dbi-icSizeList),
 //   #dbi-instanceId, #dbi-storage, #dbi-username, #dbi-password, 생성 #dbi-createBtn / 삭제 #deleteInstanceBtn → 모달 #dbi-delete-input + #dbi-delete-confirm
-//   credential 목록에 있는 CSP: alibaba, aws, gcp, ncp (이 중 AWS·GCP 만 테스트 대상 — 사용자 가이드 TC-DATA-018/019)
+//   credential 목록에 있는 CSP: alibaba, aws, gcp, ncp (2026-10-15 사용자 대상표: 4개 모두 대상 — RDB_CSPS)
 
 export interface RdbSpec { engine: string; version: string; family: string; size: string; id: string; user: string; classText: string }
 /**
@@ -3533,7 +3659,23 @@ export const RDBS: Record<string, RdbSpec[]> = {
     { engine: 'mysql', version: '8.4.11', family: 'db.m5', size: 'large', id: 'mcmp-e2e-v07-rdb1aws', user: 'mcmp', classText: 'db.m5.large' },
     { engine: 'mysql', version: '8.4.11', family: 'db.m5', size: 'large', id: 'mcmp-e2e-v07-rdb3aws', user: 'mcmp', classText: 'db.m5.large' },
   ],
-  GCP: [{ engine: 'MYSQL', version: '8_4', family: 'db-g1', size: 'small', id: 'mcmp-e2e-v07-rdb2gpc', user: 'root', classText: 'db-g1-small' }],
+  GCP: [
+    { engine: 'MYSQL', version: '8_4', family: 'db-g1', size: 'small', id: 'mcmp-e2e-v07-rdb2gpc', user: 'root', classText: 'db-g1-small' },
+    // 2026-10-15 사용자 대상표(RDB = AWS·GCP·Alibaba·NCP 전부) — GCP 단독 흐름의 Migration·Restore 대상
+    { engine: 'MYSQL', version: '8_4', family: 'db-g1', size: 'small', id: 'mcmp-e2e-v07-rdb4gcp', user: 'root', classText: 'db-g1-small' },
+  ],
+  // 2026-10-15 사용자 지시: 최소 사양. Alibaba MySQL 8.4(사용자 지정) / mysql.n2.small.1 — 목록 최소인 mysql.n1.micro.1 은 생성 시
+  //   'The specified instance type is no longer provided' 로 거부돼(2026-10-15) 그 다음 최소(1C2G 기본형)로 변경. NCP mysql 8.4.11 / HICPU C002.M004.
+  //   mysql.n2.small.1 도 같은 오류로 거부 → 사용자 지정 mysql.n2.medium.1(family mysql.n2 → size medium.1). 8.4 목록 기본값은 myduck.n2.2xlarge.1(대형) — 반드시 바꿔야 함
+  //   NCP Instance ID 는 8자 이하('For NCP, use 8 characters or fewer (a unique suffix is added on creation)') → mcmprdb1·mcmprdb2
+  Alibaba: [
+    { engine: 'MySQL', version: '8.4', family: 'mysql.n2', size: 'medium.1', id: 'mcmp-e2e-v07-rdb1ali', user: 'mcmp', classText: 'mysql.n2.medium.1' },
+    { engine: 'MySQL', version: '8.4', family: 'mysql.n2', size: 'medium.1', id: 'mcmp-e2e-v07-rdb2ali', user: 'mcmp', classText: 'mysql.n2.medium.1' },
+  ],
+  NCP: [
+    { engine: 'mysql', version: '8.4.11', family: 'SVR.VDBAS.AMD.HICPU', size: 'C002.M004.NET.SSD.B050.G003', id: 'mcmprdb1', user: 'mcmp', classText: 'SVR.VDBAS.AMD.HICPU.C002.M004.NET.SSD.B050.G003' },
+    { engine: 'mysql', version: '8.4.11', family: 'SVR.VDBAS.AMD.HICPU', size: 'C002.M004.NET.SSD.B050.G003', id: 'mcmprdb2', user: 'mcmp', classText: 'SVR.VDBAS.AMD.HICPU.C002.M004.NET.SSD.B050.G003' },
+  ],
 };
 export const RDB_PW = process.env.RDB_PW ?? '<RDB_PW>';
 export const rdbsOf = (c: Csp) => RDBS[c.code];
@@ -3542,7 +3684,30 @@ export const RDB_SRC = RDBS.AWS[0];  // Generate·Migration 원본·Backup 원�
 export const RDB_MIG = RDBS.AWS[1];  // Migration 대상
 export const RDB_RST = RDBS.GCP[0];  // Restore 대상
 export const RDB_DB = 'LibraryManagement_0'; // 샘플 데이터로 생성되는 DB
+/** DB 이름은 대소문자 무시로 비교 — Alibaba MySQL 은 소문자로 만든다(librarymanagement_0, 2026-10-15) */
+export const hasRdbDb = (names: string[]) => names.some((n) => n.toLowerCase() === RDB_DB.toLowerCase());
+/** select 에서 RDB_DB 와 대소문자 무시로 같은 option 을 골라 선택하고 그 값을 돌려준다 */
+export async function selectRdbDb(f: Frame, sel: string) {
+  const v = await f.locator(`${sel} option`).evaluateAll((os, d) => (os as HTMLOptionElement[]).map((o) => o.value).find((x) => x.toLowerCase() === d.toLowerCase()) || '', RDB_DB);
+  await f.locator(sel).selectOption(v || RDB_DB);
+  return v || RDB_DB;
+}
 export const RDB_BACKUP = 'mcmp-e2e-v07-bk2';
+/**
+ * CSP 단독 흐름(2026-10-15 사용자 대상표): 원본 src 에 샘플 데이터 → src→mig 마이그레이션 → src 백업 → 같은 CSP 의 rst 로 복구.
+ * AWS 는 기존 이름(rdb1aws→rdb3aws, bk2)을 그대로 쓰고 복구 대상만 rdb3aws. (2026-10-14 까지의 GCP 복구는 AWS 백업 → rdb2gpc)
+ */
+export interface RdbFlow { src: RdbSpec; mig: RdbSpec; rst: RdbSpec; backup: string }
+export const RDB_FLOW: Record<string, RdbFlow> = {
+  // AWS 백업: 2026-10-14 의 'mcmp-e2e-v07-bk2' 가 남아 있어(S13 실패) 흐름용은 bk2aws 로 분리. 옛 bk2 는 S10 AWS 에서 함께 정리
+  AWS: { src: RDBS.AWS[0], mig: RDBS.AWS[1], rst: RDBS.AWS[1], backup: 'mcmp-e2e-v07-bk2aws' },
+  GCP: { src: RDBS.GCP[0], mig: RDBS.GCP[1], rst: RDBS.GCP[1], backup: 'mcmp-e2e-v07-bk2gcp' },
+  Alibaba: { src: RDBS.Alibaba[0], mig: RDBS.Alibaba[1], rst: RDBS.Alibaba[1], backup: 'mcmp-e2e-v07-bk2ali' },
+  NCP: { src: RDBS.NCP[0], mig: RDBS.NCP[1], rst: RDBS.NCP[1], backup: 'mcmp-e2e-v07-bk2ncp' },
+};
+export const rdbFlowOf = (c: Csp) => RDB_FLOW[c.code];
+/** 대상표 CSP(RDB) */
+export const RDB_CSPS = ['AWS', 'GCP', 'Alibaba', 'NCP'];
 
 const note = (type: string, d: string) => test.info().annotations.push({ type, description: d.slice(0, 1500) });
 
@@ -3581,12 +3746,26 @@ export async function refreshRow(page: Page, c: Csp, id: string): Promise<{ f: F
 /** Instance Class 선택기에서 family → size 선택 후 표시 문구 확인 */
 export async function pickClass(f: Frame, r: RdbSpec) {
   await f.locator('#dbi-icTrigger').click();
-  await f.locator('#dbi-icFamilyList > *').filter({ hasText: new RegExp(`^\\s*${r.family}\\s*$`) }).first().click();
-  await f.locator('#dbi-icSizeList > *').filter({ hasText: new RegExp(`^\\s*${r.size}\\s*$`) }).first().click();
+  // family 이름이 정확히 같은 항목이 없으면(CSP 마다 family/size 나누는 방식이 다름 — 예 Alibaba mysql.n1.micro.1)
+  // classText 앞부분과 일치하는 family 를 고르고, 나머지를 size 로 본다
+  const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  let fam = f.locator('#dbi-icFamilyList > *').filter({ hasText: new RegExp(`^\\s*${esc(r.family)}\\s*$`) }).first();
+  let size = r.size;
+  if (!(await fam.count())) {
+    const names = (await f.locator('#dbi-icFamilyList > *').allInnerTexts()).map((s) => s.trim());
+    const hit = names.filter((n) => r.classText.startsWith(`${n}.`)).sort((a, b) => b.length - a.length)[0];
+    note('rdb-class-family', `지정 family ${r.family} 없음 → 목록 [${names.join(', ')}] 중 ${hit ?? '(없음)'}`);
+    expect(hit, `Instance Class family(${r.classText})`).toBeTruthy();
+    fam = f.locator('#dbi-icFamilyList > *').filter({ hasText: new RegExp(`^\\s*${esc(hit!)}\\s*$`) }).first();
+    size = r.classText.slice(hit!.length + 1);
+  }
+  await fam.click();
+  await f.locator('#dbi-icSizeList > *').filter({ hasText: new RegExp(`^\\s*${esc(size)}\\s*$`) }).first().click();
   await expect(f.locator('#dbi-icTriggerText'), 'Instance Class 표시').toHaveText(r.classText);
 }
 
-export const PENDING = /creat|pending|provision|processing|starting|modif|configur|backing/i;
+// NCP 는 생성 직후 'creating' → 'settingup' → 'running' (2026-10-15: settingup 을 완료로 보고 다음 단계가 실패)
+export const PENDING = /creat|pending|provision|processing|starting|modif|configur|backing|setting/i;
 
 /** + Instance 로 생성. 이미 있으면 건너뛴다(멱등). 생성 요청 후 행이 보일 때까지 대기 */
 export async function ensureRdb(page: Page, f: Frame, c: Csp, r: RdbSpec, api: () => string) {
@@ -3595,6 +3774,8 @@ export async function ensureRdb(page: Page, f: Frame, c: Csp, r: RdbSpec, api: (
   await f.locator('#openCreateBtn').click();
   await expect(f.locator('select#dbi-engine')).toBeVisible({ timeout: 15_000 });
   await f.locator('select#dbi-engine').selectOption(r.engine);
+  // Alibaba: 엔진 선택 때 5.7 목록 호출 직후 버전을 바꾸면 Class 목록 호출이 Throttling.User 로 막혀 5.7 목록이 남는다 → 60초 대기(2026-10-15)
+  if (c.code === 'Alibaba') await page.waitForTimeout(60_000);
   await expect.poll(() => f.locator('select#dbi-engineVersion option').allTextContents().then((o) => o.map((s) => s.trim())), { timeout: 30_000 }).toContain(r.version);
   await f.locator('select#dbi-engineVersion').selectOption(r.version); // 자동 선택값(예: AWS 5.7.44)은 사용하지 않는다
   // 버전을 바꾸면 Instance Class 가 비동기로 기본값(AWS db.m5.12xlarge)으로 다시 채워진다(2026-10-13: 먼저 골라 두면 덮어써져 12xlarge 로 생성됨).
@@ -3626,9 +3807,27 @@ export async function ensureRdb(page: Page, f: Frame, c: Csp, r: RdbSpec, api: (
 //   Sample Data 패널: 'Create Sample Data' — #nsp-username(GCP 는 root 만) / #nsp-password / #nsp-submitBtn
 //   Back Up·Migration 원본: 행 클릭 → #mysql-srcHost·#mysql-srcPort 자동 입력 → #mysql-srcUsername·#mysql-srcPassword → Load Databases
 
+/**
+ * NCP 는 Public Domain 을 NCP 콘솔(DB 관리 > Public 도메인 관리)에서 따로 할당해야 Host 가 생긴다(웹 콘솔 안내 'NCP Public Domain … click Refresh Host').
+ * 행의 Host 칸이 '-' 이고 'Refresh Host' 버튼이 보이면 눌러서 최신 Host 를 불러온다. (2026-10-15, 할당은 사용자 수행)
+ */
+export async function refreshHostIfNeeded(page: Page, f: Frame, id: string) {
+  const row = rdbRow(f, id);
+  const text = (await row.innerText().catch(() => '')).replace(/\s+/g, ' ');
+  if (!/\s-\s/.test(` ${text} `)) return;
+  const btn = f.getByRole('button', { name: /refresh host/i }).first();
+  const visible = await btn.isVisible().catch(() => false);
+  note('host-missing', `${id} Host '-' — Refresh Host 버튼 ${visible ? '클릭' : '없음'}: ${text}`);
+  if (!visible) return;
+  await btn.click();
+  await expect.poll(async () => (await row.innerText().catch(() => '')).replace(/\s+/g, ' '), { timeout: 60_000, intervals: [3000] }).not.toBe(text).catch(() => {});
+  note('host-refreshed', (await row.innerText().catch(() => '')).replace(/\s+/g, ' '));
+}
+
 /** Instance List 에서 행 선택(행 클릭). 선택 후 Host 입력란이 채워지는 화면은 그 값까지 기다린다. */
 export async function pickRdbRow(page: Page, f: Frame, id: string, hostSel?: string) {
   await expect(rdbRow(f, id), `${id} Instance List 행`).toBeVisible({ timeout: 60_000 });
+  await refreshHostIfNeeded(page, f, id);
   await rdbRow(f, id).locator('td').nth(2).click();
   await page.waitForTimeout(1500);
   if (hostSel) await expect(f.locator(hostSel), `${id} 선택 후 Host 자동 입력`).not.toHaveValue('', { timeout: 15_000 });
@@ -3682,8 +3881,8 @@ export async function loadDatabases(page: Page, f: Frame, r: RdbSpec, btn: strin
       const labels = [...document.querySelectorAll('label, .form-check-label, li, td')].filter(vis).map((e) => (e.textContent || '').trim());
       return [...new Set([...opts, ...labels])].filter((t) => /^[A-Za-z0-9_]+$/.test(t));
     });
-    return names.join(',');
-  }, { timeout: 60_000, intervals: [2000, 3000] }).toContain(RDB_DB).catch(() => {});
+    return names.join(',').toLowerCase();
+  }, { timeout: 60_000, intervals: [2000, 3000] }).toContain(RDB_DB.toLowerCase()).catch(() => {});
   note('databases', names.filter((n) => !/^\d+$/.test(n)).slice(0, 30).join(', ') || '(DB 목록 없음)');
   note('load-db-api', api() || '(API 기록 없음)');
   return names;

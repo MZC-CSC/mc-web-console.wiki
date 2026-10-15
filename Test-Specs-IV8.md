@@ -1,6 +1,6 @@
 # Test Specs — IV8 Data Migrations
 
-> 생성: 2026-10-14 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리오번호>` 섹션이 있고 앵커는 `#<시나리오번호 소문자>` 입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
@@ -15,18 +15,18 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV8_S06](#iv8_s06) | `tests/iv8/IV8_S06.spec.ts` | 67 | 7e508888 |
 | [IV8_S07](#iv8_s07) | `tests/iv8/IV8_S07.spec.ts` | 81 | 36d69f1e |
 | [IV8_S08](#iv8_s08) | `tests/iv8/IV8_S08.spec.ts` | 51 | 4f16b484 |
-| [IV8_S09](#iv8_s09) | `tests/iv8/IV8_S09.spec.ts` | 42 | a4cbe904 |
-| [IV8_S10](#iv8_s10) | `tests/iv8/IV8_S10.spec.ts` | 46 | fa091f36 |
-| [IV8_S11](#iv8_s11) | `tests/iv8/IV8_S11.spec.ts` | 36 | ba65932f |
-| [IV8_S12](#iv8_s12) | `tests/iv8/IV8_S12.spec.ts` | 96 | 58c81669 |
-| [IV8_S13](#iv8_s13) | `tests/iv8/IV8_S13.spec.ts` | 37 | cda6f1a2 |
-| [IV8_S14](#iv8_s14) | `tests/iv8/IV8_S14.spec.ts` | 57 | acfc9127 |
-| [IV8_S15](#iv8_s15) | `tests/iv8/IV8_S15.spec.ts` | 30 | f5e60e8a |
-| [IV8_S16](#iv8_s16) | `tests/iv8/IV8_S16.spec.ts` | 27 | 3956babf |
-| [IV8_S17](#iv8_s17) | `tests/iv8/IV8_S17.spec.ts` | 76 | 934ace8a |
-| [IV8_S18](#iv8_s18) | `tests/iv8/IV8_S18.spec.ts` | 33 | ac79a257 |
-| [IV8_S19](#iv8_s19) | `tests/iv8/IV8_S19.spec.ts` | 42 | 7f7299fe |
-| [IV8_S20](#iv8_s20) | `tests/iv8/IV8_S20.spec.ts` | 47 | 36bc807a |
+| [IV8_S09](#iv8_s09) | `tests/iv8/IV8_S09.spec.ts` | 52 | c1b0949f |
+| [IV8_S10](#iv8_s10) | `tests/iv8/IV8_S10.spec.ts` | 48 | e1d80c9b |
+| [IV8_S11](#iv8_s11) | `tests/iv8/IV8_S11.spec.ts` | 37 | 7d592bd5 |
+| [IV8_S12](#iv8_s12) | `tests/iv8/IV8_S12.spec.ts` | 98 | 43e4bb43 |
+| [IV8_S13](#iv8_s13) | `tests/iv8/IV8_S13.spec.ts` | 40 | f76297ec |
+| [IV8_S14](#iv8_s14) | `tests/iv8/IV8_S14.spec.ts` | 59 | e3b90577 |
+| [IV8_S15](#iv8_s15) | `tests/iv8/IV8_S15.spec.ts` | 34 | aebfcf7f |
+| [IV8_S16](#iv8_s16) | `tests/iv8/IV8_S16.spec.ts` | 40 | a1b5437c |
+| [IV8_S17](#iv8_s17) | `tests/iv8/IV8_S17.spec.ts` | 126 | b125a4ea |
+| [IV8_S18](#iv8_s18) | `tests/iv8/IV8_S18.spec.ts` | 42 | 785837a0 |
+| [IV8_S19](#iv8_s19) | `tests/iv8/IV8_S19.spec.ts` | 61 | 71e29ab0 |
+| [IV8_S20](#iv8_s20) | `tests/iv8/IV8_S20.spec.ts` | 65 | 83d022b3 |
 
 ## IV8_S01
 
@@ -486,21 +486,22 @@ for (const c of activeCsps(['AWS', 'Azure', 'Alibaba', 'GCP', 'Tencent', 'NHN Cl
 
 ## IV8_S09
 
-`tests/iv8/IV8_S09.spec.ts` · 42줄 · 해시 `a4cbe904` · [시나리오 보기](Test-Scenarios-IV8#iv8_s09)
+`tests/iv8/IV8_S09.spec.ts` · 52줄 · 해시 `c1b0949f` · [시나리오 보기](Test-Scenarios-IV8#iv8_s09)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
 import { apiRecorder } from '../../lib/iv8-os';
-import { openSql, ensureRdb, rdbsOf, refreshRow, PENDING } from '../../lib/iv8-rdb';
+import { openSql, ensureRdb, rdbsOf, refreshRow, PENDING, RDB_CSPS } from '../../lib/iv8-rdb';
 
 // IV8_S09 : SQL Database: RDBMS 인스턴스 생성 → Instance List 표시 [정상, CSP별 AWS·GCP] (TC-DATA-018)
 // Data Migrations > Generate > SQL Database 탭 → credential 선택(Region 지정) → + Instance → 엔진/버전/Class/ID/계정 입력 → Create → Instance List 에 표시
 // 입력값은 Drive mc-data-manager 시트 기준(2026-10-14): AWS mysql 8.4.11 / db.m5.large / mcmp — rdb1aws, rdb3aws 2개.
 // GCP MYSQL 8_4 / db-g1-small / root(화면에서 root 만 허용) — rdb2gpc. 재실행 가능(이미 있으면 생성 생략).
 // CSP 의 인스턴스를 모두 생성 요청한 뒤 함께 완료를 기다린다(AWS 1개 약 12분).
-for (const c of activeCsps(['AWS', 'GCP'])) {
+// 2026-10-15: 대상표 RDB = AWS·GCP·Alibaba·NCP (Alibaba·NCP 최소 사양, 사용자 지시)
+for (const c of activeCsps(RDB_CSPS)) {
   test(`${tid('IV8_S09', c)} SQL Database: RDBMS 인스턴스 생성 → Instance List 표시`, async ({ page }) => {
     test.setTimeout(50 * 60_000);
     const list = rdbsOf(c);
@@ -509,7 +510,16 @@ for (const c of activeCsps(['AWS', 'GCP'])) {
     let f = await openSql(page, c);
     api();
     for (const r of list) {
-      const row = await ensureRdb(page, f, c, r, api);
+      // Alibaba API 호출 제한("user flow control")으로 Class 목록이 비는 경우가 있어 화면을 다시 열고 최대 3회 시도
+      let row = '';
+      for (let i = 1; ; i++) {
+        try { row = await ensureRdb(page, f, c, r, api); break; } catch (e) {
+          if (i >= 3) throw e;
+          test.info().annotations.push({ type: 'rdb-retry', description: `${r.id} ${i}회차 실패 → 60s 후 재시도: ${String(e).slice(0, 300)}` });
+          await page.waitForTimeout(60_000);
+          f = await openSql(page, c);
+        }
+      }
       expect(row, `${r.id} Instance List 행`).toContain(r.id);
       expect(row, `${r.id} Instance Class 표시`).toContain(r.classText);
       f = await openSql(page, c); // 생성 패널을 닫고 목록을 새로 읽는다
@@ -534,26 +544,28 @@ for (const c of activeCsps(['AWS', 'GCP'])) {
 
 ## IV8_S10
 
-`tests/iv8/IV8_S10.spec.ts` · 46줄 · 해시 `fa091f36` · [시나리오 보기](Test-Scenarios-IV8#iv8_s10)
+`tests/iv8/IV8_S10.spec.ts` · 48줄 · 해시 `e1d80c9b` · [시나리오 보기](Test-Scenarios-IV8#iv8_s10)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
 import { apiRecorder, openDm, deleteBackup, backupRowText } from '../../lib/iv8-os';
-import { openSql, deleteRdb, rdbsOf, refreshRow, RDB_BACKUP } from '../../lib/iv8-rdb';
+import { openSql, deleteRdb, rdbsOf, refreshRow, rdbFlowOf, RDB_CSPS } from '../../lib/iv8-rdb';
 
 // IV8_S10 : SQL Database: RDBMS 인스턴스 삭제 (테스트 자원 정리) [정상, CSP별 AWS·GCP] (TC-DATA-019)
 // 1.Restore > SQL Database → Backup List 에서 'mcmp-e2e-v07-bk2'(IV8_S13) 체크 → Delete → 확인 팝업에 백업 이름 입력 → Delete (AWS 실행에서 1회)
 // 2.Generate > SQL Database → credential 선택 → Instance List 에서 S09 인스턴스 체크 → Delete → 확인 팝업에 인스턴스 이름 입력 → Delete
 // 3.Instance List·Backup List 에서 사라짐 확인. 대상: AWS rdb1aws·rdb3aws / GCP rdb2gpc (Drive mc-data-manager 시트 기준, 2026-10-14)
-for (const c of activeCsps(['AWS', 'GCP'])) {
+// 2026-10-15: 대상표 RDB = AWS·GCP·Alibaba·NCP, 백업은 CSP 별(rdbFlowOf(c).backup)
+for (const c of activeCsps(RDB_CSPS)) {
   test(`${tid('IV8_S10', c)} SQL Database: RDBMS 인스턴스 삭제 (테스트 자원 정리)`, async ({ page }) => {
     test.setTimeout(40 * 60_000);
     const list = rdbsOf(c);
     const api = apiRecorder(page);
     await loginAsAdmin(page);
-    if (c.code === 'AWS') {
+    // AWS 는 2026-10-14 흐름의 옛 백업(mcmp-e2e-v07-bk2)도 남아 있으면 함께 정리
+    for (const RDB_BACKUP of [rdbFlowOf(c).backup, ...(c.code === 'AWS' ? ['mcmp-e2e-v07-bk2'] : [])]) {
       const r = await openDm(page, 'Restore');
       await r.getByText(/SQL Database/i).first().click();
       await page.waitForTimeout(3000);
@@ -586,24 +598,25 @@ for (const c of activeCsps(['AWS', 'GCP'])) {
 
 ## IV8_S11
 
-`tests/iv8/IV8_S11.spec.ts` · 36줄 · 해시 `ba65932f` · [시나리오 보기](Test-Scenarios-IV8#iv8_s11)
+`tests/iv8/IV8_S11.spec.ts` · 37줄 · 해시 `7d592bd5` · [시나리오 보기](Test-Scenarios-IV8#iv8_s11)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
 import { apiRecorder, openDm, selectCred } from '../../lib/iv8-os';
-import { openSql, pickRdbRow, createSampleData, loadDatabases, RDB_SRC, RDB_DB } from '../../lib/iv8-rdb';
+import { openSql, pickRdbRow, createSampleData, loadDatabases, hasRdbDb, rdbFlowOf, RDB_CSPS, RDB_DB } from '../../lib/iv8-rdb';
 
 // IV8_S11 : SQL Database: RDBMS 샘플 데이터 생성 (Generate) [정상, CSP별 AWS] (TC-DATA-008)
 // 1.Data Migrations > Generate → SQL Database 탭 2.credential 'AWS - aws' / Region 'ap-northeast-2' → Instance List 에서 mcmp-e2e-v07-rdb1aws 선택
 // 3.Sample Data → Username 'mcmp' / Password 입력 → Submit 4.하단 Result 성공 메시지
 // 5.Back Up → SQL Database 탭에서 같은 인스턴스 선택 → 접속정보 → Load Databases 에 LibraryManagement_0 표시
 // 선행: IV8_S09_AWS(rdb1aws available)
-for (const c of activeCsps(['AWS'])) {
+// 2026-10-15: 대상표(RDB = AWS·GCP·Alibaba·NCP)에 맞춰 CSP 별 원본(rdbFlowOf(c).src)에서 실행
+for (const c of activeCsps(RDB_CSPS)) {
   test(`${tid('IV8_S11', c)} SQL Database: RDBMS 샘플 데이터 생성 (Generate)`, async ({ page }) => {
     test.setTimeout(30 * 60_000);
-    const r = RDB_SRC;
+    const r = rdbFlowOf(c).src;
     const api = apiRecorder(page);
     await loginAsAdmin(page);
     const f = await openSql(page, c);
@@ -621,23 +634,23 @@ for (const c of activeCsps(['AWS'])) {
     api();
     await pickRdbRow(page, b, r.id, '#mysql-srcHost');
     const dbs = await loadDatabases(page, b, r, '#rdbms-load-db-btn', api);
-    expect(dbs, `Back Up 화면 DB 목록에 ${RDB_DB}`).toContain(RDB_DB);
+    expect(hasRdbDb(dbs), `Back Up 화면 DB 목록에 ${RDB_DB}(대소문자 무시)`).toBe(true);
   });
 }
 ````
 
 ## IV8_S12
 
-`tests/iv8/IV8_S12.spec.ts` · 96줄 · 해시 `58c81669` · [시나리오 보기](Test-Scenarios-IV8#iv8_s12)
+`tests/iv8/IV8_S12.spec.ts` · 98줄 · 해시 `43e4bb43` · [시나리오 보기](Test-Scenarios-IV8#iv8_s12)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
-import { apiRecorder, openDm, selectCred } from '../../lib/iv8-os';
+import { apiRecorder, openDm, selectCred, dmCred, dmRegion } from '../../lib/iv8-os';
 import {
   pickRdbRow, loadDatabases, resultText, waitResult, stepSummary, clickIn, diagnoseIn, DIAG_ERR,
-  RDB_SRC, RDB_MIG, RDB_DB, RDB_PW,
+  hasRdbDb, selectRdbDb, rdbFlowOf, RDB_CSPS, RDB_DB, RDB_PW,
 } from '../../lib/iv8-rdb';
 
 // IV8_S12 : SQL Database: RDBMS 마이그레이션 [정상, CSP별 AWS] (TC-DATA-009)
@@ -647,10 +660,12 @@ import {
 // 5.Diagnose Target → Submit 6.하단 Result 성공 메시지 7.Back Up → SQL Database 에서 rdb3aws 의 DB 목록에 LibraryManagement_0
 // 선행: IV8_S09_AWS(rdb1aws·rdb3aws), IV8_S11_AWS(rdb1aws 샘플 데이터)
 const P1 = '#collapseOne', P2 = '#collapseTwo', P3 = '#collapseThree', P4 = '#collapseFour';
-for (const c of activeCsps(['AWS'])) {
+// 2026-10-15: CSP 별 src→mig(rdbFlowOf) — 대상표 RDB = AWS·GCP·Alibaba·NCP
+for (const c of activeCsps(RDB_CSPS)) {
   test(`${tid('IV8_S12', c)} SQL Database: RDBMS 마이그레이션`, async ({ page }) => {
     test.setTimeout(40 * 60_000);
     const note = (t: string, d: string) => test.info().annotations.push({ type: t, description: d.slice(0, 1500) });
+    const { src: RDB_SRC, mig: RDB_MIG } = rdbFlowOf(c);
     const api = apiRecorder(page);
     await loginAsAdmin(page);
     const f = await openDm(page, 'Migration');
@@ -662,7 +677,7 @@ for (const c of activeCsps(['AWS'])) {
       api();
       await pickRdbRow(page, f, RDB_SRC.id, '#mysql-srcHost');
       await loadDatabases(page, f, RDB_SRC, '#src-load-db-btn', api);
-      await f.locator('#mysql-srcDatabase').selectOption(RDB_DB);
+      await selectRdbDb(f, '#mysql-srcDatabase');
       await f.locator('#sourceVerifyBtn').click();
       await page.waitForTimeout(5000);
       note('source-verify', `${await stepSummary(f, P1)} | api: ${api()}`);
@@ -681,10 +696,10 @@ for (const c of activeCsps(['AWS'])) {
     await test.step('3. Target 접속정보 → Verify → Next', async () => {
       note('step3-before', await stepSummary(f, P3));
       const cred = f.locator(`${P3} select[id*="Credential"]`).first();
-      await cred.selectOption('aws');
+      await cred.selectOption(dmCred(c)!);
       const region = f.locator(`${P3} select[id*="Region"]`).first();
       await page.waitForTimeout(2000);
-      await region.selectOption('ap-northeast-2');
+      await region.selectOption(dmRegion(c));
       await page.waitForTimeout(4000);
       const row = f.locator(P3).locator('table tbody tr').filter({ has: f.locator('td', { hasText: new RegExp(`^\\s*${RDB_MIG.id}\\s*$`) }) }).first();
       await expect(row, `${RDB_MIG.id} Target Instance List 행`).toBeVisible({ timeout: 60_000 });
@@ -722,7 +737,7 @@ for (const c of activeCsps(['AWS'])) {
       api();
       await pickRdbRow(page, b, RDB_MIG.id, '#mysql-srcHost');
       const dbs = await loadDatabases(page, b, RDB_MIG, '#rdbms-load-db-btn', api);
-      expect(dbs, `Target(${RDB_MIG.id}) DB 목록에 ${RDB_DB}`).toContain(RDB_DB);
+      expect(hasRdbDb(dbs), `Target(${RDB_MIG.id}) DB 목록에 ${RDB_DB}(대소문자 무시)`).toBe(true);
     });
   });
 }
@@ -730,23 +745,25 @@ for (const c of activeCsps(['AWS'])) {
 
 ## IV8_S13
 
-`tests/iv8/IV8_S13.spec.ts` · 37줄 · 해시 `cda6f1a2` · [시나리오 보기](Test-Scenarios-IV8#iv8_s13)
+`tests/iv8/IV8_S13.spec.ts` · 40줄 · 해시 `f76297ec` · [시나리오 보기](Test-Scenarios-IV8#iv8_s13)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
 import { apiRecorder, openDm, selectCred, backupRowText } from '../../lib/iv8-os';
-import { pickRdbRow, loadDatabases, submitBackup, stepSummary, RDB_SRC, RDB_DB, RDB_BACKUP } from '../../lib/iv8-rdb';
+import { pickRdbRow, loadDatabases, submitBackup, stepSummary, hasRdbDb, selectRdbDb, rdbFlowOf, RDB_CSPS, RDB_DB } from '../../lib/iv8-rdb';
 
 // IV8_S13 : SQL Database: RDBMS 백업 [정상, CSP별 AWS] (TC-DATA-010)
 // 1.Data Migrations > Back Up → SQL Database 탭 2.Source: 'AWS - aws' / 'ap-northeast-2' → mcmp-e2e-v07-rdb1aws 선택 → Username 'mcmp' / Password
 // → Load Databases(검증) 3.Database 'LibraryManagement_0' 선택 4.Backup Name 'mcmp-e2e-v07-bk2' → Submit 5.Result 성공 · Backup List 에 표시
 // 선행: IV8_S11_AWS(rdb1aws 샘플 데이터). 이미 같은 이름 백업이 있으면 실패로 남긴다(IV8_S10 에서 정리 후 재실행).
-for (const c of activeCsps(['AWS'])) {
+// 2026-10-15: CSP 별 원본·백업 이름(rdbFlowOf) — 대상표 RDB = AWS·GCP·Alibaba·NCP
+for (const c of activeCsps(RDB_CSPS)) {
   test(`${tid('IV8_S13', c)} SQL Database: RDBMS 백업`, async ({ page }) => {
     test.setTimeout(40 * 60_000);
     const note = (t: string, d: string) => test.info().annotations.push({ type: t, description: d.slice(0, 1500) });
+    const { src: RDB_SRC, backup: RDB_BACKUP } = rdbFlowOf(c);
     const api = apiRecorder(page);
     await loginAsAdmin(page);
     const f = await openDm(page, 'Back Up');
@@ -757,15 +774,16 @@ for (const c of activeCsps(['AWS'])) {
     api();
     await pickRdbRow(page, f, RDB_SRC.id, '#mysql-srcHost');
     const dbs = await loadDatabases(page, f, RDB_SRC, '#rdbms-load-db-btn', api);
-    expect(dbs, `DB 목록에 ${RDB_DB}`).toContain(RDB_DB);
+    expect(hasRdbDb(dbs), `DB 목록에 ${RDB_DB}(대소문자 무시)`).toBe(true);
     const dbSel = f.locator('select[name$="[databaseName]"], select[id*="Database"]').first();
-    await dbSel.selectOption(RDB_DB);
+    const dbId = await dbSel.getAttribute('id');
+    await selectRdbDb(f, dbId ? `select#${dbId}` : 'select[id*="Database"]');
     note('form', await stepSummary(f, 'body'));
     const { result, row } = await submitBackup(page, f, RDB_BACKUP, api);
     expect(result, 'Result 성공 메시지').toMatch(/success|complete/i);
     expect(result, 'Result 오류 없음').not.toMatch(/\bfail|\berror/i);
     expect(row, 'Backup List 에 백업 표시').toContain(RDB_BACKUP);
-    expect(row, 'Backup List 행의 DB').toContain(RDB_DB);
+    expect(row.toLowerCase(), 'Backup List 행의 DB(대소문자 무시)').toContain(RDB_DB.toLowerCase());
     expect(row, '백업 상태').not.toMatch(/fail|error/i);
   });
 }
@@ -773,22 +791,24 @@ for (const c of activeCsps(['AWS'])) {
 
 ## IV8_S14
 
-`tests/iv8/IV8_S14.spec.ts` · 57줄 · 해시 `acfc9127` · [시나리오 보기](Test-Scenarios-IV8#iv8_s14)
+`tests/iv8/IV8_S14.spec.ts` · 59줄 · 해시 `e3b90577` · [시나리오 보기](Test-Scenarios-IV8#iv8_s14)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
 import { apiRecorder, openDm, selectCred, backupRowText, logHistory } from '../../lib/iv8-os';
-import { rdbRow, pickRdbRow, loadDatabases, resultText, waitResult, stepSummary, RDB_RST, RDB_DB, RDB_BACKUP, RDB_PW } from '../../lib/iv8-rdb';
+import { rdbRow, pickRdbRow, loadDatabases, resultText, waitResult, stepSummary, hasRdbDb, rdbFlowOf, RDB_CSPS, RDB_DB, RDB_PW } from '../../lib/iv8-rdb';
 
 // IV8_S14 : SQL Database: RDBMS 복구 [정상, Target GCP] (TC-DATA-011)
 // 1.Data Migrations > Restore → SQL Database 탭 2.Backup List 에서 'mcmp-e2e-v07-bk2'(IV8_S13, AWS rdb1aws 백업) 선택
 // 3.Target: 'GCP - gcp' / 'asia-northeast3' → mcmp-e2e-v07-rdb2gpc 선택 → Username 'root' / Password → Submit 4.하단 Result 성공
 // 5.Back Up → SQL Database 에서 rdb2gpc 의 DB 목록에 LibraryManagement_0. 선행: IV8_S09_GCP, IV8_S13_AWS
-for (const c of activeCsps(['GCP'])) {
-  test(`${tid('IV8_S14', c)} SQL Database: RDBMS 복구 (AWS 백업 → GCP)`, async ({ page }) => {
+// 2026-10-15: CSP 단독 흐름 — 그 CSP 원본 백업(rdbFlowOf(c).backup) → 같은 CSP 의 rst 로 복구 (2026-10-14 GCP PASS 는 AWS 백업 → rdb2gpc)
+for (const c of activeCsps(RDB_CSPS)) {
+  test(`${tid('IV8_S14', c)} SQL Database: RDBMS 복구`, async ({ page }) => {
     test.setTimeout(40 * 60_000);
+    const { rst: RDB_RST, backup: RDB_BACKUP } = rdbFlowOf(c);
     const note = (t: string, d: string) => test.info().annotations.push({ type: t, description: d.slice(0, 1500) });
     const api = apiRecorder(page);
     await loginAsAdmin(page);
@@ -827,7 +847,7 @@ for (const c of activeCsps(['GCP'])) {
     api();
     await pickRdbRow(page, b, RDB_RST.id, '#mysql-srcHost');
     const dbs = await loadDatabases(page, b, RDB_RST, '#rdbms-load-db-btn', api);
-    expect(dbs, `Target(${RDB_RST.id}) DB 목록에 ${RDB_DB}`).toContain(RDB_DB);
+    expect(hasRdbDb(dbs), `Target(${RDB_RST.id}) DB 목록에 ${RDB_DB}(대소문자 무시)`).toBe(true);
     const log = await logHistory(page, 'SQL Database', 'Restore').catch(() => [] as string[]);
     note('log', log.slice(0, 3).join(' / ') || '(이력 조회 안 됨)');
   });
@@ -836,7 +856,7 @@ for (const c of activeCsps(['GCP'])) {
 
 ## IV8_S15
 
-`tests/iv8/IV8_S15.spec.ts` · 30줄 · 해시 `f5e60e8a` · [시나리오 보기](Test-Scenarios-IV8#iv8_s15)
+`tests/iv8/IV8_S15.spec.ts` · 34줄 · 해시 `aebfcf7f` · [시나리오 보기](Test-Scenarios-IV8#iv8_s15)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -844,23 +864,27 @@ import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
 import { apiRecorder } from '../../lib/iv8-os';
 import { PENDING } from '../../lib/iv8-rdb';
-import { openNosql, ensureNrdb, waitNrdbReady, NRDB_IDS } from '../../lib/iv8-nrdb';
+import { openNosql, ensureNrdb, waitNrdbReady, nrdbsOf, NRDB_CSPS } from '../../lib/iv8-nrdb';
 
 // IV8_S15 : No-SQL: NRDB 인스턴스 생성 → Instance List 표시 [정상, CSP별 GCP] (TC-DATA-020)
 // Data Migrations > Generate → No-SQL 탭 → credential 'GCP - gcp' / Region 'asia-northeast3' → + Instance → Instance ID 입력 → Create
 // → Instance List 에 표시. 인스턴스 mcmp-e2e-v07-nrdb1gcp(원본), mcmp-e2e-v07-nrdb2gcp(Migration 대상). 재실행 가능(이미 있으면 생성 생략).
-for (const c of activeCsps(['GCP'])) {
+// 2026-10-15: 대상표(NRDB) 중 인스턴스가 있는 GCP·Alibaba·NCP. Alibaba·NCP MongoDB 최소 사양(사용자 지시) — Alibaba 샤딩 클러스터는 생성에 수십 분
+for (const c of activeCsps(NRDB_CSPS)) {
   test(`${tid('IV8_S15', c)} No-SQL: NRDB 인스턴스 생성 → Instance List 표시`, async ({ page }) => {
-    test.setTimeout(30 * 60_000);
+    test.setTimeout(70 * 60_000);
+    const list = nrdbsOf(c);
+    const NRDB_IDS = list.map((s) => s.id);
     const api = apiRecorder(page);
     await loginAsAdmin(page);
-    for (const id of NRDB_IDS) {
+    for (const s of list) {
+      const id = s.id;
       const f = await openNosql(page, c);
       api();
-      const row = await ensureNrdb(page, f, id, api);
+      const row = await ensureNrdb(page, f, s, api);
       expect(row, `${id} Instance List 행`).toContain(id);
     }
-    const cur = await waitNrdbReady(page, c, NRDB_IDS);
+    const cur = await waitNrdbReady(page, c, NRDB_IDS, 55 * 60_000);
     for (const id of NRDB_IDS) {
       expect(cur[id], `${id} 최종 Instance List 행`).toContain(id);
       expect(cur[id], `${id} 인스턴스 상태`).not.toMatch(/fail|error/i);
@@ -872,29 +896,42 @@ for (const c of activeCsps(['GCP'])) {
 
 ## IV8_S16
 
-`tests/iv8/IV8_S16.spec.ts` · 27줄 · 해시 `3956babf` · [시나리오 보기](Test-Scenarios-IV8#iv8_s16)
+`tests/iv8/IV8_S16.spec.ts` · 40줄 · 해시 `a1b5437c` · [시나리오 보기](Test-Scenarios-IV8#iv8_s16)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
 import { apiRecorder, logHistory } from '../../lib/iv8-os';
-import { openNosql, pickNrdbRow, createNosqlSample, NRDB_SRC } from '../../lib/iv8-nrdb';
+import { openNosql, pickNrdbRow, createNosqlSample, createMongoSample, createDynamoSample, nrdbFlowOf, nrdbKind, NRDB_FLOW_CSPS } from '../../lib/iv8-nrdb';
 
-// IV8_S16 : No-SQL: NRDBMS 샘플 데이터 생성 (Generate) [정상, CSP별 GCP] (TC-DATA-012)
-// 1.Data Migrations > Generate → No-SQL 탭 2.credential 'GCP - gcp' / Region 'asia-northeast3' → Instance List 에서 mcmp-e2e-v07-nrdb1gcp 선택
-// 3.Sample Data → Database ID(= Instance ID, 자동 입력) 확인 → Submit 4.하단 Result 성공 메시지 5.Log Management(No-SQL / Generate) 성공 이력
-// 클라우드 콘솔(Firestore) 데이터 확인은 이 spec 범위 밖 — 샘플 데이터는 S17(Migration) Diagnose·S18(Backup) 결과로 간접 확인
-// 선행: IV8_S15_GCP(nrdb1gcp available)
-for (const c of activeCsps(['GCP'])) {
+// IV8_S16 : No-SQL: NRDBMS 샘플 데이터 생성 (Generate) [정상, CSP별] (TC-DATA-012)
+// 1.Data Migrations > Generate → No-SQL 탭 2.credential / Region 선택 → Instance List 에서 원본 선택
+// 3.Sample Data → 입력 → Submit 4.하단 Result 성공 메시지 5.Log Management(No-SQL / Generate) 성공 이력
+//   GCP(Firestore): mcmp-e2e-v07-nrdb1gcp 선택 → Database ID(= Instance ID, 자동 입력) 확인 → Submit
+//   Alibaba·NCP(MongoDB, 2026-10-15): nrdb1ali / mcmpndb1 선택 → Username·Password·Database Name(mcmpe2e) → Submit
+//   AWS(DynamoDB, 2026-10-15): 인스턴스 목록 없음 — credential·Region 선택 후 'Sample Data'(#nrdb-aws-sampleBtn)
+// 클라우드 콘솔 데이터 확인은 이 spec 범위 밖 — 샘플 데이터는 S17(Migration)·S18(Backup) 결과로 간접 확인
+// 선행: IV8_S15_<CSP>(원본 available, AWS 제외)
+// 2026-10-15: 사용자 대상표(NRDB = AWS·GCP·Alibaba·NCP)
+for (const c of activeCsps(NRDB_FLOW_CSPS)) {
   test(`${tid('IV8_S16', c)} No-SQL: NRDBMS 샘플 데이터 생성 (Generate)`, async ({ page }) => {
     test.setTimeout(30 * 60_000);
+    const kind = nrdbKind(c);
+    // NRDB_SAMPLE_ON=mig: 대상(mig)에 샘플 데이터 — MongoDB Migration·Restore 사전 조건(대상에 Database 가 있어야 대상 DB 를 고를 수 있음).
+    // Sample Data 생성이 대상 Database 를 만드는 작업을 대신한다(2026-10-15 사용자 확인: 우회 아님)
+    const src = process.env.NRDB_SAMPLE_ON === 'mig' ? nrdbFlowOf(c).mig : nrdbFlowOf(c).src;
+    if (process.env.NRDB_SAMPLE_ON === 'mig') test.info().annotations.push({ type: 'sample-target', description: `사전 조건: 대상 ${src.id} 에 Database 생성(Sample Data)` });
     const api = apiRecorder(page);
     await loginAsAdmin(page);
     const f = await openNosql(page, c);
     api();
-    await pickNrdbRow(page, f, NRDB_SRC);
-    const result = await createNosqlSample(page, f, api);
+    let result = '';
+    if (kind === 'dynamo') result = await createDynamoSample(page, f, '#nrdb-aws-sampleBtn', api);
+    else {
+      await pickNrdbRow(page, f, src.id);
+      result = kind === 'mongo' ? await createMongoSample(page, f, src, api) : await createNosqlSample(page, f, api);
+    }
     expect(result, 'Result 성공 메시지').toMatch(/success|complete/i);
     expect(result, 'Result 오류 없음').not.toMatch(/fail|error/i);
     const log = await logHistory(page, 'No-SQL', 'Generate');
@@ -905,33 +942,42 @@ for (const c of activeCsps(['GCP'])) {
 
 ## IV8_S17
 
-`tests/iv8/IV8_S17.spec.ts` · 76줄 · 해시 `934ace8a` · [시나리오 보기](Test-Scenarios-IV8#iv8_s17)
+`tests/iv8/IV8_S17.spec.ts` · 126줄 · 해시 `b125a4ea` · [시나리오 보기](Test-Scenarios-IV8#iv8_s17)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
-import { loginAsAdmin } from '../../lib/ui';
-import { apiRecorder, openDm, selectCred, logHistory } from '../../lib/iv8-os';
-import { resultText, waitResult, stepSummary } from '../../lib/iv8-rdb';
-import { pickNrdbRow, NRDB_SRC, NRDB_MIG } from '../../lib/iv8-nrdb';
+import { loginAsAdmin, watchToasts } from '../../lib/ui';
+import { apiRecorder, openDm, selectCred, logHistory, dmCred, dmRegion } from '../../lib/iv8-os';
+import { resultText, waitResult, stepSummary, diagnoseIn, DIAG_ERR, RDB_PW } from '../../lib/iv8-rdb';
+import { pickNrdbRow, mongoLoadDb, nrdbFlowOf, nrdbKind, NRDB_FLOW_CSPS, NRDB_DB } from '../../lib/iv8-nrdb';
 
-// IV8_S17 : No-SQL: NRDBMS 마이그레이션 [정상, CSP별 GCP] (TC-DATA-013)
-// 1.Data Migrations > Migration → No-SQL 탭 2.Source: 'GCP - gcp' / 'asia-northeast3' → mcmp-e2e-v07-nrdb1gcp 선택(Instance ID·Database ID 자동) → Next
-// 3.Diagnose Source(GCP 지원 안함 — 눌러서 응답만 기록) → Next 4.Target: 'GCP - gcp' / 'asia-northeast3' → mcmp-e2e-v07-nrdb2gcp 선택 → Next
-// 5.Diagnose Target(GCP 지원 안함) → Submit 6.하단 Result 성공 메시지 7.Log Management(No-SQL) 이력
-// 선행: IV8_S15_GCP(nrdb1gcp·nrdb2gcp), IV8_S16_GCP(nrdb1gcp 샘플 데이터)
+// IV8_S17 : No-SQL: NRDBMS 마이그레이션 [정상, CSP별] (TC-DATA-013)
+// 1.Data Migrations > Migration → No-SQL 탭 2.Source: credential / Region → 원본 선택 → Next
+// 3.Diagnose Source → Next 4.Target: 같은 CSP credential / Region → 대상 선택 → Next 5.Diagnose Target → Submit 6.하단 Result 성공 7.Log Management(No-SQL) 이력
+//   GCP(Firestore): nrdb1gcp → nrdb2gcp, Instance ID·Database ID 자동 입력. Diagnose 는 GCP 미지원(버튼 비활성)
+//   Alibaba·NCP(MongoDB, 2026-10-15): 원본 행 선택 → Username·Password → Load Databases → mcmpe2e 선택. 대상 행 선택 → Username·Password
+//   AWS(DynamoDB, 2026-10-15): 인스턴스 없이 Source·Target 모두 aws / ap-northeast-2 (같은 Region 의 DynamoDB)
+// 선행: IV8_S15_<CSP>(원본·대상, AWS 제외), IV8_S16_<CSP>(원본 샘플 데이터)
 const P1 = '#collapseOne', P2 = '#collapseTwo', P3 = '#collapseThree', P4 = '#collapseFour';
-for (const c of activeCsps(['GCP'])) {
+// 2026-10-15: 사용자 대상표(NRDB = AWS·GCP·Alibaba·NCP)
+for (const c of activeCsps(NRDB_FLOW_CSPS)) {
   test(`${tid('IV8_S17', c)} No-SQL: NRDBMS 마이그레이션`, async ({ page }) => {
     test.setTimeout(40 * 60_000);
     const note = (t: string, d: string) => test.info().annotations.push({ type: t, description: d.slice(0, 1500) });
+    const kind = nrdbKind(c);
+    const { src, mig } = nrdbFlowOf(c);
     const api = apiRecorder(page);
-    // Diagnose 는 GCP 미지원 — 버튼이 비활성(disabled)이면 그 상태만 기록하고, 활성이면 눌러서 패널·응답을 기록한다
+    // Diagnose: 버튼이 비활성(GCP 미지원)·없음이면 상태만 기록, 활성이면 실행하고 결과에 오류가 없어야 한다
     const diag = async (panel: string) => {
       const b = f.locator(panel).getByRole('button', { name: /diagnose/i }).first();
-      const state = !(await b.isVisible().catch(() => false)) ? '버튼 없음' : (await b.isEnabled()) ? '활성' : '비활성(GCP 미지원)';
-      if (state === '활성') { await b.click(); await page.waitForTimeout(10_000); }
-      note(`diagnose ${panel}`, `Diagnose ${state} | ${await stepSummary(f, panel)} | api: ${api() || '(없음)'}`);
+      const state = !(await b.isVisible().catch(() => false)) ? '버튼 없음' : (await b.isEnabled()) ? '활성' : '비활성';
+      note(`diagnose-state ${panel}`, `${state} | ${await stepSummary(f, panel)}`);
+      if (state === '활성') expect(await diagnoseIn(page, f, panel, api), `${panel} Diagnose 결과 오류 없음`).not.toMatch(DIAG_ERR);
+    };
+    const clickIfVisible = async (scope: string, name: RegExp, tag: string) => {
+      const b = f.locator(scope).getByRole('button', { name }).first();
+      if (await b.isVisible().catch(() => false)) { await b.click(); await page.waitForTimeout(5000); note(tag, `${await stepSummary(f, scope)} | api: ${api() || '(없음)'}`); }
     };
     await loginAsAdmin(page);
     const f = await openDm(page, 'Migration');
@@ -941,37 +987,78 @@ for (const c of activeCsps(['GCP'])) {
       await selectCred(page, f, c, 'sourceCredentialSelect');
       await page.waitForTimeout(3000);
       api();
-      await pickNrdbRow(page, f, NRDB_SRC, '#src-nrdb-gcp-databaseId');
+      if (kind === 'firestore') await pickNrdbRow(page, f, src.id, '#src-nrdb-gcp-databaseId');
+      if (kind === 'mongo') {
+        await pickNrdbRow(page, f, src.id, '#mig-source-mongodb-host');
+        expect(await mongoLoadDb(page, f, src, 'mig-source-mongodb-', '#src-nrdb-load-db-btn', api, P1), 'Source Database 선택').not.toBe('');
+        await clickIfVisible(P1, /verify/i, 'source-verify');
+      }
       note('step1', await stepSummary(f, P1));
       await f.locator(`button[data-current="${P1}"]`).click();
       await expect(f.locator(P2)).toBeVisible({ timeout: 30_000 });
     });
 
-    await test.step('2. Diagnose Source(GCP 지원 안함) → Next', async () => {
+    await test.step('2. Diagnose Source → Next', async () => {
       await diag(P2);
       await f.locator(`button[data-current="${P2}"]`).click();
       await expect(f.locator(P3)).toBeVisible({ timeout: 30_000 });
     });
 
     await test.step('3. Target 선택 → Next', async () => {
-      await f.locator(`${P3} select[id*="Credential"]`).first().selectOption('gcp');
+      await f.locator(`${P3} select[id*="Credential"]`).first().selectOption(dmCred(c)!);
       await page.waitForTimeout(2000);
-      await f.locator(`${P3} select[id*="Region"]`).first().selectOption('asia-northeast3');
+      // AWS: 같은 Region 의 같은 테이블로 옮기면 'BatchWriteItem … key element does not match the schema'(500, 2026-10-15) → 대상 Region 을 ap-northeast-1 로 분리
+      await f.locator(`${P3} select[id*="Region"]`).first().selectOption(kind === 'dynamo' ? 'ap-northeast-1' : dmRegion(c));
       await page.waitForTimeout(4000);
-      const row = f.locator(P3).locator('table tbody tr').filter({ has: f.locator('td', { hasText: new RegExp(`^\\s*${NRDB_MIG}\\s*$`) }) }).first();
-      await expect(row, `${NRDB_MIG} Target Instance List 행`).toBeVisible({ timeout: 60_000 });
-      await row.locator('td').nth(2).click();
-      await page.waitForTimeout(2000);
+      if (kind !== 'dynamo') {
+        const row = f.locator(P3).locator('table tbody tr').filter({ has: f.locator('td', { hasText: new RegExp(`^\\s*${mig.id}\\s*$`) }) }).first();
+        await expect(row, `${mig.id} Target Instance List 행`).toBeVisible({ timeout: 60_000 });
+        await row.locator('td').nth(2).click();
+        await page.waitForTimeout(2000);
+      }
+      if (kind === 'mongo') {
+        note('step3-after-pick', await stepSummary(f, P3));
+        const user = f.locator(`${P3} input[id*="sername"]:visible`).first();
+        const pw = f.locator(`${P3} input[type="password"]:visible`).first();
+        if (await user.count()) await user.fill(mig.user!);
+        if (await pw.count()) await pw.fill(RDB_PW);
+        await clickIfVisible(P3, /load databases/i, 'target-load-db');
+        // Load Databases 뒤 대상 DB select(#mig-target-…)가 생긴다 — 비워 두면 Submit 이 요청을 보내지 않음(2026-10-15 Alibaba·NCP).
+        // 사전 조건: 대상에 Database 가 있어야 한다 → IV8_S16 을 NRDB_SAMPLE_ON=mig 로 대상에도 실행(Sample Data 가 Database 생성을 대신)
+        note('target-db-options', await f.locator(P3).evaluate((p) => [...p.querySelectorAll('select')].filter((e) => (e as HTMLElement).offsetParent)
+          .map((s) => `#${s.id}=${(s as HTMLSelectElement).value} [${[...(s as HTMLSelectElement).options].map((o) => `${o.value}:${(o.textContent || '').trim()}`).join('|')}]`).join(' / ')));
+        const tsel = f.locator(`${P3} select[id^="mig-target"]`).first();
+        if (await tsel.count()) {
+          const opts = await tsel.locator('option').evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
+          if (opts.includes(NRDB_DB)) await tsel.selectOption(NRDB_DB);
+          note('target-db', `${await tsel.getAttribute('id')} = ${await tsel.inputValue()} (옵션 ${opts.join('|')})`);
+        }
+        await clickIfVisible(P3, /verify/i, 'target-verify');
+      }
       note('step3', await stepSummary(f, P3));
       await f.locator(`button[data-current="${P3}"]`).click();
       await expect(f.locator(P4)).toBeVisible({ timeout: 30_000 });
     });
 
-    await test.step('4. Diagnose Target(GCP 지원 안함) → Submit → Result', async () => {
+    await test.step('4. Diagnose Target → Submit → Result', async () => {
       await diag(P4);
       const before = await resultText(page, f);
+      api();
+      const toasts = await watchToasts(page);
+      note('submit-state', `#submitBtn enabled=${await f.locator('#submitBtn').isEnabled()} visible=${await f.locator('#submitBtn').isVisible()}`);
+      // Result 상자에 오류가 안 나오는 경우(2026-10-15 AWS 500)가 있어 /migrate 응답을 함께 기다린다
+      const resp = page.waitForResponse((r) => /\/migrate\/nrdbms/i.test(r.url()) && r.request().method() === 'POST', { timeout: 30 * 60_000 }).catch(() => null);
       await f.locator('#submitBtn').click();
-      const result = await waitResult(page, f, before, 30 * 60_000);
+      await page.waitForTimeout(5000);
+      const early = await toasts();
+      note('submit-toasts', early.join(' | ') || '(없음)');
+      note('submit-invalid', await f.evaluate(() => [...document.querySelectorAll('.is-invalid, .invalid-feedback, .text-danger')].filter((e) => (e as HTMLElement).offsetParent).map((e) => `#${(e as HTMLElement).id} ${(e.textContent || '').trim()}`).join(' | ').slice(0, 600)) || '(없음)');
+      const first = await Promise.race([resp, page.waitForTimeout(60_000).then(() => 'none' as const)]);
+      if (first === 'none') note('submit-api-wait', '60초 안에 /migrate/nrdbms 요청 없음');
+      const r = first === 'none' ? null : first; // 요청이 안 나가면 30분을 기다리지 않는다
+      expect(r, 'Submit 후 /migrate/nrdbms 요청 전송(대상 MongoDB 에 DB 가 없으면 대상 DB 를 고를 수 없어 요청이 나가지 않음)').not.toBeNull();
+      if (r) { note('submit-response', `${r.status()} ${(await r.text().catch(() => '')).slice(0, 800)}`); expect(r.status(), '/migrate/nrdbms 응답 상태').toBeLessThan(400); }
+      const result = await waitResult(page, f, before, r ? 5 * 60_000 : 60_000);
       note('submit-api', api() || '(API 기록 없음)');
       expect(result, 'Result 성공 메시지').toMatch(/success|complete/i);
       expect(result, 'Result 오류 없음').not.toMatch(/\bfail|\berror/i);
@@ -987,7 +1074,7 @@ for (const c of activeCsps(['GCP'])) {
 
 ## IV8_S18
 
-`tests/iv8/IV8_S18.spec.ts` · 33줄 · 해시 `ac79a257` · [시나리오 보기](Test-Scenarios-IV8#iv8_s18)
+`tests/iv8/IV8_S18.spec.ts` · 42줄 · 해시 `785837a0` · [시나리오 보기](Test-Scenarios-IV8#iv8_s18)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -995,30 +1082,39 @@ import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
 import { apiRecorder, openDm, selectCred, backupRowText } from '../../lib/iv8-os';
 import { submitBackup, stepSummary } from '../../lib/iv8-rdb';
-import { pickNrdbRow, NRDB_SRC, NRDB_BACKUP } from '../../lib/iv8-nrdb';
+import { pickNrdbRow, mongoLoadDb, nrdbFlowOf, nrdbKind, NRDB_FLOW_CSPS } from '../../lib/iv8-nrdb';
 
-// IV8_S18 : No-SQL: NRDBMS 백업 [정상, CSP별 GCP] (TC-DATA-014)
-// 1.Data Migrations > Back Up → No-SQL 탭 2.Source: 'GCP - gcp' / 'asia-northeast3' → mcmp-e2e-v07-nrdb1gcp 선택(Instance ID·Database ID 자동 = 검증·Database 선택)
-// 3.Backup Name 'mcmp-e2e-v07-bk3' → Submit 4.Result 성공 · Backup List 에 표시
-// 선행: IV8_S16_GCP(nrdb1gcp 샘플 데이터). 같은 이름 백업이 있으면 실패로 남긴다(IV8_S20 에서 정리 후 재실행).
-for (const c of activeCsps(['GCP'])) {
+// IV8_S18 : No-SQL: NRDBMS 백업 [정상, CSP별] (TC-DATA-014)
+// 1.Data Migrations > Back Up → No-SQL 탭 2.Source: credential / Region → 원본 선택 3.Backup Name → Submit 4.Result 성공 · Backup List 에 표시
+//   GCP(Firestore): nrdb1gcp 선택(Instance ID·Database ID 자동) → 'mcmp-e2e-v07-bk3'
+//   Alibaba·NCP(MongoDB, 2026-10-15): 원본 선택 → Username·Password → Load Databases → mcmpe2e 선택 → 'mcmp-e2e-v07-bk3ali' / 'bk3ncp'
+//   AWS(DynamoDB, 2026-10-15): 인스턴스 없이 aws / ap-northeast-2 → 'mcmp-e2e-v07-bk3aws'
+// 선행: IV8_S16_<CSP>(원본 샘플 데이터). 같은 이름 백업이 있으면 실패로 남긴다(IV8_S20 에서 정리 후 재실행).
+// 2026-10-15: 사용자 대상표(NRDB = AWS·GCP·Alibaba·NCP), 백업 이름은 CSP 별(nrdbFlowOf(c).backup)
+for (const c of activeCsps(NRDB_FLOW_CSPS)) {
   test(`${tid('IV8_S18', c)} No-SQL: NRDBMS 백업`, async ({ page }) => {
     test.setTimeout(40 * 60_000);
     const note = (t: string, d: string) => test.info().annotations.push({ type: t, description: d.slice(0, 1500) });
+    const kind = nrdbKind(c);
+    const { src, backup } = nrdbFlowOf(c);
     const api = apiRecorder(page);
     await loginAsAdmin(page);
     const f = await openDm(page, 'Back Up');
     await f.getByText(/No.?SQL/i).first().click();
     await selectCred(page, f, c, 'sourceCredentialSelect');
     await page.waitForTimeout(3000);
-    expect(await backupRowText(f, NRDB_BACKUP), `${NRDB_BACKUP} 가 이미 Backup List 에 있음(정리 필요)`).toBe('');
+    expect(await backupRowText(f, backup), `${backup} 가 이미 Backup List 에 있음(정리 필요)`).toBe('');
     api();
-    await pickNrdbRow(page, f, NRDB_SRC, '#nrdbms-gcp-databaseId');
+    if (kind === 'firestore') await pickNrdbRow(page, f, src.id, '#nrdbms-gcp-databaseId');
+    if (kind === 'mongo') {
+      await pickNrdbRow(page, f, src.id, '#nosql-srcHost');
+      expect(await mongoLoadDb(page, f, src, 'nosql-src', '#nrdb-load-db-btn', api), 'Backup 대상 Database 선택').not.toBe('');
+    }
     note('form', await stepSummary(f, 'body'));
-    const { result, row } = await submitBackup(page, f, NRDB_BACKUP, api);
+    const { result, row } = await submitBackup(page, f, backup, api);
     expect(result, 'Result 성공 메시지').toMatch(/success|complete/i);
     expect(result, 'Result 오류 없음').not.toMatch(/\bfail|\berror/i);
-    expect(row, 'Backup List 에 백업 표시').toContain(NRDB_BACKUP);
+    expect(row, 'Backup List 에 백업 표시').toContain(backup);
     expect(row, '백업 상태').not.toMatch(/fail|error/i);
   });
 }
@@ -1026,43 +1122,62 @@ for (const c of activeCsps(['GCP'])) {
 
 ## IV8_S19
 
-`tests/iv8/IV8_S19.spec.ts` · 42줄 · 해시 `7f7299fe` · [시나리오 보기](Test-Scenarios-IV8#iv8_s19)
+`tests/iv8/IV8_S19.spec.ts` · 61줄 · 해시 `71e29ab0` · [시나리오 보기](Test-Scenarios-IV8#iv8_s19)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
 import { apiRecorder, openDm, selectCred, backupRowText, logHistory } from '../../lib/iv8-os';
-import { resultText, waitResult, stepSummary } from '../../lib/iv8-rdb';
-import { NRDB_BACKUP } from '../../lib/iv8-nrdb';
+import { resultText, waitResult, stepSummary, RDB_PW } from '../../lib/iv8-rdb';
+import { pickNrdbRow, mongoLoadDb, nrdbFlowOf, nrdbKind, NRDB_FLOW_CSPS } from '../../lib/iv8-nrdb';
 
-// IV8_S19 : No-SQL: NRDBMS 복구 [정상, Target AWS] (TC-DATA-015)
-// 1.Data Migrations > Restore → No-SQL 탭 2.Backup List 에서 'mcmp-e2e-v07-bk3'(IV8_S18, GCP nrdb1gcp 백업) 선택
-// 3.Target: 'AWS - aws' / 'ap-northeast-2' 지정(DynamoDB serverless 라 인스턴스 없음) → Submit 4.하단 Result 성공 5.Log Management(No-SQL / Restore) 이력
-// 클라우드 콘솔(DynamoDB) 데이터 확인은 이 spec 범위 밖. 선행: IV8_S18_GCP
-for (const c of activeCsps(['AWS'])) {
-  test(`${tid('IV8_S19', c)} No-SQL: NRDBMS 복구 (GCP 백업 → AWS)`, async ({ page }) => {
+// IV8_S19 : No-SQL: NRDBMS 복구 [정상, CSP별] (TC-DATA-015)
+// 1.Data Migrations > Restore → No-SQL 탭 2.Backup List 에서 그 CSP 백업(IV8_S18) 선택
+// 3.Target: 같은 CSP credential / Region → 복구 대상 선택 → Submit 4.하단 Result 성공 5.Log Management(No-SQL / Restore) 이력
+//   AWS(DynamoDB): 인스턴스 없이 credential·Region 만 (2026-10-14 PASS 는 GCP bk3 → AWS, 2026-10-15 부터 AWS bk3aws → AWS)
+//   GCP(Firestore): bk3 → nrdb2gcp
+//   Alibaba·NCP(MongoDB, 2026-10-15): bk3ali → nrdb2ali / bk3ncp → mcmpndb2, 대상 선택 후 Username·Password
+// 클라우드 콘솔 데이터 확인은 이 spec 범위 밖. 선행: IV8_S18_<CSP>
+// 2026-10-15: 사용자 대상표(NRDB = AWS·GCP·Alibaba·NCP) — CSP 단독 흐름
+for (const c of activeCsps(NRDB_FLOW_CSPS)) {
+  test(`${tid('IV8_S19', c)} No-SQL: NRDBMS 복구`, async ({ page }) => {
     test.setTimeout(40 * 60_000);
     const note = (t: string, d: string) => test.info().annotations.push({ type: t, description: d.slice(0, 1500) });
+    const kind = nrdbKind(c);
+    const { rst, backup } = nrdbFlowOf(c);
     const api = apiRecorder(page);
     await loginAsAdmin(page);
     const f = await openDm(page, 'Restore');
     await f.getByText(/No.?SQL/i).first().click();
     await page.waitForTimeout(3000);
-    await expect.poll(() => backupRowText(f, NRDB_BACKUP), { timeout: 60_000 }).not.toBe('');
-    const brow = await backupRowText(f, NRDB_BACKUP);
-    expect(brow, `${NRDB_BACKUP} 백업 완료 상태(IV8_S18 선행)`).toMatch(/completed/i);
-    const row = f.locator(`tr.backup-row[data-name="${NRDB_BACKUP}"]`).first();
-    await (await row.count() ? row : f.locator('table tbody tr').filter({ hasText: NRDB_BACKUP }).first()).locator('td', { hasText: NRDB_BACKUP }).first().click();
+    await expect.poll(() => backupRowText(f, backup), { timeout: 60_000 }).not.toBe('');
+    const brow = await backupRowText(f, backup);
+    expect(brow, `${backup} 백업 완료 상태(IV8_S18 선행)`).toMatch(/completed/i);
+    const row = f.locator(`tr.backup-row[data-name="${backup}"]`).first();
+    await (await row.count() ? row : f.locator('table tbody tr').filter({ hasText: backup }).first()).locator('td', { hasText: backup }).first().click();
     await page.waitForTimeout(1500);
     note('backup-select', `${brow} | Source=${await f.locator('#sourcePointLabel').inputValue().catch(() => '')}`);
     await selectCred(page, f, c, 'targetCredentialSelect');
     await page.waitForTimeout(3000);
+    if (kind !== 'dynamo') {
+      await pickNrdbRow(page, f, rst.id, kind === 'mongo' ? '#nosql-srcHost' : undefined);
+      if (kind === 'mongo') {
+        // 대상 계정 → Load Databases → mcmpe2e 선택. DB 를 고르지 않으면 Submit 해도 요청이 나가지 않는다(2026-10-15, S17 과 같은 동작)
+        expect(await mongoLoadDb(page, f, rst, 'nosql-src', '#nrdb-load-db-btn', api), '복구 대상 Database 선택').not.toBe('');
+      }
+    }
     note('form', await stepSummary(f, 'body'));
     api();
     const before = await resultText(page, f);
+    const resp = page.waitForResponse((r) => /\/restore\/nrdbms/i.test(r.url()) && r.request().method() === 'POST', { timeout: 30 * 60_000 }).catch(() => null);
     await f.locator('#submitBtn').click();
-    const result = await waitResult(page, f, before, 30 * 60_000);
+    const first = await Promise.race([resp, page.waitForTimeout(60_000).then(() => 'none' as const)]);
+    const r = first === 'none' ? null : first;
+    expect(r, 'Submit 후 /restore/nrdbms 요청 전송').not.toBeNull();
+    note('submit-response', `${r!.status()} ${(await r!.text().catch(() => '')).slice(0, 800)}`);
+    expect(r!.status(), '/restore/nrdbms 응답 상태').toBeLessThan(400);
+    const result = await waitResult(page, f, before, 5 * 60_000);
     note('submit-api', api() || '(API 기록 없음)');
     expect(result, 'Result 성공 메시지').toMatch(/success|complete/i);
     expect(result, 'Result 오류 없음').not.toMatch(/\bfail|\berror/i);
@@ -1074,7 +1189,7 @@ for (const c of activeCsps(['AWS'])) {
 
 ## IV8_S20
 
-`tests/iv8/IV8_S20.spec.ts` · 47줄 · 해시 `36bc807a` · [시나리오 보기](Test-Scenarios-IV8#iv8_s20)
+`tests/iv8/IV8_S20.spec.ts` · 65줄 · 해시 `83d022b3` · [시나리오 보기](Test-Scenarios-IV8#iv8_s20)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -1082,16 +1197,34 @@ import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
 import { apiRecorder, openDm, deleteBackup, backupRowText } from '../../lib/iv8-os';
 import { deleteRdb, rdbRowText } from '../../lib/iv8-rdb';
-import { openNosql, refreshNrdb, NRDB_IDS, NRDB_BACKUP } from '../../lib/iv8-nrdb';
+import { openNosql, refreshNrdb, nrdbsOf, nrdbFlowOf, NRDB_CSPS } from '../../lib/iv8-nrdb';
+
+// AWS(DynamoDB)는 인스턴스가 없어 TC-DATA-021 비대상 — IV8_S18_AWS 백업(bk3aws)만 정리한다(계획 엑셀 행 없음)
+for (const c of activeCsps(['AWS'])) {
+  test(`${tid('IV8_S20', c)} No-SQL: 백업 정리(AWS DynamoDB, 인스턴스 없음)`, async ({ page }) => {
+    const backup = nrdbFlowOf(c).backup;
+    const api = apiRecorder(page);
+    await loginAsAdmin(page);
+    const r = await openDm(page, 'Restore');
+    await r.getByText(/No.?SQL/i).first().click();
+    await page.waitForTimeout(3000);
+    if (await backupRowText(r, backup)) expect(await deleteBackup(page, r, backup, api), `${backup} 백업 삭제`).toBe(true);
+    else test.info().annotations.push({ type: 'backup-missing', description: `${backup} Backup List 에 없음(이미 정리됨)` });
+    expect(await backupRowText(r, backup), `${backup} Backup List 에서 제거`).toBe('');
+  });
+}
 
 // IV8_S20 : No-SQL: NRDB 인스턴스 삭제 (테스트 자원 정리) [정상, CSP별 GCP] (TC-DATA-021)
 // 1.Restore > No-SQL → Backup List 에서 'mcmp-e2e-v07-bk3'(IV8_S18) 체크 → Delete → 확인 팝업에 백업 이름 입력 → Delete
 // 2.Generate > No-SQL → 'GCP - gcp' / 'asia-northeast3' → Instance List 에서 mcmp-e2e-v07-nrdb1gcp, nrdb2gcp 각각 체크 → Delete → 이름 입력 → Delete
 // 3.Instance List·Backup List 에서 사라짐 확인
 // (Drive 절차 2 의 'Generate > SQL Database' 는 No-SQL 인스턴스라 No-SQL 탭에서 삭제한다)
-for (const c of activeCsps(['GCP'])) {
+// 2026-10-15: 대상표(NRDB) 중 인스턴스가 있는 GCP·Alibaba·NCP, 백업 이름은 CSP 별(nrdbFlowOf(c).backup)
+for (const c of activeCsps(NRDB_CSPS)) {
   test(`${tid('IV8_S20', c)} No-SQL: NRDB 인스턴스 삭제 (테스트 자원 정리)`, async ({ page }) => {
-    test.setTimeout(30 * 60_000);
+    test.setTimeout(45 * 60_000);
+    const NRDB_IDS = nrdbsOf(c).map((s) => s.id);
+    const NRDB_BACKUP = nrdbFlowOf(c).backup;
     const api = apiRecorder(page);
     await loginAsAdmin(page);
     const r = await openDm(page, 'Restore');
@@ -1113,7 +1246,7 @@ for (const c of activeCsps(['GCP'])) {
     }
     const t0 = Date.now();
     const cur: Record<string, string> = Object.fromEntries(NRDB_IDS.map((id) => [id, 'pending']));
-    while (NRDB_IDS.some((id) => cur[id]) && Date.now() - t0 < 20 * 60_000) {
+    while (NRDB_IDS.some((id) => cur[id]) && Date.now() - t0 < 35 * 60_000) {
       await page.waitForTimeout(20_000);
       for (const id of NRDB_IDS.filter((x) => cur[x])) {
         cur[id] = await refreshNrdb(page, c, id);
