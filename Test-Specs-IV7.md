@@ -1,6 +1,6 @@
 # Test Specs — IV7 Monitoring (에이전트 설치)
 
-> 생성: 2026-10-14 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리오번호>` 섹션이 있고 앵커는 `#<시나리오번호 소문자>` 입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
@@ -12,7 +12,7 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV7_S03](#iv7_s03) | `tests/iv7/IV7_S03.spec.ts` | 40 | 3d70ed74 |
 | [IV7_S04](#iv7_s04) | `tests/iv7/IV7_S04.spec.ts` | 53 | 4c18be18 |
 | [IV7_S05](#iv7_s05) | `tests/iv7/IV7_S05.spec.ts` | 33 | 858f38fc |
-| [IV7_S06](#iv7_s06) | `tests/iv7/IV7_S06.spec.ts` | 56 | ccfd8703 |
+| [IV7_S06](#iv7_s06) | `tests/iv7/IV7_S06.spec.ts` | 57 | ec132281 |
 | [IV7_S07](#iv7_s07) | `tests/iv7/IV7_S07.spec.ts` | 28 | ac736a8c |
 | [IV7_S08](#iv7_s08) | `tests/iv7/IV7_S08.spec.ts` | 25 | 0d31db7b |
 | [IV7_S09](#iv7_s09) | `tests/iv7/IV7_S09.spec.ts` | 23 | 08733ae5 |
@@ -28,7 +28,7 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV7_S19](#iv7_s19) | `tests/iv7/IV7_S19.spec.ts` | 37 | 8df7af22 |
 | [IV7_S20](#iv7_s20) | `tests/iv7/IV7_S20.spec.ts` | 33 | 9e224647 |
 | [IV7_S21](#iv7_s21) | `tests/iv7/IV7_S21.spec.ts` | 44 | a51ea5a9 |
-| [IV7_S22](#iv7_s22) | `tests/iv7/IV7_S22.spec.ts` | 32 | 45412f55 |
+| [IV7_S22](#iv7_s22) | `tests/iv7/IV7_S22.spec.ts` | 33 | 40bcbd88 |
 | [IV7_S23](#iv7_s23) | `tests/iv7/IV7_S23.spec.ts` | 29 | b5463123 |
 | [IV7_S24](#iv7_s24) | `tests/iv7/IV7_S24.spec.ts` | 38 | eb5eb930 |
 | [IV7_S25](#iv7_s25) | `tests/iv7/IV7_S25.spec.ts` | 27 | 2b86eb15 |
@@ -39,8 +39,8 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV7_S30](#iv7_s30) | `tests/iv7/IV7_S30.spec.ts` | 32 | 211db6a2 |
 | [IV7_S31](#iv7_s31) | `tests/iv7/IV7_S31.spec.ts` | 25 | 146ac1b8 |
 | [IV7_S32](#iv7_s32) | `tests/iv7/IV7_S32.spec.ts` | 23 | 6e53aa33 |
-| [IV7_S33](#iv7_s33) | `tests/iv7/IV7_S33.spec.ts` | 26 | 9f7c09e6 |
-| [IV7_S34](#iv7_s34) | `tests/iv7/IV7_S34.spec.ts` | 26 | f311da97 |
+| [IV7_S33](#iv7_s33) | `tests/iv7/IV7_S33.spec.ts` | 28 | d211f549 |
+| [IV7_S34](#iv7_s34) | `tests/iv7/IV7_S34.spec.ts` | 36 | 2b6c55dc |
 
 ## IV7_S01
 
@@ -273,7 +273,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV7_S06
 
-`tests/iv7/IV7_S06.spec.ts` · 56줄 · 해시 `ccfd8703` · [시나리오 보기](Test-Scenarios-IV7#iv7_s06)
+`tests/iv7/IV7_S06.spec.ts` · 57줄 · 해시 `ec132281` · [시나리오 보기](Test-Scenarios-IV7#iv7_s06)
 
 ````ts
 // IV7_S06: [K8s] Monitoring: Monitoring Agent + Log Agent 둘 다 설치 [정상, CSP별]
@@ -318,7 +318,8 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     // 전제 준비: 이미 설치된 에이전트는 Uninstall 해서 둘 다 Not installed 로 맞춘다
     for (const kind of ['Monitoring', 'Log'] as const) {
       const t = kind === 'Monitoring' ? mon : log;
-      if (classify(t) !== 'not-installed') {
+      // 'Failed Install'(K8s 설치 실패, 2026-10-15 GKE)처럼 Install 버튼만 있으면 Uninstall 없이 바로 Install 단계로
+      if (classify(t) !== 'not-installed' && /Uninstall/.test(t)) {
         const u = await agentAction(page, fr, dialogs, node, kind, 'Uninstall');
         test.info().annotations.push({ type: 'precondition', description: `${kind} Agent Uninstall → ${u.state}` });
         expect(u.done, `${kind} Agent Uninstall 후 Not installed — 마지막 상태: ${u.state}`).toBe(true);
@@ -886,14 +887,14 @@ test('IV7_S21 TC-OBS-021 Infra / NS 레벨 오버뷰', async ({ page }) => {
 
 ## IV7_S22
 
-`tests/iv7/IV7_S22.spec.ts` · 32줄 · 해시 `45412f55` · [시나리오 보기](Test-Scenarios-IV7#iv7_s22)
+`tests/iv7/IV7_S22.spec.ts` · 33줄 · 해시 `40bcbd88` · [시나리오 보기](Test-Scenarios-IV7#iv7_s22)
 
 ````ts
 // IV7_S22: TC-OBS-022 K8s Cluster 노드 메트릭 [정상, AWS]
 // v0.6 TC-ID: TC-OBS-METRIC-03 — 기존 spec(mcmp-e2e mc-web-console/specs/obs/TC-OBS-METRIC-03-k8s-node-metrics.spec.ts)은 절차만 참고(사용자 결정 2026-10-14)
 // 화면: Monitorings > Monitoring → K8s 탭 → 클러스터 → NodeGroup → Node 대시보드(/embed/monitoring/{ns}/k8s/{connection}/{cluster}/{nodeGroup}/{n})
 // 시작 상태: admin(mcmp) 로그인, ws01/{K8s 가 있는 Project}. mc-infra-manager 로 K8s 클러스터 생성, CSP Credential 유효
-// 절차: 1.K8s 탭 2.클러스터 목록(GET /tumblebug/ns/{ns}/k8sCluster, /api/o11y/monitoring/csp/clusters?ConnectionName=…) 3.Cluster → NodeGroup → Node 4.노드 메트릭(GET /api/o11y/monitoring/csp/cluster/{cluster}/{ng}/{n}/{metricType}) 5.차트
+// 절차: 1.K8s 탭(데이터소스 API) 2.클러스터 목록(GET /tumblebug/ns/{ns}/k8sCluster, /api/o11y/monitoring/csp/clusters?ConnectionName=…) 3.Cluster → NodeGroup → Node 4.노드 메트릭(GET /api/o11y/monitoring/csp/cluster/{cluster}/{ng}/{n}/{metricType}) 5.차트
 // 기대결과: SpiderMonitoringInfo.Data, 클러스터 노드 메트릭 차트
 // 비고: 클러스터가 없으면 SKIP(선행 미충족). 대상 Project 는 OBS_K8S_NS(기본 OBS_NS)
 import { test, expect } from '../../lib/fixtures';
@@ -912,8 +913,9 @@ test('IV7_S22_AWS TC-OBS-022 K8s Cluster 노드 메트릭', async ({ page }) => 
   const tb = clusters.find((c) => /k8sCluster$/.test(c.url))?.json?.K8sClusterInfo ?? [];
   test.info().annotations.push({ type: 'k8s', description: `${body.match(/\d+ Nodes \/ \d+ Clusters[^.]*/)?.[0] ?? ''} / tumblebug ${tb.length}건 / csp ${clusters.filter((c) => /csp\/clusters/.test(c.url)).map((c) => (c.json ?? []).length).join(',')}` });
   test.skip(!tb.length, `NS ${NS} 에 K8s 클러스터 없음(선행 미충족)`);
-  await test.step('3~5. 첫 클러스터 노드 → 메트릭', async () => {
-    await f.getByText(tb[0].name ?? tb[0].id, { exact: true }).first().click();
+  // 데이터소스 기본값은 Agent(노드 에이전트 수집값) — CSP 노드 메트릭은 'API' 토글에서 조회된다(2026-10-15 p1/k1s 확인: Agent 는 '0/1 node(s) reporting', API 는 csp/cluster/{cspId}/{ng}/{n}/{metric} 7종)
+  await test.step('3~5. 데이터소스 API → 클러스터 NodeGroup 노드 메트릭', async () => {
+    await f.getByRole('button', { name: 'API', exact: true }).click();
     await expect.poll(() => metrics.length, { timeout: 60_000 }).toBeGreaterThan(0);
     const m = metrics.find((x) => (x.json?.timestampValues ?? []).length > 0);
     test.info().annotations.push({ type: 'metric', description: metrics.map((x) => `${x.url.split('?')[0]} ${(x.json?.timestampValues ?? []).length}`).join(', ') });
@@ -1315,7 +1317,7 @@ test('IV7_S32 TC-OBS-032 Infra / NS 레벨 키워드 기반 로그 조회', asyn
 
 ## IV7_S33
 
-`tests/iv7/IV7_S33.spec.ts` · 26줄 · 해시 `9f7c09e6` · [시나리오 보기](Test-Scenarios-IV7#iv7_s33)
+`tests/iv7/IV7_S33.spec.ts` · 28줄 · 해시 `d211f549` · [시나리오 보기](Test-Scenarios-IV7#iv7_s33)
 
 ````ts
 // IV7_S33: TC-OBS-033 K8s Cluster 키워드 없이 전체 로그 조회 [정상, 공통]
@@ -1340,14 +1342,16 @@ test('IV7_S33 TC-OBS-033 K8s Cluster 키워드 없이 전체 로그 조회', asy
   const target = CLUSTER || opts[0];
   test.skip(!target, `${NS} 에 K8s 클러스터 없음(선행 미충족)`);
   const { query, rows } = await logSearch(page, f, target, '');
-  expect(query).toContain('CLUSTER');
+  // K8s 클러스터도 Infra 와 같은 라벨 체계: {NS_ID, INFRA_ID=<cluster>, NODE_ID=<node>} (2026-10-15 AWS k1s 확인)
+  expect(query).toContain(`INFRA_ID="${target}"`);
   expect(rows.length).toBeGreaterThan(0);
+  expect(JSON.stringify(rows[0])).toContain(`"INFRA_ID":"${target}"`);
 });
 ````
 
 ## IV7_S34
 
-`tests/iv7/IV7_S34.spec.ts` · 26줄 · 해시 `f311da97` · [시나리오 보기](Test-Scenarios-IV7#iv7_s34)
+`tests/iv7/IV7_S34.spec.ts` · 36줄 · 해시 `2b6c55dc` · [시나리오 보기](Test-Scenarios-IV7#iv7_s34)
 
 ````ts
 // IV7_S34: TC-OBS-034 K8s Cluster 키워드 기반 로그 조회 [정상, 공통]
@@ -1371,8 +1375,18 @@ test('IV7_S34 TC-OBS-034 K8s Cluster 키워드 기반 로그 조회', async ({ p
   test.info().annotations.push({ type: 'workloads', description: `${NS}: ${opts.join(', ') || '(없음)'}` });
   const target = CLUSTER || opts[0];
   test.skip(!target, `${NS} 에 K8s 클러스터 없음(선행 미충족)`);
-  const { query, rows } = await logSearch(page, f, target, 'error');
-  expect(query).toContain('CLUSTER');
+  // 키워드 기본 error(OBS_LOG_KEYWORD 로 변경). 클러스터 로그에 error 가 없으면(2026-10-15 GKE k4s 0건) 표본 로그에 있는 단어로 다시 검색
+  let kw = process.env.OBS_LOG_KEYWORD ?? 'error';
+  let { query, rows } = await logSearch(page, f, target, kw);
+  if (!rows.length && !process.env.OBS_LOG_KEYWORD) {
+    const sample = await logSearch(page, f, target, '');
+    kw = JSON.stringify(sample.rows[0] ?? {}).match(/\b(stderr|stdout|warn\w*|info)\b/i)?.[1] ?? '';
+    test.info().annotations.push({ type: 'keyword-fallback', description: `error 0건 → 표본 로그 단어 '${kw}' 로 재검색` });
+    if (kw) ({ query, rows } = await logSearch(page, f, target, kw));
+  }
+  // K8s 클러스터도 Infra 와 같은 라벨 체계: {NS_ID, INFRA_ID=<cluster>, NODE_ID=<node>} (2026-10-15 AWS k1s 확인)
+  expect(query).toContain(`INFRA_ID="${target}"`);
   expect(rows.length).toBeGreaterThan(0);
+  expect(JSON.stringify(rows[0])).toContain(`"INFRA_ID":"${target}"`);
 });
 ````

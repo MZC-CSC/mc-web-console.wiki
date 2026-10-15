@@ -1,6 +1,6 @@
 # Test Specs — Common (lib · 헬퍼 · 설정)
 
-> 생성: 2026-10-14 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 여정별 spec 이 공통으로 쓰는 코드입니다. 실행 방법은 아래 요약을 참고하세요.
@@ -21,18 +21,20 @@
 | [lib/forms.ts](#libformsts) | 184 | 097a9dfb |
 | [lib/groups.ts](#libgroupsts) | 206 | 22dfda0e |
 | [lib/infra.ts](#libinfrats) | 467 | dd95fb38 |
-| [lib/iv3-k8s.ts](#libiv3-k8sts) | 297 | 1c1b9e3e |
+| [lib/iv3-k8s.ts](#libiv3-k8sts) | 298 | 628097d3 |
 | [lib/iv3-wf.ts](#libiv3-wfts) | 314 | 475b2fb4 |
 | [lib/iv4-infra.ts](#libiv4-infrats) | 448 | 450851f7 |
 | [lib/iv4-k8s.ts](#libiv4-k8sts) | 70 | aac3d6e6 |
+| [lib/iv4-kubectl.ts](#libiv4-kubectlts) | 54 | 9ff3568f |
 | [lib/iv4-ssh.ts](#libiv4-sshts) | 40 | 53ca0beb |
 | [lib/iv5-app.ts](#libiv5-appts) | 166 | 8046b305 |
+| [lib/iv5-objstore.ts](#libiv5-objstorets) | 238 | 04dddc19 |
 | [lib/iv5.ts](#libiv5ts) | 280 | 7ae5fb5b |
 | [lib/iv7-obs-logs.ts](#libiv7-obs-logsts) | 24 | baf23c89 |
 | [lib/iv7-obs.ts](#libiv7-obsts) | 68 | c7e62ead |
-| [lib/iv8-nrdb.ts](#libiv8-nrdbts) | 99 | 7a475762 |
+| [lib/iv8-nrdb.ts](#libiv8-nrdbts) | 225 | d4d2856a |
 | [lib/iv8-os.ts](#libiv8-osts) | 245 | 93c3f995 |
-| [lib/iv8-rdb.ts](#libiv8-rdbts) | 254 | 5ff294e5 |
+| [lib/iv8-rdb.ts](#libiv8-rdbts) | 327 | 0da9732e |
 | [lib/k8s.ts](#libk8sts) | 75 | 30879d5b |
 | [lib/menu-access.ts](#libmenu-accessts) | 128 | 1aab1499 |
 | [lib/projects.ts](#libprojectsts) | 52 | 92fbb0b8 |
@@ -1392,7 +1394,7 @@ export const diskTargetBlocker = (c: Csp) => (DISK_TARGET[c.code] ? undefined : 
 
 ## lib/iv3-k8s.ts
 
-해시 `1c1b9e3e` · 297줄
+해시 `628097d3` · 298줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -1558,10 +1560,11 @@ export interface DynamicNodeGroupInput { name: string; spec: string; mem: number
 export async function pickSpecInModal(page: Page, ng: { spec: string; mem: number; cpu: number }): Promise<boolean> {
   const sm = page.locator('#spec-search-pmk');
   await sm.waitFor({ state: 'visible' });
-  await sm.locator('#assist_min_memory-pmk').fill(String(ng.mem));
-  await sm.locator('#assist_max_memory-pmk').fill(String(ng.mem));
-  await sm.locator('#assist_min_cpu-pmk').fill(String(ng.cpu));
-  await sm.locator('#assist_max_cpu-pmk').fill(String(ng.cpu));
+  // mem/cpu 가 0 이면 조건 없이 검색하고 이름으로 찾는다(GCP 는 vCPU·메모리 정확 일치 검색이 0건, 2026-10-15)
+  await sm.locator('#assist_min_memory-pmk').fill(ng.mem ? String(ng.mem) : '');
+  await sm.locator('#assist_max_memory-pmk').fill(ng.mem ? String(ng.mem) : '');
+  await sm.locator('#assist_min_cpu-pmk').fill(ng.cpu ? String(ng.cpu) : '');
+  await sm.locator('#assist_max_cpu-pmk').fill(ng.cpu ? String(ng.cpu) : '');
   await sm.locator('a[onclick*="getRecommendVmInfoPmk"]').click();
   await sm.locator('.tabulator-row').first().waitFor({ timeout: 120_000 }).catch(() => {});
   const ps = sm.locator('.tabulator-page-size');
@@ -2543,6 +2546,66 @@ export async function nodeGroupState(page: Page, ng: string) {
 }
 ````
 
+## lib/iv4-kubectl.ts
+
+해시 `9ff3568f` · 54줄
+
+````ts
+import { expect } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { gotoK8s, clusterRow } from './iv3-k8s';
+
+// IV4_S19·S20(TC-INFRA-037·038) kubectl 헬퍼 — 2026-10-15
+// - K8s Workloads 목록에서 클러스터 행 셀 클릭 → #cluster_info, #cluster_info_kubeconfig 의 'Copy KubeConfig'(a.btn) → 클립보드
+//   화면 데이터: POST /api/mc-infra-manager/GetK8sClusterKubeconfig (responseData.kubeconfig, CSP-native — EKS/GKE 는 exec 플러그인)
+// - 단기 토큰: 콘솔 API GetK8sClusterToken(api.yaml: /ns/{nsId}/k8sCluster/{k8sClusterId}/token) — 화면 버튼은 없어 콘솔 공용 호출(commonAPIPost)로 확인
+// - kubectl: 테스트 PC 의 kubectl. exec 인증 대신 발급 토큰을 쓰도록 임시 kubeconfig 의 user 를 token 으로 바꾼다(비밀 값은 기록하지 않음)
+export const K8S_CYCLE_CLUSTER = (n: number) => process.env.CYCLE_CLUSTER ?? `k${n}s`;
+
+/** 콘솔 공용 API(webconsolejs commonAPIPost, 로그인 세션 사용)로 mc-infra-manager operation 호출. 반환 responseData */
+export async function consoleOp(page: Page, op: string, pathParams: Record<string, string>) {
+  return page.evaluate(async ([op, pathParams]) => {
+    const r = await (window as any).webconsolejs['common/api/http'].commonAPIPost(`/api/mc-infra-manager/${op}`, { pathParams });
+    return { status: r?.status as number, data: (r?.data?.responseData ?? r?.data) as any };
+  }, [op, pathParams] as const);
+}
+
+/** 목록 → 클러스터 상세(Cluster Info) → Copy KubeConfig → 클립보드 값과 화면이 받은 kubeconfig */
+export async function copyKubeconfig(page: Page, project: string, cluster: string) {
+  let api = '';
+  page.on('response', async (r) => { if (/GetK8sClusterKubeconfig/.test(r.url())) { try { api = (await r.json())?.responseData?.kubeconfig ?? ''; } catch { /* */ } } });
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(page.url()).origin });
+  await gotoK8s(page, project);
+  await clusterRow(page, cluster).first().getByRole('gridcell', { name: cluster, exact: true }).click();
+  await expect(page.locator('#cluster_info')).toBeVisible({ timeout: 30_000 });
+  const btn = page.locator('#cluster_info_kubeconfig a.btn');
+  await expect(btn).toHaveText(/Copy KubeConfig/, { timeout: 60_000 });
+  await btn.click();
+  await page.waitForTimeout(1500);
+  const clip = await page.evaluate(() => navigator.clipboard.readText());
+  return { clip, api, note: (await page.locator('#cluster_info_kubeconfig .form-text').innerText().catch(() => '')).replace(/\s+/g, ' ') };
+}
+
+/** 임시 kubeconfig(token 인증)로 kubectl 실행. 반환 stdout. 임시 파일은 호출자가 rmDir */
+export function writeTokenKubeconfig(kubeconfig: string, token?: string) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kcfg-'));
+  const f = path.join(dir, 'config');
+  fs.writeFileSync(f, kubeconfig, { mode: 0o600 });
+  if (token) {
+    const user = execFileSync('kubectl', ['--kubeconfig', f, 'config', 'view', '-o', 'jsonpath={.users[0].name}'], { encoding: 'utf-8' }).trim();
+    execFileSync('kubectl', ['--kubeconfig', f, 'config', 'unset', `users.${user}.exec`], { encoding: 'utf-8' });
+    execFileSync('kubectl', ['--kubeconfig', f, 'config', 'set-credentials', user, `--token=${token}`], { encoding: 'utf-8' });
+  }
+  return { dir, f };
+}
+export const kubectl = (f: string, args: string[], timeout = 120_000) =>
+  execFileSync('kubectl', ['--kubeconfig', f, ...args], { encoding: 'utf-8', timeout, stdio: ['pipe', 'pipe', 'pipe'] });
+````
+
 ## lib/iv4-ssh.ts
 
 해시 `53ca0beb` · 40줄
@@ -2758,6 +2821,250 @@ export async function catalogAction(f: Frame, title: string, which: 'edit' | 'de
 export const statusGroups = async (page: Page, ns = DEFAULT_PROJECT) => ((await appApi(page, 'GET', `/api/applications/status/groups?namespace=${ns}`)).body?.data ?? []) as any[];
 
 export { expect };
+````
+
+## lib/iv5-objstore.ts
+
+해시 `04dddc19` · 238줄
+
+````ts
+import { test, expect } from '@playwright/test';
+import type { Page, Frame, Locator } from '@playwright/test';
+import { gotoApp, CATALOG_URL, collectToasts, toastGone, clean } from './iv5-app';
+import { gotoInfraList, openInfraDetail, readNodeInfo } from './iv4-infra';
+import { appAction, waitUninstalled } from './iv5';
+
+// IV5_S24~S29(TC-APP-024~029, mc-application-manager 시트에만 있던 Object Storage·Jupyter TC) 공용 헬퍼 — 2026-10-15 탐색(wsl/probe/app-jupyter-probe.spec.ts) + applicationFE 소스
+// - SW Catalogs → Deploy → Application Installation(#install-form): Target Infra(#infra VM/K8S) · Namespace(#vm-namespace) · Infra ID(#vm-mci) · VM(#vm-name)
+//   Application '[JupyterLab for Object Storage] …' 선택 시 'Object Storage Configuration': Enable(#vmObjectStorageEnabled), 버킷 체크박스(#vm-object-storage-{id}),
+//   Refresh(GET /applications/object-storages?namespace=), Allowed Object Prefix(placeholder 'Optional: data/project-a/'), Access Mode(READ_ONLY/READ_WRITE),
+//   Jupyter Access Token(placeholder 'At least 12 characters'), Network Exposure('Add restricted direct access' → CIDR), 버튼 Storage Check · Spec Check · Deploy
+// - Storage Check: POST /applications/{vm|k8s}/object-storage/smoke-check → data.success · 토스트 'Object Storage check succeeded' / 'Object Storage check failed'
+// - Jupyter 노트북은 MCMP_OBJECT_STORAGE_GATEWAY_URL / MCMP_OBJECT_STORAGE_TOKEN 으로 gateway(storages / objects / presigned-url)를 쓴다(기본 notebook sample-data.ipynb)
+export const OBJ_NS = process.env.OBJ_NS ?? 'default';
+export const OBJ_MCI = process.env.OBJ_MCI ?? 'mc3';
+export const OBJ_VM = process.env.OBJ_VM ?? 'g3-1';
+export const OBJ_BUCKET = process.env.OBJ_BUCKET ?? 'mcmp-e2e-v07-osam';
+export const JUPYTER_TOKEN = process.env.OBJ_JUPYTER_TOKEN ?? 'mcmp-e2e-jupyter-0001';
+export const JUPYTER_APP = /JupyterLab for Object Storage/;
+
+/** Deploy 모달 → VM 대상 · JupyterLab 선택 → Object Storage 영역이 보일 때까지 */
+export async function openJupyterDeploy(page: Page, target: 'VM' | 'K8S' = 'VM', k8s?: { project: string; cluster: string }) {
+  const f = await gotoApp(page, CATALOG_URL, /swcatalog/, k8s?.project ?? OBJ_NS);
+  await f.getByRole('button', { name: 'Deploy', exact: true }).click();
+  const m = f.locator('#install-form');
+  await m.waitFor({ state: 'visible', timeout: 20_000 });
+  await m.locator('#infra').selectOption({ label: target });
+  await page.waitForTimeout(2000);
+  if (target === 'VM') {
+    await m.locator('#vm-mci').selectOption({ label: OBJ_MCI });
+    await expect.poll(async () => (await m.locator('#vm-name option').allInnerTexts()).map(clean).includes(OBJ_VM), { timeout: 30_000 }).toBe(true);
+    await m.locator('#vm-target-single').check().catch(() => {});
+    await m.locator('#vm-name').selectOption({ label: OBJ_VM });
+  } else if (k8s) {
+    await expect(m.locator('#k8s-cluster option', { hasText: k8s.cluster })).toHaveCount(1, { timeout: 30_000 });
+    await m.locator('#k8s-cluster').selectOption({ label: k8s.cluster });
+  }
+  const app = m.locator('select').filter({ has: f.locator('option', { hasText: JUPYTER_APP }) }).first();
+  const label = (await app.locator('option').allInnerTexts()).find((o) => JUPYTER_APP.test(o))!;
+  await app.selectOption({ label: label.trim() });
+  await expect(m.getByText('Object Storage Configuration').first()).toBeVisible({ timeout: 20_000 });
+  return { f, m };
+}
+
+/** Registered Object Storage Refresh → 응답(data[]) 과 화면 체크박스 id 목록 */
+export async function refreshStorages(page: Page, m: Locator) {
+  const resP = page.waitForResponse((r) => /\/applications\/object-storages\?/.test(r.url()), { timeout: 30_000 });
+  await m.getByRole('button', { name: /^Refresh$/ }).first().click();
+  const res = await resP;
+  const data: any[] = ((await res.json().catch(() => ({})))?.data ?? []) as any[];
+  const shown = await m.locator('input[id^="vm-object-storage-"], input[id^="k8s-object-storage-"]').evaluateAll((els) => els.map((e) => e.id.replace(/^(vm|k8s)-object-storage-/, '')));
+  return { status: res.status(), data, shown };
+}
+
+export interface ObjOpts { buckets: string[]; mode: 'READ_ONLY' | 'READ_WRITE'; prefix?: string; token?: string }
+/** Object Storage 영역 입력(Enable 체크 → 버킷 체크 → Prefix → Access Mode → Token) */
+export async function fillObjectStorage(m: Locator, o: ObjOpts) {
+  const en = m.locator('#vmObjectStorageEnabled, #k8sObjectStorageEnabled, #k8sJupyterObjectStorageEnabled').first(); // K8S 는 #k8sJupyterObjectStorageEnabled(버킷 체크박스 id 는 K8S 도 vm-object-storage-*, 2026-10-15)
+  if (await en.isEnabled().catch(() => false)) await en.check();
+  const boxes = m.locator('input[id^="vm-object-storage-"], input[id^="k8s-object-storage-"]');
+  for (let i = 0; i < (await boxes.count()); i++) {
+    const b = boxes.nth(i);
+    const id = (await b.getAttribute('id'))!.replace(/^(vm|k8s)-object-storage-/, '');
+    await b.setChecked(o.buckets.includes(id));
+  }
+  await m.getByPlaceholder('Optional: data/project-a/').first().fill(o.prefix ?? '');
+  await m.locator('select:has(option[value="READ_WRITE"])').first().selectOption(o.mode);
+  await m.getByPlaceholder('At least 12 characters').first().fill(o.token ?? JUPYTER_TOKEN);
+}
+
+/** Storage Check 클릭 → smoke-check 응답(success 등)과 토스트 */
+export async function storageCheck(page: Page, f: Frame, m: Locator) {
+  await toastGone(f);
+  const resP = page.waitForResponse((r) => /object-storage\/smoke-check/.test(r.url()), { timeout: 120_000 }).catch(() => null);
+  await m.getByRole('button', { name: /Storage Check/ }).click();
+  const res = await resP;
+  const body = res ? await res.json().catch(async () => ({ raw: (await res.text()).slice(0, 500) })) : null;
+  const toasts = await collectToasts(page, f, 5000);
+  return { status: res?.status() ?? 0, body, toasts };
+}
+
+/** 테스트 실행 PC 의 공인 IPv4(보안그룹 restricted direct access CIDR 용) */
+export async function myPublicIp(page: Page) {
+  const r = await page.request.get('https://checkip.amazonaws.com/');
+  return (await r.text()).trim();
+}
+
+/**
+ * Jupyter(token) 의 커널에서 python 코드를 실행하고 stdout 을 돌려준다.
+ * 노트북의 helper(storages / list_objects / download / upload)는 기본 notebook 첫 코드 셀을 그대로 실행해 정의한다.
+ */
+export async function jupyterExec(page: Page, base: string, token: string, code: string, timeoutMs = 120_000) {
+  return page.evaluate(async ({ base, token, code, timeoutMs }) => {
+    const q = `token=${encodeURIComponent(token)}`;
+    const k = await (await fetch(`${base}/api/kernels?${q}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })).json();
+    const ws = new WebSocket(`${base.replace(/^http/, 'ws')}/api/kernels/${k.id}/channels?${q}`);
+    const msgId = `e2e-${Date.now()}`;
+    let out = ''; let err = '';
+    await new Promise<void>((resolve, reject) => {
+      const t = setTimeout(() => { ws.close(); resolve(); }, timeoutMs);
+      ws.onopen = () => ws.send(JSON.stringify({ header: { msg_id: msgId, username: 'e2e', session: msgId, msg_type: 'execute_request', version: '5.3' }, parent_header: {}, metadata: {}, content: { code, silent: false, store_history: false, user_expressions: {}, allow_stdin: false }, channel: 'shell' }));
+      ws.onmessage = (ev) => {
+        const msg = JSON.parse(ev.data);
+        if (msg.parent_header?.msg_id !== msgId) return;
+        if (msg.msg_type === 'stream') out += msg.content.text;
+        if (msg.msg_type === 'error') err += `${msg.content.ename}: ${msg.content.evalue}`;
+        if (msg.msg_type === 'status' && msg.content.execution_state === 'idle') { clearTimeout(t); ws.close(); resolve(); }
+      };
+      ws.onerror = () => { clearTimeout(t); reject(new Error('kernel websocket error')); };
+    });
+    await fetch(`${base}/api/kernels/${k.id}?${q}`, { method: 'DELETE' }).catch(() => {});
+    return { out, err };
+  }, { base, token, code, timeoutMs });
+}
+
+/** 기본 notebook 의 helper 정의 코드 셀(def storages 포함). 위치가 루트가 아닐 수 있어 루트·한 단계 하위 폴더의 .ipynb 를 찾는다(2026-10-15) */
+export async function notebookHelper(page: Page, base: string, token: string) {
+  return page.evaluate(async ({ base, token }) => {
+    const q = `token=${encodeURIComponent(token)}`;
+    const get = async (p: string) => { const r = await fetch(`${base}/api/contents/${p}?content=1&${q}`); return r.ok ? r.json() : null; };
+    const root = await get('');
+    const items: any[] = root?.content ?? [];
+    const nbs: string[] = items.filter((x) => x.type === 'notebook').map((x) => x.path);
+    for (const d of items.filter((x) => x.type === 'directory')) nbs.push(...(((await get(d.path))?.content ?? []) as any[]).filter((x) => x.type === 'notebook').map((x) => x.path));
+    for (const p of nbs) {
+      const nb = await get(p);
+      const cell = (nb?.content?.cells ?? []).find((c: any) => c.cell_type === 'code' && /def storages/.test(Array.isArray(c.source) ? c.source.join('') : String(c.source)));
+      if (cell) return Array.isArray(cell.source) ? cell.source.join('') : String(cell.source);
+    }
+    return `# notebook helper 없음 — notebooks: ${nbs.join(', ') || '(없음)'} / root: ${items.map((x) => x.path).join(', ')}`;
+  }, { base, token });
+}
+
+/**
+ * Jupyter 배포(VM): Object Storage 입력 → Port → Network Exposure(restricted CIDR) → Storage Check → Spec Check(낮은 사양 confirm 은 fixtures 가 수락) → Deploy → 완료 대기.
+ * 반환: 제출 응답 · 완료 문구 · 토스트
+ */
+export async function deployJupyterVm(page: Page, o: ObjOpts & { port: string; cidr: string }, waitMs = 25 * 60_000) {
+  const { f, m } = await openJupyterDeploy(page, 'VM');
+  await refreshStorages(page, m);
+  await fillObjectStorage(m, o);
+  await m.getByPlaceholder('8080').first().fill(o.port);
+  await m.locator('select:has(option[value="RESTRICTED"])').first().selectOption('RESTRICTED');
+  await m.getByPlaceholder('<PUBLIC_IP>/32').first().fill(o.cidr);
+  const sc = await storageCheck(page, f, m);
+  expect(sc.toasts.join(' '), 'Storage Check').toMatch(/Object Storage check succeeded/);
+  await toastGone(f);
+  await m.getByRole('button', { name: /^Spec Check$/ }).click();
+  const specToasts = await collectToasts(page, f, 15_000);
+  const subP = page.waitForResponse((r) => /deployment-submissions\/VM/.test(r.url()) && r.request().method() === 'POST', { timeout: 120_000 });
+  await m.getByRole('button', { name: 'Deploy', exact: true }).click();
+  const sub = await subP;
+  const subBody = (await sub.text()).slice(0, 600);
+  const done = await m.getByText('Deployment completed.').first().waitFor({ timeout: waitMs }).then(() => true, () => false);
+  const toasts = await collectToasts(page, f, 4000);
+  const status = clean(await m.innerText().catch(() => '')).match(/Deployment (completed|failed)[^.]*\.?/i)?.[0] ?? '';
+  return { specToasts, submit: `${sub.status()} ${subBody}`, done, status, toasts };
+}
+
+/**
+ * Jupyter 배포(K8S, 2026-10-15 탐색 wsl/probe/app-jupyter-k8s-probe): ClusterName(#k8s-cluster) · Storage Class(GET /applications/k8s/storage-classes) ·
+ * Notebook volume capacity(GiB) · Allowed IPv4 CIDR(#k8sOpenIngress: 워커 Security Group TCP 30880 허용) · Object Storage → Storage Check → Spec Check → Deploy → 완료 대기.
+ * 접속 안내: http://<ingress host>:30880 (Ingress Controller 가 있는 node 공인 IP)
+ */
+export async function deployJupyterK8s(page: Page, o: ObjOpts & { project: string; cluster: string; storageClass?: string; sizeGi: string; cidr: string; ingressHost: string }, waitMs = 25 * 60_000) {
+  const { f, m } = await openJupyterDeploy(page, 'K8S', o);
+  const sc = m.locator('select').filter({ hasText: 'Select StorageClass' }).first();
+  await expect.poll(async () => (await sc.locator('option').allInnerTexts()).length, { timeout: 30_000 }).toBeGreaterThan(1);
+  const scOpts = (await sc.locator('option').evaluateAll((els) => els.map((e) => (e as HTMLOptionElement).value))).filter(Boolean);
+  // 후보가 하나면 자동 선택된 채 비활성(disabled) — 그대로 둔다(2026-10-15 k1s: gp2 하나)
+  if (await sc.isEnabled()) await sc.selectOption(o.storageClass ?? scOpts[0]);
+  const scSelected = await sc.inputValue();
+  await m.locator('xpath=.//*[contains(text(),"Notebook volume capacity")]/following::input[1]').fill(o.sizeGi);
+  await m.locator('#k8sOpenIngress').check();
+  await m.getByPlaceholder('<PUBLIC_IP>/32').first().fill(o.cidr);
+  // CIDR 허용(#k8sOpenIngress)을 켜면 Ingress 가 함께 켜지고, Host 가 비면 'Ingress Host must be a DNS name' 으로 Deploy 가 잠긴다(2026-10-15)
+  if (await m.locator('#ingressEnabled').isChecked()) await m.getByPlaceholder('example.com').first().fill(o.ingressHost);
+  await refreshStorages(page, m);
+  await fillObjectStorage(m, o);
+  const chk = await storageCheck(page, f, m);
+  expect(chk.toasts.join(' '), 'Storage Check').toMatch(/Object Storage check succeeded/);
+  await toastGone(f);
+  await m.getByRole('button', { name: /^Spec Check$/ }).click();
+  const specToasts = await collectToasts(page, f, 15_000);
+  const deployBtn = m.getByRole('button', { name: 'Deploy', exact: true });
+  if (!(await deployBtn.isEnabled({ timeout: 10_000 }).catch(() => false))) {
+    // Deploy 가 비활성이면 화면이 요구하는 조건(안내 문구·입력값)을 남기고 실패
+    const vals = await m.locator('input, select').evaluateAll((els) => els.filter((e) => (e as HTMLElement).offsetParent).map((e) => `${e.id || (e as HTMLInputElement).placeholder || e.tagName}=${(e as HTMLInputElement).type === 'checkbox' ? (e as HTMLInputElement).checked : (e as HTMLInputElement).value}${(e as HTMLInputElement).disabled ? '(disabled)' : ''}`));
+    test.info().annotations.push({ type: 'deploy-disabled', description: `spec: ${specToasts.join(' | ')} / 입력: ${vals.join(', ')} / 화면: ${clean(await m.innerText()).slice(-1500)}` });
+    throw new Error('Spec Check 후 Deploy 비활성');
+  }
+  const subP = page.waitForResponse((r) => /deployment-submissions|\/applications\/k8s\/(install|deploy)/i.test(r.url()) && r.request().method() === 'POST', { timeout: 120_000 }).catch(() => null);
+  await m.getByRole('button', { name: 'Deploy', exact: true }).click();
+  const sub = await subP;
+  const subBody = sub ? `${sub.url().replace(/^https?:\/\/[^/]+/, '')} ${(await sub.text()).slice(0, 600)}` : '(제출 응답 못 찾음)';
+  const done = await m.getByText('Deployment completed.').first().waitFor({ timeout: waitMs }).then(() => true, () => false);
+  const toasts = await collectToasts(page, f, 4000);
+  const status = clean(await m.innerText().catch(() => '')).match(/Deployment (completed|failed)[^.]*\.?|http:\/\/\S+:30880\S*/gi)?.join(' ') ?? '';
+  return { storageClasses: scOpts, scSelected, specToasts, submit: `${sub?.status() ?? 0} ${subBody}`, done, status, toasts };
+}
+
+/** IV5_S26 에서 배포해 S28(Prefix)·S29(Uninstall)가 이어 쓰는 Jupyter 두 개 */
+export const APPS = { ro: { port: '8888', mode: 'READ_ONLY' as const, prefix: '' }, rw: { port: '8889', mode: 'READ_WRITE' as const, prefix: 'am-test/' } };
+/** App Status 행 식별(VM: "VM (default / mc3 / g3-1)") */
+export const jupyterTarget = () => ({ key: `/ ${OBJ_MCI} / ${OBJ_VM})`, project: OBJ_NS });
+
+/** 시험 VM 공인 IP(Infra 상세 Node 정보) */
+export async function jupyterVmIp(page: Page) {
+  await gotoInfraList(page);
+  await openInfraDetail(page, OBJ_MCI);
+  const info: any = await readNodeInfo(page, OBJ_VM.replace(/-\d+$/, ''), OBJ_VM);
+  return String(info.publicIp ?? info['Public IP'] ?? '');
+}
+
+/** notebook helper 정의 + 첫 storage alias(STORAGES 출력)까지의 python 코드 */
+export const nbPrep = (helper: string) => `${helper}\nimport json\nst = storages()\nalias = st[0]['alias']\nprint('STORAGES', json.dumps([{k: s.get(k) for k in ('alias','accessMode','prefix','provider')} for s in st]))\n`;
+
+/** Jupyter(app) 접속 → helper 를 정의한 뒤 code 실행 */
+export async function jupyterRun(page: Page, ip: string, port: string, code: string) {
+  const base = `http://${ip}:${port}`;
+  await page.goto(`${base}/lab?token=${JUPYTER_TOKEN}`);
+  const helper = await notebookHelper(page, base, JUPYTER_TOKEN);
+  expect(helper, '기본 notebook helper').toContain('def storages');
+  return { helper, ...(await jupyterExec(page, base, JUPYTER_TOKEN, nbPrep(helper) + code)) };
+}
+
+export const JUPYTER_APP_NAME = 'JupyterLab for Object Storage';
+/**
+ * 같은 VM 에는 같은 카탈로그를 하나만 설치할 수 있다 — 두 번째 배포는 'Skipping deployment on VMs with existing installations' 로 실패(2026-10-15 stage).
+ * 그래서 A(Read only) → B(Read and write) 를 순서대로: 이미 설치돼 있으면 그 행을 Uninstall 하고 제거될 때까지 기다린다.
+ */
+export async function uninstallJupyterVm(page: Page) {
+  await appAction(page, jupyterTarget(), JUPYTER_APP_NAME, 'Uninstall');
+  return waitUninstalled(page, jupyterTarget(), JUPYTER_APP_NAME, 10 * 60_000);
+}
+
+export { expect, test };
 ````
 
 ## lib/iv5.ts

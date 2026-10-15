@@ -1,9 +1,9 @@
 # Test Cases — mc-infra-manager (TC-INFRA)
 
-> 생성: 2026-10-14 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
+> 생성: 2026-10-15 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 62개 · 테스트 시나리오 있음 60 · ✅ PASS 47 · ❌ FAIL 3 · ⏭️ SKIP 1 · ⬜ 미실행 8 · 📝 미작성 2 (판정 집계는 기능목록 제외 1개 제외)
+TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 49 · ❌ FAIL 3 · ⏭️ SKIP 1 · ⬜ 미실행 8 (판정 집계는 기능목록 제외 1개 제외)
 
 ## 목록
 
@@ -37,16 +37,16 @@ TC 62개 · 테스트 시나리오 있음 60 · ✅ PASS 47 · ❌ FAIL 3 · ⏭
 | [TC-INFRA-026](#tc-infra-026) | SSH 접속 정보 확인 | 정상 | C5 서비스 확인 및 확장 / Infra | [IV4_S17](Test-Scenarios-IV4#iv4_s17) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-INFRA-027](#tc-infra-027) | SSH 클라이언트로 노드 접속 | 정상 | C5 서비스 확인 및 확장 / Infra | [IV4_S18](Test-Scenarios-IV4#iv4_s18) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-INFRA-028](#tc-infra-028) | Infra Terminal 접속·원격 커맨드 (Infra/Node) | 정상 | C5 서비스 확인 및 확장 / Infra | [IV4_S06](Test-Scenarios-IV4#iv4_s06) | ⬜ 미실행 | 0/9 | ⬜ 9건 |
-| [TC-INFRA-029](#tc-infra-029) | Terminal 파일 전송 (Public IP Terminal) | 정상 | C5 서비스 확인 및 확장 / Infra | [IV4_S12](Test-Scenarios-IV4#iv4_s12) | ❌ FAIL | 2/9 | ✅ AWS · ❌ KT · ⬜ 7건 |
+| [TC-INFRA-029](#tc-infra-029) | Terminal 파일 전송 (Public IP Terminal) | 정상 | C5 서비스 확인 및 확장 / Infra | [IV4_S12](Test-Scenarios-IV4#iv4_s12) | ❌ FAIL | 9/9 | ✅ 8건 · ❌ KT |
 | [TC-INFRA-030](#tc-infra-030) | 생성된 Infra 에 NodeGroup 추가 | 정상 | C5 서비스 확인 및 확장 / Infra | [IV3_S03](Test-Scenarios-IV3#iv3_s03) | ✅ PASS | 3/10 | ✅ AWS, AWS, KT · ⬜ 7건 |
 | [TC-INFRA-031](#tc-infra-031) | Infra NodeGroup Scale out (Scale Group Size) | 정상 | C5 서비스 확인 및 확장 / Infra | [IV4_S07](Test-Scenarios-IV4#iv4_s07) | ✅ PASS | 3/9 | ✅ AWS, GCP, KT · ⬜ 6건 |
 | [TC-INFRA-032](#tc-infra-032) | Scale Policy 등록 → 확인 | 정상 | C5 서비스 확인 및 확장 / Infra | [IV4_S08](Test-Scenarios-IV4#iv4_s08) | ⬜ 미실행 | 0/9 | ⬜ 9건 |
 | [TC-INFRA-033](#tc-infra-033) | K8s Cluster → NodeGroup → node 조회 | 정상 | C5 서비스 확인 및 확장 / K8s | [IV3_S21](Test-Scenarios-IV3#iv3_s21) | ✅ PASS | 1/9 | ✅ AWS · ⬜ 8건 |
 | [TC-INFRA-034](#tc-infra-034) | K8s NodeGroup 추가 (Cluster Active 상태) | 정상 | C5 서비스 확인 및 확장 / K8s | [IV3_S20](Test-Scenarios-IV3#iv3_s20) | ⬜ 미실행 | 0/9 | ⬜ 9건 |
-| [TC-INFRA-035](#tc-infra-035) | K8s NodeGroup Scale out (1→2) | 정상 | C5 서비스 확인 및 확장 / K8s | [IV4_S02](Test-Scenarios-IV4#iv4_s02) | ✅ PASS | 2/9 | ✅ AWS, Alibaba · 🚧 Azure · ⏭️ KT · ⬜ 5건 |
-| [TC-INFRA-036](#tc-infra-036) | K8s NodeGroup Scale in (2→1) | 정상 | C5 서비스 확인 및 확장 / K8s | [IV4_S16](Test-Scenarios-IV4#iv4_s16) | ✅ PASS | 1/9 | ✅ AWS · ⏭️ KT · ⬜ 7건 |
-| TC-INFRA-037 | kubectl 접속 정보 획득 (kubeconfig / token) | 정상 | C5 서비스 확인 및 확장 / K8s | 미작성 | 📝 미작성 | — |  |
-| TC-INFRA-038 | kubectl 로 앱 배포 | 정상 | C5 서비스 확인 및 확장 / K8s | 미작성 | 📝 미작성 | — |  |
+| [TC-INFRA-035](#tc-infra-035) | K8s NodeGroup Scale out (1→2) | 정상 | C5 서비스 확인 및 확장 / K8s | [IV4_S02](Test-Scenarios-IV4#iv4_s02) | ✅ PASS | 3/9 | ✅ AWS, Alibaba, GCP · 🚧 Azure · ⏭️ KT · ⬜ Tencent, NHN Cloud, NCP, IBM |
+| [TC-INFRA-036](#tc-infra-036) | K8s NodeGroup Scale in (2→1) | 정상 | C5 서비스 확인 및 확장 / K8s | [IV4_S16](Test-Scenarios-IV4#iv4_s16) | ✅ PASS | 2/9 | ✅ AWS, GCP · ⏭️ KT · ⬜ 6건 |
+| [TC-INFRA-037](#tc-infra-037) | kubectl 접속 정보 획득 (kubeconfig / token) | 정상 | C5 서비스 확인 및 확장 / K8s | [IV4_S19](Test-Scenarios-IV4#iv4_s19) | ✅ PASS | 2/2 | ✅ AWS, GCP |
+| [TC-INFRA-038](#tc-infra-038) | kubectl 로 앱 배포 | 정상 | C5 서비스 확인 및 확장 / K8s | [IV4_S20](Test-Scenarios-IV4#iv4_s20) | ✅ PASS | 2/2 | ✅ AWS, GCP |
 | [TC-INFRA-039](#tc-infra-039) | Infra 상세에서 Data Disk attach / detach | 정상 | C5 인프라 자원 운용 / Data Disk | [IV3_S04](Test-Scenarios-IV3#iv3_s04) | ✅ PASS | 2/9 | ✅ AWS, KT · ⬜ 7건 |
 | [TC-INFRA-040](#tc-infra-040) | Disks 화면 action item 에서 Data Disk attach | 정상 | C5 인프라 자원 운용 / Data Disk | [IV3_S05](Test-Scenarios-IV3#iv3_s05) | ✅ PASS | 2/9 | ✅ AWS, KT · ⬜ 7건 |
 | [TC-INFRA-041](#tc-infra-041) | Data Disk attach (AttachDisk) | 정상 | C5 인프라 자원 운용 / Data Disk | [IV3_S15](Test-Scenarios-IV3#iv3_s15) | ✅ PASS | 2/9 | ✅ AWS, KT · ⬜ 7건 |
@@ -65,8 +65,8 @@ TC 62개 · 테스트 시나리오 있음 60 · ✅ PASS 47 · ❌ FAIL 3 · ⏭
 | [TC-INFRA-054](#tc-infra-054) | Terminated Node Delete | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [IV4_S10](Test-Scenarios-IV4#iv4_s10) | ✅ PASS | 2/9 | ✅ AWS, KT · ⬜ 7건 |
 | [TC-INFRA-055](#tc-infra-055) | NodeGroup 삭제 (nodegroup 내 node 전체 삭제) | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [IV4_S11](Test-Scenarios-IV4#iv4_s11) | ✅ PASS | 3/9 | ✅ AWS, GCP, KT · ⬜ 6건 |
 | [TC-INFRA-056](#tc-infra-056) | 멀티 CSP Infra 삭제 (자원 잔존 없음 확인) | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [CL_S02](Test-Scenarios-CL#cl_s02) | ⬜ 미실행 | 0/1 | ⬜ 공통 |
-| [TC-INFRA-057](#tc-infra-057) | K8s NodeGroup 삭제 요청 → Deleting 확인 | 정상 | C7 VM/K8s 인프라 라이프 사이클 / K8s | [IV4_S13](Test-Scenarios-IV4#iv4_s13) | ✅ PASS | 3/9 | ✅ AWS, Azure, Alibaba · ⏭️ KT · ⬜ 5건 |
-| [TC-INFRA-058](#tc-infra-058) | K8s NodeGroup 삭제 완료 확인 (목록/상세에서 제거) | 정상 | C7 VM/K8s 인프라 라이프 사이클 / K8s | [IV4_S14](Test-Scenarios-IV4#iv4_s14) | ❌ FAIL | 2/9 | ✅ AWS · ❌ Alibaba · ⏭️ Azure, KT · ⬜ 5건 |
+| [TC-INFRA-057](#tc-infra-057) | K8s NodeGroup 삭제 요청 → Deleting 확인 | 정상 | C7 VM/K8s 인프라 라이프 사이클 / K8s | [IV4_S13](Test-Scenarios-IV4#iv4_s13) | ✅ PASS | 4/9 | ✅ AWS, Azure, Alibaba, GCP · ⏭️ KT · ⬜ Tencent, NHN Cloud, NCP, IBM |
+| [TC-INFRA-058](#tc-infra-058) | K8s NodeGroup 삭제 완료 확인 (목록/상세에서 제거) | 정상 | C7 VM/K8s 인프라 라이프 사이클 / K8s | [IV4_S14](Test-Scenarios-IV4#iv4_s14) | ❌ FAIL | 3/9 | ✅ AWS, GCP · ❌ Alibaba · ⏭️ Azure, KT · ⬜ Tencent, NHN Cloud, NCP, IBM |
 | [TC-INFRA-059](#tc-infra-059) | K8s 클러스터 삭제 (테스트 자원 정리) | 정상 | C7 VM/K8s 인프라 라이프 사이클 / K8s | [CL_S01](Test-Scenarios-CL#cl_s01) | ✅ PASS | 2/9 | ✅ Azure, Alibaba · ⬜ 7건 |
 | [TC-INFRA-060](#tc-infra-060) | Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 | 예외 | C5 인프라 자원 운용 / Data Disk | [IV3_S31](Test-Scenarios-IV3#iv3_s31) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-INFRA-061](#tc-infra-061) | NLB 삭제 | 정상 | C5 인프라 자원 운용 / NLB | [IV3_S32](Test-Scenarios-IV3#iv3_s32) | ✅ PASS | 1/1 | ✅ AWS |
@@ -484,7 +484,7 @@ TC 62개 · 테스트 시나리오 있음 60 · ✅ PASS 47 · ❌ FAIL 3 · ⏭
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-15) · 녹화 `results-v07/iv4infra/v07_IV3_S48.webm`
+- **공통** ✅ PASS (2026-10-15) · 녹화 `v07_IV3_S48.webm`
 
 ### TC-INFRA-021
 
@@ -501,7 +501,7 @@ TC 62개 · 테스트 시나리오 있음 60 · ✅ PASS 47 · ❌ FAIL 3 · ⏭
 
 **Provider 결과 (v07)**
 
-- **NHN Cloud** ✅ PASS (2026-10-15) · 녹화 `results-v07/iv4infra/v07_IV3_S49_NHNCloud.webm`
+- **NHN Cloud** ✅ PASS (2026-10-15) · 녹화 `v07_IV3_S49_NHNCloud.webm`
 
 ### TC-INFRA-022
 
@@ -587,7 +587,7 @@ TC 62개 · 테스트 시나리오 있음 60 · ✅ PASS 47 · ❌ FAIL 3 · ⏭
 | 분류 | C4 서비스 생성 및 활용 (WF 미활용) / Infra/K8s 생성 / K8s |
 | 유형 | 예외 |
 | 테스트 시나리오 | [IV3_S22](Test-Scenarios-IV3#iv3_s22) K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패) |
-| spec | [IV3_S22](Test-Specs-IV3#iv3_s22) (stub) |
+| spec | [IV3_S22](Test-Specs-IV3#iv3_s22) |
 | v0.6 TC-ID | TC-INFRA-K8S-03 |
 | 판정 · 커버리지 | ⬜ 미실행 · 0/1 |
 
@@ -610,7 +610,7 @@ TC 62개 · 테스트 시나리오 있음 60 · ✅ PASS 47 · ❌ FAIL 3 · ⏭
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-15) · 녹화 `results-v07/iv4infra/v07_IV4_S17_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S17_AWS.webm`
 
 ### TC-INFRA-027
 
@@ -627,7 +627,7 @@ TC 62개 · 테스트 시나리오 있음 60 · ✅ PASS 47 · ❌ FAIL 3 · ⏭
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-15) · 녹화 `results-v07/iv4infra/v07_IV4_S18_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S18_AWS.webm`
 
 ### TC-INFRA-028
 
@@ -665,18 +665,18 @@ TC 62개 · 테스트 시나리오 있음 60 · ✅ PASS 47 · ❌ FAIL 3 · ⏭
 | 테스트 시나리오 | [IV4_S12](Test-Scenarios-IV4#iv4_s12) Terminal 파일 전송 (Public IP Terminal) |
 | spec | [IV4_S12](Test-Specs-IV4#iv4_s12) |
 | v0.6 TC-ID | TC-INFRA-SSH-03 |
-| 판정 · 커버리지 | ❌ FAIL · 2/9 |
+| 판정 · 커버리지 | ❌ FAIL · 9/9 |
 
 **Provider 결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) · 녹화 `v07_IV4_S12_AWS.webm`
-- **Azure** ⬜ 미실행
-- **Alibaba** ⬜ 미실행
-- **GCP** ⬜ 미실행
-- **Tencent** ⬜ 미실행
-- **NHN Cloud** ⬜ 미실행
-- **NCP** ⬜ 미실행
-- **IBM** ⬜ 미실행
+- **Azure** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S12_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S12_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S12_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S12_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S12_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S12_NCP.webm`
+- **IBM** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S12_IBM.webm`
 - **KT** ❌ FAIL (2026-10-14) · 녹화 `v07_IV4_S12_KT.webm`
 
 ### TC-INFRA-030
@@ -773,7 +773,7 @@ TC 62개 · 테스트 시나리오 있음 60 · ✅ PASS 47 · ❌ FAIL 3 · ⏭
 - **AWS** ✅ PASS (2026-10-07) · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_AWS.webm`
 - **Azure** ⬜ 미실행
 - **Alibaba** ⬜ 미실행
-- **GCP** ⬜ 미실행
+- **GCP** ⬜ 미실행 · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_GCP.webm`
 - **Tencent** ⬜ 미실행
 - **NHN Cloud** ⬜ 미실행
 - **NCP** ⬜ 미실행
@@ -798,7 +798,7 @@ TC 62개 · 테스트 시나리오 있음 60 · ✅ PASS 47 · ❌ FAIL 3 · ⏭
 - **AWS** ⬜ 미실행 · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_AWS.webm`
 - **Azure** ⬜ 미실행
 - **Alibaba** ⬜ 미실행
-- **GCP** ⬜ 미실행
+- **GCP** ⬜ 미실행 · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_GCP.webm`
 - **Tencent** ⬜ 미실행
 - **NHN Cloud** ⬜ 미실행
 - **NCP** ⬜ 미실행
@@ -816,14 +816,14 @@ TC 62개 · 테스트 시나리오 있음 60 · ✅ PASS 47 · ❌ FAIL 3 · ⏭
 | 테스트 시나리오 | [IV4_S02](Test-Scenarios-IV4#iv4_s02) [K8s] K8s NodeGroup(K8s node) Scale out (1→2)  ※ Scale in 은 IV4_S16, Infra NodeGroup scale 은 IV4_S07 |
 | spec | [IV4_S02](Test-Specs-IV4#iv4_s02) |
 | v0.6 TC-ID | — |
-| 판정 · 커버리지 | ✅ PASS · 2/9 |
+| 판정 · 커버리지 | ✅ PASS · 3/9 |
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) · 녹화 `results/v07/recordings/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) · 녹화 `results-v07/iv4k8s/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_AWS.webm / 이전: results/v07/recordings/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_AWS.webm`
 - **Azure** 🚧 BLOCKED (2026-10-06) · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S02_K8sWorkloads_EditScaling-ScaleOut_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-06) · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S02_K8sWorkloads_EditScaling-ScaleOut_Alibaba.webm, IV4_S02_K8sWorkloads_EditScaling-ScaleIn_Alibaba.webm`
-- **GCP** ⬜ 미실행
+- **GCP** ✅ PASS (2026-10-15) · 녹화 `results-v07/iv4infra/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_GCP.webm`
 - **Tencent** ⬜ 미실행
 - **NHN Cloud** ⬜ 미실행
 - **NCP** ⬜ 미실행
@@ -841,19 +841,55 @@ TC 62개 · 테스트 시나리오 있음 60 · ✅ PASS 47 · ❌ FAIL 3 · ⏭
 | 테스트 시나리오 | [IV4_S16](Test-Scenarios-IV4#iv4_s16) [K8s] K8s NodeGroup(K8s node) Scale in (2→1)  (IV4_S02 Scale out 의 후속) |
 | spec | [IV4_S16](Test-Specs-IV4#iv4_s16) |
 | v0.6 TC-ID | — |
-| 판정 · 커버리지 | ✅ PASS · 1/9 |
+| 판정 · 커버리지 | ✅ PASS · 2/9 |
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_AWS.webm`
 - **Azure** ⬜ 미실행
 - **Alibaba** ⬜ 미실행
-- **GCP** ⬜ 미실행
+- **GCP** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_GCP.webm`
 - **Tencent** ⬜ 미실행
 - **NHN Cloud** ⬜ 미실행
 - **NCP** ⬜ 미실행
 - **IBM** ⬜ 미실행
 - **KT** ⏭️ SKIP (2026-10-12)
+
+### TC-INFRA-037
+
+**kubectl 접속 정보 획득 (kubeconfig / token)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C5 운용 중 서비스 관리1 / 서비스 확인 및 확장 / K8s |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV4_S19](Test-Scenarios-IV4#iv4_s19) [K8s] kubectl 접속 정보 획득 (kubeconfig / token) |
+| spec | [IV4_S19](Test-Specs-IV4#iv4_s19) |
+| v0.6 TC-ID | TC-INFRA-K8S-05 |
+| 판정 · 커버리지 | ✅ PASS · 2/2 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S19_AWS.webm`
+- **GCP** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S19_GCP.webm`
+
+### TC-INFRA-038
+
+**kubectl 로 앱 배포**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C5 운용 중 서비스 관리1 / 서비스 확인 및 확장 / K8s |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV4_S20](Test-Scenarios-IV4#iv4_s20) [K8s] kubectl 로 앱 배포 |
+| spec | [IV4_S20](Test-Specs-IV4#iv4_s20) |
+| v0.6 TC-ID | TC-INFRA-K8S-06 |
+| 판정 · 커버리지 | ✅ PASS · 2/2 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S20_AWS.webm`
+- **GCP** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S20_GCP.webm`
 
 ### TC-INFRA-039
 
@@ -1284,14 +1320,14 @@ TC 62개 · 테스트 시나리오 있음 60 · ✅ PASS 47 · ❌ FAIL 3 · ⏭
 | 테스트 시나리오 | [IV4_S13](Test-Scenarios-IV4#iv4_s13) K8s NodeGroup 삭제 요청 → Deleting 확인 |
 | spec | [IV4_S13](Test-Specs-IV4#iv4_s13) |
 | v0.6 TC-ID | TC-INFRA-K8S-07 |
-| 판정 · 커버리지 | ✅ PASS · 3/9 |
+| 판정 · 커버리지 | ✅ PASS · 4/9 |
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) · 녹화 `v07_IV4_S13_K8sWorkloads_DeleteNodeGroup-Deleting_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S13_K8sWorkloads_DeleteNodeGroup-Deleting_AWS.webm`
 - **Azure** ✅ PASS (2026-10-06) · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S13_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-06) · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S13_Alibaba.webm`
-- **GCP** ⬜ 미실행
+- **GCP** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S13_K8sWorkloads_DeleteNodeGroup-Deleting_GCP.webm`
 - **Tencent** ⬜ 미실행
 - **NHN Cloud** ⬜ 미실행
 - **NCP** ⬜ 미실행
@@ -1309,14 +1345,14 @@ TC 62개 · 테스트 시나리오 있음 60 · ✅ PASS 47 · ❌ FAIL 3 · ⏭
 | 테스트 시나리오 | [IV4_S14](Test-Scenarios-IV4#iv4_s14) K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) |
 | spec | [IV4_S14](Test-Specs-IV4#iv4_s14) |
 | v0.6 TC-ID | TC-INFRA-K8S-07 |
-| 판정 · 커버리지 | ❌ FAIL · 2/9 |
+| 판정 · 커버리지 | ❌ FAIL · 3/9 |
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_AWS.webm`
 - **Azure** ⏭️ SKIP (2026-10-06)
 - **Alibaba** ❌ FAIL (2026-10-06) · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S14_Alibaba.webm`
-- **GCP** ⬜ 미실행
+- **GCP** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_GCP.webm`
 - **Tencent** ⬜ 미실행
 - **NHN Cloud** ⬜ 미실행
 - **NCP** ⬜ 미실행

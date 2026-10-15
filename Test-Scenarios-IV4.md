@@ -1,6 +1,6 @@
 # Test Scenarios — IV4 Infra / K8s 제어
 
-> 생성: 2026-10-14 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
@@ -8,7 +8,7 @@
 | 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
 |---|---|---|---|---|---|
 | [IV4_S01](#iv4_s01) | [TC-INFRA-048](Test-Cases-INFRA#tc-infra-048) | Infra Node 라이프사이클 ①: 상세(nodegroup·node) 확인 → Node Reboot | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV4_S01](Test-Specs-IV4#iv4_s01) |
-| [IV4_S02](#iv4_s02) | [TC-INFRA-035](Test-Cases-INFRA#tc-infra-035) | [K8s] K8s NodeGroup(K8s node) Scale out (1→2)  ※ Scale in 은 IV4_S16, Infra NodeGroup scale 은 IV4_S07 | 정상 | ✅ AWS, Alibaba · 🚧 Azure · ⏭️ KT · ⬜ 5건 | [IV4_S02](Test-Specs-IV4#iv4_s02) |
+| [IV4_S02](#iv4_s02) | [TC-INFRA-035](Test-Cases-INFRA#tc-infra-035) | [K8s] K8s NodeGroup(K8s node) Scale out (1→2)  ※ Scale in 은 IV4_S16, Infra NodeGroup scale 은 IV4_S07 | 정상 | ✅ AWS, Alibaba, GCP · 🚧 Azure · ⏭️ KT · ⬜ Tencent, NHN Cloud, NCP, IBM | [IV4_S02](Test-Specs-IV4#iv4_s02) |
 | [IV4_S03](#iv4_s03) | [TC-INFRA-049](Test-Cases-INFRA#tc-infra-049) | 멀티 CSP Infra 제어: nodegroup별 CSP 확인 → Node reboot | 정상 | ⬜ 공통 | [IV4_S03](Test-Specs-IV4#iv4_s03) (stub) |
 | [IV4_S04](#iv4_s04) | [TC-INFRA-050](Test-Cases-INFRA#tc-infra-050) | [Infra] Infra Node 라이프사이클 ②-1: Suspend → Suspended 확인  (Resume 은 IV4_S15) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV4_S04](Test-Specs-IV4#iv4_s04) |
 | [IV4_S05](#iv4_s05) | [TC-INFRA-052](Test-Cases-INFRA#tc-infra-052) | CSP 테스트 종료: Infra 전체 중지 (비용 방지, 녹화 선택) | 정상 | ⬜ 9건 | [IV4_S05](Test-Specs-IV4#iv4_s05) (stub) |
@@ -18,13 +18,15 @@
 | [IV4_S09](#iv4_s09) | [TC-INFRA-053](Test-Cases-INFRA#tc-infra-053) | Infra Node 라이프사이클 ③: Node Terminate | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV4_S09](Test-Specs-IV4#iv4_s09) |
 | [IV4_S10](#iv4_s10) | [TC-INFRA-054](Test-Cases-INFRA#tc-infra-054) | Infra Node 라이프사이클 ④: Terminated Node Delete | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV4_S10](Test-Specs-IV4#iv4_s10) |
 | [IV4_S11](#iv4_s11) | [TC-INFRA-055](Test-Cases-INFRA#tc-infra-055) | NodeGroup 삭제 (nodegroup 내 node 전체 삭제) | 정상 | ✅ AWS, GCP, KT · ⬜ 6건 | [IV4_S11](Test-Specs-IV4#iv4_s11) |
-| [IV4_S12](#iv4_s12) | [TC-INFRA-029](Test-Cases-INFRA#tc-infra-029) | Terminal 파일 전송 (Public IP Terminal) | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV4_S12](Test-Specs-IV4#iv4_s12) |
-| [IV4_S13](#iv4_s13) | [TC-INFRA-057](Test-Cases-INFRA#tc-infra-057) | K8s NodeGroup 삭제 요청 → Deleting 확인 | 정상 | ✅ AWS, Azure, Alibaba · ⏭️ KT · ⬜ 5건 | [IV4_S13](Test-Specs-IV4#iv4_s13) |
-| [IV4_S14](#iv4_s14) | [TC-INFRA-058](Test-Cases-INFRA#tc-infra-058) | K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) | 정상 | ✅ AWS · ❌ Alibaba · ⏭️ Azure, KT · ⬜ 5건 | [IV4_S14](Test-Specs-IV4#iv4_s14) |
+| [IV4_S12](#iv4_s12) | [TC-INFRA-029](Test-Cases-INFRA#tc-infra-029) | Terminal 파일 전송 (Public IP Terminal) | 정상 | ✅ 8건 · ❌ KT | [IV4_S12](Test-Specs-IV4#iv4_s12) |
+| [IV4_S13](#iv4_s13) | [TC-INFRA-057](Test-Cases-INFRA#tc-infra-057) | K8s NodeGroup 삭제 요청 → Deleting 확인 | 정상 | ✅ AWS, Azure, Alibaba, GCP · ⏭️ KT · ⬜ Tencent, NHN Cloud, NCP, IBM | [IV4_S13](Test-Specs-IV4#iv4_s13) |
+| [IV4_S14](#iv4_s14) | [TC-INFRA-058](Test-Cases-INFRA#tc-infra-058) | K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) | 정상 | ✅ AWS, GCP · ❌ Alibaba · ⏭️ Azure, KT · ⬜ Tencent, NHN Cloud, NCP, IBM | [IV4_S14](Test-Specs-IV4#iv4_s14) |
 | [IV4_S15](#iv4_s15) | [TC-INFRA-051](Test-Cases-INFRA#tc-infra-051) | [Infra] Infra Node 라이프사이클 ②-2: Resume → Running 확인  (IV4_S04 Suspend 의 후속) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV4_S15](Test-Specs-IV4#iv4_s15) |
-| [IV4_S16](#iv4_s16) | [TC-INFRA-036](Test-Cases-INFRA#tc-infra-036) | [K8s] K8s NodeGroup(K8s node) Scale in (2→1)  (IV4_S02 Scale out 의 후속) | 정상 | ✅ AWS · ⏭️ KT · ⬜ 7건 | [IV4_S16](Test-Specs-IV4#iv4_s16) |
+| [IV4_S16](#iv4_s16) | [TC-INFRA-036](Test-Cases-INFRA#tc-infra-036) | [K8s] K8s NodeGroup(K8s node) Scale in (2→1)  (IV4_S02 Scale out 의 후속) | 정상 | ✅ AWS, GCP · ⏭️ KT · ⬜ 6건 | [IV4_S16](Test-Specs-IV4#iv4_s16) |
 | [IV4_S17](#iv4_s17) | [TC-INFRA-026](Test-Cases-INFRA#tc-infra-026) | SSH 접속 정보 확인 (Node Info · SSH Keys Private Key Copy) | 정상 | ✅ AWS | [IV4_S17](Test-Specs-IV4#iv4_s17) |
 | [IV4_S18](#iv4_s18) | [TC-INFRA-027](Test-Cases-INFRA#tc-infra-027) | SSH 클라이언트로 노드 접속 | 정상 | ✅ AWS | [IV4_S18](Test-Specs-IV4#iv4_s18) |
+| [IV4_S19](#iv4_s19) | [TC-INFRA-037](Test-Cases-INFRA#tc-infra-037) | [K8s] kubectl 접속 정보 획득 (kubeconfig / token) | 정상 | ✅ AWS, GCP | [IV4_S19](Test-Specs-IV4#iv4_s19) |
+| [IV4_S20](#iv4_s20) | [TC-INFRA-038](Test-Cases-INFRA#tc-infra-038) | [K8s] kubectl 로 앱 배포 | 정상 | ✅ AWS, GCP | [IV4_S20](Test-Specs-IV4#iv4_s20) |
 
 ## 상세
 
@@ -75,9 +77,10 @@ K8s node 수가 1→2 로 늘고 NodeGroup 은 Active 로 복귀한다. 판단�
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) — [K8s NodeGroup / K8s node] v07 PASS(2026-10-07): k1d 의 NodeGroup 에서 Edit Scaling Desired 1→2 Apply → 토스트 'Scaling updated K8s NG autoscale size — completed', Node List 에 K8s node 2개(AWS EC2 i-…) 확인, NodeGroup Active 유지. 대상 g1d(1차)·g1s(재검증) 모두 동일. 관찰: Scale out 직후 NodeGroup Info … · 녹화 `results/v07/recordings/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1/k1s(K8s CSP 사이클 클러스터), mc-infra-connector = cb-spider 0.13.17-mzc-eks-lt2] PASS: NodeGroup Edit Scaling 으로 scale out. 결함 후보: Desired Node Size 표시가 늦게 갱신됨 / 이전(2026-10-07): [K8s NodeGroup / K8s node] v07 PASS(2026-10-07): k1d 의 NodeGroup 에서 Edit Scaling Desired 1→2… · 녹화 `results-v07/iv4k8s/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_AWS.webm / 이전: results/v07/recordings/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_AWS.webm`
 - **Azure** 🚧 BLOCKED (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] ws01/p2 k2e / g2e(Standard_B4ms) Scale out 1→2: Edit Scaling Apply(desired 2, min 1, max 2) 요청 PutChangeK8sNodeGroupAutoscaleSize 가 3회 모두 약 12초 후 Error — Azure 400 ErrCode_InsufficientVCPUQuota "requested 4, remaining 2 for family standardBSFamily … · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S02_K8sWorkloads_EditScaling-ScaleOut_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] ws01/p3 k3(1.35.7-aliyun.1) / NodeGroup g3(ecs.e-c1m4.xlarge, cloud_essd 40GB) Edit Scaling. Scale out 1→2: node 2개·Active(표시 이상: Desired Node Size 0, Min/Max 2/2). Scale in 2→1: node 1개·Active(Desired 1, Min/Max 1/1). Edit Scaling 모달에서 desired 를 1… · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S02_K8sWorkloads_EditScaling-ScaleOut_Alibaba.webm, IV4_S02_K8sWorkloads_EditScaling-ScaleIn_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s(K8s CSP 사이클 클러스터)] PASS: NodeGroup Edit Scaling 으로 scale out. GKE 는 노드 수가 바뀐 뒤에도 Updating 상태가 수 분 이어져 Active 복귀까지 대기하도록 spec 보완. 결함 후보: Desired Node Size 표시가 늦게 갱신됨 · 녹화 `results-v07/iv4infra/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_GCP.webm`
 - **KT** ⏭️ SKIP (2026-10-12) — SKIP(사용자 결정 2026-10-12): KT credential 은 있음(Credentials holder admin 에 kt, KT connection 220 중 verified 31, kt-kr1 선택 가능). 그러나 KT K8s 는 미구현 — cb-tumblebug assets/k8sclusterinfo.yaml 에 kt 없음, cb-spider KTDriver.go 의 ClusterHandler = false(사용자 확인). 화면에서도 Add cluster 에서 KT/kt-kr1 선…
 
 ### IV4_S03
@@ -310,6 +313,13 @@ Public IP 옆 Terminal 로 대상 node 에 접속(Private/Public IP 가 Node Inf
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) — [Infra node] v07 PASS(2026-10-07 13:42, 재실행): mc1/g1-1 Resume 후 Terminal 접속·명령(hostname -I, IMDSv2 공인 IP 일치 <PUBLIC_IP>)·파일 전송(/tmp, 55B, cat 내용 일치) 성공. 이력: 같은 시나리오가 11:51~12:00(mc1/g1-1, mc1/g1-2) 및 13:16(mt1/g1-1, Suspend→Resume 직후)에 'bastion VM (ID: g1-1) does not have a p… · 녹화 `v07_IV4_S12_AWS.webm`
+- **Azure** ✅ PASS (2026-10-15) — [2026-10-15] PASS mc2/g2-1: Public IP 옆 Terminal 로 접속, hostname -I·공인 IP 가 Node Info 와 일치, 파일 1/1 전송, /tmp 에서 내용 일치(ls·cat). mc2 은 Suspended 였어서 실행 전 Resume, 끝난 뒤 다시 Suspend. 결함 후보: Terminal 첫 화면 'SSH Private IP is: <PUBLIC_IP>'(stage 서버 IP) 표시, File Transfer Result 상세의 NODE … · 녹화 `v07_IV4_S12_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-15) — [2026-10-15] PASS mc3/g3-1: Public IP 옆 Terminal 로 접속, hostname -I·공인 IP 가 Node Info 와 일치, 파일 1/1 전송, /tmp 에서 내용 일치(ls·cat). mc3 는 원래 Running 이라 그대로 둠. 결함 후보: Terminal 첫 화면 'SSH Private IP is: <PUBLIC_IP>'(stage 서버 IP) 표시, File Transfer Result 상세의 NODE ID·NODE IP 가 N/A · 녹화 `v07_IV4_S12_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-15) — [2026-10-15] PASS mc4/g4-1: Public IP 옆 Terminal 로 접속, hostname -I·공인 IP 가 Node Info 와 일치, 파일 1/1 전송, /tmp 에서 내용 일치(ls·cat). mc4 은 Suspended 였어서 실행 전 Resume, 끝난 뒤 다시 Suspend. 결함 후보: Terminal 첫 화면 'SSH Private IP is: <PUBLIC_IP>'(stage 서버 IP) 표시, File Transfer Result 상세의 NODE … · 녹화 `v07_IV4_S12_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-15) — [2026-10-15] PASS mc5/g5-1: Public IP 옆 Terminal 로 접속, hostname -I·공인 IP 가 Node Info 와 일치, 파일 1/1 전송, /tmp 에서 내용 일치(ls·cat). mc5 은 Suspended 였어서 실행 전 Resume, 끝난 뒤 다시 Suspend. 결함 후보: Terminal 첫 화면 'SSH Private IP is: <PUBLIC_IP>'(stage 서버 IP) 표시, File Transfer Result 상세의 NODE … · 녹화 `v07_IV4_S12_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-15) — [2026-10-15] PASS mc6/g6-1: Public IP 옆 Terminal 로 접속, hostname -I·공인 IP 가 Node Info 와 일치, 파일 1/1 전송, /tmp 에서 내용 일치(ls·cat). mc6 은 Suspended 였어서 실행 전 Resume, 끝난 뒤 다시 Suspend. 결함 후보: Terminal 첫 화면 'SSH Private IP is: <PUBLIC_IP>'(stage 서버 IP) 표시, File Transfer Result 상세의 NODE … · 녹화 `v07_IV4_S12_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-15) — [2026-10-15] PASS mc7/g7-1: Public IP 옆 Terminal 로 접속, hostname -I·공인 IP 가 Node Info 와 일치, 파일 1/1 전송, /tmp 에서 내용 일치(ls·cat). mc7 은 Suspended 였어서 실행 전 Resume, 끝난 뒤 다시 Suspend. 결함 후보: Terminal 첫 화면 'SSH Private IP is: <PUBLIC_IP>'(stage 서버 IP) 표시, File Transfer Result 상세의 NODE … · 녹화 `v07_IV4_S12_NCP.webm`
+- **IBM** ✅ PASS (2026-10-15) — [2026-10-15] PASS mc8/g8-1: Public IP 옆 Terminal 로 접속, hostname -I·공인 IP 가 Node Info 와 일치, 파일 1/1 전송, /tmp 에서 내용 일치(ls·cat). mc8 은 Suspended 였어서 실행 전 Resume, 끝난 뒤 다시 Suspend. 결함 후보: Terminal 첫 화면 'SSH Private IP is: <PUBLIC_IP>'(stage 서버 IP) 표시, File Transfer Result 상세의 NODE … · 녹화 `v07_IV4_S12_IBM.webm`
 - **KT** ❌ FAIL (2026-10-14) — Public IP <PUBLIC_IP> 옆 Terminal → "Would you like to connect?" Confirm 후 터미널 창(#cmdtestmodal)이 열리지 않음(20초). IV5 KT(mc9 SSH 접속 불가로 SW 설치 FAIL)와 같은 원인 추정 — KT node SSH 연결 문제. v07 FAIL(47s, 2026-10-14): [node-info g9-1] csp=kt, region=kt:KR1, zone=DX-M1, spec=1x1.itl, status=R… · 녹화 `v07_IV4_S12_KT.webm`
 
 ### IV4_S13
@@ -334,9 +344,10 @@ Public IP 옆 Terminal 로 대상 node 에 접속(Private/Public IP 가 Node Inf
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) — [K8s NodeGroup g1d] v07 PASS(46s): [list-before] \| \| Active \| k1d \| 1 \| vpc-09e43546e8298271a \| subnet-01d31d88ec2a4b0a9 \| sg-0c1db9cb302f4630d / [cluster-info] Cluster Info Name k1d CspName tb96jf27cqfu6kaj292e CspId tb96jf27cqfu6kaj292e Version 1.35 Status Active VPC vpc-09e43… · 녹화 `v07_IV4_S13_K8sWorkloads_DeleteNodeGroup-Deleting_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1/k1s(K8s CSP 사이클 클러스터), mc-infra-connector = cb-spider 0.13.17-mzc-eks-lt2] PASS: IV3_S20 시험 NodeGroup g1w 삭제 요청 → Deleting. 결함 후보: NodeGroup Info 의 Image 가 AL2023_x86_64_STANDARD 로 표시되나 실제 노드는 arm64(AL2023_ARM_64 선택) / 이전(2026-10-07): [K8s NodeGroup g1d] v07 PASS(… · 녹화 `v07_IV4_S13_K8sWorkloads_DeleteNodeGroup-Deleting_AWS.webm`
 - **Azure** ✅ PASS (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] p2 k2e / g2e 삭제 요청 → 거부(마지막 NodeGroup): 오류 토스트 "K8s NG delete: g2e — Failed to Remove NodeGroup … 400 OperationNotAllowed: There has to be at least one agent pool." AKS 는 마지막 노드풀 삭제 불가 → 기대결과의 "거부 메시지 기록"에 해당. g2e Active 유지 · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S13_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] p3 k3 / g3: NodeGroup List ⌄ Delete → "Would you like to delete NodeGroup ?" Confirm → g3 Deleting, k3 Active 유지. 카드 id 가 CSP ID 라 IV4_K8S_NG=npaddc36c9d06a46b6b965a2a61417e57d 로 실행. 요청 이력 패널에서 요청 ID 는 찾지 못함(화면 상태로 판정) · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S13_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s(K8s CSP 사이클 클러스터)] PASS: NodeGroup 삭제 요청 → Deleting · 녹화 `v07_IV4_S13_K8sWorkloads_DeleteNodeGroup-Deleting_GCP.webm`
 - **KT** ⏭️ SKIP (2026-10-12) — SKIP(사용자 결정 2026-10-12): KT credential 은 있음(Credentials holder admin 에 kt, KT connection 220 중 verified 31, kt-kr1 선택 가능). 그러나 KT K8s 는 미구현 — cb-tumblebug assets/k8sclusterinfo.yaml 에 kt 없음, cb-spider KTDriver.go 의 ClusterHandler = false(사용자 확인). 화면에서도 Add cluster 에서 KT/kt-kr1 선…
 
 ### IV4_S14
@@ -361,9 +372,10 @@ NodeGroup g1d 가 목록에서 제거되고 Cluster k1d 는 Active 유지. 삭�
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) — [K8s NodeGroup g1d] v07 PASS(207s): [nodegroup-trail] Deleting@10s → (없음)@186s / [nodegroups-after] (없음) / [list-after] \| \| Active \| k1d \| 0 \| vpc-09e43546e8298271a \| subnet-01d31d88ec2a4b0a9 \| sg-0c1db9cb302f4630d / [cluster-status] 목록 Active / Cluster Info Active · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1/k1s(K8s CSP 사이클 클러스터), mc-infra-connector = cb-spider 0.13.17-mzc-eks-lt2] PASS: g1w NodeGroup 목록에서 제거, 클러스터 Active 유지 / 이전(2026-10-07): [K8s NodeGroup g1d] v07 PASS(207s): [nodegroup-trail] Deleting@10s → (없음)@186s / [nodegroups-after] (없음) / [list-after] \| \| Act… · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_AWS.webm`
 - **Azure** ⏭️ SKIP (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] IV4_S13_Azure 에서 마지막 NodeGroup 삭제가 AKS 정책으로 거부되어 g2e 가 남음 → 삭제 완료 확인 대상 없음(미실행). 이후 클러스터 k2e 삭제(CL_S01)로 함께 제거
 - **Alibaba** ❌ FAIL (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] g3 는 Deleting 후 약 4분(235s)에 상세 NodeGroup 목록에서 제거, k3 Active 유지(삭제 기능은 정상). 그러나 클러스터 목록의 Node Group 열이 1 로 남음(상세 0) → 목록 값 미갱신으로 FAIL. 클러스터 삭제 직전까지도 1 · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S14_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s(K8s CSP 사이클 클러스터)] PASS: NodeGroup 목록에서 제거, 클러스터 Active 유지 · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_GCP.webm`
 - **KT** ⏭️ SKIP (2026-10-12) — SKIP(사용자 결정 2026-10-12): KT credential 은 있음(Credentials holder admin 에 kt, KT connection 220 중 verified 31, kt-kr1 선택 가능). 그러나 KT K8s 는 미구현 — cb-tumblebug assets/k8sclusterinfo.yaml 에 kt 없음, cb-spider KTDriver.go 의 ClusterHandler = false(사용자 확인). 화면에서도 Add cluster 에서 KT/kt-kr1 선…
 
 ### IV4_S15
@@ -413,7 +425,8 @@ K8s node 수가 2→1 로 줄고 NodeGroup 은 Active 로 복귀한다
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) — [K8s NodeGroup / K8s node] v07 PASS(2026-10-07, 상태 확인): g1s node 2개 → Desired 2→1 Apply → 토스트 'Scaling updated K8s NG autoscale size: g1s — completed(desired 1, min 1, max 1)'. node 가 줄어드는 데 14분 이상 걸려 spec 의 15분 대기 한도를 넘겨 테스트는 실패로 끝났으나(953s), 이후 상태 확인에서 Node List 1개(i-0278…), No… · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1/k1s(K8s CSP 사이클 클러스터), mc-infra-connector = cb-spider 0.13.17-mzc-eks-lt2] PASS: NodeGroup Edit Scaling 으로 scale in / 이전(2026-10-07): [K8s NodeGroup / K8s node] v07 PASS(2026-10-07, 상태 확인): g1s node 2개 → Desired 2→1 Apply → 토스트 'Scaling updated K8s NG autoscale si… · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_AWS.webm`
+- **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s(K8s CSP 사이클 클러스터)] PASS: NodeGroup Edit Scaling 으로 scale in. GKE Updating → Active 복귀까지 대기 · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_GCP.webm`
 - **KT** ⏭️ SKIP (2026-10-12) — SKIP(사용자 결정 2026-10-12): KT credential 은 있음(Credentials holder admin 에 kt, KT connection 220 중 verified 31, kt-kr1 선택 가능). 그러나 KT K8s 는 미구현 — cb-tumblebug assets/k8sclusterinfo.yaml 에 kt 없음, cb-spider KTDriver.go 의 ClusterHandler = false(사용자 확인). 화면에서도 Add cluster 에서 KT/kt-kr1 선…
 
 ### IV4_S17
@@ -438,7 +451,7 @@ SSH 접속에 필요한 공인 IP · 사용자 · 개인키를 화면에서 얻�
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-15) — v07 PASS: Public IP 확인, user cb-user, keypair mc1-aws-ap-northeast-2(연결 g1-1·g1-2), 화면 마스킹, Copy → RSA PRIVATE KEY(값 미기록) · 녹화 `results-v07/iv4infra/v07_IV4_S17_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) — v07 PASS: Public IP 확인, user cb-user, keypair mc1-aws-ap-northeast-2(연결 g1-1·g1-2), 화면 마스킹, Copy → RSA PRIVATE KEY(값 미기록) · 녹화 `v07_IV4_S17_AWS.webm`
 
 ### IV4_S18
 
@@ -462,4 +475,54 @@ SSH 접속 성공, hostname · 사용자 출력
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-15) — v07 PASS: ssh 접속 성공 → ip-10-35-57-49 / cb-user · 녹화 `results-v07/iv4infra/v07_IV4_S18_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) — v07 PASS: ssh 접속 성공 → ip-10-35-57-49 / cb-user · 녹화 `v07_IV4_S18_AWS.webm`
+
+### IV4_S19
+
+**[K8s] kubectl 접속 정보 획득 (kubeconfig / token)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-INFRA-037](Test-Cases-INFRA#tc-infra-037) kubectl 접속 정보 획득 (kubeconfig / token) |
+| 화면 | Workloads > K8s Workloads(Project p1) → 클러스터 선택 → Cluster Info 의 Copy KubeConfig |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인, ws01/p1. K8s CSP 사이클 클러스터 k1s Running |
+| 자동화 | [IV4_S19](Test-Specs-IV4#iv4_s19) |
+
+**절차**
+
+1.k1s 상세 진입 2.Copy KubeConfig → 클립보드 = 화면이 받은 kubeconfig 3.exec 인증 CSP(AWS EKS, GCP GKE)는 단기 토큰 발급 확인
+
+**기대결과**
+
+EKS/GKE 는 exec 플러그인 참조 kubeconfig + 단기 토큰 발급(Azure/기타는 인증서·비밀번호 내장 정적 kubeconfig)
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1/k1s] PASS: kubeconfig 방식 exec(aws-iam-authenticator), 단기 토큰 발급 확인 · 녹화 `v07_IV4_S19_AWS.webm`
+- **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s] PASS: kubeconfig 방식 exec(gke-gcloud-auth-plugin), 단기 토큰 발급 확인 · 녹화 `v07_IV4_S19_GCP.webm`
+
+### IV4_S20
+
+**[K8s] kubectl 로 앱 배포**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-INFRA-038](Test-Cases-INFRA#tc-infra-038) kubectl 로 앱 배포 |
+| 화면 | IV4_S19 의 Copy KubeConfig → 테스트 PC 의 kubectl |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인, ws01/p1. IV4_S19(kubeconfig), 클러스터 k1s·NodeGroup Ready |
+| 자동화 | [IV4_S20](Test-Specs-IV4#iv4_s20) |
+
+**절차**
+
+1.Copy KubeConfig(+ exec CSP 는 GetK8sClusterToken 토큰으로 user 인증 대체) 2.kubectl get nodes 3.kubectl apply -f nginx-deployment(이름 iv4-s20-nginx) 4.pod Running 확인 5.(정리) kubectl delete
+
+**기대결과**
+
+deployment·pod 생성 성공, pod Running
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1/k1s] PASS: nginx Pod Running 확인 후 삭제 · 녹화 `v07_IV4_S20_AWS.webm`
+- **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s] PASS: nginx Pod Running 확인 후 삭제 · 녹화 `v07_IV4_S20_GCP.webm`

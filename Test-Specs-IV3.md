@@ -1,6 +1,6 @@
 # Test Specs — IV3 Infra / K8s 생성
 
-> 생성: 2026-10-14 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리오번호>` 섹션이 있고 앵커는 `#<시나리오번호 소문자>` 입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
@@ -19,16 +19,16 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV3_S10](#iv3_s10) | `tests/iv3/IV3_S10.spec.ts` | 59 | 78dd8aaf |
 | [IV3_S11](#iv3_s11) | `tests/iv3/IV3_S11.spec.ts` | 13 | f533641e |
 | [IV3_S12](#iv3_s12) | `tests/iv3/IV3_S12.spec.ts` | 49 | 3c3db986 |
-| [IV3_S13](#iv3_s13) | `tests/iv3/IV3_S13.spec.ts` | 59 | ad159171 |
+| [IV3_S13](#iv3_s13) | `tests/iv3/IV3_S13.spec.ts` | 66 | 1af3342f |
 | [IV3_S14](#iv3_s14) | `tests/iv3/IV3_S14.spec.ts` | 22 | c06a830c |
 | [IV3_S15](#iv3_s15) | `tests/iv3/IV3_S15.spec.ts` | 36 | 64ad8fcf |
 | [IV3_S16](#iv3_s16) | `tests/iv3/IV3_S16.spec.ts` | 37 | 1a6c14fd |
 | [IV3_S17](#iv3_s17) | `tests/iv3/IV3_S17.spec.ts` | 38 | 47efaf32 |
-| [IV3_S18](#iv3_s18) | `tests/iv3/IV3_S18.spec.ts` | 49 | ea067f01 |
-| [IV3_S19](#iv3_s19) | `tests/iv3/IV3_S19.spec.ts` | 49 | d72f04de |
-| [IV3_S20](#iv3_s20) | `tests/iv3/IV3_S20.spec.ts` | 58 | 4711f4b9 |
-| [IV3_S21](#iv3_s21) | `tests/iv3/IV3_S21.spec.ts` | 54 | 99f4907c |
-| [IV3_S22](#iv3_s22) | `tests/iv3/IV3_S22.spec.ts` | 16 | 65181fd7 |
+| [IV3_S18](#iv3_s18) | `tests/iv3/IV3_S18.spec.ts` | 63 | 74a0cbcc |
+| [IV3_S19](#iv3_s19) | `tests/iv3/IV3_S19.spec.ts` | 63 | dcbc63f5 |
+| [IV3_S20](#iv3_s20) | `tests/iv3/IV3_S20.spec.ts` | 65 | b0c34936 |
+| [IV3_S21](#iv3_s21) | `tests/iv3/IV3_S21.spec.ts` | 55 | 395ed504 |
+| [IV3_S22](#iv3_s22) | `tests/iv3/IV3_S22.spec.ts` | 49 | 98db18d2 |
 | [IV3_S23](#iv3_s23) | `tests/iv3/IV3_S23.spec.ts` | 26 | a78a0309 |
 | [IV3_S24](#iv3_s24) | `tests/iv3/IV3_S24.spec.ts` | 38 | 05eff554 |
 | [IV3_S25](#iv3_s25) | `tests/iv3/IV3_S25.spec.ts` | 40 | 1e0b4b83 |
@@ -760,7 +760,7 @@ test('IV3_S12 Project 생성 → Workspace(ws01) 할당', async ({ page, dialogs
 
 ## IV3_S13
 
-`tests/iv3/IV3_S13.spec.ts` · 59줄 · 해시 `ad159171` · [시나리오 보기](Test-Scenarios-IV3#iv3_s13)
+`tests/iv3/IV3_S13.spec.ts` · 66줄 · 해시 `1af3342f` · [시나리오 보기](Test-Scenarios-IV3#iv3_s13)
 
 ````ts
 // IV3_S13: Workflow로 K8s 클러스터 생성 (nodegroup 1개) [정상, CSP별]
@@ -819,6 +819,13 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     const row = rows.find((r) => r.includes(prefix))!;
     test.info().annotations.push({ type: 'k8s-row', description: row });
     expect(row, '클러스터 Active/Running/Ready').toMatch(/active|running|ready/i);
+    // 기대결과 'nodegroup 1개(node 1)' — 목록 Node Group 칸(개수)으로 확인(2026-10-15 보완: 이전엔 Active 만 봐서 NodeGroup 0개도 PASS 로 판정됨)
+    // AWS 는 tumblebug nodeGroupsOnCreation=false(assets/k8sclusterinfo.yaml) → 클러스터 생성 후 NodeGroup 을 따로 추가해야 하는데 workflow 에 그 단계가 없어 0개(2026-10-15 AWS FAIL)
+    // 행 텍스트 예: 'Active k1-aws 0 vpc-…'(셀 사이 공백이 없을 수 있음) → 클러스터 이름 바로 뒤 숫자가 Node Group 개수
+    const cname = row.match(new RegExp(`${prefix}(?:-${inp!.csp})?`))?.[0] ?? prefix;
+    const ngCount = Number(row.match(new RegExp(`${cname}\\s*(\\d+)\\s*(?:vpc-|tb|N/A)`))?.[1] ?? NaN);
+    test.info().annotations.push({ type: 'nodegroup-count', description: String(ngCount) });
+    expect(ngCount, 'NodeGroup 1개').toBeGreaterThanOrEqual(1);
   });
 }
 ````
@@ -982,7 +989,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV3_S18
 
-`tests/iv3/IV3_S18.spec.ts` · 49줄 · 해시 `ea067f01` · [시나리오 보기](Test-Scenarios-IV3#iv3_s18)
+`tests/iv3/IV3_S18.spec.ts` · 63줄 · 해시 `74a0cbcc` · [시나리오 보기](Test-Scenarios-IV3#iv3_s18)
 
 ````ts
 // IV3_S18: K8s 직접 생성 타입 B: Cluster 와 NodeGroup 한 번에 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) [정상, CSP별]
@@ -1000,10 +1007,14 @@ import { clusterCells, deployCluster, fillCreateCluster, fillDynamicNodeGroup, g
 
 const SPECS: Record<string, { mem: number; cpu: number }> = {
   Standard_B4ms: { mem: 16, cpu: 4 }, Standard_B4as_v2: { mem: 16, cpu: 4 }, Standard_D4s_v5: { mem: 16, cpu: 4 },
+  // GCP: stage 카탈로그(asia-northeast3)에 e2-standard 4vCPU 이하 없음 · 메모리 정확 일치 검색 0건 → vCPU=4 로 검색(mem 0 = 조건 없음, 2026-10-15)
+  'e2-highmem-4': { mem: 0, cpu: 4 },
 };
 
 const INPUT: Record<string, { name: string; provider: string; conn: string; ng: string; spec: string } | undefined> = {
   Azure: { name: process.env.K8S_CLUSTER || 'k2e', provider: 'AZURE', conn: 'azure-koreacentral', ng: process.env.K8S_NG || 'g2e', spec: process.env.AZ_SPEC || 'Standard_B4ms' },
+  // GCP(2026-10-15 K8s CSP 사이클): p4 에 k4e(NodeGroup g4e, e2-highmem-4). Creating 확인 후 사이클 유틸로 삭제
+  GCP: { name: process.env.K8S_CLUSTER || 'k4e', provider: 'GCP', conn: 'gcp-asia-northeast3', ng: process.env.K8S_NG || 'g4e', spec: 'e2-highmem-4' },
 };
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
@@ -1016,20 +1027,30 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     await loginAsAdmin(page);
     await gotoK8s(page, prj);
     const before = await clusterCells(page, inp!.name);
-    test.skip(Object.keys(before).length > 0, `${inp!.name} 이미 존재: ${JSON.stringify(before)}`);
-    await fillCreateCluster(page, { name: inp!.name, provider: inp!.provider, conn: inp!.conn, desc: 'IV3_S18 타입 B' });
-    await expect(page.locator('#nodegroup_name_dynamic'), '타입 B: NodeGroup 입력란 표시').toBeVisible({ timeout: 15_000 });
-    const found = await fillDynamicNodeGroup(page, { name: inp!.ng, spec: inp!.spec, ...SPECS[inp!.spec], size: 1 });
-    expect(found, `Spec 검색 결과에 ${inp!.spec}`).toBe(true);
-    if (dry) { test.info().annotations.push({ type: 'dry', description: 'K8S_DRY=1: Deploy 안 함' }); return; }
-    const toasts = await deployCluster(page);
-    expect(toasts.find((t) => /fail|error|invalid|warning/i.test(t)), 'Deploy 직후 오류/경고 토스트 없음').toBeUndefined();
+    test.skip(process.env.K8S_RECHECK !== '1' && Object.keys(before).length > 0, `${inp!.name} 이미 존재: ${JSON.stringify(before)}`);
+    // K8S_RECHECK=1: 이미 요청한 클러스터(같은 이름)를 Deploy 없이 상태만 재확인(2026-10-15 GKE: 생성 중 Status N/A)
+    if (!(process.env.K8S_RECHECK === '1' && Object.keys(before).length > 0)) {
+          await fillCreateCluster(page, { name: inp!.name, provider: inp!.provider, conn: inp!.conn, desc: 'IV3_S18 타입 B' });
+      await expect(page.locator('#nodegroup_name_dynamic'), '타입 B: NodeGroup 입력란 표시').toBeVisible({ timeout: 15_000 });
+      const found = await fillDynamicNodeGroup(page, { name: inp!.ng, spec: inp!.spec, ...SPECS[inp!.spec], size: 1 });
+      expect(found, `Spec 검색 결과에 ${inp!.spec}`).toBe(true);
+      if (dry) { test.info().annotations.push({ type: 'dry', description: 'K8S_DRY=1: Deploy 안 함' }); return; }
+      const toasts = await deployCluster(page);
+      expect(toasts.find((t) => /fail|error|invalid|warning/i.test(t)), 'Deploy 직후 오류/경고 토스트 없음').toBeUndefined();
+    }
     // Azure: 목록 Status 는 생성 중 'N/A'(2026-10-06), 상세 Cluster Info Status 가 Creating → 목록에 행이 생기면 상세로 판정
     const cells = await waitClusterStatus(page, prj, inp!.name, /creat|provision|pending|progress|active|fail|N\/A/i, 8 * 60_000);
     const info = await openCluster(page, inp!.name);
     const st = info.match(/Status (\S+)/)?.[1] ?? '?';
     test.info().annotations.push({ type: 'result', description: `${inp!.name} 목록 Status: ${cells.status}, Node Group: ${cells.nodegroup} / 상세 Status: ${st}, NodeGroup ${inp!.ng} ${info.includes(inp!.ng) ? '표시' : '없음'}` });
-    expect(st, '상세 Status Creating 계열').toMatch(/creat|provision|pending|progress|active/i);
+    // GKE 는 생성 중 목록·상세 Status 가 'N/A'(2026-10-15, 결함 후보) → Active/Failed 로 바뀔 때까지 최대 25분 재조회해 생성 결과로 판정
+    let final = st;
+    if (/^N\/A$|^\?$/.test(st)) {
+      const end = Date.now() + 25 * 60_000;
+      while (Date.now() < end && /^N\/A$|^\?$/.test(final)) { await page.waitForTimeout(60_000); await gotoK8s(page, prj); final = (await openCluster(page, inp!.name)).match(/Status (\S+)/)?.[1] ?? '?'; }
+      test.info().annotations.push({ type: 'status-na', description: `생성 중 Status N/A 표시 → 재조회 결과 ${final}` });
+    }
+    expect(final, '상세 Status Creating 계열(또는 생성 완료 Active)').toMatch(/creat|provision|pending|progress|active/i);
     expect(info, `NodeGroup ${inp!.ng} 표시`).toContain(inp!.ng);
   });
 }
@@ -1037,7 +1058,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV3_S19
 
-`tests/iv3/IV3_S19.spec.ts` · 49줄 · 해시 `d72f04de` · [시나리오 보기](Test-Scenarios-IV3#iv3_s19)
+`tests/iv3/IV3_S19.spec.ts` · 63줄 · 해시 `dcbc63f5` · [시나리오 보기](Test-Scenarios-IV3#iv3_s19)
 
 ````ts
 // IV3_S19: K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) [정상, CSP별]
@@ -1056,10 +1077,14 @@ import type { NodeGroupInput } from '../../lib/iv3-k8s';
 
 const INPUT: Record<string, { name: string; provider: string; conn: string; vpc: string; subnet: string; sg: string; version?: string; ng?: NodeGroupInput } | undefined> = {
   // Expert 는 Version 필수 → k1d 와 같은 1.35
-  AWS: { name: 'k1f', provider: 'AWS', conn: 'aws-ap-northeast-2', vpc: 'v1k', subnet: 's1k-1', sg: 'sg1k', version: '1.35' },
+  // 2026-10-15: p1 의 v1k 가 없어 10-07 SKIP → p1 공용 vNet(p1-shared-aws-ap-northeast-2, subnet 2a·2b 다중 선택, SG …-sg-k8s) 사용
+  AWS: { name: process.env.K8S_CLUSTER || 'k1f', provider: 'AWS', conn: 'aws-ap-northeast-2', vpc: 'p1-shared-aws-ap-northeast-2', subnet: 'p1-shared-aws-ap-northeast-2', sg: 'p1-shared-aws-ap-northeast-2-sg-k8s', version: '1.35' },
   // Azure(2026-10-06, 사용자 지시): p2 에 vNet v2k(10.12.0.0/16, subnet s2k-1 10.12.1.0/24)·SG sg2k(TCP 22/80) 생성 후 사용. Version 은 env K8S_VERSION(없으면 첫 옵션)
   Azure: { name: 'k2f', provider: 'AZURE', conn: 'azure-koreacentral', vpc: 'v2k', subnet: 's2k-1', sg: 'sg2k', version: process.env.K8S_VERSION,
     ng: { name: 'g2f', spec: 'Standard_B4ms', mem: 16, cpu: 4, size: 1 } }, // S18_Azure 와 같은 Spec(B2s 는 카탈로그에 없음)
+  // GCP(2026-10-15): p4 공용 vNet(subnet 단일 선택), Version 1.35/1.34, NodeGroup 필수 → g4f e2-highmem-4(vCPU=4 검색)
+  GCP: { name: process.env.K8S_CLUSTER || 'k4f', provider: 'GCP', conn: 'gcp-asia-northeast3', vpc: 'p4-shared-gcp-asia-northeast3', subnet: 'p4-shared-gcp-asia-northeast3', sg: 'p4-shared-gcp-asia-northeast3-sg-k8s', version: '1.35',
+    ng: { name: 'g4f', spec: 'e2-highmem-4', mem: 0, cpu: 4, size: 1 } },
 };
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
@@ -1072,27 +1097,37 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     await loginAsAdmin(page);
     await gotoK8s(page, prj);
     const before = await clusterCells(page, inp!.name);
-    test.skip(Object.keys(before).length > 0, `${inp!.name} 이미 존재: ${JSON.stringify(before)}`);
-    const form = await fillExpertCluster(page, { ...inp!, desc: 'IV3_S19 Expert' });
-    test.skip(!form, `VPC 선택지에 ${inp!.vpc} 없음(12초 대기)`);
-    // Azure: Expert 도 NodeGroup 필수(Deploy 시 'NodeGroup Required' 팝업, 2026-10-06) → 폼 하단 '+ nodeGroup' 으로 추가
-    if (inp!.ng) await addNodeGroupForm(page, inp!.ng, { expert: true });
-    if (dry) { test.info().annotations.push({ type: 'dry', description: 'K8S_DRY=1: Deploy 안 함' }); return; }
-    const toasts = await deployCluster(page);
-    expect(toasts.find((t) => /fail|error|invalid|warning/i.test(t)), 'Deploy 직후 오류/경고 토스트 없음').toBeUndefined();
+    test.skip(process.env.K8S_RECHECK !== '1' && Object.keys(before).length > 0, `${inp!.name} 이미 존재: ${JSON.stringify(before)}`);
+    // K8S_RECHECK=1: 이미 요청한 클러스터(같은 이름)를 Deploy 없이 상태만 재확인(2026-10-15 GKE: 생성 중 Status N/A)
+    if (!(process.env.K8S_RECHECK === '1' && Object.keys(before).length > 0)) {
+          const form = await fillExpertCluster(page, { ...inp!, desc: 'IV3_S19 Expert' });
+      test.skip(!form, `VPC 선택지에 ${inp!.vpc} 없음(12초 대기)`);
+      // Azure: Expert 도 NodeGroup 필수(Deploy 시 'NodeGroup Required' 팝업, 2026-10-06) → 폼 하단 '+ nodeGroup' 으로 추가
+      if (inp!.ng) await addNodeGroupForm(page, inp!.ng, { expert: true });
+      if (dry) { test.info().annotations.push({ type: 'dry', description: 'K8S_DRY=1: Deploy 안 함' }); return; }
+      const toasts = await deployCluster(page);
+      expect(toasts.find((t) => /fail|error|invalid|warning/i.test(t)), 'Deploy 직후 오류/경고 토스트 없음').toBeUndefined();
+    }
     // Azure: 생성 중 목록 Status 'N/A'(상세는 Creating, 2026-10-06) → 목록에 행이 생기면 상세 Status 로 판정
     const cells = await waitClusterStatus(page, prj, inp!.name, /creat|provision|pending|progress|active|fail|N\/A/i, 8 * 60_000);
     const info = await openCluster(page, inp!.name);
     const st = info.match(/Status (\S+)/)?.[1] ?? '?';
     test.info().annotations.push({ type: 'result', description: `${inp!.name}: ${JSON.stringify(cells)} / 상세 Status: ${st} / ${info.slice(0, 600)}` });
-    expect(st, '상세 Status Creating 계열').toMatch(/creat|provision|pending|progress|active/i);
+    // GKE 는 생성 중 목록·상세 Status 가 'N/A'(2026-10-15, 결함 후보) → Active/Failed 로 바뀔 때까지 최대 25분 재조회해 생성 결과로 판정
+    let final = st;
+    if (/^N\/A$|^\?$/.test(st)) {
+      const end = Date.now() + 25 * 60_000;
+      while (Date.now() < end && /^N\/A$|^\?$/.test(final)) { await page.waitForTimeout(60_000); await gotoK8s(page, prj); final = (await openCluster(page, inp!.name)).match(/Status (\S+)/)?.[1] ?? '?'; }
+      test.info().annotations.push({ type: 'status-na', description: `생성 중 Status N/A 표시 → 재조회 결과 ${final}` });
+    }
+    expect(final, '상세 Status Creating 계열(또는 생성 완료 Active)').toMatch(/creat|provision|pending|progress|active/i);
   });
 }
 ````
 
 ## IV3_S20
 
-`tests/iv3/IV3_S20.spec.ts` · 58줄 · 해시 `4711f4b9` · [시나리오 보기](Test-Scenarios-IV3#iv3_s20)
+`tests/iv3/IV3_S20.spec.ts` · 65줄 · 해시 `b0c34936` · [시나리오 보기](Test-Scenarios-IV3#iv3_s20)
 
 ````ts
 // IV3_S20: K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) [정상, CSP별]
@@ -1104,12 +1139,14 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid, k8sProject } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
-import { addNodeGroupForm, clusterCells, deployNodeGroup, gotoK8s, openCluster } from '../../lib/iv3-k8s';
+import { addNodeGroupForm, clusterCells, deployNodeGroup, gotoK8s, openCluster, selectNodeGroup } from '../../lib/iv3-k8s';
 
 // AWS: c6g.2xlarge(arm64) 는 'Use Default' 이미지(AL2023_x86_64_STANDARD)와 맞지 않아 실패(1차) → 이미지 검색에서 ARM 이미지 선택(사용자 지시 2026-10-05)
 const INPUT: Record<string, { cluster: string; ng: { name: string; spec: string; mem: number; cpu: number; size: number; image?: string } } | undefined> = {
   // K8S_CLUSTER / K8S_NG 로 대상 변경 가능(2026-10-06 localhost:3009 Expert 클러스터 k1f / g1f)
   AWS: { cluster: process.env.K8S_CLUSTER ?? 'k1d', ng: { name: process.env.K8S_NG ?? 'g1d', spec: 'c6g.2xlarge', mem: 16, cpu: 8, size: 1, image: 'AL2023_ARM_64_STANDARD' } },
+  // GCP: K8s CSP 사이클 k4s(p4). stage 카탈로그에 e2-standard-2/4 없음 → vCPU=4 최저가 e2-highmem-4, 메모리 조건 없이 검색(2026-10-15)
+  GCP: { cluster: process.env.K8S_CLUSTER ?? 'k4s', ng: { name: process.env.K8S_NG ?? 'g4t', spec: 'e2-highmem-4', mem: 0, cpu: 4, size: 1 } },
 };
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
@@ -1135,20 +1172,25 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     // v07(2026-10-07) 보완: (1) 폴링 안에서 예외(클러스터 행 지연 등)가 나도 계속 재시도 (2) AWS NodeGroup 은 몇 분 안에 Active 가 되어
     // 20초 폴링 사이에 Creating 이 지나갈 수 있음 → 요청 접수 토스트(queued / in progress)가 있었으면 Active 로 바뀐 것도 '요청 처리됨'으로 인정하고 annotation 에 남긴다.
     const accepted = toasts.some((t) => /queued|in progress/i.test(t));
+    // 2026-10-15 보완: 상세 NodeGroup List 카드는 이름만 표시(상태 문구 없음) — 이전 PASS 는 토스트 'K8s NG create: …' 의 create 가 우연히 걸린 것.
+    // → NodeGroup 카드를 열어 NodeGroup Info 의 Status 로 판정(최대 15분). AWS 는 spider 가 Active 까지 기다린 뒤 응답해 Creating 이 안 보일 수 있음
     let detail = '';
+    let ngStatus = '';
     await expect.poll(async () => {
       try {
         await gotoK8s(page, prj);
-        detail = await openCluster(page, inp!.cluster);
+        const st = await selectNodeGroup(page, inp!.cluster, inp!.ng.name);
+        detail = st.info;
+        ngStatus = st.info.match(/Status (\S+)/)?.[1] ?? '';
       } catch (e) {
         return `재시도: ${String(e).split('\n')[0].slice(0, 80)}`;
       }
-      const ngPart = detail.slice(detail.indexOf('NodeGroup List'));
-      if (new RegExp(`${inp!.ng.name}[\\s\\S]{0,200}(creat|pending|provision|progress)`, 'i').test(ngPart)) return 'creating';
-      if (accepted && new RegExp(`${inp!.ng.name}[\\s\\S]{0,200}active`, 'i').test(ngPart)) return 'active-after-accepted';
-      return ngPart.slice(0, 200);
-    }, { message: `${inp!.ng.name} Creating`, timeout: 6 * 60_000, intervals: [5_000] }).toMatch(/^(creating|active-after-accepted)$/);
-    test.info().annotations.push({ type: 'detail-after', description: detail.slice(detail.indexOf('NodeGroup List'), detail.indexOf('NodeGroup List') + 600) });
+      if (/creat|pending|provision|progress|updat/i.test(ngStatus)) return 'creating';
+      if (accepted && /active/i.test(ngStatus)) return 'active-after-accepted';
+      return `status=${ngStatus || '(없음)'}`;
+    }, { message: `${inp!.ng.name} Creating`, timeout: 15 * 60_000, intervals: [15_000] }).toMatch(/^(creating|active-after-accepted)$/);
+    test.info().annotations.push({ type: 'nodegroup-status', description: `${inp!.ng.name}: ${ngStatus}${accepted ? ' (요청 접수 토스트 확인)' : ''}` });
+    test.info().annotations.push({ type: 'detail-after', description: detail.slice(0, 600) });
     test.info().annotations.push({ type: 'list-after', description: JSON.stringify(await clusterCells(page, inp!.cluster)) });
   });
 }
@@ -1156,7 +1198,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV3_S21
 
-`tests/iv3/IV3_S21.spec.ts` · 54줄 · 해시 `99f4907c` · [시나리오 보기](Test-Scenarios-IV3#iv3_s21)
+`tests/iv3/IV3_S21.spec.ts` · 55줄 · 해시 `395ed504` · [시나리오 보기](Test-Scenarios-IV3#iv3_s21)
 
 ````ts
 // IV3_S21: K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인 [정상, CSP별]
@@ -1172,8 +1214,9 @@ import { loginAsAdmin } from '../../lib/ui';
 import { gotoK8s, selectNodeGroup } from '../../lib/iv3-k8s';
 
 const INPUT: Record<string, { cluster: string; ng: string; spec: string } | undefined> = {
-  AWS: { cluster: 'k1d', ng: 'g1d', spec: 'c6g.2xlarge' },
+  AWS: { cluster: process.env.K8S_CLUSTER ?? 'k1d', ng: process.env.K8S_NG ?? 'g1d', spec: 'c6g.2xlarge' }, // K8S_CLUSTER/K8S_NG: K8s CSP 사이클(k1s/g1s, 2026-10-15)
   Azure: { cluster: 'k2e', ng: 'g2e', spec: 'Standard_B4ms' }, // IV3_S18_Azure 로 생성(타입 B, p2)
+  GCP: { cluster: process.env.K8S_CLUSTER ?? 'k4s', ng: process.env.K8S_NG ?? 'g4s', spec: 'e2-highmem-4' }, // K8s CSP 사이클(타입 B, p4, 2026-10-15)
 };
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
@@ -1216,9 +1259,58 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV3_S22
 
-`tests/iv3/IV3_S22.spec.ts` · 16줄 · 해시 `65181fd7` · [시나리오 보기](Test-Scenarios-IV3#iv3_s22)
+`tests/iv3/IV3_S22.spec.ts` · 49줄 · 해시 `98db18d2` · [시나리오 보기](Test-Scenarios-IV3#iv3_s22)
 
-> 미구현(stub) — 시나리오 설명만 있고 테스트 코드는 아직 없습니다.
+````ts
+// IV3_S22: K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패) [예상실패, CSP별]
+// 화면: Workloads > K8s Workloads(p1) > Add cluster > Expert Creation(Cluster Name, Provider/Region, Connection, VPC, Subnet(단일 선택), Security Group, Version(필수)) → Deploy → 토스트
+// 시작 상태: admin 로그인, ws01 / p1. p1 공용 vNet p1-shared-aws-ap-northeast-2(subnet 2a·2b)·SG …-sg-k8s 존재(2026-10-15: 지시서의 v1k 는 p1 에 없음)
+// 절차 (AWS): 1.K8s Workloads(p1) → Add cluster → Expert Creation 2.Cluster Name=k1g, Provider=AWS, Region/Connection=aws-ap-northeast-2, VPC=p1-shared-aws-ap-northeast-2,
+//   Subnet=p1-shared-aws-ap-northeast-2(2a 하나만), SG=p1-shared-aws-ap-northeast-2-sg-k8s, Version=1.35 3.Deploy 4.오류 안내(화면 검증 또는 생성 거부)와 목록에 k1g 가 Active 로 생기지 않음을 확인
+// 기대결과: AWS EKS 는 서로 다른 AZ 의 Subnet 2개 이상이 필요하므로 생성 거부('Select at least 2 subnets in different availability zones' 또는
+//   'InvalidParameterException: Subnets specified must be in at least two different AZs'), 클러스터 미생성
+// 비고: 2026-10-15 구현(stub 대체). 화면이 Deploy 시 'Subnet Selection' 모달로 사전 차단(Confirm 을 눌러도 생성 요청 안 감) → 과금 없음. 잘못 생성되면(결함) 사이클 유틸로 삭제
+import { test, expect } from '../../lib/fixtures';
+import { activeCsps, tid, k8sProject } from '../../lib/data';
+import { loginAsAdmin } from '../../lib/ui';
+import { clusterCells, deployCluster, fillExpertCluster, gotoK8s } from '../../lib/iv3-k8s';
+
+const INPUT: Record<string, { name: string; provider: string; conn: string; vpc: string; subnet: string; sg: string; version: string } | undefined> = {
+  AWS: { name: process.env.K8S_CLUSTER || 'k1g', provider: 'AWS', conn: 'aws-ap-northeast-2', vpc: 'p1-shared-aws-ap-northeast-2', subnet: 'p1-shared-aws-ap-northeast-2', sg: 'p1-shared-aws-ap-northeast-2-sg-k8s', version: '1.35' },
+};
+
+for (const c of activeCsps(['AWS'])) { // 엑셀에 있는 CSP: AWS
+  test(`${tid('IV3_S22', c)} K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패)`, async ({ page }) => {
+    test.setTimeout(15 * 60_000);
+    const inp = INPUT[c.code]!;
+    const prj = k8sProject(c);
+    const dialogs: string[] = [];
+    page.on('dialog', (d) => { dialogs.push(d.message()); });
+    await loginAsAdmin(page);
+    await gotoK8s(page, prj);
+    expect(Object.keys(await clusterCells(page, inp.name)).length, `${inp.name} 미존재(시작 상태)`).toBe(0);
+    const form = await fillExpertCluster(page, { ...inp, desc: 'IV3_S22 single AZ' });
+    expect(form, `VPC ${inp.vpc} 선택 가능`).toBeTruthy();
+    // 다중 선택 Subnet 을 2a 하나만 남긴다
+    await page.locator('#cluster_subnet').selectOption([inp.subnet]);
+    const picked = await page.locator('#cluster_subnet').evaluate((s) => [...(s as HTMLSelectElement).selectedOptions].map((o) => o.value));
+    test.info().annotations.push({ type: 'subnet-selected', description: picked.join(', ') });
+    expect(picked).toHaveLength(1);
+    const toasts = await deployCluster(page);
+    await page.waitForTimeout(5000);
+    // 화면 사전 차단은 확인 모달(deployCluster 가 'deploy-modal' 로 기록, 2026-10-15: 'Subnet Selection — AWS requires subnets in at least 2 different availability zones')
+    const modalText = test.info().annotations.filter((a) => a.type === 'deploy-modal').map((a) => a.description ?? '');
+    const msgs = [...modalText, ...toasts, ...dialogs, ...(await page.locator('.invalid-feedback:visible, .text-danger:visible, [role="alert"]').allInnerTexts())].map((t) => t.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    test.info().annotations.push({ type: 'messages', description: msgs.join(' | ').slice(0, 1200) || '(없음)' });
+    // 2분 동안 목록에 Active/Creating 으로 생기지 않는지 확인(생겼다면 결함 — 상태 기록)
+    let cells: Record<string, string> = {};
+    for (let i = 0; i < 4; i++) { await page.waitForTimeout(30_000); await gotoK8s(page, prj); cells = await clusterCells(page, inp.name); if (cells.status) break; }
+    test.info().annotations.push({ type: 'list-after', description: JSON.stringify(cells) || '(행 없음)' });
+    expect(msgs.join(' '), '단일 AZ 오류 안내').toMatch(/two different|availability zone|at least 2|AZs|subnet/i);
+    expect(cells.status ?? '', '클러스터 미생성(또는 Failed)').not.toMatch(/active|creat|provision|pending/i);
+  });
+}
+````
 
 ## IV3_S23
 

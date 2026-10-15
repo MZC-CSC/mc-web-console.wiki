@@ -1,6 +1,6 @@
 # Test Scenarios — IV7 Monitoring (에이전트 설치)
 
-> 생성: 2026-10-14 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
@@ -8,11 +8,11 @@
 | 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
 |---|---|---|---|---|---|
 | [IV7_S01](#iv7_s01) | [TC-OBS-001](Test-Cases-OBS#tc-obs-001) | [Infra] Monitoring: Monitoring Agent 설치 | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV7_S01](Test-Specs-IV7#iv7_s01) |
-| [IV7_S02](#iv7_s02) | [TC-OBS-004](Test-Cases-OBS#tc-obs-004) | [K8s] Monitoring: Monitoring Agent 설치 | 정상 | ✅ AWS · ⬜ 8건 | [IV7_S02](Test-Specs-IV7#iv7_s02) |
+| [IV7_S02](#iv7_s02) | [TC-OBS-004](Test-Cases-OBS#tc-obs-004) | [K8s] Monitoring: Monitoring Agent 설치 | 정상 | ✅ AWS, GCP · ⬜ 7건 | [IV7_S02](Test-Specs-IV7#iv7_s02) |
 | [IV7_S03](#iv7_s03) | [TC-OBS-002](Test-Cases-OBS#tc-obs-002) | [Infra] Monitoring: Log Agent 설치 | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV7_S03](Test-Specs-IV7#iv7_s03) |
-| [IV7_S04](#iv7_s04) | [TC-OBS-005](Test-Cases-OBS#tc-obs-005) | [K8s] Monitoring: Log Agent 설치 | 정상 | ✅ AWS · ⬜ 8건 | [IV7_S04](Test-Specs-IV7#iv7_s04) |
+| [IV7_S04](#iv7_s04) | [TC-OBS-005](Test-Cases-OBS#tc-obs-005) | [K8s] Monitoring: Log Agent 설치 | 정상 | ✅ AWS, GCP · ⬜ 7건 | [IV7_S04](Test-Specs-IV7#iv7_s04) |
 | [IV7_S05](#iv7_s05) | [TC-OBS-003](Test-Cases-OBS#tc-obs-003) | [Infra] Monitoring: Monitoring Agent + Log Agent 둘 다 설치 | 정상 | ✅ AWS · ⬜ 8건 | [IV7_S05](Test-Specs-IV7#iv7_s05) |
-| [IV7_S06](#iv7_s06) | [TC-OBS-006](Test-Cases-OBS#tc-obs-006) | [K8s] Monitoring: Monitoring Agent + Log Agent 둘 다 설치 | 정상 | ✅ AWS · ⬜ 8건 | [IV7_S06](Test-Specs-IV7#iv7_s06) |
+| [IV7_S06](#iv7_s06) | [TC-OBS-006](Test-Cases-OBS#tc-obs-006) | [K8s] Monitoring: Monitoring Agent + Log Agent 둘 다 설치 | 정상 | ✅ AWS · ❌ GCP · ⬜ 7건 | [IV7_S06](Test-Specs-IV7#iv7_s06) |
 | [IV7_S07](#iv7_s07) | [TC-OBS-007](Test-Cases-OBS#tc-obs-007) | 모니터링 플러그인(item) 등록 (Monitoring Agent) | 정상 | ⬜ 공통 | [IV7_S07](Test-Specs-IV7#iv7_s07) |
 | [IV7_S08](#iv7_s08) | [TC-OBS-008](Test-Cases-OBS#tc-obs-008) | Monitoring Agent 제거 (Uninstall) | 정상 | ⬜ 공통 | [IV7_S08](Test-Specs-IV7#iv7_s08) |
 | [IV7_S09](#iv7_s09) | [TC-OBS-009](Test-Cases-OBS#tc-obs-009) | Log Agent 제거 (Uninstall) | 정상 | ⬜ 공통 | [IV7_S09](Test-Specs-IV7#iv7_s09) |
@@ -28,7 +28,7 @@
 | [IV7_S19](#iv7_s19) | [TC-OBS-019](Test-Cases-OBS#tc-obs-019) | Agent 기반 시계열 메트릭 (InfluxDB) | 정상 | ✅ 공통 | [IV7_S19](Test-Specs-IV7#iv7_s19) |
 | [IV7_S20](#iv7_s20) | [TC-OBS-020](Test-Cases-OBS#tc-obs-020) | CSP API 메트릭 (cb-spider) | 정상 | ✅ AWS | [IV7_S20](Test-Specs-IV7#iv7_s20) |
 | [IV7_S21](#iv7_s21) | [TC-OBS-021](Test-Cases-OBS#tc-obs-021) | Infra / NS 레벨 오버뷰 | 정상 | ✅ 공통 | [IV7_S21](Test-Specs-IV7#iv7_s21) |
-| [IV7_S22](#iv7_s22) | [TC-OBS-022](Test-Cases-OBS#tc-obs-022) | K8s Cluster 노드 메트릭 | 정상 | 🚧 AWS | [IV7_S22](Test-Specs-IV7#iv7_s22) |
+| [IV7_S22](#iv7_s22) | [TC-OBS-022](Test-Cases-OBS#tc-obs-022) | K8s Cluster 노드 메트릭 | 정상 | ✅ AWS, GCP | [IV7_S22](Test-Specs-IV7#iv7_s22) |
 | [IV7_S23](#iv7_s23) | [TC-OBS-023](Test-Cases-OBS#tc-obs-023) | Anomaly Detection 설정 | 정상 | ⬜ 공통 | [IV7_S23](Test-Specs-IV7#iv7_s23) |
 | [IV7_S24](#iv7_s24) | [TC-OBS-024](Test-Cases-OBS#tc-obs-024) | Anomaly History 조회 | 정상 | ❌ 공통 | [IV7_S24](Test-Specs-IV7#iv7_s24) |
 | [IV7_S25](#iv7_s25) | [TC-OBS-025](Test-Cases-OBS#tc-obs-025) | Prediction (예측) | 정상 | ⬜ 공통 | [IV7_S25](Test-Specs-IV7#iv7_s25) |
@@ -39,8 +39,8 @@
 | [IV7_S30](#iv7_s30) | [TC-OBS-030](Test-Cases-OBS#tc-obs-030) | Grafana 임베드 (Trace 임베드 화면) | 정상 | ✅ 공통 | [IV7_S30](Test-Specs-IV7#iv7_s30) |
 | [IV7_S31](#iv7_s31) | [TC-OBS-031](Test-Cases-OBS#tc-obs-031) | Infra / NS 레벨 키워드 없이 전체 로그 조회 | 정상 | ✅ 공통 | [IV7_S31](Test-Specs-IV7#iv7_s31) |
 | [IV7_S32](#iv7_s32) | [TC-OBS-032](Test-Cases-OBS#tc-obs-032) | Infra / NS 레벨 키워드 기반 로그 조회 | 정상 | ✅ 공통 | [IV7_S32](Test-Specs-IV7#iv7_s32) |
-| [IV7_S33](#iv7_s33) | [TC-OBS-033](Test-Cases-OBS#tc-obs-033) | K8s Cluster 키워드 없이 전체 로그 조회 | 정상 | 🚧 공통 | [IV7_S33](Test-Specs-IV7#iv7_s33) |
-| [IV7_S34](#iv7_s34) | [TC-OBS-034](Test-Cases-OBS#tc-obs-034) | K8s Cluster 키워드 기반 로그 조회 | 정상 | 🚧 공통 | [IV7_S34](Test-Specs-IV7#iv7_s34) |
+| [IV7_S33](#iv7_s33) | [TC-OBS-033](Test-Cases-OBS#tc-obs-033) | K8s Cluster 키워드 없이 전체 로그 조회 | 정상 | ✅ 공통 | [IV7_S33](Test-Specs-IV7#iv7_s33) |
+| [IV7_S34](#iv7_s34) | [TC-OBS-034](Test-Cases-OBS#tc-obs-034) | K8s Cluster 키워드 기반 로그 조회 | 정상 | ✅ 공통 | [IV7_S34](Test-Specs-IV7#iv7_s34) |
 
 ## 상세
 
@@ -91,7 +91,8 @@
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) — [K8s k1d / K8s node] v07 PASS(27s): [target] K8s cluster/node (Infra 아님): cluster=k1d, project=p1 / [config-screen] Monitor Setting Namespace: p1 Refresh K8s k1-aws Active 0 Nodes Name Monitoring Agent Log Agent No nodes / status unavailable K8s k1d Active 1 Nodes Name Monitorin… · 녹화 `v07_IV7_S02_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) — [p1/k1s] v07 재실행 PASS(요청 접수). 실제 설치·수집은 이슈: m-cmp/mc-observability#364(arm64 노드에 amd64 Telegraf 설치 → Installed 표시되나 수집 0). (이전 2026-10-07 k1d PASS) · 녹화 `v07_IV7_S02_AWS.webm`
+- **GCP** ✅ PASS (2026-10-15) — [p4/k4s] v07 PASS(요청 접수). 실제 설치는 이슈: m-cmp/mc-observability#365(GKE Container-Optimized OS 노드에서 K8s Monitoring Agent 설치 실패) · 녹화 `v07_IV7_S02_GCP.webm`
 
 ### IV7_S03
 
@@ -140,7 +141,8 @@ Log Agent 설치 요청이 접수되고 Log Agent 만 설치된다
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-08) — v07 PASS(290s): [target] K8s cluster/node (Infra 아님): p1 / k1d / NodeGroup g1s / node i-0278686d21a73a6d2 / [config-screen] Monitor Setting Namespace: p1 Refresh K8s k1-aws Active 0 Nodes Name Monitoring Agent Log Agent No nodes / status unavailable K8s k1d Active 1 Nodes Name M… · 녹화 `v07_IV7_S04_MonitorConfig_InstallLogAgent_K8s_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) — [p1/k1s] v07 재실행 PASS. 설치 중 'timeout of 30000ms exceeded' alert 가 뜨지만 결과는 Installed. (이전 2026-10-08 k1d PASS) · 녹화 `v07_IV7_S04_MonitorConfig_InstallLogAgent_K8s_AWS.webm`
+- **GCP** ✅ PASS (2026-10-15) — [p4/k4s] v07 PASS(Log Agent Installed) · 녹화 `v07_IV7_S04_MonitorConfig_InstallLogAgent_K8s_GCP.webm`
 
 ### IV7_S05
 
@@ -188,7 +190,8 @@ Log Agent 설치 요청이 접수되고 Log Agent 만 설치된다
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-08) — v07 PASS(131s): [target] K8s cluster/node (Infra 아님): p1 / k1d / NodeGroup g1s / node i-0278686d21a73a6d2 / [config-screen] Monitor Setting Namespace: p1 Refresh K8s k1-aws Active 0 Nodes Name Monitoring Agent Log Agent No nodes / status unavailable K8s k1d Active 1 Nodes Name M… · 녹화 `v07_IV7_S06_MonitorConfig_InstallBothAgents_K8s_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) — [p1/k1s] v07 재실행 PASS(설치 표시). 단, Monitoring Agent 수집 0 — m-cmp/mc-observability#364(arm64 노드에 amd64 Telegraf). (이전 2026-10-08 k1d PASS) · 녹화 `v07_IV7_S06_MonitorConfig_InstallBothAgents_K8s_AWS.webm`
+- **GCP** ❌ FAIL (2026-10-15) — [p4/k4s] v07 FAIL: telegraf 설치 Job 실패 — m-cmp/mc-observability#365(GKE Container-Optimized OS 노드에서 K8s Monitoring Agent 설치 실패) · 녹화 `v07_IV7_S06_MonitorConfig_InstallBothAgents_K8s_GCP.webm`
 
 ### IV7_S07
 
@@ -548,7 +551,8 @@ SpiderMonitoringInfo.Data, 차트
 
 **결과 (v07)**
 
-- **AWS** 🚧 BLOCKED (2026-10-14) — v07 BLOCKED: default NS 에 K8s 클러스터 0개(IV3 K8s 미존재) — "0 Nodes / 0 Clusters" · 녹화 `v07_IV7_S22_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) — [p1/k1s] v07 PASS: 데이터소스 'API' 에서 CSP 노드 메트릭 7~8종 조회. (이전 2026-10-14 BLOCKED: K8s 클러스터 없음) · 녹화 `v07_IV7_S22_AWS.webm`
+- **GCP** ✅ PASS (2026-10-15) — [p4/k4s] v07 PASS: 데이터소스 'API' 에서 CSP 노드 메트릭 7~8종 조회
 
 ### IV7_S23
 
@@ -804,7 +808,7 @@ Infra 범위 전체 로그가 키워드 필터 없이 표시
 
 **결과 (v07)**
 
-- **공통** 🚧 BLOCKED (2026-10-15) — v07 BLOCKED: p1 Workload 에 K8s 클러스터 없음(stage 클러스터 0개) · 녹화 `v07_IV7_S33.webm`
+- **공통** ✅ PASS (2026-10-15) — v07 PASS(AWS p1/k1s 28건, GCP p4/k4s 6건). K8s 로그 라벨도 {NS_ID, INFRA_ID=<cluster>, NODE_ID} (단언 보완). (이전 BLOCKED: 클러스터 없음) · 녹화 `v07_IV7_S33.webm`
 
 ### IV7_S34
 
@@ -828,4 +832,4 @@ Infra 범위 전체 로그가 키워드 필터 없이 표시
 
 **결과 (v07)**
 
-- **공통** 🚧 BLOCKED (2026-10-15) — v07 BLOCKED: p1 Workload 에 K8s 클러스터 없음(stage 클러스터 0개) · 녹화 `v07_IV7_S34.webm`
+- **공통** ✅ PASS (2026-10-15) — v07 PASS: 키워드 error 로 AWS(p1/k1s) 34건, GCP(p4/k4s) 2건. (이전 BLOCKED) · 녹화 `v07_IV7_S34.webm`

@@ -1,6 +1,6 @@
 # Test Scenarios — IV3 Infra / K8s 생성
 
-> 생성: 2026-10-14 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
@@ -28,7 +28,7 @@
 | [IV3_S19](#iv3_s19) | [TC-INFRA-024](Test-Cases-INFRA#tc-infra-024) | K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ Azure · ⏭️ AWS · ⬜ 7건 | [IV3_S19](Test-Specs-IV3#iv3_s19) |
 | [IV3_S20](#iv3_s20) | [TC-INFRA-034](Test-Cases-INFRA#tc-infra-034) | K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) | 정상 | ⬜ 9건 | [IV3_S20](Test-Specs-IV3#iv3_s20) |
 | [IV3_S21](#iv3_s21) | [TC-INFRA-033](Test-Cases-INFRA#tc-infra-033) | K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인 | 정상 | ✅ AWS · ⬜ 8건 | [IV3_S21](Test-Specs-IV3#iv3_s21) |
-| [IV3_S22](#iv3_s22) | [TC-INFRA-025](Test-Cases-INFRA#tc-infra-025) | K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패) | 예상실패 | ⬜ AWS | [IV3_S22](Test-Specs-IV3#iv3_s22) (stub) |
+| [IV3_S22](#iv3_s22) | [TC-INFRA-025](Test-Cases-INFRA#tc-infra-025) | K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패) | 예상실패 | ⬜ AWS | [IV3_S22](Test-Specs-IV3#iv3_s22) |
 | [IV3_S23](#iv3_s23) | [TC-INFRA-016](Test-Cases-INFRA#tc-infra-016) | Infra Node Recommendation 확인 (Provider 별) | 정상 | ✅ AWS, GCP, KT · ⬜ 6건 | [IV3_S23](Test-Specs-IV3#iv3_s23) |
 | [IV3_S24](#iv3_s24) | [TC-INFRA-017](Test-Cases-INFRA#tc-infra-017) | Infra Image Recommendation 확인 (Spec 조회 선행) | 정상 | ✅ AWS, GCP, KT · ⬜ 6건 | [IV3_S24](Test-Specs-IV3#iv3_s24) |
 | [IV3_S25](#iv3_s25) | [TC-INFRA-042](Test-Cases-INFRA#tc-infra-042) | Data Disk attach — Create New (node 와 같은 AZ 에 새 disk 생성 후 attach) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S25](Test-Specs-IV3#iv3_s25) |
@@ -574,7 +574,7 @@ NodeGroup g1d 의 node 가 1개 Ready 로 표시되고 Spec/Connection 정보가
 | 화면 | Workloads > K8s Workloads(p1) > Add cluster > Expert Creation(Cluster Name, Provider/Region, Connection, VPC, Subnet(단일 선택), Security Group, Version(필수)) → Deploy → 토스트 |
 | 구분 | 예상실패 · CSP별 |
 | 사전 조건 | admin 로그인, ws01 / p1. p1 에 vNet v1k(subnet s1k-1 1개, 단일 AZ)·SG sg1k 존재 |
-| 자동화 | [IV3_S22](Test-Specs-IV3#iv3_s22) (stub) |
+| 자동화 | [IV3_S22](Test-Specs-IV3#iv3_s22) |
 
 **절차**
 
@@ -851,7 +851,7 @@ AZ 가 달라 attach 가 거부되고 사용자에게 원인(AZ 불일치)을 �
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: seed 10종·컬럼·버튼 확인, 화면 목록 = API 10건 · 녹화 `results-v07/iv3wf/v07_IV3_S33.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: seed 10종·컬럼·버튼 확인, 화면 목록 = API 10건 · 녹화 `v07_IV3_S33.webm`
 
 ### IV3_S34
 
@@ -875,7 +875,7 @@ Jenkins 연결 확인 성공, 수정한 접속 정보 저장 및 재조회 일�
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: Connection Check "This OSS connection is available."(data=true) → PATCH /oss/1 200(6s) "Update SUCCESS." → 재조회 URL/ID/PW 동일 · 녹화 `results-v07/iv3wf/v07_IV3_S34.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: Connection Check "This OSS connection is available."(data=true) → PATCH /oss/1 200(6s) "Update SUCCESS." → 재조회 URL/ID/PW 동일 · 녹화 `v07_IV3_S34.webm`
 
 ### IV3_S35
 
@@ -899,7 +899,7 @@ Workflow 목록 등록(Jenkins Job 생성), Stage 순서와 Parameter 설정 일
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: "Registered successfully." → 목록 등록, Stage namespace-ensure → infra-create, 저장 키 24개 = Params Count · 녹화 `results-v07/iv3wf/v07_IV3_S35.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: "Registered successfully." → 목록 등록, Stage namespace-ensure → infra-create, 저장 키 24개 = Params Count · 녹화 `v07_IV3_S35.webm`
 
 ### IV3_S36
 
@@ -923,7 +923,7 @@ Workflow 목록(및 Jenkins Job)에서 삭제, 동일 Workflow Name 재사용 �
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: "Deleted successfully." → 목록·상세 없음 → 재등록 "Name is available."/"Registered successfully." → 정리 삭제 · 녹화 `results-v07/iv3wf/v07_IV3_S36.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: "Deleted successfully." → 목록·상세 없음 → 재등록 "Name is available."/"Registered successfully." → 정리 삭제 · 녹화 `v07_IV3_S36.webm`
 
 ### IV3_S37
 
@@ -947,7 +947,7 @@ Workflow 목록(및 Jenkins Job)에서 삭제, 동일 Workflow Name 재사용 �
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: "Updated successfully." → DB_NAME testdb_updated, Stage 7개(db-data-verify 추가), script 반영, Params Count 40. 원복 PATCH 200 → Stage·Parameter 25개·script 원본과 동일. 부수 변경(NAMESPACE·IMAGE 등)은 비고 참고 · 녹화 `results-v07/iv3wf/v07_IV3_S37.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: "Updated successfully." → DB_NAME testdb_updated, Stage 7개(db-data-verify 추가), script 반영, Params Count 40. 원복 PATCH 200 → Stage·Parameter 25개·script 원본과 동일. 부수 변경(NAMESPACE·IMAGE 등)은 비고 참고 · 녹화 `v07_IV3_S37.webm`
 
 ### IV3_S38
 
@@ -971,7 +971,7 @@ Workflow 목록(및 Jenkins Job)에서 삭제, 동일 Workflow Name 재사용 �
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: Build #1 카드 로그 = API buildLog, Stage 2/2(namespace-ensure, multi-csp-k8s-cluster-deploy), Finished: SUCCESS · 녹화 `results-v07/iv3wf/v07_IV3_S38.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: Build #1 카드 로그 = API buildLog, Stage 2/2(namespace-ensure, multi-csp-k8s-cluster-deploy), Finished: SUCCESS · 녹화 `v07_IV3_S38.webm`
 
 ### IV3_S39
 
@@ -995,7 +995,7 @@ Listener 이름·연결 Workflow·Description·Action URL 표시, Edit/DELETE �
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: 컬럼 확인, 미등록 상태 빈 목록(Showing 0 rows) = API 0건 · 녹화 `results-v07/iv3wf/v07_IV3_S39.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: 컬럼 확인, 미등록 상태 빈 목록(Showing 0 rows) = API 0건 · 녹화 `v07_IV3_S39.webm`
 
 ### IV3_S40
 
@@ -1019,7 +1019,7 @@ Listener 이름·연결 Workflow·Description·Action URL 표시, Edit/DELETE �
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: "Registered successfully." → idx 1, Action URL /eventlistener/run/1, 파라미터 시트 값과 일치(IMAGE 빈 값) · 녹화 `results-v07/iv3wf/v07_IV3_S40.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: "Registered successfully." → idx 1, Action URL /eventlistener/run/1, 파라미터 시트 값과 일치(IMAGE 빈 값) · 녹화 `v07_IV3_S40.webm`
 
 ### IV3_S41
 
@@ -1043,7 +1043,7 @@ Listener 이름·연결 Workflow·Description·Action URL 표시, Edit/DELETE �
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: "Name is already in use." → "Name is available." → "Please perform duplicate check for the name."(미생성, 목록 수 변화 없음) · 녹화 `results-v07/iv3wf/v07_IV3_S41.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: "Name is already in use." → "Name is available." → "Please perform duplicate check for the name."(미생성, 목록 수 변화 없음) · 녹화 `v07_IV3_S41.webm`
 
 ### IV3_S42
 
@@ -1067,7 +1067,7 @@ Listener 이름·연결 Workflow·Description·Action URL 표시, Edit/DELETE �
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-14) — v07 PASS: code=200/data=true → Build #1 생성(Status FAILURE). infra-create 400 "imageId is required"(EL 의 IMAGE 빈 값, S40 비고) → VM 미생성. 로그에 NAMESPACE·INFRA_ID·REGION·CONNECTION_NAME 반영, DB_NAME 은 DB Stage 미도달로 확인 못 함 · 녹화 `results-v07/iv3wf/v07_IV3_S42_AWS.webm`
+- **AWS** ✅ PASS (2026-10-14) — v07 PASS: code=200/data=true → Build #1 생성(Status FAILURE). infra-create 400 "imageId is required"(EL 의 IMAGE 빈 값, S40 비고) → VM 미생성. 로그에 NAMESPACE·INFRA_ID·REGION·CONNECTION_NAME 반영, DB_NAME 은 DB Stage 미도달로 확인 못 함 · 녹화 `v07_IV3_S42_AWS.webm`
 
 ### IV3_S43
 
@@ -1091,7 +1091,7 @@ Listener 이름·연결 Workflow·Description·Action URL 표시, Edit/DELETE �
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-14) — v07 PASS: code=200/data=true → Build #4 SUCCESS(VM 생성·MariaDB 설치), 로그에 DB_NAME testdb_post 반영 → cleanup Build #2 SUCCESS(VM 삭제). 1차(Build #2)는 IMAGE 빈 값으로 infra-create 실패 · 녹화 `results-v07/iv3wf/v07_IV3_S43_AWS.webm`
+- **AWS** ✅ PASS (2026-10-14) — v07 PASS: code=200/data=true → Build #4 SUCCESS(VM 생성·MariaDB 설치), 로그에 DB_NAME testdb_post 반영 → cleanup Build #2 SUCCESS(VM 삭제). 1차(Build #2)는 IMAGE 빈 값으로 infra-create 실패 · 녹화 `v07_IV3_S43_AWS.webm`
 
 ### IV3_S44
 
@@ -1115,7 +1115,7 @@ Listener 이름·연결 Workflow·Description·Action URL 표시, Edit/DELETE �
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-14) — v07 PASS: "Updated successfully." → 저장값 일치 → GET → Build #5 SUCCESS, 로그에 DB_NAME testdb_updated → cleanup Build #3 SUCCESS · 녹화 `results-v07/iv3wf/v07_IV3_S44_AWS.webm`
+- **AWS** ✅ PASS (2026-10-14) — v07 PASS: "Updated successfully." → 저장값 일치 → GET → Build #5 SUCCESS, 로그에 DB_NAME testdb_updated → cleanup Build #3 SUCCESS · 녹화 `v07_IV3_S44_AWS.webm`
 
 ### IV3_S45
 
@@ -1139,7 +1139,7 @@ Listener 목록에서 삭제, 삭제 URL 응답 data=false 및 신규 Build 미�
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: "Deleted successfully." → 목록 제거 → 삭제 URL code=200/data=false, Build 수 0→0 · 녹화 `results-v07/iv3wf/v07_IV3_S45.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: "Deleted successfully." → 목록 제거 → 삭제 URL code=200/data=false, Build 수 0→0 · 녹화 `v07_IV3_S45.webm`
 
 ### IV3_S46
 
@@ -1207,7 +1207,7 @@ Provider 별 지원 K8s 버전 목록 조회(2xx), 이미지 지정 방식 표�
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-15) — v07 PASS: 버전 조회 오류 없음. 지원 버전: Azure 1.36/1.35/1.34, GCP 1.35/1.34, Alibaba 1.36/1.35, NCP·IBM 조회. AWS·Tencent 는 버전 조회 호출 없음, KT 미구현. 이미지 칸: Azure·GCP 등 타입 B 표시 · 녹화 `results-v07/iv4infra/v07_IV3_S48.webm`
+- **공통** ✅ PASS (2026-10-15) — v07 PASS: 버전 조회 오류 없음. 지원 버전: Azure 1.36/1.35/1.34, GCP 1.35/1.34, Alibaba 1.36/1.35, NCP·IBM 조회. AWS·Tencent 는 버전 조회 호출 없음, KT 미구현. 이미지 칸: Azure·GCP 등 타입 B 표시 · 녹화 `v07_IV3_S48.webm`
 
 ### IV3_S49
 
@@ -1231,4 +1231,4 @@ Provider 별 지원 K8s 버전 목록 조회(2xx), 이미지 지정 방식 표�
 
 **결과 (v07)**
 
-- **NHN Cloud** ✅ PASS (2026-10-15) — v07 PASS: SearchImage 200 · 38건 → Ubuntu Server 24.04.3 LTS 선택 → Image 칸 5c38715f-0375-4167-af4e-56f75ba8b252 · 녹화 `results-v07/iv4infra/v07_IV3_S49_NHNCloud.webm`
+- **NHN Cloud** ✅ PASS (2026-10-15) — v07 PASS: SearchImage 200 · 38건 → Ubuntu Server 24.04.3 LTS 선택 → Image 칸 5c38715f-0375-4167-af4e-56f75ba8b252 · 녹화 `v07_IV3_S49_NHNCloud.webm`

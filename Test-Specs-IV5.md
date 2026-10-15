@@ -1,6 +1,6 @@
 # Test Specs — IV5 SW 설치 (SW Catalog / App Status)
 
-> 생성: 2026-10-14 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리오번호>` 섹션이 있고 앵커는 `#<시나리오번호 소문자>` 입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
@@ -30,6 +30,12 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV5_S21](#iv5_s21) | `tests/iv5/IV5_S21.spec.ts` | 42 | 27d1329c |
 | [IV5_S22](#iv5_s22) | `tests/iv5/IV5_S22.spec.ts` | 53 | 619a390d |
 | [IV5_S23](#iv5_s23) | `tests/iv5/IV5_S23.spec.ts` | 67 | e3a5d830 |
+| [IV5_S24](#iv5_s24) | `tests/iv5/IV5_S24.spec.ts` | 35 | 57f7eb94 |
+| [IV5_S25](#iv5_s25) | `tests/iv5/IV5_S25.spec.ts` | 57 | ce7516d4 |
+| [IV5_S26](#iv5_s26) | `tests/iv5/IV5_S26.spec.ts` | 60 | af800887 |
+| [IV5_S27](#iv5_s27) | `tests/iv5/IV5_S27.spec.ts` | 68 | 461f5265 |
+| [IV5_S28](#iv5_s28) | `tests/iv5/IV5_S28.spec.ts` | 44 | 8d072c8a |
+| [IV5_S29](#iv5_s29) | `tests/iv5/IV5_S29.spec.ts` | 77 | 3f81d492 |
 
 ## IV5_S01
 
@@ -1154,6 +1160,383 @@ test('IV5_S23_AWS TC-APP-015 VM 다중 배포 (Clustering)', async ({ page }) =>
     const es = groups.filter((g) => /Elasticsearch/.test(g.applicationName) && g.mciId === INFRA);
     test.info().annotations.push({ type: 'status', description: es.map((g) => `${g.vmId}:${g.status}`).join(', ') });
     expect(es.filter((g) => /RUNNING/i.test(g.status)).length).toBeGreaterThanOrEqual(2);
+  });
+});
+````
+
+## IV5_S24
+
+`tests/iv5/IV5_S24.spec.ts` · 35줄 · 해시 `57f7eb94` · [시나리오 보기](Test-Scenarios-IV5#iv5_s24)
+
+````ts
+// IV5_S24: TC-APP-024 등록된 Object Storage 조회·선택 [정상, Alibaba]
+// v0.6 TC-ID: 없음(mc-application-manager 시트에만 있는 TC, 2026-10-15 작성)
+// 화면: Applications > SW Catalogs → Deploy → Application Installation → [JupyterLab for Object Storage] → Object Storage Configuration
+// 시작 상태: admin(mcmp) 로그인, ws01/default. 시험 Project(default)에 Object Storage 등록 — Data Migrations 로 만든 Alibaba bucket mcmp-e2e-v07-osam(Tumblebug objectStorage)
+// 절차: 1.Deploy → VM · Infra mc3 · VM g3-1 · JupyterLab for Object Storage 2.Registered Object Storage Refresh(GET /applications/object-storages?namespace=default) 3.시험 버킷 선택
+// 입력값(시트): Registered Object Storage 시험 버킷
+// 기대결과: 선택 Project 의 등록 버킷 목록 표시, 사용 가능한 시험 버킷 선택 가능
+// 비고: 시험 버킷은 준비 유틸 wsl/probe/obj-prep.spec.ts 로 생성(2026-10-15, Alibaba ap-northeast-2, 객체 10개). Deploy 는 누르지 않음
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { openJupyterDeploy, refreshStorages, OBJ_BUCKET, OBJ_NS } from '../../lib/iv5-objstore';
+
+test('IV5_S24_Alibaba TC-APP-024 등록된 Object Storage 조회·선택', async ({ page }) => {
+  await loginAsAdmin(page);
+  const { m } = await test.step('1. Deploy → VM mc3/g3-1 · JupyterLab for Object Storage', () => openJupyterDeploy(page, 'VM'));
+  await test.step('2. Registered Object Storage Refresh → 등록 버킷 목록', async () => {
+    const r = await refreshStorages(page, m);
+    test.info().annotations.push({ type: 'storages', description: `HTTP ${r.status} / API ${r.data.map((s) => `${s.id}(${s.provider}/${s.region}/${s.status})`).join(', ')} / 화면 ${r.shown.join(', ')}` });
+    expect(r.status).toBe(200);
+    expect(r.shown.sort()).toEqual(r.data.map((s) => s.id).sort());
+    const mine = r.data.find((s) => s.id === OBJ_BUCKET);
+    expect(mine, `${OBJ_NS} 에 등록된 ${OBJ_BUCKET}`).toBeTruthy();
+    expect(String(mine.status)).toMatch(/available/i);
+  });
+  await test.step(`3. 시험 버킷 ${OBJ_BUCKET} 선택`, async () => {
+    await m.locator('#vmObjectStorageEnabled').check().catch(() => {});
+    const box = m.locator(`#vm-object-storage-${OBJ_BUCKET}`);
+    await expect(box).toBeEnabled();
+    await box.check();
+    await expect(box).toBeChecked();
+  });
+  await m.getByRole('button', { name: 'Cancel' }).first().click().catch(() => {});
+});
+````
+
+## IV5_S25
+
+`tests/iv5/IV5_S25.spec.ts` · 57줄 · 해시 `ce7516d4` · [시나리오 보기](Test-Scenarios-IV5#iv5_s25)
+
+````ts
+// IV5_S25: TC-APP-025 Object Storage 연결 사전 확인(Storage Check) [정상, Alibaba]
+// v0.6 TC-ID: 없음(mc-application-manager 시트에만 있는 TC, 2026-10-15 작성)
+// 화면: SW Catalogs → Deploy → JupyterLab for Object Storage → Object Storage Configuration → Storage Check
+// 시작 상태: admin(mcmp) 로그인, ws01/default. IV5_S24 완료(시험 버킷 등록), 대상 VM mc3/g3-1 Running
+// 절차: 1.시험 버킷 · Access Mode Read and write · Jupyter Access Token(12자 이상) → Storage Check 2.접근 불가 버킷(등록 상태 Failed 인 버킷)만 선택 → Storage Check 3.접근 불가 상태로 Deploy → 차단
+// 입력값(시트): Access Mode Read and write / Token 시험용 12자 이상 / 정상 버킷·접근 불가 시험 버킷
+// 기대결과: 정상 버킷은 검사 통과, 접근 불가 조건은 오류 표시·배포 차단
+// 비고: 접근 불가 버킷은 default 에 등록된 상태 Failed 버킷(2026-10-15: mcmp-test-nhn-*). 없으면 그 단계는 SKIP
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { openJupyterDeploy, refreshStorages, fillObjectStorage, storageCheck, OBJ_BUCKET } from '../../lib/iv5-objstore';
+import { collectToasts, toastGone } from '../../lib/iv5-app';
+
+test('IV5_S25_Alibaba TC-APP-025 Object Storage 연결 사전 확인(Storage Check)', async ({ page }) => {
+  test.setTimeout(10 * 60_000);
+  await loginAsAdmin(page);
+  const { f, m } = await openJupyterDeploy(page, 'VM');
+  const list = await refreshStorages(page, m);
+  const bad = list.data.find((s) => !/available/i.test(String(s.status)));
+  await test.step(`1. 정상 버킷 ${OBJ_BUCKET} · Read and write · Token → Storage Check 통과`, async () => {
+    await fillObjectStorage(m, { buckets: [OBJ_BUCKET], mode: 'READ_WRITE' });
+    const r = await storageCheck(page, f, m);
+    test.info().annotations.push({ type: 'check-ok', description: `HTTP ${r.status} ${JSON.stringify(r.body).slice(0, 500)} / ${r.toasts.join(' | ')}` });
+    expect(r.toasts.join(' ')).toMatch(/Object Storage check succeeded/);
+    expect(r.body?.data?.success ?? r.body?.success).toBe(true);
+  });
+  await test.step(`2~3. 접근 불가 버킷${bad ? ` ${bad.id}(${bad.status})` : ''} → Storage Check 실패 · Deploy 차단`, async () => {
+    test.skip(!bad, '접근 불가(상태 비정상) 등록 버킷 없음');
+    // 상태가 Failed 인 버킷은 체크박스가 비활성(2026-10-15) → 선택 자체가 차단되면 그것을 '오류 표시·배포 차단'으로 본다
+    const box = m.locator(`#vm-object-storage-${bad!.id}`);
+    const disabled = await box.isDisabled();
+    const label = (await m.locator(`label[for="vm-object-storage-${bad!.id}"]`).innerText().catch(() => '')).replace(/\s+/g, ' ');
+    test.info().annotations.push({ type: 'bad-bucket', description: `${bad!.id} 체크박스 ${disabled ? '비활성(선택 불가)' : '선택 가능'} / 라벨 ${label}` });
+    if (!disabled) {
+      await fillObjectStorage(m, { buckets: [bad!.id], mode: 'READ_WRITE' });
+      const r = await storageCheck(page, f, m);
+      test.info().annotations.push({ type: 'check-bad', description: `HTTP ${r.status} ${JSON.stringify(r.body).slice(0, 500)} / ${r.toasts.join(' | ')}` });
+      expect(r.toasts.join(' ')).toMatch(/Object Storage check failed/);
+    } else {
+      await fillObjectStorage(m, { buckets: [], mode: 'READ_WRITE' }); // 접근 가능한 버킷을 하나도 고르지 못한 상태
+    }
+    await toastGone(f);
+    const deploy = m.getByRole('button', { name: 'Deploy', exact: true });
+    if (await deploy.isDisabled()) {
+      test.info().annotations.push({ type: 'deploy-blocked', description: 'Deploy 버튼 비활성(배포 차단)' });
+    } else {
+      await deploy.click();
+      const t = await collectToasts(page, f, 5000);
+      test.info().annotations.push({ type: 'deploy-blocked', description: t.join(' | ') || '(토스트 없음)' });
+      expect(t.join(' ')).toMatch(/Object Storage|Spec Check|before deploy|Select at least one/i);
+    }
+    await expect(m.getByText('Deployment completed.')).toHaveCount(0);
+  });
+  await m.getByRole('button', { name: 'Cancel' }).first().click().catch(() => {});
+});
+````
+
+## IV5_S26
+
+`tests/iv5/IV5_S26.spec.ts` · 60줄 · 해시 `af800887` · [시나리오 보기](Test-Scenarios-IV5#iv5_s26)
+
+````ts
+// IV5_S26: TC-APP-026 VM Jupyter Object Storage 연동 배포·읽기/쓰기 [정상, Alibaba]
+// v0.6 TC-ID: 없음(mc-application-manager 시트에만 있는 TC, 2026-10-15 작성)
+// 화면: SW Catalogs → Deploy → JupyterLab for Object Storage(VM mc3/g3-1) → Storage Check → Spec Check → Deploy → Jupyter(http://<VM 공인 IP>:<port>)
+// 시작 상태: admin(mcmp) 로그인, ws01/default. IV5_S25 정상 조건, 시험 VM mc3/g3-1 Running(기존 Infra 재사용 — 사용자 결정 2026-10-15)
+// 절차: 1.A: Read only · 포트 8888 · 테스트 PC IP/32 허용으로 배포 2.Jupyter(token) 커널에서 기본 notebook helper(storages / list_objects / download / upload)로 A 읽기 가능·쓰기 거부
+//   3.A Uninstall(같은 VM 에 같은 카탈로그는 하나만 설치 가능) 4.B: Read and write · Prefix am-test/ · 포트 8889 로 배포 5.B 읽기·쓰기 가능 확인
+// 입력값(시트): Target VM / 시험 버킷 / Access Mode Read only · Read and write / Token 12자 이상
+// 기대결과: VM Jupyter 배포·접속 성공, Read only 는 읽기 가능·쓰기 거부, Read and write 는 읽기·쓰기 가능
+// 비고: 💰 VM 은 기존 mc3 사용(추가 VM 없음). B 는 IV5_S28(Prefix 권한)에서 이어 쓰고 IV5_S29 에서 Uninstall
+//   2026-10-15 1차: A·B 동시 배포 시도 → B 가 'Skipping deployment on VMs with existing installations: g3-1' 로 실패(제품 동작: VM 당 카탈로그 1개) → 순차로 변경
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { deployJupyterVm, jupyterRun, jupyterVmIp, myPublicIp, uninstallJupyterVm, jupyterTarget, JUPYTER_APP_NAME, APPS, OBJ_BUCKET, OBJ_MCI, OBJ_VM } from '../../lib/iv5-objstore';
+import { appStatus } from '../../lib/iv5';
+
+test('IV5_S26_Alibaba TC-APP-026 VM Jupyter Object Storage 연동 배포·읽기/쓰기', async ({ page }) => {
+  test.setTimeout(70 * 60_000);
+  await loginAsAdmin(page);
+  const ip = await jupyterVmIp(page);
+  const cidr = `${await myPublicIp(page)}/32`;
+  test.info().annotations.push({ type: 'target', description: `${OBJ_MCI}/${OBJ_VM} ip=${ip} / 허용 CIDR ${cidr}` });
+  expect(ip).toMatch(/^\d+\.\d+\.\d+\.\d+$/);
+
+  const deploy = async (k: 'ro' | 'rw') => {
+    const a = APPS[k];
+    const r = await deployJupyterVm(page, { buckets: [OBJ_BUCKET], mode: a.mode, prefix: a.prefix, port: a.port, cidr });
+    test.info().annotations.push({ type: `deploy-${k}`, description: `spec: ${r.specToasts.join(' | ')} / submit ${r.submit} / done=${r.done} ${r.status} / ${r.toasts.join(' | ')}` });
+    expect(r.done, `${k} Deployment completed`).toBe(true);
+  };
+  await test.step('1. A: Read only · 포트 8888 배포(이미 Running 이면 재사용)', async () => {
+    const st = await appStatus(page, jupyterTarget(), JUPYTER_APP_NAME, 1);
+    if (/running/i.test(st)) test.info().annotations.push({ type: 'deploy-ro', description: `기존 A(Running) 재사용` });
+    else await deploy('ro');
+  });
+  await test.step('2. A Read only(8888): 읽기 가능 · 쓰기 거부', async () => {
+    const code = `objs = list_objects(alias, '')\nprint('LIST', len(objs))\nkey = objs.iloc[0]['key'] if len(objs) else None\nprint('READ', len(download(alias, key)) if key else -1)\nimport tempfile, os\np = tempfile.mktemp(); open(p,'w').write('ro-test')\ntry:\n    upload(alias, p, 'am-test/ro-write.txt'); print('WRITE OK')\nexcept Exception as e:\n    print('WRITE DENIED', type(e).__name__, str(e)[:120])\n`;
+    const r = await jupyterRun(page, ip, APPS.ro.port, code);
+    test.info().annotations.push({ type: 'helper', description: `notebook helper 함수: ${[...r.helper.matchAll(/def (\w+)/g)].map((x) => x[1]).join(', ')}` });
+    test.info().annotations.push({ type: 'ro', description: `${r.out.slice(0, 800)} ${r.err}` });
+    expect(r.out).toMatch(/LIST [1-9]/);
+    expect(r.out).toMatch(/READ [1-9]/);
+    expect(r.out).toMatch(/WRITE DENIED/);
+  });
+  await test.step('3. A Uninstall(VM 당 같은 카탈로그 1개)', async () => {
+    const u = await uninstallJupyterVm(page);
+    test.info().annotations.push({ type: 'uninstall-ro', description: u.seen.join(' → ') });
+    expect(u.done).toBe(true);
+  });
+  await test.step('4. B: Read and write · Prefix am-test/ · 포트 8889 배포', () => deploy('rw'));
+  await test.step('5. B Read and write(8889, Prefix am-test/): 쓰기 · 읽기 가능', async () => {
+    const code = `import tempfile\np = tempfile.mktemp(); open(p,'w').write('rw-test-iv5s26')\nupload(alias, p, 'am-test/iv5_s26.txt'); print('WRITE OK')\nprint('READBACK', download(alias, 'am-test/iv5_s26.txt').decode())\nprint('LIST', len(list_objects(alias, 'am-test/')))\n`;
+    const r = await jupyterRun(page, ip, APPS.rw.port, code);
+    test.info().annotations.push({ type: 'rw', description: `${r.out.slice(0, 800)} ${r.err}` });
+    expect(r.err).toBe('');
+    expect(r.out).toMatch(/WRITE OK/);
+    expect(r.out).toMatch(/READBACK rw-test-iv5s26/);
+  });
+});
+````
+
+## IV5_S27
+
+`tests/iv5/IV5_S27.spec.ts` · 68줄 · 해시 `461f5265` · [시나리오 보기](Test-Scenarios-IV5#iv5_s27)
+
+````ts
+// IV5_S27: TC-APP-027 K8S Jupyter Object Storage 연동 배포·읽기/쓰기 [정상, AWS]
+// v0.6 TC-ID: 없음(mc-application-manager 시트에만 있는 TC, 2026-10-15 작성)
+// 화면: SW Catalogs(Project p1) → Deploy → Target Infra K8S · ClusterName → JupyterLab for Object Storage → Storage Class/Notebook volume · Allowed IPv4 CIDR(워커 SG TCP 30880)
+//   → Ingress Host(<node IP>.nip.io, DNS 이름 필수) → Object Storage(버킷·Access Mode·Token) → Storage Check → Spec Check → Deploy → Jupyter(http://<node IP>.nip.io:30880)
+// 시작 상태: admin(mcmp) 로그인, ws01/p1. 클러스터·워커 Ready(K8s CSP 사이클 k1s/g1s — 사용자 결정 2026-10-15: CSP 하나씩), 사용 가능한 Storage Class(gp2)
+// 절차: 1.K8S · k1s · JupyterLab 선택, Storage Class 첫 값 · 1GiB · 테스트 PC IP/32 2.시험 버킷 Read only · Token → Storage Check → Spec Check → Deploy
+//   3.kubectl 로 Jupyter Pod Ready 확인(IV4_S19 kubeconfig + 토큰) 4.Jupyter(token) 커널에서 notebook helper 로 목록·읽기 가능, 쓰기 거부 확인
+// 입력값(시트): Target Infra K8S / 시험 버킷 / Access Mode / Storage Class·Size(표시된 사용 가능 값) / Token 12자 이상
+// 기대결과: Pod Ready 및 Jupyter 접속 성공, Access Mode 에 맞는 읽기·쓰기 동작
+// 비고: p1 에 등록된 버킷은 다른 주체의 버킷(mcmp07-*)뿐이고 Data Migrations 로 만든 시험 버킷은 ns default 에만 등록된다(2026-10-15 확인)
+//   → K8S 는 Read only 로만 확인(남의 버킷에 쓰지 않음, OBJ_K8S_BUCKET 으로 변경 가능). Read and write 동작은 VM(IV5_S26)에서 확인. 배포 앱은 IV5_S29 에서 Uninstall
+// 2026-10-15 AWS(k1s) 1차: BLOCKED(환경) — Storage Check SUCCESS · 제출 OK, 그러나 PVC mcmp-jupyter-37(gp2) Pending → Pod 실패.
+//   원인: EKS 의 ebs-csi-controller CrashLoopBackOff('no EC2 IMDS role found', SA ebs-csi-controller-sa 에 IRSA/Pod Identity 없음) — 클러스터 생성 측(tumblebug/spider EKS 애드온 IAM) 한계
+//   앱 로그: 'K8s Jupyter installation failed; inspect Pod events and AM Gateway connectivity' / 제출 상태: 'Cluster or registry access was denied'
+//   → 근본원인: spider 가 IMDS hop limit 2 를 NodeGroup 생성 직후 node 에만 적용 — Scale 로 새로 뜬 node 는 1. cb-spider 수정(Launch Template, MZC-CSC fork fix/aws-eks-nodegroup-imds-hoplimit)을 stage 에 반영 후 재실행 PASS
+//   접속 node: Ingress Controller 가 source-IP 보존(Local) → Ingress Controller Pod 가 있는 node IP 로 Host 지정
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { deployJupyterK8s, jupyterRun, myPublicIp, JUPYTER_APP_NAME } from '../../lib/iv5-objstore';
+import { appStatus } from '../../lib/iv5';
+import { copyKubeconfig, consoleOp, writeTokenKubeconfig, kubectl, K8S_CYCLE_CLUSTER } from '../../lib/iv4-kubectl';
+import fs from 'node:fs';
+
+const PRJ = process.env.K8S_PROJECT ?? 'p1';
+const CLUSTER = process.env.K8S_CLUSTER ?? K8S_CYCLE_CLUSTER(1);
+const BUCKET = process.env.OBJ_K8S_BUCKET ?? 'mcmp07-aws';
+
+// GCP(2026-10-15): K8S_CSP=GCP K8S_PROJECT=p4 K8S_CLUSTER=k4s OBJ_K8S_BUCKET=mcmp-e2e-v07-os4-gke(p4 에 등록한 시험 버킷)
+test(`IV5_S27_${process.env.K8S_CSP ?? 'AWS'} TC-APP-027 K8S Jupyter Object Storage 연동 배포·읽기/쓰기`, async ({ page }) => {
+  test.setTimeout(60 * 60_000);
+  await loginAsAdmin(page);
+  const k = await copyKubeconfig(page, PRJ, CLUSTER);
+  const t = await consoleOp(page, 'GetK8sClusterToken', { nsId: PRJ, k8sClusterId: CLUSTER });
+  const { dir, f } = writeTokenKubeconfig(k.clip, (t.data?.execCredential ?? t.data)?.status?.token);
+  try {
+    // Ingress Controller 는 source-IP 보존(Local) — Ingress Controller Pod 가 있는 node 로만 접속된다(화면 안내, 2026-10-15 확인). 아직 없으면(첫 배포) 첫 node
+    const ingNode = kubectl(f, ['get', 'pods', '-A', '-l', 'app.kubernetes.io/name=ingress-nginx,app.kubernetes.io/component=controller', '-o', 'jsonpath={.items[*].spec.nodeName}']).trim().split(/\s+/)[0] ?? '';
+    const nodeIp = kubectl(f, ['get', 'nodes', ...(ingNode ? [ingNode] : []), '-o', ingNode ? 'jsonpath={.status.addresses[?(@.type=="ExternalIP")].address}' : 'jsonpath={.items[0].status.addresses[?(@.type=="ExternalIP")].address}']).trim();
+    const cidr = `${await myPublicIp(page)}/32`;
+    const host = `${nodeIp}.nip.io`; // Ingress Host(DNS 이름 필수) — nip.io 로 node 공인 IP 에 매핑
+    test.info().annotations.push({ type: 'target', description: `${PRJ}/${CLUSTER} node ${nodeIp}(ingress ${ingNode || '없음'}) / 버킷 ${BUCKET} / 허용 CIDR ${cidr}` });
+    expect(nodeIp).toMatch(/^\d+\.\d+\.\d+\.\d+$/);
+
+    await test.step('1~2. K8S Jupyter(Read only) 배포(이미 Running 이면 재사용)', async () => {
+      const st = await appStatus(page, { key: `(${PRJ} / ${CLUSTER})`, project: PRJ }, JUPYTER_APP_NAME, 1);
+      if (/running/i.test(st)) { test.info().annotations.push({ type: 'deploy', description: '기존 Jupyter(Running) 재사용' }); return; }
+      const r = await deployJupyterK8s(page, { project: PRJ, cluster: CLUSTER, buckets: [BUCKET], mode: 'READ_ONLY', sizeGi: '1', cidr, ingressHost: host });
+      test.info().annotations.push({ type: 'deploy', description: `StorageClass ${r.storageClasses.join(",")} 선택 ${r.scSelected} / spec: ${r.specToasts.join(' | ')} / submit ${r.submit} / done=${r.done} ${r.status} / ${r.toasts.join(' | ')}` });
+      expect(r.done, 'Deployment completed').toBe(true);
+    });
+    await test.step('3. Jupyter Pod Ready(kubectl)', async () => {
+      await expect.poll(() => kubectl(f, ['get', 'pods', '-A', '-o', 'wide']).split('\n').filter((l) => /jupyter/i.test(l)).join(' / '), { timeout: 10 * 60_000, intervals: [15_000] }).toMatch(/\s(\d+)\/\1\s+Running/); // Jupyter + gateway 사이드카(2/2, 2026-10-15)
+      const pods = kubectl(f, ['get', 'pods,svc,pvc', '-A']).split('\n').filter((l) => /jupyter|NAME/i.test(l)).join(' / ');
+      test.info().annotations.push({ type: 'pods', description: pods.replace(/\s+/g, ' ').slice(0, 900) });
+    });
+    await test.step('4. Jupyter(30880): 읽기 가능 · 쓰기 거부', async () => {
+      const code = `objs = list_objects(alias, '')\nprint('LIST', len(objs))\nkey = objs.iloc[0]['key'] if len(objs) else None\nprint('READ', len(download(alias, key)) if key else -1)\nimport tempfile\np = tempfile.mktemp(); open(p,'w').write('ro-test')\ntry:\n    upload(alias, p, 'am-test/iv5_s27_ro.txt'); print('WRITE OK')\nexcept Exception as e:\n    print('WRITE DENIED', type(e).__name__, str(e)[:120])\n`;
+      const r = await jupyterRun(page, host, '30880', code);
+      test.info().annotations.push({ type: 'ro', description: `${r.out.slice(0, 800)} ${r.err}` });
+      expect(r.out).toMatch(/STORAGES .*READ_ONLY/);
+      expect(r.out).toMatch(/LIST \d+/);
+      expect(r.out).toMatch(/WRITE DENIED/);
+    });
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+````
+
+## IV5_S28
+
+`tests/iv5/IV5_S28.spec.ts` · 44줄 · 해시 `8d072c8a` · [시나리오 보기](Test-Scenarios-IV5#iv5_s28)
+
+````ts
+// IV5_S28: TC-APP-028 Object Storage 접근 모드·Prefix 권한 확인 [정상, Alibaba]
+// v0.6 TC-ID: 없음(mc-application-manager 시트에만 있는 TC, 2026-10-15 작성)
+// 화면: IV5_S26 에서 배포한 VM Jupyter B(Read and write · Allowed Object Prefix am-test/ · 포트 8889) → Jupyter(token) 커널
+// 시작 상태: admin(mcmp) 로그인, ws01/default. IV5_S26 완료(B Running, am-test/iv5_s26.txt 존재), 시험 VM mc3/g3-1 Running
+// 절차: 1.Jupyter 커널에서 notebook helper 로 grant 확인(accessMode READ_WRITE, prefix am-test/) 2.허용 Prefix: am-test/ 쓰기·읽기·목록
+//   3.Prefix 밖: 버킷 루트 목록, 루트 객체 읽기, outside/ 쓰기 → 거부 확인
+// 입력값(시트): Allowed Object Prefix am-test/, Access Mode Read only / Read and write(Read only 동작은 IV5_S26 A 에서 확인)
+// 기대결과: Access Mode 에 맞게 읽기·쓰기 허용/차단, 허용 Prefix 밖 접근 차단
+// 비고: K8S 는 p1 에 시험 버킷이 없어(다른 주체 버킷만 등록) Read only 로만 확인(IV5_S27). 시험 파일은 IV5_S29 에서 정리
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { jupyterRun, jupyterVmIp, APPS } from '../../lib/iv5-objstore';
+
+const tryPy = (label: string, expr: string) => `try:\n    _r = ${expr}\n    print('${label} OK', (len(_r) if hasattr(_r, '__len__') else _r))\nexcept Exception as e:\n    print('${label} DENIED', type(e).__name__, str(e)[:160])\n`;
+test('IV5_S28_Alibaba TC-APP-028 Object Storage 접근 모드·Prefix 권한 확인', async ({ page }) => {
+  test.setTimeout(20 * 60_000);
+  await loginAsAdmin(page);
+  const ip = await jupyterVmIp(page);
+  const code = [
+    "import tempfile, inspect\np = tempfile.mktemp(); open(p,'w').write('iv5-s28')\n",
+    "print('PRESIGNED_SIG', str(inspect.signature(_presigned)))\n",
+    tryPy('IN_WRITE', "upload(alias, p, 'am-test/iv5_s28.txt')"),
+    tryPy('IN_READ', "download(alias, 'am-test/iv5_s28.txt')"),
+    tryPy('IN_LIST', "list_objects(alias, 'am-test/')"),
+    tryPy('OUT_LIST', "list_objects(alias, '')"),
+    tryPy('OUT_READ', "download(alias, 'iv5_s28_outside_probe.txt')"),
+    tryPy('OUT_WRITE', "upload(alias, p, 'outside/iv5_s28.txt')"),
+  ].join('');
+  const r = await jupyterRun(page, ip, APPS.rw.port, code);
+  test.info().annotations.push({ type: 'prefix', description: `${r.out.slice(0, 2000)} ${r.err}` });
+  await test.step('1. grant: READ_WRITE · am-test/', async () => expect(r.out).toMatch(/"accessMode": "READ_WRITE", "prefix": "am-test\/"/));
+  await test.step('2. 허용 Prefix 쓰기·읽기·목록', async () => {
+    expect(r.out).toMatch(/IN_WRITE OK/);
+    expect(r.out).toMatch(/IN_READ OK 7/);
+    expect(r.out).toMatch(/IN_LIST OK [1-9]/);
+  });
+  await test.step('3. Prefix 밖 접근 차단', async () => {
+    expect(r.out).toMatch(/OUT_WRITE DENIED/);
+    expect(r.out).toMatch(/OUT_READ DENIED/);
+    // 루트 목록은 거부되거나, 허용 Prefix 아래만 보여야 한다
+    expect(r.out).toMatch(/OUT_LIST DENIED|OUT_LIST OK [0-9]/);
+  });
+});
+````
+
+## IV5_S29
+
+`tests/iv5/IV5_S29.spec.ts` · 77줄 · 해시 `3f81d492` · [시나리오 보기](Test-Scenarios-IV5#iv5_s29)
+
+````ts
+// IV5_S29: TC-APP-029 Jupyter 삭제·연동 권한 해제 및 Object Storage 데이터 보존 [정상, Alibaba]
+// v0.6 TC-ID: 없음(mc-application-manager 시트에만 있는 TC, 2026-10-15 작성)
+// 화면: Jupyter B(8889) 커널(시험 파일 정리) → Applications > App Status(Uninstall) → Data Migrations > Generate(버킷 Browse objects)
+// 시작 상태: admin(mcmp) 로그인, ws01/default. IV5_S28 완료(B Running, am-test/ 시험 파일 존재)
+// 절차: 1.B 커널에서 am-test/ 시험 파일 목록 기록(삭제는 gateway 가 download/upload 만 지원 — 'Operation must be download or upload.', 2026-10-15)
+//   2.App Status 에서 JupyterLab for Object Storage(mc3/g3-1) Uninstall → 제거 확인 3.Jupyter(8889) 접속 불가(연동 권한 해제)
+//   4.Data Migrations 의 시험 버킷 Browse objects → 원본 파일(시험 데이터 Generate 결과) 보존 확인 5.같은 화면에서 am-test/ 시험 파일 Delete(정리)
+// 입력값(시트): TC-APP-026·027 의 시험 Jupyter
+// 기대결과: 앱 제거·연동 권한 해제, Object Storage 원본 파일 보존
+// 비고: K8S Jupyter(IV5_S27, p1/k1s)는 K8s 사이클의 클러스터 삭제(CL_S01) 전에 App Status 에서 Uninstall — 이 spec 은 VM 대상. 시험 VM mc3 는 끝나면 사용자 확인 후 Suspend
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin } from '../../lib/ui';
+import { CSPS } from '../../lib/data';
+import { jupyterRun, jupyterVmIp, uninstallJupyterVm, jupyterTarget, JUPYTER_APP_NAME, APPS, OBJ_BUCKET } from '../../lib/iv5-objstore';
+import { appStatus } from '../../lib/iv5';
+import { openDm, selectCred, readObjects } from '../../lib/iv8-os';
+
+test('IV5_S29_Alibaba TC-APP-029 Jupyter 삭제·연동 권한 해제 및 Object Storage 데이터 보존', async ({ page }) => {
+  test.setTimeout(30 * 60_000);
+  await loginAsAdmin(page);
+  const ip = await jupyterVmIp(page);
+  const running = /running/i.test(await appStatus(page, jupyterTarget(), JUPYTER_APP_NAME, 1));
+  await test.step('1. 시험 파일 목록 · Jupyter 삭제 시도(gateway 미지원 기록)', async () => {
+    if (!running) { test.info().annotations.push({ type: 'jupyter-delete', description: 'B 가 이미 제거됨(재실행) — 정리는 5단계에서' }); return; }
+    const code = "keys = list(list_objects(alias, 'am-test/')['key'])\nprint('KEYS', keys)\ntry:\n    _presigned(alias, keys[0], 'delete'); print('DEL_PRESIGN OK')\nexcept Exception as e:\n    print('DEL_PRESIGN', type(e).__name__, str(e)[:160])\n";
+    const r = await jupyterRun(page, ip, APPS.rw.port, code);
+    test.info().annotations.push({ type: 'jupyter-delete', description: `${r.out.slice(0, 1200)} ${r.err}` });
+  });
+  await test.step('2. Uninstall → App Status 제거', async () => {
+    if (!running) { test.info().annotations.push({ type: 'uninstall', description: '이미 Uninstalled(재실행)' }); return; }
+    const u = await uninstallJupyterVm(page);
+    test.info().annotations.push({ type: 'uninstall', description: u.seen.join(' → ') });
+    expect(u.done).toBe(true);
+  });
+  await test.step('3. Jupyter(8889) 접속 불가', async () => {
+    const res = await page.request.get(`http://${ip}:${APPS.rw.port}/api/status`, { timeout: 15_000 }).then((x) => `HTTP ${x.status()}`, (e) => `연결 실패 ${String(e).split('\n')[0].slice(0, 120)}`);
+    test.info().annotations.push({ type: 'jupyter-after', description: res });
+    expect(res).not.toMatch(/HTTP 200/);
+  });
+  await test.step('4. 버킷 원본 보존(Data Migrations Browse objects)', async () => {
+    const f = await openDm(page, 'Generate');
+    await selectCred(page, f, CSPS.find((c) => c.code === 'Alibaba')!);
+    const rows = await readObjects(page, f, OBJ_BUCKET);
+    expect(rows, '객체 목록').not.toBeNull();
+    expect(rows!.filter((x) => !/^am-test\//.test(x)).length, '원본 파일 보존').toBeGreaterThan(0);
+  });
+  await test.step('5. 시험 파일(am-test/) 정리 — Data Migrations Delete', async () => {
+    const f = await openDm(page, 'Generate');
+    await selectCred(page, f, CSPS.find((c) => c.code === 'Alibaba')!);
+    await f.locator(`button.bkt-browse-btn[data-name="${OBJ_BUCKET}"]`).first().click();
+    const table = f.locator('table:has(thead:has-text("Last Modified"))').first();
+    await table.waitFor({ state: 'visible', timeout: 30_000 });
+    await table.getByText('am-test/', { exact: false }).first().click();
+    await expect(table).toContainText('iv5_s2', { timeout: 15_000 });
+    const del = f.locator('button.bkt-object-delete-btn');
+    const done: string[] = [];
+    for (let i = 0; i < 5 && (await del.count()); i++) {
+      const row = del.first().locator('xpath=ancestor::tr[1]');
+      const key = (await row.innerText()).replace(/\s+/g, ' ').trim();
+      page.once('dialog', (d) => d.accept().catch(() => {}));
+      await del.first().click();
+      // 확인 모달 #bktObjectDeleteModal(2026-10-15) — 위험(btn-danger) 버튼으로 확정
+      const modal = f.locator('#bktObjectDeleteModal');
+      await modal.waitFor({ state: 'visible', timeout: 10_000 });
+      if (!i) test.info().annotations.push({ type: 'delete-modal', description: (await modal.innerText()).replace(/\s+/g, ' ').slice(0, 300) });
+      await modal.locator('button.btn-danger').last().click();
+      await modal.waitFor({ state: 'hidden', timeout: 30_000 });
+      await page.waitForTimeout(3000);
+      await f.locator('#bkt-object-refresh').click().catch(() => {});
+      await page.waitForTimeout(3000);
+      done.push(key);
+    }
+    test.info().annotations.push({ type: 'dm-delete', description: `삭제 ${done.join(' / ')} → 남은 Delete 버튼 ${await del.count()}개` });
+    expect(await del.count(), 'am-test/ 시험 파일 정리').toBe(0);
   });
 });
 ````

@@ -1,6 +1,6 @@
 # Test Scenarios — IV5 SW 설치 (SW Catalog / App Status)
 
-> 생성: 2026-10-14 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
@@ -30,6 +30,12 @@
 | [IV5_S21](#iv5_s21) | [TC-APP-017](Test-Cases-APP#tc-app-017) | 애플리케이션 배포 상태 목록 갱신 (Refresh) | 정상 | ✅ 공통 | [IV5_S21](Test-Specs-IV5#iv5_s21) |
 | [IV5_S22](#iv5_s22) | [TC-APP-018](Test-Cases-APP#tc-app-018) | 애플리케이션 Rating 제출 | 정상 | ⏭️ 공통 | [IV5_S22](Test-Specs-IV5#iv5_s22) |
 | [IV5_S23](#iv5_s23) | [TC-APP-015](Test-Cases-APP#tc-app-015) | VM 다중 배포 (Clustering, Elasticsearch) | 정상 | ⬜ AWS | [IV5_S23](Test-Specs-IV5#iv5_s23) |
+| [IV5_S24](#iv5_s24) | [TC-APP-024](Test-Cases-APP#tc-app-024) | 등록된 Object Storage 조회·선택 | 정상 | ✅ Alibaba | [IV5_S24](Test-Specs-IV5#iv5_s24) |
+| [IV5_S25](#iv5_s25) | [TC-APP-025](Test-Cases-APP#tc-app-025) | Object Storage 연결 사전 확인 (Storage Check) | 정상 | ✅ Alibaba | [IV5_S25](Test-Specs-IV5#iv5_s25) |
+| [IV5_S26](#iv5_s26) | [TC-APP-026](Test-Cases-APP#tc-app-026) | VM Jupyter Object Storage 연동 배포·읽기/쓰기 | 정상 | ✅ Alibaba | [IV5_S26](Test-Specs-IV5#iv5_s26) |
+| [IV5_S27](#iv5_s27) | [TC-APP-027](Test-Cases-APP#tc-app-027) | K8S Jupyter Object Storage 연동 배포·읽기/쓰기 | 정상 | ✅ AWS, GCP | [IV5_S27](Test-Specs-IV5#iv5_s27) |
+| [IV5_S28](#iv5_s28) | [TC-APP-028](Test-Cases-APP#tc-app-028) | Object Storage 접근 모드·Prefix 권한 확인 | 정상 | ✅ Alibaba | [IV5_S28](Test-Specs-IV5#iv5_s28) |
+| [IV5_S29](#iv5_s29) | [TC-APP-029](Test-Cases-APP#tc-app-029) | Jupyter 삭제·연동 권한 해제 및 Object Storage 데이터 보존 | 정상 | ✅ Alibaba | [IV5_S29](Test-Specs-IV5#iv5_s29) |
 
 ## 상세
 
@@ -87,10 +93,10 @@
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) — [K8s k1d] v07 PASS(137s): [cluster] p1/k1d: status=Active version=1.35 nodegroup=1 / [deploy-target] K8S namespace=p1 cluster=k1d (Catalog Deploy 모달에서 선택) / [deploy-input] App=[Nginx] 0.16.8 Port=80 / [spec-check] (변화 없음) / [deploy-result] modalClosed=false msgs=Deployment compl… · 녹화 `v07_IV5_S02_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) — [2026-10-15 K8s CSP 사이클 재실행, p1/k1s] v07 PASS: SW Catalogs → K8S Nginx(Helm) 배포 → App Status Running \|\| 이전 기록: [K8s k1d] v07 PASS(137s): [cluster] p1/k1d: status=Active version=1.35 nodegroup=1 / [deploy-target] K8S namespace=p1 cluster=k1d (Catalog Deploy 모달에서 선택) / [deploy-inp… · 녹화 `v07_IV5_S02_AWS.webm`
 - **Azure** ✅ PASS (2026-10-13) — [p2 생성 → k2e 타입 B(Cluster+NodeGroup g2e 동시 생성, Standard_E4as_v6 4 vCPU/32GB, node 1, 1.36.4, 약 6분 Active) → 실행 → k2e 삭제] SW Catalogs Deploy → K8S, namespace p2(고정), Cluster k2e, [Nginx] 0.16.8, Port 80 → Spec Check → Deploy → "Deployment completed" → App Status "K8S (p2 / k2e) N… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S02_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-13) — [p3 생성 → k3(1.35.7-aliyun.1, 타입 A, 약 4분 Active) + NodeGroup g3(ecs.e-c1m4.xlarge, cloud_essd 40GB, node 1, 약 2분 Active) → 실행 → k3 삭제] SW Catalogs Deploy → K8S, namespace p3(고정), Cluster k3, [Nginx] 0.16.8, Port 80 → Spec Check → Deploy → "Deployment completed" → App Status "K8S … · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S02_Alibaba.webm`
-- **GCP** ✅ PASS (2026-10-13) — [p4 생성 → k4 타입 B(Cluster+NodeGroup g4 동시 생성, e2-highmem-4 4 vCPU/32GB, node 1, 1.35.6-gke, NodeGroup 약 3분·Cluster 약 11분 Active) → 실행 → k4 삭제] SW Catalogs Deploy → K8S, namespace p4(고정), Cluster k4, [Nginx] 0.16.8, Port 80 → Spec Check → Deploy → "Deployment completed" → App Stat… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S02_GCP.webm`
+- **GCP** ✅ PASS (2026-10-15) — [2026-10-15 K8s CSP 사이클 재실행, p4/k4s] v07 PASS: SW Catalogs → K8S Nginx(Helm) 배포 → App Status Running \|\| 이전 기록: [p4 생성 → k4 타입 B(Cluster+NodeGroup g4 동시 생성, e2-highmem-4 4 vCPU/32GB, node 1, 1.35.6-gke, NodeGroup 약 3분·Cluster 약 11분 Active) → 실행 → k4 삭제] SW Catalogs Deploy → K8S, … · 녹화 `v07_IV5_S02_GCP.webm`
 - **Tencent** ❌ FAIL (2026-10-13) — [p5 생성 → k5 타입 A(1.34.1, 약 5분 Active) → NodeGroup g5(S8.LARGE16 4 vCPU/16GB, CLOUD_BSSD 50GB, node 1 — 노드풀 Active 후 약 1분 뒤 node 연결) → 실행 → 정리(g5 삭제 → k5 삭제)] SW Catalogs Deploy → K8S, namespace p5, Cluster k5, [Nginx] 0.16.8, Port 80 → Spec Check → Deploy 후 모달에 성공/오류 문구 없이 남고(Az… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S02_Tencent.webm`
 - **NHN Cloud** ✅ PASS (2026-10-13) — [사용자 지시로 default 프로젝트에서 재시도] p6 기본 폼은 OverQuota 로 BLOCKED 였음 → default 프로젝트 Expert Creation 으로 k6 생성(기존 vNet nhn-kr1-22c68100…/subnet-0, sg6, v1.33.4, NodeGroup g6 r2.c4m16 key6 node1, 약 17분 후 Active). SW Catalogs → Nginx Helm chart(Port 80) → Spec Check → Deploy → App Status Ru…
 - **NCP** ✅ PASS (2026-10-13) — [사용자 지시로 default 프로젝트에서 재시도] p7 기본 폼은 VPC 한도(1015009)로 BLOCKED 였음 → default 프로젝트 Expert Creation 으로 k7 생성(기존 VPC ncp-kr-142413 / subnet tbr0u59a2lnobtpbef14-subnet-3(10.156.0.0/18) / SG ncp-kr-365868 / 1.34.3-nks.2 / NodeGroup g7a s4-g3 key7 node1, 약 11분 후 Active). NodeGroup 이름 …
@@ -214,10 +220,10 @@ Nginx(Helm)가 Running / Health Check Healthy 이고 Pod 가 모두 running 이�
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) — [K8s k1d] v07 PASS(23s): [target] K8s cluster (Infra 아님): p1 / k1d / [app-status] Nginx for Kubernetes@k1d: Running :: K8S (p1 / k1d) Nginx for Kubernetes Running 2026-10-07 05:42:52 Restart Stop Uninstall Rating / [app-detail] Application Detail Application Overview Nginx for K… · 녹화 `v07_IV5_S06_AppStatus_CheckK8sSw_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) — [2026-10-15 K8s CSP 사이클 재실행, p1/k1s] v07 PASS: App Status → Application Detail: Running·Healthy·Pod Ready \|\| 이전 기록: [K8s k1d] v07 PASS(23s): [target] K8s cluster (Infra 아님): p1 / k1d / [app-status] Nginx for Kubernetes@k1d: Running :: K8S (p1 / k1d) Nginx for Kubernetes Running … · 녹화 `v07_IV5_S06_AppStatus_CheckK8sSw_AWS.webm`
 - **Azure** ✅ PASS (2026-10-13) — [p2 생성 → k2e 타입 B(Cluster+NodeGroup g2e 동시 생성, Standard_E4as_v6 4 vCPU/32GB, node 1, 1.36.4, 약 6분 Active) → 실행 → k2e 삭제] App Status K8S 행 선택 → Application Detail: Status Running, Health Check Healthy, Pod 1/1 running. 서비스 PUBLIC IP 없음 → 외부 호출 없이 상태·Health 로 확인 · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S06_AppStatus_CheckK8sSw_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-13) — [p3 생성 → k3(1.35.7-aliyun.1, 타입 A, 약 4분 Active) + NodeGroup g3(ecs.e-c1m4.xlarge, cloud_essd 40GB, node 1, 약 2분 Active) → 실행 → k3 삭제] App Status K8S 행 선택 → Application Detail: Status Running, Health Check Healthy, Pod 1/1 running, 성능 지표 CPU 0% / Memory 0.02%. 서비스 PUBLIC IP 없음 → … · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S06_AppStatus_CheckK8sSw_Alibaba.webm`
-- **GCP** ✅ PASS (2026-10-13) — [p4 생성 → k4 타입 B(Cluster+NodeGroup g4 동시 생성, e2-highmem-4 4 vCPU/32GB, node 1, 1.35.6-gke, NodeGroup 약 3분·Cluster 약 11분 Active) → 실행 → k4 삭제] Application Detail: Status Running, Health Check Healthy, Pod 1/1 running. 서비스 PUBLIC IP 없음 → 외부 호출 없이 상태·Health 로 확인 · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S06_AppStatus_CheckK8sSw_GCP.webm`
+- **GCP** ✅ PASS (2026-10-15) — [2026-10-15 K8s CSP 사이클 재실행, p4/k4s] v07 PASS: App Status → Application Detail: Running·Healthy·Pod Ready \|\| 이전 기록: [p4 생성 → k4 타입 B(Cluster+NodeGroup g4 동시 생성, e2-highmem-4 4 vCPU/32GB, node 1, 1.35.6-gke, NodeGroup 약 3분·Cluster 약 11분 Active) → 실행 → k4 삭제] Application Detail: S… · 녹화 `v07_IV5_S06_AppStatus_CheckK8sSw_GCP.webm`
 - **Tencent** 🚧 BLOCKED (2026-10-13) — [p5 생성 → k5 타입 A(1.34.1, 약 5분 Active) → NodeGroup g5(S8.LARGE16 4 vCPU/16GB, CLOUD_BSSD 50GB, node 1 — 노드풀 Active 후 약 1분 뒤 node 연결) → 실행 → 정리(g5 삭제 → k5 삭제)] 선행 IV5_S02 배포가 Failed → 확인할 Running 앱 없음(App Status Nginx for Kubernetes Failed) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S06_AppStatus_CheckK8sSw_Tencent.webm`
 - **NHN Cloud** ✅ PASS (2026-10-13) — [default 프로젝트 k6] App Status 에서 Nginx 워크로드 Healthy, Pod 1/1 확인
 - **NCP** ✅ PASS (2026-10-13) — [default 프로젝트 k7] Application Detail: Status Running, Health Check Healthy, Pod 1/1. 서비스 PUBLIC IP 없음 → 상태/Health Check 로 확인
@@ -277,10 +283,10 @@ Uninstall 후 App Status 에서 제거되고 Nginx Pod/서비스가 정리된다
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) — v07 PASS(40s): [target] K8s cluster (Infra 아님): p1 / k1d / [app-status] Nginx for Kubernetes@k1d: Running :: K8S (p1 / k1d) Nginx for Kubernetes Running 2026-10-07 06:21:52 Restart Stop Uninstall Rating / [app-action] Nginx for Kubernetes: Uninstall 클릭 (확인창: Nginx for Kubernetes… · 녹화 `v07_IV5_S08_AppStatus_UninstallK8sSw_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) — [2026-10-15 K8s CSP 사이클 재실행, p1/k1s] v07 PASS: App Status Nginx for Kubernetes Uninstall → Uninstalled \|\| 이전 기록: v07 PASS(40s): [target] K8s cluster (Infra 아님): p1 / k1d / [app-status] Nginx for Kubernetes@k1d: Running :: K8S (p1 / k1d) Nginx for Kubernetes Running 2026-10-07 06… · 녹화 `v07_IV5_S08_AppStatus_UninstallK8sSw_AWS.webm`
 - **Azure** ✅ PASS (2026-10-13) — [p2 생성 → k2e 타입 B(Cluster+NodeGroup g2e 동시 생성, Standard_E4as_v6 4 vCPU/32GB, node 1, 1.36.4, 약 6분 Active) → 실행 → k2e 삭제] Nginx for Kubernetes Running → Uninstall(확인창 UNINSTALL (K8S)) → Uninstalled(04:36:05 UTC). 이후 k2e 삭제("Would you like to delete K8s ?" → 11초 후 목록에서 제거, 재조회로 p2… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-13) — [p3 생성 → k3(1.35.7-aliyun.1, 타입 A, 약 4분 Active) + NodeGroup g3(ecs.e-c1m4.xlarge, cloud_essd 40GB, node 1, 약 2분 Active) → 실행 → k3 삭제] Nginx for Kubernetes Running → Uninstall(확인창 UNINSTALL (K8S)) → Uninstalled(02:54:13 UTC). 이후 클러스터 k3 삭제("Would you like to delete K8s ?" → 11초 후… · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_Alibaba.webm`
-- **GCP** ✅ PASS (2026-10-13) — [p4 생성 → k4 타입 B(Cluster+NodeGroup g4 동시 생성, e2-highmem-4 4 vCPU/32GB, node 1, 1.35.6-gke, NodeGroup 약 3분·Cluster 약 11분 Active) → 실행 → k4 삭제] Nginx for Kubernetes Running → Uninstall(확인창 UNINSTALL (K8S)) → Uninstalled(05:00:15 UTC). 이후 k4 삭제(11초 후 목록에서 제거, 재조회로 p4 클러스터 없음 확인) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_GCP.webm`
+- **GCP** ✅ PASS (2026-10-15) — [2026-10-15 K8s CSP 사이클 재실행, p4/k4s] v07 PASS: App Status Nginx for Kubernetes Uninstall → Uninstalled \|\| 이전 기록: [p4 생성 → k4 타입 B(Cluster+NodeGroup g4 동시 생성, e2-highmem-4 4 vCPU/32GB, node 1, 1.35.6-gke, NodeGroup 약 3분·Cluster 약 11분 Active) → 실행 → k4 삭제] Nginx for Kubernetes Run… · 녹화 `v07_IV5_S08_AppStatus_UninstallK8sSw_GCP.webm`
 - **Tencent** 🚧 BLOCKED (2026-10-13) — [p5 생성 → k5 타입 A(1.34.1, 약 5분 Active) → NodeGroup g5(S8.LARGE16 4 vCPU/16GB, CLOUD_BSSD 50GB, node 1 — 노드풀 Active 후 약 1분 뒤 node 연결) → 실행 → 정리(g5 삭제 → k5 삭제)] 선행 IV5_S02 배포가 Failed → Uninstall 대상 Running 앱 없음 · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_Tencent.webm`
 - **NHN Cloud** ✅ PASS (2026-10-13) — [default 프로젝트 k6] Nginx Uninstall → App Status Uninstalled(07:33:06 UTC)
 - **NCP** ✅ PASS (2026-10-13) — [default 프로젝트 k7] Nginx for Kubernetes Uninstall → App Status Uninstalled(07:57:02)
@@ -308,7 +314,7 @@ Repository 목록 화면 표시, 등록된 Nexus repository 정보 표시, 목�
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: 빈 목록(0건) = API 0건, 오류 없음 · 녹화 `results-v07/iv5app/v07_IV5_S09.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: 빈 목록(0건) = API 0건, 오류 없음 · 녹화 `v07_IV5_S09.webm`
 
 ### IV5_S10
 
@@ -332,7 +338,7 @@ Repository 생성 성공 메시지, 목록에 신규 항목, Nexus 에 동일 re
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: "Repository created successfully." → 목록 표시, Nexus docker/hosted, url …/repository/am-test-docker-hosted · 녹화 `results-v07/iv5app/v07_IV5_S10.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: "Repository created successfully." → 목록 표시, Nexus docker/hosted, url …/repository/am-test-docker-hosted · 녹화 `v07_IV5_S10.webm`
 
 ### IV5_S11
 
@@ -356,7 +362,7 @@ Repository 상세 화면 표시(Name, Format, Type, URL)
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: Detail: am-test-docker-hosted \| docker \| …/repository/am-test-docker-hosted \| hosted · 녹화 `results-v07/iv5app/v07_IV5_S11.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: Detail: am-test-docker-hosted \| docker \| …/repository/am-test-docker-hosted \| hosted · 녹화 `v07_IV5_S11.webm`
 
 ### IV5_S12
 
@@ -380,7 +386,7 @@ Built-in Catalog 목록 표시, 이름·요약·Category·Rating 영역 표시
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: 12종 표시(API 13건, 1건 묶임), Rating 0 (0) · 녹화 `results-v07/iv5app/v07_IV5_S12.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: 12종 표시(API 13건, 1건 묶임), Rating 0 (0) · 녹화 `v07_IV5_S12.webm`
 
 ### IV5_S13
 
@@ -404,7 +410,7 @@ Built-in Catalog 목록 표시, 이름·요약·Category·Rating 영역 표시
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: Ref https://www.elastic.co/elasticsearch/, TAGS, CPU 4/MEM 8/DISK 4, Deployment Status → 접힘 후 12건 유지 · 녹화 `results-v07/iv5app/v07_IV5_S13.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: Ref https://www.elastic.co/elasticsearch/, TAGS, CPU 4/MEM 8/DISK 4, Deployment Status → 접힘 후 12건 유지 · 녹화 `v07_IV5_S13.webm`
 
 ### IV5_S14
 
@@ -428,7 +434,7 @@ Built-in Catalog 목록 표시, 이름·요약·Category·Rating 영역 표시
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: Docker Hub 8건(ghost, bitnami/ghost …), Artifact Hub 8건 · 녹화 `results-v07/iv5app/v07_IV5_S14.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: Docker Hub 8건(ghost, bitnami/ghost …), Artifact Hub 8건 · 녹화 `v07_IV5_S14.webm`
 
 ### IV5_S15
 
@@ -452,7 +458,7 @@ Built-in Catalog 목록 표시, 이름·요약·Category·Rating 영역 표시
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: 반입 요청(POST /catalog/docker/register) 접수 → 실패 메시지 표시. Nexus docker 레지스트리(:5000)가 403 "You must accept the End User License Agreement" 로 push 거부 → 반입 실패(콘솔 밖 사전 설정: Nexus EULA 수락 필요) · 녹화 `results-v07/iv5app/v07_IV5_S15.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: 반입 요청(POST /catalog/docker/register) 접수 → 실패 메시지 표시. Nexus docker 레지스트리(:5000)가 403 "You must accept the End User License Agreement" 로 push 거부 → 반입 실패(콘솔 밖 사전 설정: Nexus EULA 수락 필요) · 녹화 `v07_IV5_S15.webm`
 
 ### IV5_S16
 
@@ -476,7 +482,7 @@ Catalog 등록 성공 메시지, Ghost CMS 목록 표시, 상세에 설명·spec
 
 **결과 (v07)**
 
-- **공통** 🚧 BLOCKED (2026-10-14) — v07 BLOCKED: 선행 IV5_S15 반입 실패로 Existing Package 의 Category 목록이 비어 진행 불가. Nexus docker 레지스트리(:5000)가 403 "You must accept the End User License Agreement" 로 push 거부 → 반입 실패(콘솔 밖 사전 설정: Nexus EULA 수락 필요)
+- **공통** 🚧 BLOCKED (2026-10-14) — v07 BLOCKED: 선행 IV5_S15 반입 실패로 Existing Package 의 Category 목록이 비어 진행 불가. Nexus docker 레지스트리(:5000)가 403 "You must accept the End User License Agreement" 로 push 거부 → 반입 실패(콘솔 밖 사전 설정: Nexus EULA 수락 필요) · 녹화 `v07_IV5_S16.webm`
 
 ### IV5_S17
 
@@ -500,7 +506,7 @@ Catalog 수정 성공 메시지, 상세 재조회 시 수정값, 목록 갱신
 
 **결과 (v07)**
 
-- **공통** 🚧 BLOCKED (2026-10-14) — v07 BLOCKED: 선행 IV5_S16 BLOCKED(Ghost CMS 없음)
+- **공통** 🚧 BLOCKED (2026-10-14) — v07 BLOCKED: 선행 IV5_S16 BLOCKED(Ghost CMS 없음) · 녹화 `v07_IV5_S17.webm`
 
 ### IV5_S18
 
@@ -592,7 +598,7 @@ Repository 삭제 성공 메시지, 목록에서 제거, Nexus 에서도 제거
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: Refresh → GET 200, 갱신 시각 변경, 전체 20건 = 응답 20건(VM/K8S) · 녹화 `results-v07/iv5app/v07_IV5_S21.webm`
+- **공통** ✅ PASS (2026-10-14) — v07 PASS: Refresh → GET 200, 갱신 시각 변경, 전체 20건 = 응답 20건(VM/K8S) · 녹화 `v07_IV5_S21.webm`
 
 ### IV5_S22
 
@@ -616,7 +622,7 @@ Rating 제출 성공 메시지, Rating 점수 또는 건수 갱신
 
 **결과 (v07)**
 
-- **공통** ⏭️ SKIP (2026-10-14) — v07 SKIP: App Status 20건이 모두 UNINSTALLED(18)·FAILED(2) → Rating 버튼 비활성, 대상 없음
+- **공통** ⏭️ SKIP (2026-10-14) — v07 SKIP: App Status 20건이 모두 UNINSTALLED(18)·FAILED(2) → Rating 버튼 비활성, 대상 없음 · 녹화 `v07_IV5_S22.webm`
 
 ### IV5_S23
 
@@ -637,3 +643,148 @@ Rating 제출 성공 메시지, Rating 점수 또는 건수 갱신
 **기대결과**
 
 Elasticsearch clustering 배포 요청 생성, 선택 VM 들에 node 구성, Apps Status 배포 성공
+
+### IV5_S24
+
+**등록된 Object Storage 조회·선택**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-024](Test-Cases-APP#tc-app-024) 등록된 Object Storage 조회·선택 |
+| 화면 | Applications > SW Catalogs (iframe :18084/web/applications/swcatalog) → Deploy → Application Installation → [JupyterLab for Object Storage] → Object Storage Configuration |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. default 에 시험 버킷 mcmp-e2e-v07-osam(Alibaba, Data Migrations 로 생성, 객체 10개) 등록, 대상 VM mc3/g3-1 Running |
+| 자동화 | [IV5_S24](Test-Specs-IV5#iv5_s24) |
+
+**절차**
+
+1.Deploy → VM · Infra mc3 · VM g3-1 · JupyterLab for Object Storage 2.Registered Object Storage Refresh(GET /applications/object-storages?namespace=default) 3.시험 버킷 선택(Deploy 는 누르지 않음)
+
+**기대결과**
+
+선택 Project 의 등록 버킷 목록 표시, 사용 가능한 시험 버킷 선택 가능
+
+**결과 (v07)**
+
+- **Alibaba** ✅ PASS (2026-10-15) — v07 PASS: 등록 버킷 목록 표시, 시험 버킷 mcmp-e2e-v07-osam 선택 · 녹화 `v07_IV5_S24_Alibaba.webm`
+
+### IV5_S25
+
+**Object Storage 연결 사전 확인 (Storage Check)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-025](Test-Cases-APP#tc-app-025) Object Storage 연결 사전 확인(Storage Check) |
+| 화면 | Applications > SW Catalogs (iframe :18084/web/applications/swcatalog) → Deploy → JupyterLab for Object Storage → Object Storage Configuration → Storage Check |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV5_S24 완료(시험 버킷 등록), 대상 VM mc3/g3-1 Running |
+| 자동화 | [IV5_S25](Test-Specs-IV5#iv5_s25) |
+
+**절차**
+
+1.시험 버킷 · Access Mode Read and write · Jupyter Access Token(12자 이상) → Storage Check 2.접근 불가 버킷(등록 상태 Failed)만 선택 → Storage Check 3.접근 불가 상태로 Deploy → 차단
+
+**기대결과**
+
+정상 버킷은 검사 통과, 접근 불가 조건은 오류 표시·배포 차단
+
+**결과 (v07)**
+
+- **Alibaba** ✅ PASS (2026-10-15) — v07 PASS: 정상 버킷 Storage Check 통과, 상태 Failed 버킷은 선택 비활성(배포 차단) · 녹화 `v07_IV5_S25_Alibaba.webm`
+
+### IV5_S26
+
+**VM Jupyter Object Storage 연동 배포·읽기/쓰기**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-026](Test-Cases-APP#tc-app-026) VM Jupyter Object Storage 연동 배포·읽기/쓰기 |
+| 화면 | Applications > SW Catalogs (iframe :18084/web/applications/swcatalog) → Deploy → JupyterLab for Object Storage(VM mc3/g3-1) → Storage Check → Spec Check → Deploy → Jupyter(http://<VM 공인 IP>:<port>) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV5_S25 정상 조건, 시험 VM mc3/g3-1 Running(기존 Infra 재사용 — 사용자 결정 2026-10-15) |
+| 자동화 | [IV5_S26](Test-Specs-IV5#iv5_s26) |
+
+**절차**
+
+1.A: Read only · 포트 8888 · 테스트 PC IP/32 로 배포 2.Jupyter(token) 커널 notebook helper(storages/list_objects/download/upload)로 A 읽기 가능·쓰기 거부 3.A Uninstall 4.B: Read and write · Prefix am-test/ · 포트 8889 로 배포 5.B 읽기·쓰기 가능
+
+**기대결과**
+
+VM Jupyter 배포·접속 성공, Read only 는 읽기 가능·쓰기 거부, Read and write 는 읽기·쓰기 가능
+
+**결과 (v07)**
+
+- **Alibaba** ✅ PASS (2026-10-15) — v07 PASS: A(Read only): LIST 10·READ OK·WRITE 거부 → Uninstall → B(Read and write): WRITE·READBACK OK. 1차(A·B 동시 배포)는 B 가 "Skipping deployment on VMs with existing installations: g3-1" 로 실패해 FAIL → 순차 시나리오로 바꿔 재실행 PASS. 결함 후보: 같은 VM 에 같은 카탈로그 설치 시 서버는 1초 만에 실패하나 모달은 약 30분 뒤 사유 없이 … · 녹화 `v07_IV5_S26_Alibaba.webm`
+
+### IV5_S27
+
+**K8S Jupyter Object Storage 연동 배포·읽기/쓰기**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-027](Test-Cases-APP#tc-app-027) K8S Jupyter Object Storage 연동 배포·읽기/쓰기 |
+| 화면 | Applications > SW Catalogs (iframe :18084/web/applications/swcatalog)(Project p1) → Deploy → Target Infra K8S · ClusterName → JupyterLab for Object Storage → Storage Class/Notebook volume · Allowed IPv4 CIDR → Ingress Host(<node IP>.nip.io) → Object Storage → Storage Check → Spec Check → Deploy → Jupyter(http://<node IP>.nip.io:30880) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=p1. K8s CSP 사이클 클러스터 k1s/g1s 워커 Ready, Storage Class gp2 |
+| 자동화 | [IV5_S27](Test-Specs-IV5#iv5_s27) |
+
+**절차**
+
+1.K8S · k1s · JupyterLab, Storage Class 첫 값 · 1GiB · 테스트 PC IP/32 2.시험 버킷 Read only · Token → Storage Check → Spec Check → Deploy 3.kubectl 로 Jupyter Pod Ready(IV4_S19 kubeconfig+토큰) 4.Jupyter 커널에서 목록·읽기 가능, 쓰기 거부
+
+**기대결과**
+
+Pod Ready 및 Jupyter 접속 성공, Access Mode 에 맞는 읽기·쓰기 동작
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-15) — v07 PASS: Pod 2/2 Running, LIST 7·READ OK, WRITE 거부(Read only). 1차는 BLOCKED(환경): PVC mcmp-jupyter-37(gp2) Pending — EKS ebs-csi-controller "no EC2 IMDS role found"(Scale 로 새로 뜬 node 의 IMDS hop limit 1). cb-spider 수정(MZC-CSC/cb-spider#201, 0.13.17-mzc-eks-lt2)을 stage 에 반영 후 재실행 P… · 녹화 `v07_IV5_S27_AWS.webm`
+- **GCP** ✅ PASS (2026-10-15) — v07 PASS: (2026-10-15 저녁, stage 재시작 후) Pod 2/2 Running, StorageClass standard-rwo, grant READ_ONLY, 목록 조회 성공(빈 버킷 0건), WRITE 거부. 끝난 뒤 Uninstall·PVC(42)·버킷 정리. 낮 실행은 p4 시험 버킷 미등록으로 미실행
+
+### IV5_S28
+
+**Object Storage 접근 모드·Prefix 권한 확인**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-028](Test-Cases-APP#tc-app-028) Object Storage 접근 모드·Prefix 권한 확인 |
+| 화면 | IV5_S26 에서 배포한 VM Jupyter B(Read and write · Allowed Object Prefix am-test/ · 포트 8889) → Jupyter(token) 커널 |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV5_S26 완료(B Running, am-test/iv5_s26.txt 존재), 시험 VM mc3/g3-1 Running |
+| 자동화 | [IV5_S28](Test-Specs-IV5#iv5_s28) |
+
+**절차**
+
+1.notebook helper 로 grant 확인(accessMode READ_WRITE, prefix am-test/) 2.허용 Prefix am-test/ 쓰기·읽기·목록 3.Prefix 밖: 루트 목록, 루트 객체 읽기, outside/ 쓰기 → 거부
+
+**기대결과**
+
+Access Mode 에 맞게 읽기·쓰기 허용/차단, 허용 Prefix 밖 접근 차단
+
+**결과 (v07)**
+
+- **Alibaba** ✅ PASS (2026-10-15) — v07 PASS: am-test/ 허용(쓰기·읽기·목록), Prefix 밖은 읽기·쓰기 거부, 루트 목록은 Prefix 하위만 보임 · 녹화 `v07_IV5_S28_Alibaba.webm`
+
+### IV5_S29
+
+**Jupyter 삭제·연동 권한 해제 및 Object Storage 데이터 보존**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-APP-029](Test-Cases-APP#tc-app-029) Jupyter 삭제·연동 권한 해제 및 Object Storage 데이터 보존 |
+| 화면 | Jupyter B(8889) 커널 → Applications > App Status(Uninstall) → Data Migrations > Generate(버킷 Browse objects) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV5_S28 완료(B Running, am-test/ 시험 파일 존재) |
+| 자동화 | [IV5_S29](Test-Specs-IV5#iv5_s29) |
+
+**절차**
+
+1.B 커널에서 am-test/ 시험 파일 목록 기록 2.App Status 에서 JupyterLab for Object Storage(mc3/g3-1) Uninstall → 제거 확인 3.Jupyter(8889) 접속 불가 4.Data Migrations 시험 버킷 Browse objects → 원본 파일 보존 5.am-test/ 시험 파일 Delete(정리)
+
+**기대결과**
+
+앱 제거·연동 권한 해제, Object Storage 원본 파일 보존
+
+**결과 (v07)**
+
+- **Alibaba** ✅ PASS (2026-10-15) — v07 PASS: Uninstall → 앱 제거·8889 접속 불가, 원본 객체 보존, 시험 파일은 Data Migrations Delete 로 정리. K8S 쪽(IV5_S27 AWS·GCP)도 App Status Uninstall 로 Pod·Service·Ingress 제거 확인 — PVC 는 남아 kubectl 로 삭제(AWS mcmp-jupyter-37/39/40, GCP 42; 결함 후보) · 녹화 `v07_IV5_S29_Alibaba.webm`

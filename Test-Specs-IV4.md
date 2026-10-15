@@ -1,6 +1,6 @@
 # Test Specs — IV4 Infra / K8s 제어
 
-> 생성: 2026-10-14 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리오번호>` 섹션이 있고 앵커는 `#<시나리오번호 소문자>` 입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
@@ -8,7 +8,7 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | 시나리오 | 파일 | 줄 | 해시 |
 |---|---|---|---|
 | [IV4_S01](#iv4_s01) | `tests/iv4/IV4_S01.spec.ts` | 79 | 7a101d88 |
-| [IV4_S02](#iv4_s02) | `tests/iv4/IV4_S02.spec.ts` | 48 | 3a2496b6 |
+| [IV4_S02](#iv4_s02) | `tests/iv4/IV4_S02.spec.ts` | 51 | 738a1434 |
 | [IV4_S03](#iv4_s03) | `tests/iv4/IV4_S03.spec.ts` | 13 | b66ebb3a |
 | [IV4_S04](#iv4_s04) | `tests/iv4/IV4_S04.spec.ts` | 51 | c607d05b |
 | [IV4_S05](#iv4_s05) | `tests/iv4/IV4_S05.spec.ts` | 16 | 20ed25ae |
@@ -22,9 +22,11 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV4_S13](#iv4_s13) | `tests/iv4/IV4_S13.spec.ts` | 91 | e725873d |
 | [IV4_S14](#iv4_s14) | `tests/iv4/IV4_S14.spec.ts` | 54 | afbc3978 |
 | [IV4_S15](#iv4_s15) | `tests/iv4/IV4_S15.spec.ts` | 47 | 72fbae64 |
-| [IV4_S16](#iv4_s16) | `tests/iv4/IV4_S16.spec.ts` | 46 | fb5d3f76 |
+| [IV4_S16](#iv4_s16) | `tests/iv4/IV4_S16.spec.ts` | 49 | 5a2517b7 |
 | [IV4_S17](#iv4_s17) | `tests/iv4/IV4_S17.spec.ts` | 33 | 70952fab |
 | [IV4_S18](#iv4_s18) | `tests/iv4/IV4_S18.spec.ts` | 45 | 07d046aa |
+| [IV4_S19](#iv4_s19) | `tests/iv4/IV4_S19.spec.ts` | 40 | 99e3f989 |
+| [IV4_S20](#iv4_s20) | `tests/iv4/IV4_S20.spec.ts` | 51 | e057a45c |
 
 ## IV4_S01
 
@@ -113,7 +115,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV4_S02
 
-`tests/iv4/IV4_S02.spec.ts` · 48줄 · 해시 `3a2496b6` · [시나리오 보기](Test-Scenarios-IV4#iv4_s02)
+`tests/iv4/IV4_S02.spec.ts` · 51줄 · 해시 `738a1434` · [시나리오 보기](Test-Scenarios-IV4#iv4_s02)
 
 ````ts
 // IV4_S02: [K8s] K8s NodeGroup(K8s node) Scale out (1→2) [정상, CSP별]  (Scale in 은 IV4_S16 으로 분리, 사용자 지시 2026-10-07)
@@ -130,6 +132,7 @@ import { editScaling, gotoK8s, selectNodeGroup } from '../../lib/iv3-k8s';
 
 const INPUT: Record<string, { cluster: string; ng: string } | undefined> = {
   AWS: { cluster: process.env.K8S_CLUSTER ?? 'k1d', ng: process.env.K8S_NG ?? 'g1d' },
+  GCP: { cluster: process.env.K8S_CLUSTER ?? 'k4s', ng: process.env.K8S_NG ?? 'g4s' }, // K8s CSP 사이클(p4, 2026-10-15)
 };
 
 async function scaleTo(page: import('@playwright/test').Page, prj: string, cluster: string, ng: string, target: number) {
@@ -150,7 +153,9 @@ async function scaleTo(page: import('@playwright/test').Page, prj: string, clust
     { message: `${ng} node 수 ${target}`, timeout: 15 * 60_000, intervals: [30_000] }).toBe(target);
   test.info().annotations.push({ type: 'desired-display', description: `Desired Node Size 표시 ${st.desired} / node ${st.nodes.length}개` });
   test.info().annotations.push({ type: 'after', description: `${st.info.slice(0, 400)} / nodes=${st.nodes.join(',')}` });
-  expect(st.info, 'NodeGroup Active 복귀').toMatch(/Status Active/i);
+  // GKE 는 node 수가 바뀐 뒤에도 NodeGroup 이 한동안 Updating(2026-10-15) — Active 복귀까지 최대 20분 재조회
+    await expect.poll(async () => { if (/Status Active/i.test(st.info)) return 'Active'; await page.waitForTimeout(30_000); await gotoK8s(page, prj); st = await selectNodeGroup(page, cluster, ng); return st.info.match(/Status (\S+)/)?.[1] ?? '?'; },
+      { message: 'NodeGroup Active 복귀', timeout: 20 * 60_000, intervals: [1000] }).toBe('Active');
 }
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
@@ -986,7 +991,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV4_S16
 
-`tests/iv4/IV4_S16.spec.ts` · 46줄 · 해시 `fb5d3f76` · [시나리오 보기](Test-Scenarios-IV4#iv4_s16)
+`tests/iv4/IV4_S16.spec.ts` · 49줄 · 해시 `5a2517b7` · [시나리오 보기](Test-Scenarios-IV4#iv4_s16)
 
 ````ts
 // IV4_S16: [K8s] K8s NodeGroup(K8s node) Scale in (2→1) [정상, CSP별]  (IV4_S02 Scale out 의 후속, 사용자 지시 2026-10-07)
@@ -1003,6 +1008,7 @@ import { editScaling, gotoK8s, selectNodeGroup } from '../../lib/iv3-k8s';
 
 const INPUT: Record<string, { cluster: string; ng: string } | undefined> = {
   AWS: { cluster: process.env.K8S_CLUSTER ?? 'k1d', ng: process.env.K8S_NG ?? 'g1d' },
+  GCP: { cluster: process.env.K8S_CLUSTER ?? 'k4s', ng: process.env.K8S_NG ?? 'g4s' }, // K8s CSP 사이클(p4, 2026-10-15)
 };
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
@@ -1031,7 +1037,9 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
       // AWS K8s Scale in 은 node 가 줄어드는 데 14분 이상 걸린다(2026-10-07: 15분 한도 초과로 실패, 이후 1개 확인) → 40분까지 대기
       { message: `${inp!.ng} node 수 1`, timeout: 40 * 60_000, intervals: [30_000] }).toBe(1);
     test.info().annotations.push({ type: 'after', description: `Desired 표시 ${st.desired} / node ${st.nodes.length}개 / ${st.info.slice(0, 300)}` });
-    expect(st.info, 'NodeGroup Active 복귀').toMatch(/Status Active/i);
+    // GKE 는 node 수가 바뀐 뒤에도 NodeGroup 이 한동안 Updating(2026-10-15) — Active 복귀까지 최대 20분 재조회
+    await expect.poll(async () => { if (/Status Active/i.test(st.info)) return 'Active'; await page.waitForTimeout(30_000); await gotoK8s(page, prj); st = await selectNodeGroup(page, inp!.cluster, inp!.ng); return st.info.match(/Status (\S+)/)?.[1] ?? '?'; },
+      { message: 'NodeGroup Active 복귀', timeout: 20 * 60_000, intervals: [1000] }).toBe('Active');
   });
 }
 ````
@@ -1124,4 +1132,107 @@ test('IV4_S18_AWS TC-INFRA-027 SSH 클라이언트로 노드 접속', async ({ p
     fs.rmSync(dir, { recursive: true, force: true }); // 5. 임시 키 삭제
   }
 });
+````
+
+## IV4_S19
+
+`tests/iv4/IV4_S19.spec.ts` · 40줄 · 해시 `99e3f989` · [시나리오 보기](Test-Scenarios-IV4#iv4_s19)
+
+````ts
+// IV4_S19: TC-INFRA-037 kubectl 접속 정보 획득 (kubeconfig / token) [정상, CSP별]
+// v0.6 TC-ID: TC-INFRA-K8S-05 — 기존 spec(mcmp-e2e mc-web-console/specs/web-fix-003-k8s-kubeconfig-endpoint*.spec.ts)은 절차만 참고(사용자 결정 2026-10-14)
+// 화면: Workloads > K8s Workloads(Project p{n}) → 클러스터 선택 → Cluster Info 의 Copy KubeConfig
+// 시작 상태: admin(mcmp) 로그인, ws01/p{n}. 클러스터 Running(K8s CSP 사이클 클러스터 k{n}s — 사용자 결정 2026-10-15: CSP 하나씩)
+// 절차: 1.클러스터 상세 진입 2.Copy KubeConfig → 클립보드 = 화면이 받은 kubeconfig(GET …/k8sCluster/{id}/kubeconfig) 3.exec 인증 CSP(AWS EKS, GCP GKE)는 단기 토큰(GET …/k8sCluster/{id}/token) 발급
+// 입력값: nsId, k8sClusterId
+// 기대결과: EKS/GKE 는 exec 플러그인 참조 kubeconfig + 단기 토큰, Azure/기타는 인증서·비밀번호 내장 정적 kubeconfig
+// 비고: 토큰 발급은 화면 버튼이 없어 콘솔 API(GetK8sClusterToken)로 확인. kubeconfig·token 값은 기록하지 않음
+import { test, expect } from '../../lib/fixtures';
+import { activeCsps, tid, k8sProject } from '../../lib/data';
+import { loginAsAdmin } from '../../lib/ui';
+import { copyKubeconfig, consoleOp, K8S_CYCLE_CLUSTER } from '../../lib/iv4-kubectl';
+
+const EXEC = ['AWS', 'GCP'];
+for (const c of activeCsps(['AWS', 'Azure', 'Alibaba', 'GCP', 'Tencent', 'NHN Cloud', 'NCP', 'IBM'])) {
+  test(`${tid('IV4_S19', c)} TC-INFRA-037 kubectl 접속 정보 획득 (kubeconfig / token)`, async ({ page }) => {
+    const prj = k8sProject(c);
+    const cluster = K8S_CYCLE_CLUSTER(c.n);
+    await loginAsAdmin(page);
+    const k = await test.step(`1~2. ${prj}/${cluster} → Copy KubeConfig`, () => copyKubeconfig(page, prj, cluster));
+    const kind = /exec:/.test(k.clip) ? `exec(${(k.clip.match(/command:\s*(\S+)/) ?? [])[1]})` : /token:|client-certificate-data|password:/.test(k.clip) ? 'static' : 'unknown';
+    test.info().annotations.push({ type: 'kubeconfig', description: `${k.clip.length}자, 방식 ${kind}, server ${(k.clip.match(/server:\s*(\S+)/) ?? [])[1] ?? '?'} / 안내 ${k.note} (값 기록 안 함)` });
+    expect(k.clip.length).toBeGreaterThan(100);
+    expect(k.clip, '클립보드 = 화면이 받은 kubeconfig').toBe(k.api);
+    expect(k.clip).toMatch(/apiVersion: v1[\s\S]*clusters:[\s\S]*users:/);
+    if (EXEC.includes(c.code)) {
+      expect(kind, 'EKS/GKE 는 exec 플러그인').toMatch(/^exec/);
+      await test.step('3. 단기 토큰 발급(GetK8sClusterToken)', async () => {
+        const t = await consoleOp(page, 'GetK8sClusterToken', { nsId: prj, k8sClusterId: cluster });
+        const keys = (o: any, p = ''): string[] => (o && typeof o === 'object' ? Object.entries(o).flatMap(([k, v]) => [p + k, ...keys(v, `${p}${k}.`)]) : []);
+        const ec = t.data?.execCredential ?? t.data;
+        const tok = ec?.status?.token ?? '';
+        test.info().annotations.push({ type: 'token', description: `HTTP ${t.status} 키 ${keys(t.data).join(',')} / 토큰 길이 ${String(tok).length}, 만료 ${ec?.status?.expirationTimestamp ?? '?'} (값 기록 안 함)` });
+        expect(t.status).toBe(200);
+        expect(String(tok).length, '단기 토큰 발급').toBeGreaterThan(20);
+      });
+    } else expect(kind, '정적 kubeconfig').toBe('static');
+  });
+}
+````
+
+## IV4_S20
+
+`tests/iv4/IV4_S20.spec.ts` · 51줄 · 해시 `e057a45c` · [시나리오 보기](Test-Scenarios-IV4#iv4_s20)
+
+````ts
+// IV4_S20: TC-INFRA-038 kubectl 로 앱 배포 [정상, CSP별]
+// v0.6 TC-ID: TC-INFRA-K8S-06 — 기존 spec 없음(웹 Helm 배포만 있음). 2026-10-15 작성
+// 화면: IV4_S19 의 Copy KubeConfig → 테스트 PC 의 kubectl
+// 시작 상태: admin(mcmp) 로그인, ws01/p{n}. IV4_S19(kubeconfig), 클러스터·NodeGroup Ready
+// 절차: 1.Copy KubeConfig(+ exec CSP 는 GetK8sClusterToken 토큰으로 user 인증 대체) 2.kubectl get nodes 3.kubectl apply -f nginx-deployment(이름 iv4-s20-nginx) 4.pod Running 5.(정리) kubectl delete
+// 입력값(시트): kubeconfig 파일, 배포 manifest(nginx-deployment.yaml)
+// 기대결과: deployment·pod 생성 성공, pod Running
+// 비고: EKS exec(aws-iam-authenticator)는 테스트 PC 의 AWS 자격과 클러스터 생성 자격이 달라 쓰지 않고, 콘솔이 발급한 토큰으로 접속. 임시 kubeconfig 는 끝나면 삭제
+import fs from 'node:fs';
+import { test, expect } from '../../lib/fixtures';
+import { activeCsps, tid, k8sProject } from '../../lib/data';
+import { loginAsAdmin } from '../../lib/ui';
+import { copyKubeconfig, consoleOp, writeTokenKubeconfig, kubectl, K8S_CYCLE_CLUSTER } from '../../lib/iv4-kubectl';
+
+const NAME = 'iv4-s20-nginx';
+const MANIFEST = `apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: ${NAME}\n  namespace: default\nspec:\n  replicas: 1\n  selector:\n    matchLabels: {app: ${NAME}}\n  template:\n    metadata:\n      labels: {app: ${NAME}}\n    spec:\n      containers:\n      - name: nginx\n        image: nginx:stable\n        ports: [{containerPort: 80}]\n`;
+for (const c of activeCsps(['AWS', 'Azure', 'Alibaba', 'GCP', 'Tencent', 'NHN Cloud', 'NCP', 'IBM'])) {
+  test(`${tid('IV4_S20', c)} TC-INFRA-038 kubectl 로 앱 배포`, async ({ page }) => {
+    test.setTimeout(20 * 60_000);
+    const prj = k8sProject(c);
+    const cluster = K8S_CYCLE_CLUSTER(c.n);
+    await loginAsAdmin(page);
+    const k = await copyKubeconfig(page, prj, cluster);
+    let token: string | undefined;
+    if (/exec:/.test(k.clip)) {
+      const t = await consoleOp(page, 'GetK8sClusterToken', { nsId: prj, k8sClusterId: cluster });
+      token = (t.data?.execCredential ?? t.data)?.status?.token; // ExecCredential(client.authentication.k8s.io)
+      expect(token, '발급 토큰').toBeTruthy();
+    }
+    const { dir, f } = writeTokenKubeconfig(k.clip, token);
+    try {
+      await test.step('2. kubectl get nodes', async () => {
+        const out = kubectl(f, ['get', 'nodes', '-o', 'wide']);
+        test.info().annotations.push({ type: 'nodes', description: out.replace(/\s+/g, ' ').slice(0, 400) });
+        expect(out).toMatch(/\bReady\b/);
+      });
+      await test.step(`3~4. kubectl apply → ${NAME} pod Running`, async () => {
+        const mf = `${dir}/nginx.yaml`; fs.writeFileSync(mf, MANIFEST);
+        test.info().annotations.push({ type: 'apply', description: kubectl(f, ['apply', '-f', mf]).trim() });
+        kubectl(f, ['rollout', 'status', `deployment/${NAME}`, '--timeout=300s'], 330_000);
+        const pods = kubectl(f, ['get', 'pods', '-l', `app=${NAME}`, '-o', 'wide']);
+        test.info().annotations.push({ type: 'pods', description: pods.replace(/\s+/g, ' ').slice(0, 300) });
+        expect(pods).toMatch(/Running/);
+      });
+    } finally {
+      try { test.info().annotations.push({ type: 'cleanup', description: kubectl(f, ['delete', 'deployment', NAME, '--ignore-not-found']).trim() }); } catch (e) { /* 정리 실패는 기록만 */ }
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+}
 ````

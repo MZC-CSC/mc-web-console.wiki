@@ -1,9 +1,9 @@
 # Test Cases — mc-application-manager (TC-APP)
 
-> 생성: 2026-10-14 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
+> 생성: 2026-10-15 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 23개 · 테스트 시나리오 있음 23 · ✅ PASS 11 · ❌ FAIL 5 · 🚧 BLOCKED 4 · ⏭️ SKIP 1 · ⬜ 미실행 2
+TC 29개 · 테스트 시나리오 있음 29 · ✅ PASS 17 · ❌ FAIL 5 · 🚧 BLOCKED 4 · ⏭️ SKIP 1 · ⬜ 미실행 2
 
 ## 목록
 
@@ -32,6 +32,12 @@ TC 23개 · 테스트 시나리오 있음 23 · ✅ PASS 11 · ❌ FAIL 5 · �
 | [TC-APP-021](#tc-app-021) | 설치 SW Uninstall → 삭제 확인 (Apache·Nginx) | 정상 | C5 애플리케이션 접속 및 활용 / VM | [IV5_S07](Test-Scenarios-IV5#iv5_s07) | ✅ PASS | 8/9 | ✅ 8건 · 🚧 KT |
 | [TC-APP-022](#tc-app-022) | 설치된 Nginx(Helm) 동작 확인: 상태·Health Check·Pod | 정상 | C5 애플리케이션 접속 및 활용 / K8s | [IV5_S06](Test-Scenarios-IV5#iv5_s06) | ✅ PASS | 7/9 | ✅ 7건 · 🚧 Tencent · ⬜ KT |
 | [TC-APP-023](#tc-app-023) | Nginx(Helm) Uninstall → 삭제 확인 | 정상 | C5 애플리케이션 접속 및 활용 / K8s | [IV5_S08](Test-Scenarios-IV5#iv5_s08) | ✅ PASS | 7/9 | ✅ 7건 · 🚧 Tencent · ⬜ KT |
+| [TC-APP-024](#tc-app-024) | 등록된 Object Storage 조회·선택 | 정상 | C5 애플리케이션 접속 및 활용 / Object Storage(Jupyter) | [IV5_S24](Test-Scenarios-IV5#iv5_s24) | ✅ PASS | 1/1 | ✅ Alibaba |
+| [TC-APP-025](#tc-app-025) | Object Storage 연결 사전 확인(Storage Check) | 정상 | C5 애플리케이션 접속 및 활용 / Object Storage(Jupyter) | [IV5_S25](Test-Scenarios-IV5#iv5_s25) | ✅ PASS | 1/1 | ✅ Alibaba |
+| [TC-APP-026](#tc-app-026) | VM Jupyter Object Storage 연동 배포·읽기/쓰기 | 정상 | C5 애플리케이션 접속 및 활용 / Object Storage(Jupyter) | [IV5_S26](Test-Scenarios-IV5#iv5_s26) | ✅ PASS | 1/1 | ✅ Alibaba |
+| [TC-APP-027](#tc-app-027) | K8S Jupyter Object Storage 연동 배포·읽기/쓰기 | 정상 | C5 애플리케이션 접속 및 활용 / Object Storage(Jupyter) | [IV5_S27](Test-Scenarios-IV5#iv5_s27) | ✅ PASS | 2/2 | ✅ AWS, GCP |
+| [TC-APP-028](#tc-app-028) | Object Storage 접근 모드·Prefix 권한 확인 | 정상 | C5 애플리케이션 접속 및 활용 / Object Storage(Jupyter) | [IV5_S28](Test-Scenarios-IV5#iv5_s28) | ✅ PASS | 1/1 | ✅ Alibaba |
+| [TC-APP-029](#tc-app-029) | Jupyter 삭제·연동 권한 해제 및 Object Storage 데이터 보존 | 정상 | C5 애플리케이션 접속 및 활용 / Object Storage(Jupyter) | [IV5_S29](Test-Scenarios-IV5#iv5_s29) | ✅ PASS | 1/1 | ✅ Alibaba |
 
 ## 상세 (테스트 시나리오가 있는 TC)
 
@@ -50,7 +56,7 @@ TC 23개 · 테스트 시나리오 있음 23 · ✅ PASS 11 · ❌ FAIL 5 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv5app/v07_IV5_S09.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV5_S09.webm`
 
 ### TC-APP-002
 
@@ -67,7 +73,7 @@ TC 23개 · 테스트 시나리오 있음 23 · ✅ PASS 11 · ❌ FAIL 5 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv5app/v07_IV5_S10.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV5_S10.webm`
 
 ### TC-APP-003
 
@@ -84,7 +90,7 @@ TC 23개 · 테스트 시나리오 있음 23 · ✅ PASS 11 · ❌ FAIL 5 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv5app/v07_IV5_S11.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV5_S11.webm`
 
 ### TC-APP-004
 
@@ -135,7 +141,7 @@ TC 23개 · 테스트 시나리오 있음 23 · ✅ PASS 11 · ❌ FAIL 5 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv5app/v07_IV5_S12.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV5_S12.webm`
 
 ### TC-APP-007
 
@@ -152,7 +158,7 @@ TC 23개 · 테스트 시나리오 있음 23 · ✅ PASS 11 · ❌ FAIL 5 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv5app/v07_IV5_S13.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV5_S13.webm`
 
 ### TC-APP-008
 
@@ -169,7 +175,7 @@ TC 23개 · 테스트 시나리오 있음 23 · ✅ PASS 11 · ❌ FAIL 5 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv5app/v07_IV5_S14.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV5_S14.webm`
 
 ### TC-APP-009
 
@@ -186,7 +192,7 @@ TC 23개 · 테스트 시나리오 있음 23 · ✅ PASS 11 · ❌ FAIL 5 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv5app/v07_IV5_S15.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV5_S15.webm`
 
 ### TC-APP-010
 
@@ -203,7 +209,7 @@ TC 23개 · 테스트 시나리오 있음 23 · ✅ PASS 11 · ❌ FAIL 5 · �
 
 **Provider 결과 (v07)**
 
-- **공통** 🚧 BLOCKED (2026-10-14)
+- **공통** 🚧 BLOCKED (2026-10-14) · 녹화 `v07_IV5_S16.webm`
 
 ### TC-APP-011
 
@@ -220,7 +226,7 @@ TC 23개 · 테스트 시나리오 있음 23 · ✅ PASS 11 · ❌ FAIL 5 · �
 
 **Provider 결과 (v07)**
 
-- **공통** 🚧 BLOCKED (2026-10-14)
+- **공통** 🚧 BLOCKED (2026-10-14) · 녹화 `v07_IV5_S17.webm`
 
 ### TC-APP-012
 
@@ -321,10 +327,10 @@ TC 23개 · 테스트 시나리오 있음 23 · ✅ PASS 11 · ❌ FAIL 5 · �
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) · 녹화 `v07_IV5_S02_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) · 녹화 `v07_IV5_S02_AWS.webm`
 - **Azure** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S02_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S02_Alibaba.webm`
-- **GCP** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S02_GCP.webm`
+- **GCP** ✅ PASS (2026-10-15) · 녹화 `v07_IV5_S02_GCP.webm`
 - **Tencent** ❌ FAIL (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S02_Tencent.webm`
 - **NHN Cloud** ✅ PASS (2026-10-13)
 - **NCP** ✅ PASS (2026-10-13)
@@ -346,7 +352,7 @@ TC 23개 · 테스트 시나리오 있음 23 · ✅ PASS 11 · ❌ FAIL 5 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv5app/v07_IV5_S21.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV5_S21.webm`
 
 ### TC-APP-018
 
@@ -363,7 +369,7 @@ TC 23개 · 테스트 시나리오 있음 23 · ✅ PASS 11 · ❌ FAIL 5 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ⏭️ SKIP (2026-10-14)
+- **공통** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV5_S22.webm`
 
 ### TC-APP-019
 
@@ -455,10 +461,10 @@ TC 23개 · 테스트 시나리오 있음 23 · ✅ PASS 11 · ❌ FAIL 5 · �
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) · 녹화 `v07_IV5_S06_AppStatus_CheckK8sSw_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) · 녹화 `v07_IV5_S06_AppStatus_CheckK8sSw_AWS.webm`
 - **Azure** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S06_AppStatus_CheckK8sSw_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S06_AppStatus_CheckK8sSw_Alibaba.webm`
-- **GCP** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S06_AppStatus_CheckK8sSw_GCP.webm`
+- **GCP** ✅ PASS (2026-10-15) · 녹화 `v07_IV5_S06_AppStatus_CheckK8sSw_GCP.webm`
 - **Tencent** 🚧 BLOCKED (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S06_AppStatus_CheckK8sSw_Tencent.webm`
 - **NHN Cloud** ✅ PASS (2026-10-13)
 - **NCP** ✅ PASS (2026-10-13)
@@ -480,12 +486,115 @@ TC 23개 · 테스트 시나리오 있음 23 · ✅ PASS 11 · ❌ FAIL 5 · �
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) · 녹화 `v07_IV5_S08_AppStatus_UninstallK8sSw_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) · 녹화 `v07_IV5_S08_AppStatus_UninstallK8sSw_AWS.webm`
 - **Azure** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_Alibaba.webm`
-- **GCP** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_GCP.webm`
+- **GCP** ✅ PASS (2026-10-15) · 녹화 `v07_IV5_S08_AppStatus_UninstallK8sSw_GCP.webm`
 - **Tencent** 🚧 BLOCKED (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_Tencent.webm`
 - **NHN Cloud** ✅ PASS (2026-10-13)
 - **NCP** ✅ PASS (2026-10-13)
 - **IBM** ✅ PASS (2026-10-13) · 녹화 `WSL ~/mcmp-e2e-iv5b/results/v07/recordings/v07_IV5_S08_AppStatus_UninstallK8sSw_IBM.webm`
 - **KT** ⬜ 미실행
+
+### TC-APP-024
+
+**등록된 Object Storage 조회·선택**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C5 운용 중 서비스 관리1 / 애플리케이션 접속 및 활용 / Object Storage(Jupyter) |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S24](Test-Scenarios-IV5#iv5_s24) 등록된 Object Storage 조회·선택 |
+| spec | [IV5_S24](Test-Specs-IV5#iv5_s24) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **Alibaba** ✅ PASS (2026-10-15) · 녹화 `v07_IV5_S24_Alibaba.webm`
+
+### TC-APP-025
+
+**Object Storage 연결 사전 확인(Storage Check)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C5 운용 중 서비스 관리1 / 애플리케이션 접속 및 활용 / Object Storage(Jupyter) |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S25](Test-Scenarios-IV5#iv5_s25) Object Storage 연결 사전 확인 (Storage Check) |
+| spec | [IV5_S25](Test-Specs-IV5#iv5_s25) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **Alibaba** ✅ PASS (2026-10-15) · 녹화 `v07_IV5_S25_Alibaba.webm`
+
+### TC-APP-026
+
+**VM Jupyter Object Storage 연동 배포·읽기/쓰기**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C5 운용 중 서비스 관리1 / 애플리케이션 접속 및 활용 / Object Storage(Jupyter) |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S26](Test-Scenarios-IV5#iv5_s26) VM Jupyter Object Storage 연동 배포·읽기/쓰기 |
+| spec | [IV5_S26](Test-Specs-IV5#iv5_s26) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **Alibaba** ✅ PASS (2026-10-15) · 녹화 `v07_IV5_S26_Alibaba.webm`
+
+### TC-APP-027
+
+**K8S Jupyter Object Storage 연동 배포·읽기/쓰기**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C5 운용 중 서비스 관리1 / 애플리케이션 접속 및 활용 / Object Storage(Jupyter) |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S27](Test-Scenarios-IV5#iv5_s27) K8S Jupyter Object Storage 연동 배포·읽기/쓰기 |
+| spec | [IV5_S27](Test-Specs-IV5#iv5_s27) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 2/2 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-15) · 녹화 `v07_IV5_S27_AWS.webm`
+- **GCP** ✅ PASS (2026-10-15)
+
+### TC-APP-028
+
+**Object Storage 접근 모드·Prefix 권한 확인**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C5 운용 중 서비스 관리1 / 애플리케이션 접속 및 활용 / Object Storage(Jupyter) |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S28](Test-Scenarios-IV5#iv5_s28) Object Storage 접근 모드·Prefix 권한 확인 |
+| spec | [IV5_S28](Test-Specs-IV5#iv5_s28) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **Alibaba** ✅ PASS (2026-10-15) · 녹화 `v07_IV5_S28_Alibaba.webm`
+
+### TC-APP-029
+
+**Jupyter 삭제·연동 권한 해제 및 Object Storage 데이터 보존**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C5 운용 중 서비스 관리1 / 애플리케이션 접속 및 활용 / Object Storage(Jupyter) |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV5_S29](Test-Scenarios-IV5#iv5_s29) Jupyter 삭제·연동 권한 해제 및 Object Storage 데이터 보존 |
+| spec | [IV5_S29](Test-Specs-IV5#iv5_s29) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **Alibaba** ✅ PASS (2026-10-15) · 녹화 `v07_IV5_S29_Alibaba.webm`

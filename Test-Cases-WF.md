@@ -1,6 +1,6 @@
 # Test Cases — mc-workflow-manager (TC-WF)
 
-> 생성: 2026-10-14 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
+> 생성: 2026-10-15 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
 TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 15 · ⬜ 미실행 4
@@ -46,7 +46,7 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 15 · ⬜ 미실행 4
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv3wf/v07_IV3_S34.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV3_S34.webm`
 
 ### TC-WF-002
 
@@ -63,7 +63,7 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 15 · ⬜ 미실행 4
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv3wf/v07_IV3_S35.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV3_S35.webm`
 
 ### TC-WF-003
 
@@ -80,7 +80,7 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 15 · ⬜ 미실행 4
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv3wf/v07_IV3_S36.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV3_S36.webm`
 
 ### TC-WF-004
 
@@ -97,7 +97,7 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 15 · ⬜ 미실행 4
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv3wf/v07_IV3_S33.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV3_S33.webm`
 
 ### TC-WF-005
 
@@ -114,7 +114,7 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 15 · ⬜ 미실행 4
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv3wf/v07_IV3_S37.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV3_S37.webm`
 
 ### TC-WF-006
 
@@ -131,7 +131,7 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 15 · ⬜ 미실행 4
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv3wf/v07_IV3_S38.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV3_S38.webm`
 
 ### TC-WF-007
 
@@ -249,7 +249,7 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 15 · ⬜ 미실행 4
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv3wf/v07_IV3_S42_AWS.webm`
+- **AWS** ✅ PASS (2026-10-14) · 녹화 `v07_IV3_S42_AWS.webm`
 
 ### TC-WF-013
 
@@ -266,7 +266,7 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 15 · ⬜ 미실행 4
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv3wf/v07_IV3_S43_AWS.webm`
+- **AWS** ✅ PASS (2026-10-14) · 녹화 `v07_IV3_S43_AWS.webm`
 
 ### TC-WF-014
 
@@ -283,7 +283,7 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 15 · ⬜ 미실행 4
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv3wf/v07_IV3_S39.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV3_S39.webm`
 
 ### TC-WF-015
 
@@ -300,7 +300,7 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 15 · ⬜ 미실행 4
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv3wf/v07_IV3_S40.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV3_S40.webm`
 
 ### TC-WF-016
 
@@ -317,7 +317,7 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 15 · ⬜ 미실행 4
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv3wf/v07_IV3_S41.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV3_S41.webm`
 
 ### TC-WF-017
 
@@ -334,7 +334,7 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 15 · ⬜ 미실행 4
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv3wf/v07_IV3_S44_AWS.webm`
+- **AWS** ✅ PASS (2026-10-14) · 녹화 `v07_IV3_S44_AWS.webm`
 
 ### TC-WF-018
 
@@ -351,7 +351,7 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 15 · ⬜ 미실행 4
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) · 녹화 `results-v07/iv3wf/v07_IV3_S45.webm`
+- **공통** ✅ PASS (2026-10-14) · 녹화 `v07_IV3_S45.webm`
 
 ### TC-WF-019
 
