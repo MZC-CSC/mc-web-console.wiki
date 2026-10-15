@@ -14,7 +14,7 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 
 - TC 판정: 커버리지 항목 중 FAIL 1건 이상 → ❌ FAIL / 아니면 PASS 1건 이상 → ✅ PASS / BLOCKED → 🚧 / 전부 SKIP → ⏭️ / 그 밖 → ⬜ 미실행 / 테스트 시나리오 없음 → 📝 미작성
 - 커버리지 = PASS·FAIL 이 난 Provider 수 / 대상 Provider 수
-- 아래 표는 기능목록 제외 TC 5개(TC-IAM-044, TC-IAM-045, TC-IAM-046, TC-IAM-047, TC-INFRA-020)를 뺀 254개 기준입니다. 제외 TC 도 Framework 페이지에는 있습니다.
+- 아래 표는 기능목록 제외 TC 5개(TC-IAM-044, TC-IAM-045, TC-IAM-046, TC-IAM-047, TC-INFRA-020)를 뺀 262개 기준입니다. 제외 TC 도 Framework 페이지에는 있습니다.
 
 ## Framework 별
 
@@ -27,8 +27,8 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | mc-workflow-manager | 19 | 19 | 14 | 1 | 0 | 0 | 4 | 0 | [Test-Cases-WF](Test-Cases-WF) |
 | mc-data-manager | 21 | 20 | 20 | 0 | 0 | 0 | 0 | 1 | [Test-Cases-DATA](Test-Cases-DATA) |
 | mc-observability | 34 | 34 | 20 | 5 | 1 | 0 | 8 | 0 | [Test-Cases-OBS](Test-Cases-OBS) |
-| mc-cost-optimizer | 12 | 12 | 8 | 1 | 0 | 3 | 0 | 0 | [Test-Cases-COST](Test-Cases-COST) |
-| **합계** | 254 | 206 | 161 | 15 | 5 | 5 | 20 | 48 | |
+| mc-cost-optimizer | 20 | 20 | 11 | 2 | 0 | 7 | 0 | 0 | [Test-Cases-COST](Test-Cases-COST) |
+| **합계** | 262 | 214 | 164 | 16 | 5 | 9 | 20 | 48 | |
 
 ## 분류 (명칭 > 대분류 > 중분류 > 소분류)
 
@@ -86,4 +86,4 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | RDBMS | [TC-DATA-008 ~ 011<br>TC-DATA-018 ~ 019](Test-Cases-DATA) | 6/6 | ✅ 6 | 25/25 |
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | NRDBMS | [TC-DATA-012 ~ 015<br>TC-DATA-020 ~ 021](Test-Cases-DATA) | 6/6 | ✅ 6 | 23/23 |
 | C9 | 클라우드 비용 확인 | 클라우드 비용(사용량) 확인 | Test를 위한 설정 | [TC-COST-001 ~ 006](Test-Cases-COST) | 6/6 | ✅ 4 ⏭️ 2 | 5/14 |
-| C9 | 클라우드 비용 확인 | 클라우드 비용(사용량) 확인 | Operation | [TC-COST-007 ~ 012](Test-Cases-COST) | 6/6 | ✅ 4 ❌ 1 ⏭️ 1 | 9/22 |
+| C9 | 클라우드 비용 확인 | 클라우드 비용(사용량) 확인 | Operation | [TC-COST-007 ~ 020](Test-Cases-COST) | 14/14 | ✅ 7 ❌ 2 ⏭️ 5 | 13/30 |

@@ -18,7 +18,7 @@ TC 29개 · 테스트 시나리오 있음 29 · ✅ PASS 17 · ❌ FAIL 5 · �
 | [TC-APP-007](#tc-app-007) | Catalog 상세 펼침/접힘 | 정상 | C4 애플리케이션 배포 / SW Catalog | [IV5_S13](Test-Scenarios-IV5#iv5_s13) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-APP-008](#tc-app-008) | 외부 검색 결과 표시 (DockerHub/ArtifactHub) | 정상 | C4 애플리케이션 배포 / SW Catalog | [IV5_S14](Test-Scenarios-IV5#iv5_s14) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-APP-009](#tc-app-009) | 외부 검색 결과 업로드 | 정상 | C4 애플리케이션 배포 / SW Catalog | [IV5_S15](Test-Scenarios-IV5#iv5_s15) | ✅ PASS | 1/1 | ✅ 공통 |
-| [TC-APP-010](#tc-app-010) | Catalog 신규 등록 (Regist) | 정상 | C4 애플리케이션 배포 / SW Catalog | [IV5_S16](Test-Scenarios-IV5#iv5_s16) | 🚧 BLOCKED | 0/1 | 🚧 공통 |
+| [TC-APP-010](#tc-app-010) | Catalog 신규 등록 (Register) | 정상 | C4 애플리케이션 배포 / SW Catalog | [IV5_S16](Test-Scenarios-IV5#iv5_s16) | 🚧 BLOCKED | 0/1 | 🚧 공통 |
 | [TC-APP-011](#tc-app-011) | Catalog 수정 (Edit) | 정상 | C4 애플리케이션 배포 / SW Catalog | [IV5_S17](Test-Scenarios-IV5#iv5_s17) | 🚧 BLOCKED | 0/1 | 🚧 공통 |
 | [TC-APP-012](#tc-app-012) | Catalog 삭제 (Trash) | 정상 | C4 애플리케이션 배포 / SW Catalog | [IV5_S19](Test-Scenarios-IV5#iv5_s19) | 🚧 BLOCKED | 0/1 | 🚧 공통 |
 | [TC-APP-013](#tc-app-013) | SW Catalogs 에서 Infra 에 SW 설치 | 정상 | C4 애플리케이션 배포 / VM | [IV5_S01](Test-Scenarios-IV5#iv5_s01) | ❌ FAIL | 9/9 | ✅ 8건 · ❌ KT |
@@ -196,7 +196,7 @@ TC 29개 · 테스트 시나리오 있음 29 · ✅ PASS 17 · ❌ FAIL 5 · �
 
 ### TC-APP-010
 
-**Catalog 신규 등록 (Regist)**
+**Catalog 신규 등록 (Register)**
 
 | 항목 | 내용 |
 |---|---|

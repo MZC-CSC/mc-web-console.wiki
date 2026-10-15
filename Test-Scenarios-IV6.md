@@ -19,6 +19,14 @@
 | [IV6_S10](#iv6_s10) | [TC-COST-005](Test-Cases-COST#tc-cost-005) | Alarm: 알림 채널 설정 (Gmail / Slack) | 정상 | ⏭️ 공통 | [IV6_S10](Test-Specs-IV6#iv6_s10) |
 | [IV6_S11](#iv6_s11) | [TC-COST-006](Test-Cases-COST#tc-cost-006) | Alarm: LLM 채널 설정 (Gemini) → Recommendation | 정상 | ⏭️ 공통 | [IV6_S11](Test-Specs-IV6#iv6_s11) |
 | [IV6_S12](#iv6_s12) | [TC-COST-012](Test-Cases-COST#tc-cost-012) | 덤프 데이터로 화면 확인 및 최적화 알람 수신 | 정상 | ⏭️ 공통 | [IV6_S12](Test-Specs-IV6#iv6_s12) |
+| [IV6_S13](#iv6_s13) | [TC-COST-013](Test-Cases-COST#tc-cost-013) | Invoice 내보내기 (CSV/XLSX) | 정상 | ✅ 공통 | [IV6_S13](Test-Specs-IV6#iv6_s13) |
+| [IV6_S14](#iv6_s14) | [TC-COST-014](Test-Cases-COST#tc-cost-014) | 비용 아카이브 (Archive) | 정상 | ⏭️ 공통 | [IV6_S14](Test-Specs-IV6#iv6_s14) |
+| [IV6_S15](#iv6_s15) | [TC-COST-015](Test-Cases-COST#tc-cost-015) | Budget 예산 설정 저장 | 정상 | ❌ 공통 | [IV6_S15](Test-Specs-IV6#iv6_s15) |
+| [IV6_S16](#iv6_s16) | [TC-COST-016](Test-Cases-COST#tc-cost-016) | 리소스 추천 요청 (LLM Recommend) | 정상 | ⏭️ 공통 | [IV6_S16](Test-Specs-IV6#iv6_s16) |
+| [IV6_S17](#iv6_s17) | [TC-COST-017](Test-Cases-COST#tc-cost-017) | API Key 삭제 | 정상 | ⏭️ 공통 | [IV6_S17](Test-Specs-IV6#iv6_s17) |
+| [IV6_S18](#iv6_s18) | [TC-COST-018](Test-Cases-COST#tc-cost-018) | API Key 미등록 상태 추천 요청 | 예외 | ✅ 공통 | [IV6_S18](Test-Specs-IV6#iv6_s18) |
+| [IV6_S19](#iv6_s19) | [TC-COST-019](Test-Cases-COST#tc-cost-019) | 추천 이력 조회 (History) | 정상 | ⏭️ 공통 | [IV6_S19](Test-Specs-IV6#iv6_s19) |
+| [IV6_S20](#iv6_s20) | [TC-COST-020](Test-Cases-COST#tc-cost-020) | 비용 데이터 없는 프로젝트 조회 | 예외 | ✅ 공통 | [IV6_S20](Test-Specs-IV6#iv6_s20) |
 
 ## 상세
 
@@ -124,7 +132,7 @@ AWS 탭에 설정 상태가 표시된다(완료: Configured, S3 Bucket, CUR Repo
 
 | 항목 | 내용 |
 |---|---|
-| 기능 TC | [TC-COST-009](Test-Cases-COST#tc-cost-009) Dash Board(Home): Billing Summary·Top 5 Services 표시 |
+| 기능 TC | [TC-COST-009](Test-Cases-COST#tc-cost-009) Dash Board(Home): Billing Summary·Top 5 Services·Accumulated cost by Service 표시 |
 | 화면 | Cost Analysis > Dash Board 메뉴 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
@@ -172,7 +180,7 @@ Billing Summary 와 Top 5 서비스가 표시된다(데이터 없으면 0 표시
 
 | 항목 | 내용 |
 |---|---|
-| 기능 TC | [TC-COST-011](Test-Cases-COST#tc-cost-011) Alarm: Resource Recommendation 인스턴스 목록 표시 |
+| 기능 TC | [TC-COST-011](Test-Cases-COST#tc-cost-011) Cost Alarm: Resource Recommendation 인스턴스 목록 표시 |
 | 화면 | Cost Analysis > Cost Alarm 메뉴 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
@@ -196,7 +204,7 @@ Billing Summary 와 Top 5 서비스가 표시된다(데이터 없으면 0 표시
 
 | 항목 | 내용 |
 |---|---|
-| 기능 TC | [TC-COST-002](Test-Cases-COST#tc-cost-002) Tumblebug 크레덴셜 설정 (암호화) |
+| 기능 TC | [TC-COST-002](Test-Cases-COST#tc-cost-002) NCP 비용 수집 확인 (VM, K8S, Object Storage, Others) |
 | 화면 | Cost Analysis > Billing Report(Base Info·Invoices) / Dash Board(Top 5 Services) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. NCP 비용 수집 사전 설정(NCP API 인증키·Billing 조회 권한) |
@@ -220,7 +228,7 @@ NCP 비용이 화면(Base Info·Top 5)에 반영된다. 금액이 없으면 사�
 
 | 항목 | 내용 |
 |---|---|
-| 기능 TC | [TC-COST-003](Test-Cases-COST#tc-cost-003) Tumblebug 초기화 및 MCI 생성 |
+| 기능 TC | [TC-COST-003](Test-Cases-COST#tc-cost-003) Azure 비용 수집 확인 (VM, K8S, Object Storage, Others) |
 | 화면 | Cost Analysis > Billing Report(Base Info·Invoices) / Dash Board(Top 5 Services) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. Azure 비용 수집 사전 설정(Entra ID 앱·Cost Management Reader) |
@@ -244,7 +252,7 @@ Azure 비용이 화면(Base Info·Top 5)에 반영된다. 금액이 없으면 �
 
 | 항목 | 내용 |
 |---|---|
-| 기능 TC | [TC-COST-004](Test-Cases-COST#tc-cost-004) 메트릭 수집 주기 설정 (1시간) |
+| 기능 TC | [TC-COST-004](Test-Cases-COST#tc-cost-004) GCP 비용 수집 확인 (VM, K8S, Object Storage, Others) |
 | 화면 | Cost Analysis > Billing Report(Base Info·Invoices) / Dash Board(Top 5 Services) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. GCP 비용 수집 사전 설정(BigQuery 비용 내보내기·서비스 계정) |
@@ -292,7 +300,7 @@ GCP 비용이 화면(Base Info·Top 5)에 반영된다. 금액이 없으면 사�
 
 | 항목 | 내용 |
 |---|---|
-| 기능 TC | [TC-COST-006](Test-Cases-COST#tc-cost-006) LLM 채널 설정 (Gemini) |
+| 기능 TC | [TC-COST-006](Test-Cases-COST#tc-cost-006) LLM API 키 등록과 자원 추천 실행 (Gemini) |
 | 화면 | Cost Analysis > Alarm > API Key Management |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. Gemini API 키(사전 설정) |
@@ -333,3 +341,195 @@ GCP 비용이 화면(Base Info·Top 5)에 반영된다. 금액이 없으면 사�
 **결과 (v07)**
 
 - **공통** ⏭️ SKIP (2026-10-14) — v07 SKIP(24s, 재실행 2026-10-14 오후): [skip] 덤프 데이터 적재(cost DB 직접 import)·알람 채널 설정은 화면 밖 사전 설정 — 미적재로 SKIP · 녹화 `v07_IV6_S12.webm`
+
+### IV6_S13
+
+**Invoice 내보내기 (CSV/XLSX)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-COST-013](Test-Cases-COST#tc-cost-013) Invoice 내보내기 (CSV/XLSX) |
+| 화면 | Cost Analysis > Billing Report > Invoices (서비스 그룹 펼침 → CSV·XLSX 아이콘) |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. TC-COST-012 덤프 데이터 적재 상태 |
+| 자동화 | [IV6_S13](Test-Specs-IV6#iv6_s13) |
+
+**절차**
+
+1.Billing Report > Invoices 에서 서비스 그룹 1개 이상 펼침 2.CSV 아이콘 클릭 3.XLSX 아이콘 클릭 4.다운로드 파일 열어 확인
+
+**기대결과**
+
+invoice_YYYY-MM-DD.csv / .xlsx 가 다운로드되고 헤더(CSP, Account ID, Product, Resource, Amount (USD))와 펼친 그룹의 행이 원본 값으로 들어 있다
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-16) — v07 PASS(31s): Invoices(Tabulator 2단 그룹) AWS 펼침 → Service: AmazonEC2 토글 펼침 → CSV invoice_2026-10-15.csv(헤더 CSP, Account ID, Product, Resource, Amount (USD) + 5행, 화면 API getInvoice 값과 일치), XLSX invoice_2026-10-15.xlsx(헤더·리소스 포함) 다운로드 / 비고: 입력값의 Object Storage 그룹은 데이터가 없어 화면에 없음. … · 녹화 `v07_IV6_S13.webm`
+
+### IV6_S14
+
+**비용 아카이브 (Archive)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-COST-014](Test-Cases-COST#tc-cost-014) 비용 아카이브 (Archive) |
+| 화면 | Cost Analysis > Billing Report > Invoices > Archive 모달 → Archive Status 카드 |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 해당 월 raw 데이터와 아카이브 저장소(S3) 설정 존재 |
+| 자동화 | [IV6_S14](Test-Specs-IV6#iv6_s14) |
+
+**절차**
+
+1.Billing Report > Invoices 의 Archive 클릭 2.Target month 선택, CSP 체크 조정 3.Archive 클릭 4.결과 확인 5.Close 후 Archive Status 카드 확인
+
+**기대결과**
+
+월·CSP 미선택 시 Archive 가 비활성이고, 실행 후 CSP별 VERIFIED (N rows)/SKIPPED 결과가 표시되며 Archive Status 에 해당 월의 Archived 행이 추가된다
+
+**결과 (v07)**
+
+- **공통** ⏭️ SKIP (2026-10-16) — v07 SKIP(28s): Archive 모달의 Target month 목록이 비어 있음(archive/months 빈 목록) — 해당 월 raw 데이터·아카이브 저장소(S3) 사전 설정 없음. 월 미선택 시 Archive 비활성은 확인 · 녹화 `v07_IV6_S14.webm`
+
+### IV6_S15
+
+**Budget 예산 설정 저장**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-COST-015](Test-Cases-COST#tc-cost-015) Budget 예산 설정 저장 |
+| 화면 | Cost Analysis > Budget > CSP Budget Setting (셀 입력 → Save Budget) |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 표 기본 표시는 TC-COST-010 |
+| 자동화 | [IV6_S15](Test-Specs-IV6#iv6_s15) |
+
+**절차**
+
+1.Budget > CSP Budget Setting 에서 AWS 1월 셀 클릭 2.문자 입력 시도 후 숫자 입력, Enter 3.NCP 2월 셀에 KRW 금액 입력 4.Save Budget 5.새로고침 후 값·비교 차트 확인
+
+**기대결과**
+
+문자는 입력되지 않고 숫자만 반영되어 Total 이 즉시 갱신(KRW 는 ÷1400 USD 환산)된다. 저장 시 Success 토스트가 뜨고 새로고침 후에도 값이 유지되며 Budget vs Usage 차트의 예산이 바뀐다
+
+**결과 (v07)**
+
+- **공통** ❌ FAIL (2026-10-16) — v07 FAIL(88s): AWS Jan 문자 'abc' 입력 안 됨·900 반영·Total 즉시 갱신 / NCP Feb 700000(KRW) 입력 시 Total $500 즉시 환산 / Save Budget Success. 그러나 (1) 새로고침 후 NCP Feb 셀이 700000 이 아니라 500, NCP Total $0.4 — USD 환산값이 다시 ÷1400 되는 이중 환산으로 보임(기대: 새로고침 후에도 값 유지) (2) Budget vs Usage 비교 API GET budget/comp… · 녹화 `v07_IV6_S15.webm`
+
+### IV6_S16
+
+**리소스 추천 요청 (LLM Recommend)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-COST-016](Test-Cases-COST#tc-cost-016) 리소스 추천 요청 (LLM Recommend) |
+| 화면 | Cost Analysis > Alarm > Resource Recommendation (Provider/Model·인스턴스 선택 → Recommend) |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. API Key 등록(TC-COST-006)·인스턴스 목록 표시(TC-COST-011) 확인 후, 모니터링 데이터가 있는 자원 존재 |
+| 자동화 | [IV6_S16](Test-Specs-IV6#iv6_s16) |
+
+**절차**
+
+1.Alarm > Resource Recommendation 탭 2.Provider/Model 선택 3.인스턴스 최대 5개 체크(6번째 비활성 확인) 4.빠른 질문 칩 클릭 5.Recommend 클릭 후 결과 카드 확인
+
+**기대결과**
+
+진행률(n/N) 후 인스턴스별 카드에 UPSIZE/DOWNSIZE/KEEP/TERMINATE 배지·confidence·근거·Answer 가 표시되고, 데이터 부족 자원은 INSUFFICIENT DATA 카드로 표시된다
+
+**결과 (v07)**
+
+- **공통** ⏭️ SKIP (2026-10-16) — v07 SKIP(24s): Google(Gemini) API 키 미등록(키 상태 openai·google·anthropic 모두 false), 화면 'No API key registered yet…' — 사전 설정(TC-COST-006 키 등록) 없음 / 비고: 시트 비고: 실제 LLM 호출(과금) · 녹화 `v07_IV6_S16.webm`
+
+### IV6_S17
+
+**API Key 삭제**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-COST-017](Test-Cases-COST#tc-cost-017) API Key 삭제 |
+| 화면 | Cost Analysis > Alarm > API Key Management (Delete → 확인 모달) |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. TC-COST-006 으로 Gemini 키 등록 상태 |
+| 자동화 | [IV6_S17](Test-Specs-IV6#iv6_s17) |
+
+**절차**
+
+1.Alarm > API Key Management 클릭 2.등록된 Google (Gemini) 행의 Delete 클릭 3.확인 모달에서 Cancel 4.다시 Delete → 확인 모달에서 Delete 5.Close 후 Provider 드롭다운 확인
+
+**기대결과**
+
+Cancel 시 변화가 없고, 확인 시 Success 토스트와 함께 입력란이 다시 활성화되며 Provider 드롭다운에서 해당 Provider 가 빠진다(마지막 키였다면 미등록 안내 문구로 전환)
+
+**결과 (v07)**
+
+- **공통** ⏭️ SKIP (2026-10-16) — v07 SKIP(31s): 삭제할 Gemini 키 없음(키 상태 모두 false) — TC-COST-006 키 등록 선행 안 됨. API Key Management 모달 표시는 확인 / 비고: 시트 비고: 등록·마스킹 확인은 TC-COST-006 · 녹화 `v07_IV6_S17.webm`
+
+### IV6_S18
+
+**API Key 미등록 상태 추천 요청**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-COST-018](Test-Cases-COST#tc-cost-018) API Key 미등록 상태 추천 요청 |
+| 화면 | Cost Analysis > Alarm > Resource Recommendation (API Key 미등록 상태) |
+| 구분 | 예외 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 모든 Provider 의 API Key 삭제 상태(미등록 프로젝트 형상 설정) |
+| 자동화 | [IV6_S18](Test-Specs-IV6#iv6_s18) |
+
+**절차**
+
+1.API Key 가 하나도 없는 프로젝트로 Alarm 진입 2.Provider 영역 확인 3.인스턴스 선택 후 Recommend 버튼 확인
+
+**기대결과**
+
+"No API key registered yet…" 안내가 표시되고 Provider/Model 드롭다운이 없으며 인스턴스를 선택해도 Recommend 가 비활성이다
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-16) — v07 PASS(27s): "No API key registered yet…" 안내 표시, Provider/Model 드롭다운 없음, 인스턴스 선택 후에도 Recommend 비활성(키 상태 모두 false) · 녹화 `v07_IV6_S18.webm`
+
+### IV6_S19
+
+**추천 이력 조회 (History)**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-COST-019](Test-Cases-COST#tc-cost-019) 추천 이력 조회 (History) |
+| 화면 | Cost Analysis > Alarm > History |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. TC-COST-012 알람 수신 및 TC-COST-016 추천 실행 이후 |
+| 자동화 | [IV6_S19](Test-Specs-IV6#iv6_s19) |
+
+**절차**
+
+1.Alarm > History 탭 2.컬럼·행 확인 3.페이지 2, » 클릭
+
+**기대결과**
+
+Date/CSP/Resource ID/Resource Type/Alarm Type/Alarm Message/Recommendation Type 7컬럼에 ML 알람(mail)과 LLM 추천이 함께 표시되고 10행 단위로 페이지가 넘어간다
+
+**결과 (v07)**
+
+- **공통** ⏭️ SKIP (2026-10-16) — v07 SKIP(27s): History 7컬럼(DATE·CSP·RESOURCE ID·RESOURCE TYPE·ALARM TYPE·ALARM MESSAGE·RECOMMENDATION TYPE) 확인, 이력 0행 — 사전 조건(TC-COST-012 알람 수신·TC-COST-016 추천 실행) 없음 · 녹화 `v07_IV6_S19.webm`
+
+### IV6_S20
+
+**비용 데이터 없는 프로젝트 조회**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-COST-020](Test-Cases-COST#tc-cost-020) 비용 데이터 없는 프로젝트 조회 |
+| 화면 | Project 선택(p5) → Cost Analysis Home·Billing Report·Alarm(History) |
+| 구분 | 예외 · 공통 |
+| 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 비용·이력이 없는 Project 생성 |
+| 자동화 | [IV6_S20](Test-Specs-IV6#iv6_s20) |
+
+**절차**
+
+1.비용 데이터가 없는 Project 선택 2.Home·Billing Report·Alarm(History) 진입 3.각 카드 문구 확인
+
+**기대결과**
+
+오류 없이 Billing Summary "No billing data available", Invoices "No invoice data available" 등 빈 상태 문구가 표시되고 History 는 빈 테이블로 보인다
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-16) — v07 PASS(62s): Project p5(비용·이력 없음): Billing Summary "No billing data available", Invoices "No invoice data available", History 0행, 오류 응답(5xx)·alert 없음 / 비고: 시트 선행 '비용 데이터 없는 Project 생성' 대신 기존 Project p5(비용·이력 없음) 사용 · 녹화 `v07_IV6_S20.webm`

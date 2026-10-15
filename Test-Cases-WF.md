@@ -9,7 +9,7 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 14 · ❌ FAIL 1 · ⬜
 
 | TC-ID | 기능명 | 유형 | 분류 | 테스트 시나리오 | 판정 | 커버리지 | Provider 결과 |
 |---|---|---|---|---|---|---|---|
-| [TC-WF-001](#tc-wf-001) | Workflow Engine(Jenkins) 등록 및 연동 확인 | 정상 | C1 시스템 구동 및 환경 설정 / 초기화 (INIT) | [IV3_S34](Test-Scenarios-IV3#iv3_s34) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-WF-001](#tc-wf-001) | Workflow Engine(Jenkins) 수정 및 연동 확인 | 정상 | C1 시스템 구동 및 환경 설정 / 초기화 (INIT) | [IV3_S34](Test-Scenarios-IV3#iv3_s34) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-WF-002](#tc-wf-002) | 신규 Workflow 생성 | 정상 | C3 WF 등록 / Workflow | [IV3_S35](Test-Scenarios-IV3#iv3_s35) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-WF-003](#tc-wf-003) | Workflow 삭제 | 정상 | C3 WF 등록 / Workflow | [IV3_S36](Test-Scenarios-IV3#iv3_s36) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-WF-004](#tc-wf-004) | Workflow 목록 조회 | 정상 | C3 등록된 WF 조회 및 수정 / Workflow | [IV3_S33](Test-Scenarios-IV3#iv3_s33) | ✅ PASS | 1/1 | ✅ 공통 |
@@ -33,7 +33,7 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 14 · ❌ FAIL 1 · ⬜
 
 ### TC-WF-001
 
-**Workflow Engine(Jenkins) 등록 및 연동 확인**
+**Workflow Engine(Jenkins) 수정 및 연동 확인**
 
 | 항목 | 내용 |
 |---|---|

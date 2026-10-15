@@ -50,7 +50,7 @@
 
 ## lib/cost.ts
 
-해시 `08a856e4` · 102줄
+해시 `d69da166` · 139줄
 
 ````ts
 import { expect } from '@playwright/test';
@@ -71,14 +71,14 @@ const note = (type: string, description: string) => test.info().annotations.push
 export const costFrame = (page: Page): Frame => page.frames().find((x) => x !== page.mainFrame() && x.url().includes(':7780'))!;
 export const frameText = async (page: Page) => (await costFrame(page).locator('body').innerText()).replace(/\s+/g, ' ');
 
-/** 로그인 → 사이드바 Cost Analysis 그룹 펼침 → 해당 메뉴 클릭. 화면 본문 텍스트를 돌려준다. */
-export async function openCost(page: Page, menu: CostMenu) {
-  await loginAsAdmin(page, WORKSPACE, DEFAULT_PROJECT);
+/** 로그인 → 사이드바 Cost Analysis 그룹 펼침 → 해당 메뉴 클릭. 화면 본문 텍스트를 돌려준다. project 기본값 default(2026-10-16: 비용 없는 Project 조회용 인자 추가) */
+export async function openCost(page: Page, menu: CostMenu, project: string = DEFAULT_PROJECT) {
+  await loginAsAdmin(page, WORKSPACE, project);
   const link = page.locator(`a[href*="/_view/${SLUG[menu]}"]`).first();
   if (!(await link.isVisible().catch(() => false))) await page.getByText('Cost Analysis', { exact: true }).first().click(); // 그룹 펼침
   await link.click();
   await page.waitForURL(new RegExp(SLUG[menu]));
-  await selectWorkspaceProject(page, WORKSPACE, DEFAULT_PROJECT, true); // 메뉴 이동 시 선택이 초기화될 수 있음
+  await selectWorkspaceProject(page, WORKSPACE, project, true); // 메뉴 이동 시 선택이 초기화될 수 있음
   await expect.poll(() => !!costFrame(page), { timeout: 60_000 }).toBe(true);
   await page.waitForTimeout(8000); // iframe 데이터 로딩(+Project 선택 시 재로드)
   const text = await frameText(page);
@@ -150,6 +150,43 @@ export async function checkCollected(page: Page, c: Csp) {
   const inv = invoice.filter((i) => i.csp === csp);
   note('invoice-check', inv.length ? `Invoices 에 ${csp} ${inv.length}행` : `Invoices 에 ${csp} 행 없음(Base Info·Top 5 에는 반영) — 참고`);
   expect(top5.map((t) => t.csp), `Top 5 Services 에 ${csp}`).toContain(csp);
+}
+
+// ── TC-COST-013~020 (2026-10-16 화면 탐색) ───────────────────────────────────────
+//   Billing Report > Invoices: 내보내기 아이콘 버튼 2개(svg.tabler-icon-file-type-csv / -xls) → 바로 다운로드(invoice_YYYY-MM-DD.csv)
+//   Archive(🗄 Archive) → 모달 'Cost Archive': Target month select(archive/months), CSP 체크박스 AWS·GCP·NCP·AZURE(기본 모두 체크), Close / Archive(month 미선택 시 disabled)
+//   Budget > CSP Budget Setting: 행 AWS·Azure·NCP·GCP, 열 Total·Jan~Dec(셀은 클릭하면 편집), Save Budget / Reset. API budget/{year}, budget/comparison/{year}
+//   Alarm > Resource Recommendation: Provider 영역(키 없으면 'No API key registered yet…'), 🔑 API Key Management, 인스턴스 표(체크박스), 빠른 질문 칩 4개, Recommend(선택 0 이면 disabled)
+//   Alarm > History: Mailing/Slack Apply·Test 버튼, Recommendation History 표(DATE·CSP·RESOURCE ID·RESOURCE TYPE·ALARM TYPE·ALARM MESSAGE·RECOMMENDATION TYPE)
+//   LLM 키 상태: GET llm_recommender/apikey/{openai|google|anthropic}/status?nsId=<project>
+export const LLM_PROVIDERS = ['openai', 'google', 'anthropic'] as const;
+/** 화면이 부르는 키 상태 API 응답을 모은다(openCost 전에 호출) */
+export function llmKeyStatus(page: Page) {
+  const st: Record<string, boolean | undefined> = {};
+  page.on('response', async (r) => {
+    const m = r.url().match(/llm_recommender\/apikey\/(\w+)\/status/);
+    if (m) try { const j = await r.json(); st[m[1]] = !!(j?.Data ?? j)?.registered; } catch { /* 무시 */ }
+  });
+  return st;
+}
+
+/** .xlsx(zip) 의 sharedStrings·sheet1 에서 문자열을 꺼낸다 — 별도 라이브러리 없이 zlib 로 로컬 헤더를 차례로 읽음 */
+export function xlsxStrings(buf: Buffer): string[] {
+  const zlib = require('zlib') as typeof import('zlib');
+  const out: string[] = [];
+  let i = 0;
+  while (i + 30 <= buf.length && buf.readUInt32LE(i) === 0x04034b50) {
+    const method = buf.readUInt16LE(i + 8), csize = buf.readUInt32LE(i + 18), nlen = buf.readUInt16LE(i + 26), xlen = buf.readUInt16LE(i + 28);
+    const name = buf.toString('utf8', i + 30, i + 30 + nlen);
+    const start = i + 30 + nlen + xlen, data = buf.subarray(start, start + csize);
+    if (/sharedStrings\.xml$|worksheets\/sheet1\.xml$/.test(name)) {
+      const xml = (method === 8 ? zlib.inflateRawSync(data) : data).toString('utf8');
+      for (const m of xml.matchAll(/<t[^>]*>([^<]*)<\/t>|<v>([^<]*)<\/v>|<is><t[^>]*>([^<]*)<\/t>/g)) out.push((m[1] ?? m[2] ?? m[3] ?? '').trim());
+    }
+    if (csize === 0 && (buf.readUInt16LE(i + 6) & 8)) break; // 데이터 디스크립터 방식(크기 0) — 더 못 읽음
+    i = start + csize;
+  }
+  return out;
 }
 
 export async function closeModal(modal: import('@playwright/test').Locator) {
