@@ -22,13 +22,13 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 |---|---|---|---|---|---|---|---|---|---|
 | mc-admin-cli | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | [Test-Cases-ADMIN](Test-Cases-ADMIN) |
 | mc-iam-manager | 52 | 31 | 31 | 0 | 0 | 0 | 0 | 21 | [Test-Cases-IAM](Test-Cases-IAM) |
-| mc-infra-manager | 61 | 61 | 49 | 3 | 0 | 1 | 8 | 0 | [Test-Cases-INFRA](Test-Cases-INFRA) |
+| mc-infra-manager | 61 | 61 | 51 | 3 | 0 | 1 | 6 | 0 | [Test-Cases-INFRA](Test-Cases-INFRA) |
 | mc-application-manager | 29 | 29 | 17 | 5 | 4 | 1 | 2 | 0 | [Test-Cases-APP](Test-Cases-APP) |
-| mc-workflow-manager | 19 | 19 | 15 | 0 | 0 | 0 | 4 | 0 | [Test-Cases-WF](Test-Cases-WF) |
+| mc-workflow-manager | 19 | 19 | 14 | 1 | 0 | 0 | 4 | 0 | [Test-Cases-WF](Test-Cases-WF) |
 | mc-data-manager | 21 | 20 | 20 | 0 | 0 | 0 | 0 | 1 | [Test-Cases-DATA](Test-Cases-DATA) |
 | mc-observability | 34 | 34 | 20 | 5 | 1 | 0 | 8 | 0 | [Test-Cases-OBS](Test-Cases-OBS) |
-| mc-cost-optimizer | 12 | 12 | 9 | 0 | 0 | 3 | 0 | 0 | [Test-Cases-COST](Test-Cases-COST) |
-| **합계** | 254 | 206 | 161 | 13 | 5 | 5 | 22 | 48 | |
+| mc-cost-optimizer | 12 | 12 | 8 | 1 | 0 | 3 | 0 | 0 | [Test-Cases-COST](Test-Cases-COST) |
+| **합계** | 254 | 206 | 161 | 15 | 5 | 5 | 20 | 48 | |
 
 ## 분류 (명칭 > 대분류 > 중분류 > 소분류)
 
@@ -50,12 +50,12 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C3 | [사용자]서비스 생성 및 활용 (WF 활용) | WF 등록 | Workflow | [TC-WF-002 ~ 003](Test-Cases-WF) | 2/2 | ✅ 2 | 2/2 |
 | C3 | [사용자]서비스 생성 및 활용 (WF 활용) | 등록된 WF 조회 및 수정 | Workflow | [TC-WF-004 ~ 006](Test-Cases-WF) | 3/3 | ✅ 3 | 3/3 |
 | C3 | [사용자]서비스 생성 및 활용 (WF 활용) | 서비스 생성용 WF 실행 | Infra | [TC-WF-007<br>TC-WF-019<br>TC-WF-008 ~ 010](Test-Cases-WF) | 5/5 | ✅ 1 ⬜ 4 | 1/13 |
-| C3 | [사용자]서비스 생성 및 활용 (WF 활용) | 서비스 생성용 WF 실행 | K8s | [TC-WF-011](Test-Cases-WF) | 1/1 | ✅ 1 | 1/9 |
+| C3 | [사용자]서비스 생성 및 활용 (WF 활용) | 서비스 생성용 WF 실행 | K8s | [TC-WF-011](Test-Cases-WF) | 1/1 | ❌ 1 | 1/9 |
 | C3 | [사용자]서비스 생성 및 활용 (WF 활용) | 서비스 생성용 WF 실행 | Event Listener | [TC-WF-012 ~ 013](Test-Cases-WF) | 2/2 | ✅ 2 | 2/2 |
 | C3 | [사용자]서비스 생성 및 활용 (WF 활용) | Event Listener 관리 | Event Listener | [TC-WF-014 ~ 018](Test-Cases-WF) | 5/5 | ✅ 5 | 5/5 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | Infra/K8s 생성 | 인프라 자원 | [TC-INFRA-007 ~ 015](Test-Cases-INFRA) | 9/9 | ✅ 9 | 43/50 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | Infra/K8s 생성 | Infra | [TC-INFRA-016 ~ 019](Test-Cases-INFRA) | 4/4 | ✅ 4 | 16/28 |
-| C4 | 서비스 생성 및 활용 (WF 미활용) | Infra/K8s 생성 | K8s | [TC-INFRA-021 ~ 025](Test-Cases-INFRA) | 5/5 | ✅ 3 ⬜ 2 | 3/29 |
+| C4 | 서비스 생성 및 활용 (WF 미활용) | Infra/K8s 생성 | K8s | [TC-INFRA-021 ~ 025](Test-Cases-INFRA) | 5/5 | ✅ 5 | 7/29 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | Repository | [TC-APP-001 ~ 005](Test-Cases-APP) | 5/5 | ✅ 3 🚧 1 ⬜ 1 | 3/5 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | SW Catalog | [TC-APP-006 ~ 012](Test-Cases-APP) | 7/7 | ✅ 4 🚧 3 | 4/7 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | VM | [TC-APP-013 ~ 015](Test-Cases-APP) | 3/3 | ❌ 2 ⬜ 1 | 18/19 |
@@ -86,4 +86,4 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | RDBMS | [TC-DATA-008 ~ 011<br>TC-DATA-018 ~ 019](Test-Cases-DATA) | 6/6 | ✅ 6 | 25/25 |
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | NRDBMS | [TC-DATA-012 ~ 015<br>TC-DATA-020 ~ 021](Test-Cases-DATA) | 6/6 | ✅ 6 | 23/23 |
 | C9 | 클라우드 비용 확인 | 클라우드 비용(사용량) 확인 | Test를 위한 설정 | [TC-COST-001 ~ 006](Test-Cases-COST) | 6/6 | ✅ 4 ⏭️ 2 | 5/14 |
-| C9 | 클라우드 비용 확인 | 클라우드 비용(사용량) 확인 | Operation | [TC-COST-007 ~ 012](Test-Cases-COST) | 6/6 | ✅ 5 ⏭️ 1 | 9/22 |
+| C9 | 클라우드 비용 확인 | 클라우드 비용(사용량) 확인 | Operation | [TC-COST-007 ~ 012](Test-Cases-COST) | 6/6 | ✅ 4 ❌ 1 ⏭️ 1 | 9/22 |

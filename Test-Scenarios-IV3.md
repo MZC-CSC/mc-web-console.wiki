@@ -19,16 +19,16 @@
 | [IV3_S10](#iv3_s10) | [TC-INFRA-019](Test-Cases-INFRA#tc-infra-019) | 직접 Infra 생성 이름 중복 (예상실패) | 예상실패 | ✅ AWS | [IV3_S10](Test-Specs-IV3#iv3_s10) |
 | [IV3_S11](#iv3_s11) | [TC-WF-008](Test-Cases-WF#tc-wf-008) | Workflow로 멀티 CSP Infra mc10 생성 (CSP별 nodegroup 1개, node 1개) | 정상 | ⬜ 공통 | [IV3_S11](Test-Specs-IV3#iv3_s11) (stub) |
 | [IV3_S12](#iv3_s12) | [TC-IAM-052](Test-Cases-IAM#tc-iam-052) | Project 생성 → Workspace(ws01) 할당 | 정상 | ✅ 공통 | [IV3_S12](Test-Specs-IV3#iv3_s12) |
-| [IV3_S13](#iv3_s13) | [TC-WF-011](Test-Cases-WF#tc-wf-011) | Workflow로 K8s 클러스터 생성 (nodegroup 1개) | 정상 | ✅ AWS · ⬜ 8건 | [IV3_S13](Test-Specs-IV3#iv3_s13) |
+| [IV3_S13](#iv3_s13) | [TC-WF-011](Test-Cases-WF#tc-wf-011) | Workflow로 K8s 클러스터 생성 (nodegroup 1개) | 정상 | ❌ AWS · ⬜ 8건 | [IV3_S13](Test-Specs-IV3#iv3_s13) |
 | [IV3_S14](#iv3_s14) | [TC-INFRA-011](Test-Cases-INFRA#tc-infra-011) | Data Disk 생성 (CreateDisk) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S14](Test-Specs-IV3#iv3_s14) |
 | [IV3_S15](#iv3_s15) | [TC-INFRA-041](Test-Cases-INFRA#tc-infra-041) | Data Disk attach (AttachDisk) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S15](Test-Specs-IV3#iv3_s15) |
 | [IV3_S16](#iv3_s16) | [TC-INFRA-043](Test-Cases-INFRA#tc-infra-043) | Data Disk detach (DetachDisk) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S16](Test-Specs-IV3#iv3_s16) |
 | [IV3_S17](#iv3_s17) | [TC-INFRA-022](Test-Cases-INFRA#tc-infra-022) | K8s 직접 생성 타입 A: Cluster 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ AWS · ⬜ 8건 | [IV3_S17](Test-Specs-IV3#iv3_s17) |
-| [IV3_S18](#iv3_s18) | [TC-INFRA-023](Test-Cases-INFRA#tc-infra-023) | K8s 직접 생성 타입 B: Cluster 와 NodeGroup 한 번에 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ⏭️ AWS · ⬜ 8건 | [IV3_S18](Test-Specs-IV3#iv3_s18) |
-| [IV3_S19](#iv3_s19) | [TC-INFRA-024](Test-Cases-INFRA#tc-infra-024) | K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ Azure · ⏭️ AWS · ⬜ 7건 | [IV3_S19](Test-Specs-IV3#iv3_s19) |
+| [IV3_S18](#iv3_s18) | [TC-INFRA-023](Test-Cases-INFRA#tc-infra-023) | K8s 직접 생성 타입 B: Cluster 와 NodeGroup 한 번에 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ GCP · ⏭️ AWS · ⬜ 7건 | [IV3_S18](Test-Specs-IV3#iv3_s18) |
+| [IV3_S19](#iv3_s19) | [TC-INFRA-024](Test-Cases-INFRA#tc-infra-024) | K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ AWS, Azure, GCP · ⬜ 6건 | [IV3_S19](Test-Specs-IV3#iv3_s19) |
 | [IV3_S20](#iv3_s20) | [TC-INFRA-034](Test-Cases-INFRA#tc-infra-034) | K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) | 정상 | ⬜ 9건 | [IV3_S20](Test-Specs-IV3#iv3_s20) |
 | [IV3_S21](#iv3_s21) | [TC-INFRA-033](Test-Cases-INFRA#tc-infra-033) | K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인 | 정상 | ✅ AWS · ⬜ 8건 | [IV3_S21](Test-Specs-IV3#iv3_s21) |
-| [IV3_S22](#iv3_s22) | [TC-INFRA-025](Test-Cases-INFRA#tc-infra-025) | K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패) | 예상실패 | ⬜ AWS | [IV3_S22](Test-Specs-IV3#iv3_s22) |
+| [IV3_S22](#iv3_s22) | [TC-INFRA-025](Test-Cases-INFRA#tc-infra-025) | K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패) | 예상실패 | ✅ AWS | [IV3_S22](Test-Specs-IV3#iv3_s22) |
 | [IV3_S23](#iv3_s23) | [TC-INFRA-016](Test-Cases-INFRA#tc-infra-016) | Infra Node Recommendation 확인 (Provider 별) | 정상 | ✅ AWS, GCP, KT · ⬜ 6건 | [IV3_S23](Test-Specs-IV3#iv3_s23) |
 | [IV3_S24](#iv3_s24) | [TC-INFRA-017](Test-Cases-INFRA#tc-infra-017) | Infra Image Recommendation 확인 (Spec 조회 선행) | 정상 | ✅ AWS, GCP, KT · ⬜ 6건 | [IV3_S24](Test-Specs-IV3#iv3_s24) |
 | [IV3_S25](#iv3_s25) | [TC-INFRA-042](Test-Cases-INFRA#tc-infra-042) | Data Disk attach — Create New (node 와 같은 AZ 에 새 disk 생성 후 attach) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S25](Test-Specs-IV3#iv3_s25) |
@@ -370,7 +370,7 @@ K8s 클러스터(k1, CSP별 이름 규칙 확인) Active/Ready, nodegroup 1개(n
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) — v07 PASS(531s): [k8s-before] ProviderImg Status Name Node Group VPC Subnet Security Group / [run-params] NAMESPACE=p1, PROVIDER=aws, CSP=aws, CLUSTER_PREFIX=k1, K8S_NODEGROUP_PREFIX=g1, K8S_VERSION=1.35, K8S_DESIRED_NODE_SIZE=1, K8S_MIN_NODE_SIZE=1, K8S_MAX_NODE_SIZE=1, K8S_CREA… · 녹화 `v07_IV3_S13_Workflows_RunK8sDeploy-ViewCluster_AWS.webm`
+- **AWS** ❌ FAIL (2026-10-15) — [2026-10-15 p1] Workflow multi-csp-k8s-cluster-deploy SUCCESS, 클러스터 k1-aws Active 이나 NodeGroup 0개(콘솔·EKS 모두) → 기대 'nodegroup 1개(node 1)' 미충족. 원인: tumblebug AWS nodeGroupsOnCreation=false(클러스터만 생성, NodeGroup 별도 추가 필요) + workflow 에 NodeGroup 추가 단계(k8sNodeGroupDynamic) 없음. spec 보완(… · 녹화 `v07_IV3_S13_Workflows_RunK8sDeploy-ViewCluster_AWS.webm`
 
 ### IV3_S14
 
@@ -494,6 +494,7 @@ Cluster k1e(+NodeGroup g1e) 생성 요청이 접수되고 목록에 Creating 으
 **결과 (v07)**
 
 - **AWS** ⏭️ SKIP (2026-10-07) — SKIP(2026-10-07): AWS 는 NodeGroup 을 따로 생성하는 타입(타입 A). IV3_S17 에서 폼에 NodeGroup 입력란 없음 확인(nodegroup-field 없음) → 타입 B 시나리오 대상 아님. AWS 는 IV3_S17 → S20 으로 진행
+- **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4] k4e(NodeGroup g4e, e2-highmem-4) 생성 요청 → Active, NodeGroup 표시. 결함 후보: 생성 중 목록·상세 Status 'N/A'(VPC·Subnet·Version 도 N/A), 완료 후 Active. stage GCP 카탈로그에 e2-standard-2/4 없음 → vCPU=4 검색. 확인 후 삭제
 
 ### IV3_S19
 
@@ -517,8 +518,9 @@ Cluster k1e(+NodeGroup g1e) 생성 요청이 접수되고 목록에 Creating 으
 
 **결과 (v07)**
 
-- **AWS** ⏭️ SKIP (2026-10-07) — SKIP(2026-10-07): Expert 모드 VPC 선택지가 p1-shared-aws-ap-northeast-2 하나뿐(현재 Project 의 vNet 만 표시)이라 지정한 vNet(v1 등)이 없음 → 선택할 것이 없어 스킵(사용자 기준) · 녹화 `v07_IV3_S19_K8sWorkloads_AddClusterExpert-Creating_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1] Expert: p1 공용 vNet(subnet 2a·2b)·SG …-sg-k8s·1.35 → k1f Creating. (10-07 SKIP 사유였던 v1k 대신 공용 vNet 사용) 확인 후 삭제 / 이전: SKIP SKIP(2026-10-07): Expert 모드 VPC 선택지가 p1-shared-aws-ap-northeast-2 하나뿐(현재 Project 의 vNet 만 표시)이라 지정한 vNet(v1 등)이 없음 → 선택할 것이 없어 스킵(사용자 기준) · 녹화 `v07_IV3_S19_K8sWorkloads_AddClusterExpert-Creating_AWS.webm`
 - **Azure** ✅ PASS (2026-10-06) — PASS(50s, 2026-10-06 13:57, IV3 세션 실행·사용자 지시로 2026-10-14 반영): Workspaces=ws01 / Project=p2 → K8s 직접 생성 Expert 모드 — cluster k2f, AZURE azure-koreacentral, VPC v2k / subnet s2k-1 → Create → 목록에 k2f Creating 확인. Security Group 은 지정한 sg2k 가 아니라 AKS 가 자동 생성한 NSG 가 적용됨(참고). 이전 기록의 쿼터 … · 녹화 `results-v07/iv3/IV3_S19_K8sWorkloads_AddClusterExpert-Creating_Azure.webm`
+- **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4] Expert: p4 공용 vNet·subnet 단일·1.35 + NodeGroup g4f(e2-highmem-4) → Active(1.35.6-gke). 결함 후보: 생성 중 Status N/A. 확인 후 삭제
 
 ### IV3_S20
 
@@ -583,6 +585,10 @@ NodeGroup g1d 의 node 가 1개 Ready 로 표시되고 Spec/Connection 정보가
 **기대결과**
 
 AWS EKS 는 서로 다른 AZ 의 Subnet 2개 이상이 필요하므로 생성 거부: 'InvalidParameterException: Subnets specified must be in at least two different AZs', 클러스터 미생성
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1] spec 구현(stub 대체). Subnet 1개(2a)로 Deploy → 'Subnet Selection — AWS requires subnets in at least 2 different availability zones. Selected zones: ap-northeast-2a' 모달로 사전 차단, 클러스터 미생성(과금 없음)
 
 ### IV3_S23
 

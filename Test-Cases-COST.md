@@ -1,9 +1,9 @@
 # Test Cases — mc-cost-optimizer (TC-COST)
 
-> 생성: 2026-10-14 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
+> 생성: 2026-10-15 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 12개 · 테스트 시나리오 있음 12 · ✅ PASS 9 · ⏭️ SKIP 3
+TC 12개 · 테스트 시나리오 있음 12 · ✅ PASS 8 · ❌ FAIL 1 · ⏭️ SKIP 3
 
 ## 목록
 
@@ -15,7 +15,7 @@ TC 12개 · 테스트 시나리오 있음 12 · ✅ PASS 9 · ⏭️ SKIP 3
 | [TC-COST-004](#tc-cost-004) | 메트릭 수집 주기 설정 (1시간) | 정상 | C9 클라우드 비용(사용량) 확인 / Test를 위한 설정 | [IV6_S09](Test-Scenarios-IV6#iv6_s09) | ✅ PASS | 1/1 | ✅ GCP |
 | [TC-COST-005](#tc-cost-005) | 알림 채널 설정 (Gmail / Slack) | 정상 | C9 클라우드 비용(사용량) 확인 / Test를 위한 설정 | [IV6_S10](Test-Scenarios-IV6#iv6_s10) | ⏭️ SKIP | 0/1 | ⏭️ 공통 |
 | [TC-COST-006](#tc-cost-006) | LLM 채널 설정 (Gemini) | 정상 | C9 클라우드 비용(사용량) 확인 / Test를 위한 설정 | [IV6_S11](Test-Scenarios-IV6#iv6_s11) | ⏭️ SKIP | 0/1 | ⏭️ 공통 |
-| [TC-COST-007](#tc-cost-007) | Cost Analysis: Infra/K8s 비용 항목 확인 | 정상 | C9 클라우드 비용(사용량) 확인 / Operation | [IV6_S01](Test-Scenarios-IV6#iv6_s01) | ✅ PASS | 4/9 | ✅ AWS, Azure, GCP, NCP · ⏭️ 5건 |
+| [TC-COST-007](#tc-cost-007) | Cost Analysis: Infra/K8s 비용 항목 확인 | 정상 | C9 클라우드 비용(사용량) 확인 / Operation | [IV6_S01](Test-Scenarios-IV6#iv6_s01) | ❌ FAIL | 4/9 | ✅ Azure, NCP · ❌ AWS, GCP · ⏭️ 5건 |
 | [TC-COST-008](#tc-cost-008) | Billing Report: Base Info·Monthly Overview·Invoices 표시 | 정상 | C9 클라우드 비용(사용량) 확인 / Operation | [IV6_S03](Test-Scenarios-IV6#iv6_s03) | ✅ PASS | 2/9 | ✅ AWS, GCP · ⏭️ 7건 |
 | [TC-COST-009](#tc-cost-009) | Dash Board(Home): Billing Summary·Top 5 Services 표시 | 정상 | C9 클라우드 비용(사용량) 확인 / Operation | [IV6_S04](Test-Scenarios-IV6#iv6_s04) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-COST-010](#tc-cost-010) | Budget: 연간 예산 대비 사용·CSP 예산 설정 표 표시 | 정상 | C9 클라우드 비용(사용량) 확인 / Operation | [IV6_S05](Test-Scenarios-IV6#iv6_s05) | ✅ PASS | 1/1 | ✅ 공통 |
@@ -145,14 +145,14 @@ TC 12개 · 테스트 시나리오 있음 12 · ✅ PASS 9 · ⏭️ SKIP 3
 | 테스트 시나리오 | [IV6_S01](Test-Scenarios-IV6#iv6_s01) Cost Analysis: Infra/K8s 비용 항목 확인 |
 | spec | [IV6_S01](Test-Specs-IV6#iv6_s01) |
 | v0.6 TC-ID | TC-COSTOPT-OPER-01 |
-| 판정 · 커버리지 | ✅ PASS · 4/9 |
+| 판정 · 커버리지 | ❌ FAIL · 4/9 |
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-14) · 녹화 `v07_IV6_S01_AWS.webm`
+- **AWS** ❌ FAIL (2026-10-16) · 녹화 `v07_IV6_S01_AWS.webm`
 - **Azure** ✅ PASS (2026-10-14) · 녹화 `v07_IV6_S01_Azure.webm`
 - **Alibaba** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S01_Alibaba.webm`
-- **GCP** ✅ PASS (2026-10-14) · 녹화 `v07_IV6_S01_GCP.webm`
+- **GCP** ❌ FAIL (2026-10-16) · 녹화 `v07_IV6_S01_GCP.webm`
 - **Tencent** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S01_Tencent.webm`
 - **NHN Cloud** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S01_NHNCloud.webm`
 - **NCP** ✅ PASS (2026-10-14) · 녹화 `v07_IV6_S01_NCP.webm`

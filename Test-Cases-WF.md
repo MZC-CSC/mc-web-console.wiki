@@ -3,7 +3,7 @@
 > 생성: 2026-10-15 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 15 · ⬜ 미실행 4
+TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 14 · ❌ FAIL 1 · ⬜ 미실행 4
 
 ## 목록
 
@@ -19,7 +19,7 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 15 · ⬜ 미실행 4
 | [TC-WF-008](#tc-wf-008) | Workflow 로 멀티 CSP Infra 생성 (CSP별 nodegroup 1개) | 정상 | C3 서비스 생성용 WF 실행 / Infra | [IV3_S11](Test-Scenarios-IV3#iv3_s11) | ⬜ 미실행 | 0/1 | ⬜ 공통 |
 | [TC-WF-009](#tc-wf-009) | Workflow 필수 파라미터 누락 RUN 거부 | 예외 | C3 서비스 생성용 WF 실행 / Infra | [IV3_S08](Test-Scenarios-IV3#iv3_s08) | ⬜ 미실행 | 0/1 | ⬜ 공통 |
 | [TC-WF-010](#tc-wf-010) | Workflow Infra 이름 중복 RUN 거부 | 예외 | C3 서비스 생성용 WF 실행 / Infra | [IV3_S09](Test-Scenarios-IV3#iv3_s09) | ✅ PASS | 1/1 | ✅ AWS |
-| [TC-WF-011](#tc-wf-011) | Workflow 로 K8s 클러스터 생성 (nodegroup 1개) | 정상 | C3 서비스 생성용 WF 실행 / K8s | [IV3_S13](Test-Scenarios-IV3#iv3_s13) | ✅ PASS | 1/9 | ✅ AWS · ⬜ 8건 |
+| [TC-WF-011](#tc-wf-011) | Workflow 로 K8s 클러스터 생성 (nodegroup 1개) | 정상 | C3 서비스 생성용 WF 실행 / K8s | [IV3_S13](Test-Scenarios-IV3#iv3_s13) | ❌ FAIL | 1/9 | ❌ AWS · ⬜ 8건 |
 | [TC-WF-012](#tc-wf-012) | Event Listener 를 통한 Workflow 실행 (GET) | 정상 | C3 서비스 생성용 WF 실행 / Event Listener | [IV3_S42](Test-Scenarios-IV3#iv3_s42) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-WF-013](#tc-wf-013) | Event Listener 를 통한 Workflow 실행 (POST) | 정상 | C3 서비스 생성용 WF 실행 / Event Listener | [IV3_S43](Test-Scenarios-IV3#iv3_s43) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-WF-014](#tc-wf-014) | Event Listener 목록 조회 | 정상 | C3 Event Listener 관리 / Event Listener | [IV3_S39](Test-Scenarios-IV3#iv3_s39) | ✅ PASS | 1/1 | ✅ 공통 |
@@ -220,11 +220,11 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 15 · ⬜ 미실행 4
 | 테스트 시나리오 | [IV3_S13](Test-Scenarios-IV3#iv3_s13) Workflow로 K8s 클러스터 생성 (nodegroup 1개) |
 | spec | [IV3_S13](Test-Specs-IV3#iv3_s13) |
 | v0.6 TC-ID | TC-WF-FLOW-06, TC-INFRA-K8S-04 |
-| 판정 · 커버리지 | ✅ PASS · 1/9 |
+| 판정 · 커버리지 | ❌ FAIL · 1/9 |
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) · 녹화 `v07_IV3_S13_Workflows_RunK8sDeploy-ViewCluster_AWS.webm`
+- **AWS** ❌ FAIL (2026-10-15) · 녹화 `v07_IV3_S13_Workflows_RunK8sDeploy-ViewCluster_AWS.webm`
 - **Azure** ⬜ 미실행
 - **Alibaba** ⬜ 미실행
 - **GCP** ⬜ 미실행

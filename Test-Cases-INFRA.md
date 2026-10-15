@@ -3,7 +3,7 @@
 > 생성: 2026-10-15 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 49 · ❌ FAIL 3 · ⏭️ SKIP 1 · ⬜ 미실행 8 (판정 집계는 기능목록 제외 1개 제외)
+TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 51 · ❌ FAIL 3 · ⏭️ SKIP 1 · ⬜ 미실행 6 (판정 집계는 기능목록 제외 1개 제외)
 
 ## 목록
 
@@ -31,9 +31,9 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 49 · ❌ FAIL 3 · ⏭
 | [TC-INFRA-020](#tc-infra-020) (기능목록 제외) | CSP별 K8s 지원 현황 확인 | 정상 | C4 Infra/K8s 생성 / K8s | [IV3_S48](Test-Scenarios-IV3#iv3_s48) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-INFRA-021](#tc-infra-021) | K8s 이미지 선택 (이미지 지정 필요 CSP) | 정상 | C4 Infra/K8s 생성 / K8s | [IV3_S49](Test-Scenarios-IV3#iv3_s49) | ✅ PASS | 1/1 | ✅ NHN Cloud |
 | [TC-INFRA-022](#tc-infra-022) | K8s 직접 생성 타입 A: Cluster 생성 → Creating 확인 | 정상 | C4 Infra/K8s 생성 / K8s | [IV3_S17](Test-Scenarios-IV3#iv3_s17) | ✅ PASS | 1/9 | ✅ AWS · ⬜ 8건 |
-| [TC-INFRA-023](#tc-infra-023) | K8s 직접 생성 타입 B: Cluster + NodeGroup 한 번에 생성 | 정상 | C4 Infra/K8s 생성 / K8s | [IV3_S18](Test-Scenarios-IV3#iv3_s18) | ⬜ 미실행 | 0/9 | ⏭️ AWS · ⬜ 8건 |
-| [TC-INFRA-024](#tc-infra-024) | K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 | 정상 | C4 Infra/K8s 생성 / K8s | [IV3_S19](Test-Scenarios-IV3#iv3_s19) | ✅ PASS | 1/9 | ✅ Azure · ⏭️ AWS · ⬜ 7건 |
-| [TC-INFRA-025](#tc-infra-025) | K8s Expert 생성 Subnet 1개(단일 AZ) 선택 시 오류 | 예외 | C4 Infra/K8s 생성 / K8s | [IV3_S22](Test-Scenarios-IV3#iv3_s22) | ⬜ 미실행 | 0/1 | ⬜ AWS |
+| [TC-INFRA-023](#tc-infra-023) | K8s 직접 생성 타입 B: Cluster + NodeGroup 한 번에 생성 | 정상 | C4 Infra/K8s 생성 / K8s | [IV3_S18](Test-Scenarios-IV3#iv3_s18) | ✅ PASS | 1/9 | ✅ GCP · ⏭️ AWS · ⬜ 7건 |
+| [TC-INFRA-024](#tc-infra-024) | K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 | 정상 | C4 Infra/K8s 생성 / K8s | [IV3_S19](Test-Scenarios-IV3#iv3_s19) | ✅ PASS | 3/9 | ✅ AWS, Azure, GCP · ⬜ 6건 |
+| [TC-INFRA-025](#tc-infra-025) | K8s Expert 생성 Subnet 1개(단일 AZ) 선택 시 오류 | 예외 | C4 Infra/K8s 생성 / K8s | [IV3_S22](Test-Scenarios-IV3#iv3_s22) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-INFRA-026](#tc-infra-026) | SSH 접속 정보 확인 | 정상 | C5 서비스 확인 및 확장 / Infra | [IV4_S17](Test-Scenarios-IV4#iv4_s17) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-INFRA-027](#tc-infra-027) | SSH 클라이언트로 노드 접속 | 정상 | C5 서비스 확인 및 확장 / Infra | [IV4_S18](Test-Scenarios-IV4#iv4_s18) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-INFRA-028](#tc-infra-028) | Infra Terminal 접속·원격 커맨드 (Infra/Node) | 정상 | C5 서비스 확인 및 확장 / Infra | [IV4_S06](Test-Scenarios-IV4#iv4_s06) | ⬜ 미실행 | 0/9 | ⬜ 9건 |
@@ -539,14 +539,14 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 49 · ❌ FAIL 3 · ⏭
 | 테스트 시나리오 | [IV3_S18](Test-Scenarios-IV3#iv3_s18) K8s 직접 생성 타입 B: Cluster 와 NodeGroup 한 번에 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) |
 | spec | [IV3_S18](Test-Specs-IV3#iv3_s18) |
 | v0.6 TC-ID | TC-INFRA-K8S-04, TC-INFRA-K8S-01, TC-INFRA-K8S-03 |
-| 판정 · 커버리지 | ⬜ 미실행 · 0/9 |
+| 판정 · 커버리지 | ✅ PASS · 1/9 |
 
 **Provider 결과 (v07)**
 
 - **AWS** ⏭️ SKIP (2026-10-07)
 - **Azure** ⬜ 미실행
 - **Alibaba** ⬜ 미실행
-- **GCP** ⬜ 미실행
+- **GCP** ✅ PASS (2026-10-15)
 - **Tencent** ⬜ 미실행
 - **NHN Cloud** ⬜ 미실행
 - **NCP** ⬜ 미실행
@@ -564,14 +564,14 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 49 · ❌ FAIL 3 · ⏭
 | 테스트 시나리오 | [IV3_S19](Test-Scenarios-IV3#iv3_s19) K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) |
 | spec | [IV3_S19](Test-Specs-IV3#iv3_s19) |
 | v0.6 TC-ID | TC-INFRA-K8S-04, TC-INFRA-K8S-03 |
-| 판정 · 커버리지 | ✅ PASS · 1/9 |
+| 판정 · 커버리지 | ✅ PASS · 3/9 |
 
 **Provider 결과 (v07)**
 
-- **AWS** ⏭️ SKIP (2026-10-07) · 녹화 `v07_IV3_S19_K8sWorkloads_AddClusterExpert-Creating_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) · 녹화 `v07_IV3_S19_K8sWorkloads_AddClusterExpert-Creating_AWS.webm`
 - **Azure** ✅ PASS (2026-10-06) · 녹화 `results-v07/iv3/IV3_S19_K8sWorkloads_AddClusterExpert-Creating_Azure.webm`
 - **Alibaba** ⬜ 미실행
-- **GCP** ⬜ 미실행
+- **GCP** ✅ PASS (2026-10-15)
 - **Tencent** ⬜ 미실행
 - **NHN Cloud** ⬜ 미실행
 - **NCP** ⬜ 미실행
@@ -589,11 +589,11 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 49 · ❌ FAIL 3 · ⏭
 | 테스트 시나리오 | [IV3_S22](Test-Scenarios-IV3#iv3_s22) K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패) |
 | spec | [IV3_S22](Test-Specs-IV3#iv3_s22) |
 | v0.6 TC-ID | TC-INFRA-K8S-03 |
-| 판정 · 커버리지 | ⬜ 미실행 · 0/1 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
 
 **Provider 결과 (v07)**
 
-- **AWS** ⬜ 미실행
+- **AWS** ✅ PASS (2026-10-15)
 
 ### TC-INFRA-026
 
