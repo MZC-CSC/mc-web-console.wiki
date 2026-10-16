@@ -3,7 +3,7 @@
 > 생성: 2026-10-16 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭️ SKIP 1 (판정 집계는 기능목록 제외 1개 제외)
+TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 54 · ❌ FAIL 6 · ⏭️ SKIP 1 (판정 집계는 기능목록 제외 1개 제외)
 
 ## 목록
 
@@ -24,8 +24,8 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭
 | [TC-INFRA-013](#tc-infra-013) | Resource Sync: vNet 동기화 → Networks 목록 표시 (NHN) | 정상 | C4 Infra/K8s 생성 / 인프라 자원 | [IV2_S06](Test-Scenarios-IV2#iv2_s06) | ✅ PASS | 1/1 | ✅ NHN Cloud |
 | [TC-INFRA-014](#tc-infra-014) | Resource Sync: vNet·Security Group 동기화 → 목록 표시 (NCP) | 정상 | C4 Infra/K8s 생성 / 인프라 자원 | [IV2_S07](Test-Scenarios-IV2#iv2_s07) | ✅ PASS | 1/1 | ✅ NCP |
 | [TC-INFRA-015](#tc-infra-015) | Resource Sync Status 등록 수 확인 (목록과 일치) | 정상 | C4 Infra/K8s 생성 / 인프라 자원 | [IV2_S08](Test-Scenarios-IV2#iv2_s08) | ✅ PASS | 2/2 | ✅ NHN Cloud, NCP |
-| [TC-INFRA-016](#tc-infra-016) | Infra Node(Spec) Recommendation (Provider 별) | 정상 | C4 Infra/K8s 생성 / Infra | [IV3_S23](Test-Scenarios-IV3#iv3_s23) | ✅ PASS | 3/9 | ✅ AWS, GCP, KT · ⬜ 6건 |
-| [TC-INFRA-017](#tc-infra-017) | Infra Image Recommendation (Spec 조회 선행) | 정상 | C4 Infra/K8s 생성 / Infra | [IV3_S24](Test-Scenarios-IV3#iv3_s24) | ✅ PASS | 3/9 | ✅ AWS, GCP, KT · ⬜ 6건 |
+| [TC-INFRA-016](#tc-infra-016) | Infra Node(Spec) Recommendation (Provider 별) | 정상 | C4 Infra/K8s 생성 / Infra | [IV3_S23](Test-Scenarios-IV3#iv3_s23) | ✅ PASS | 9/9 | ✅ 9건 |
+| [TC-INFRA-017](#tc-infra-017) | Infra Image Recommendation (Spec 조회 선행) | 정상 | C4 Infra/K8s 생성 / Infra | [IV3_S24](Test-Scenarios-IV3#iv3_s24) | ❌ FAIL | 9/9 | ✅ 8건 · ❌ NHN Cloud |
 | [TC-INFRA-018](#tc-infra-018) | 직접 Infra 생성 (Add Infra) | 정상 | C4 Infra/K8s 생성 / Infra | [IV3_S02](Test-Scenarios-IV3#iv3_s02) | ✅ PASS | 9/9 | ✅ 9건 |
 | [TC-INFRA-019](#tc-infra-019) | 직접 Infra 생성 이름 중복 거부 | 예외 | C4 Infra/K8s 생성 / Infra | [IV3_S10](Test-Scenarios-IV3#iv3_s10) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-INFRA-020](#tc-infra-020) (기능목록 제외) | CSP별 K8s 지원 현황 확인 | 정상 | C4 Infra/K8s 생성 / K8s | [IV3_S48](Test-Scenarios-IV3#iv3_s48) | ✅ PASS | 1/1 | ✅ 공통 |
@@ -56,10 +56,10 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭
 | [TC-INFRA-045](#tc-infra-045) | NLB 생성 → 실행 중인 여러 Infra 할당 | 정상 | C5 인프라 자원 운용 / NLB | [IV3_S07](Test-Scenarios-IV3#iv3_s07) | ❌ FAIL | 2/9 | ✅ AWS · ❌ KT · ⬜ 7건 |
 | [TC-INFRA-046](#tc-infra-046) | NLB Edit: 대상 node 할당 해제 / 재할당 | 정상 | C5 인프라 자원 운용 / NLB | [IV3_S29](Test-Scenarios-IV3#iv3_s29) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-INFRA-047](#tc-infra-047) | Infra 에서 Custom Image 생성 → MyImages 목록 표시 | 정상 | C5 인프라 자원 운용 / Custom Image | [IV3_S06](Test-Scenarios-IV3#iv3_s06) | ✅ PASS | 9/9 | ✅ 9건 |
-| [TC-INFRA-048](#tc-infra-048) | Infra 상세(nodegroup·node) 확인 → Node Reboot | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [IV4_S01](Test-Scenarios-IV4#iv4_s01) | ✅ PASS | 2/9 | ✅ AWS, KT · ⬜ 7건 |
+| [TC-INFRA-048](#tc-infra-048) | Infra 상세(nodegroup·node) 확인 → Node Reboot | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [IV4_S01](Test-Scenarios-IV4#iv4_s01) | ✅ PASS | 8/9 | ✅ 8건 · 🚧 Azure |
 | [TC-INFRA-049](#tc-infra-049) | 멀티 CSP Infra: nodegroup별 CSP 확인 → Node Reboot | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [IV4_S03](Test-Scenarios-IV4#iv4_s03) | ✅ PASS | 1/1 | ✅ 공통 |
-| [TC-INFRA-050](#tc-infra-050) | Infra Node Suspend → Suspended 확인 | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [IV4_S04](Test-Scenarios-IV4#iv4_s04) | ✅ PASS | 2/9 | ✅ AWS, KT · ⬜ 7건 |
-| [TC-INFRA-051](#tc-infra-051) | Infra Node Resume → Running 확인 | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [IV4_S15](Test-Scenarios-IV4#iv4_s15) | ✅ PASS | 2/9 | ✅ AWS, KT · ⬜ 7건 |
+| [TC-INFRA-050](#tc-infra-050) | Infra Node Suspend → Suspended 확인 | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [IV4_S04](Test-Scenarios-IV4#iv4_s04) | ✅ PASS | 8/9 | ✅ 8건 · 🚧 Azure |
+| [TC-INFRA-051](#tc-infra-051) | Infra Node Resume → Running 확인 | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [IV4_S15](Test-Scenarios-IV4#iv4_s15) | ✅ PASS | 8/9 | ✅ 8건 · 🚧 Azure |
 | [TC-INFRA-052](#tc-infra-052) | Infra 전체 중지 (테스트 종료·비용 방지) | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [IV4_S05](Test-Scenarios-IV4#iv4_s05) | ✅ PASS | 9/9 | ✅ 9건 |
 | [TC-INFRA-053](#tc-infra-053) | Infra Node Terminate | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [IV4_S09](Test-Scenarios-IV4#iv4_s09) | ✅ PASS | 2/9 | ✅ AWS, KT · ⬜ 7건 |
 | [TC-INFRA-054](#tc-infra-054) | Terminated Node Delete | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [IV4_S10](Test-Scenarios-IV4#iv4_s10) | ✅ PASS | 2/9 | ✅ AWS, KT · ⬜ 7건 |
@@ -388,18 +388,18 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭
 | 테스트 시나리오 | [IV3_S23](Test-Scenarios-IV3#iv3_s23) Infra Node Recommendation 확인 (Provider 별) |
 | spec | [IV3_S23](Test-Specs-IV3#iv3_s23) |
 | v0.6 TC-ID | TC-INFRA-DEPLOY-01 |
-| 판정 · 커버리지 | ✅ PASS · 3/9 |
+| 판정 · 커버리지 | ✅ PASS · 9/9 |
 
 **Provider 결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-06) · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_AWS.webm`
-- **Azure** ⬜ 미실행
-- **Alibaba** ⬜ 미실행
+- **Azure** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-07) · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_GCP.webm`
-- **Tencent** ⬜ 미실행
-- **NHN Cloud** ⬜ 미실행
-- **NCP** ⬜ 미실행
-- **IBM** ⬜ 미실행
+- **Tencent** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_NCP.webm`
+- **IBM** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_IBM.webm`
 - **KT** ✅ PASS (2026-10-12) · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_KT.webm`
 
 ### TC-INFRA-017
@@ -413,18 +413,18 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭
 | 테스트 시나리오 | [IV3_S24](Test-Scenarios-IV3#iv3_s24) Infra Image Recommendation 확인 (Spec 조회 선행) |
 | spec | [IV3_S24](Test-Specs-IV3#iv3_s24) |
 | v0.6 TC-ID | TC-INFRA-DEPLOY-02 |
-| 판정 · 커버리지 | ✅ PASS · 3/9 |
+| 판정 · 커버리지 | ❌ FAIL · 9/9 |
 
 **Provider 결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-06) · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_AWS.webm`
-- **Azure** ⬜ 미실행
-- **Alibaba** ⬜ 미실행
+- **Azure** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-07) · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_GCP.webm`
-- **Tencent** ⬜ 미실행
-- **NHN Cloud** ⬜ 미실행
-- **NCP** ⬜ 미실행
-- **IBM** ⬜ 미실행
+- **Tencent** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_Tencent.webm`
+- **NHN Cloud** ❌ FAIL (2026-10-16) · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_NCP.webm`
+- **IBM** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_IBM.webm`
 - **KT** ✅ PASS (2026-10-12) · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_KT.webm`
 
 ### TC-INFRA-018
@@ -1111,18 +1111,18 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭
 | 테스트 시나리오 | [IV4_S01](Test-Scenarios-IV4#iv4_s01) Infra Node 라이프사이클 ①: 상세(nodegroup·node) 확인 → Node Reboot |
 | spec | [IV4_S01](Test-Specs-IV4#iv4_s01) |
 | v0.6 TC-ID | — |
-| 판정 · 커버리지 | ✅ PASS · 2/9 |
+| 판정 · 커버리지 | ✅ PASS · 8/9 |
 
 **Provider 결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) · 녹화 `v07_IV4_S01_AWS.webm`
-- **Azure** ⬜ 미실행
-- **Alibaba** ⬜ 미실행
-- **GCP** ⬜ 미실행
-- **Tencent** ⬜ 미실행
-- **NHN Cloud** ⬜ 미실행
-- **NCP** ⬜ 미실행
-- **IBM** ⬜ 미실행
+- **Azure** 🚧 BLOCKED (2026-10-16) · 녹화 `v07_IV4_S01_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-16) · 녹화 `v07_IV4_S01_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-16) · 녹화 `v07_IV4_S01_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-16) · 녹화 `v07_IV4_S01_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-16) · 녹화 `v07_IV4_S01_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-16) · 녹화 `v07_IV4_S01_NCP.webm`
+- **IBM** ✅ PASS (2026-10-16) · 녹화 `v07_IV4_S01_IBM.webm`
 - **KT** ✅ PASS (2026-10-14) · 녹화 `v07_IV4_S01_KT.webm`
 
 ### TC-INFRA-049
@@ -1153,18 +1153,18 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭
 | 테스트 시나리오 | [IV4_S04](Test-Scenarios-IV4#iv4_s04) [Infra] Infra Node 라이프사이클 ②-1: Suspend → Suspended 확인  (Resume 은 IV4_S15) |
 | spec | [IV4_S04](Test-Specs-IV4#iv4_s04) |
 | v0.6 TC-ID | TC-INFRA-LC-01 |
-| 판정 · 커버리지 | ✅ PASS · 2/9 |
+| 판정 · 커버리지 | ✅ PASS · 8/9 |
 
 **Provider 결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) · 녹화 `v07_IV4_S04_AWS.webm`
-- **Azure** ⬜ 미실행
-- **Alibaba** ⬜ 미실행
-- **GCP** ⬜ 미실행
-- **Tencent** ⬜ 미실행
-- **NHN Cloud** ⬜ 미실행
-- **NCP** ⬜ 미실행
-- **IBM** ⬜ 미실행
+- **Azure** 🚧 BLOCKED (2026-10-16) · 녹화 `v07_IV4_S04_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-16) · 녹화 `v07_IV4_S04_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-16) · 녹화 `v07_IV4_S04_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-16) · 녹화 `v07_IV4_S04_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-16) · 녹화 `v07_IV4_S04_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-16) · 녹화 `v07_IV4_S04_NCP.webm`
+- **IBM** ✅ PASS (2026-10-16) · 녹화 `v07_IV4_S04_IBM.webm`
 - **KT** ✅ PASS (2026-10-14) · 녹화 `v07_IV4_S04_KT.webm`
 
 ### TC-INFRA-051
@@ -1178,18 +1178,18 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭
 | 테스트 시나리오 | [IV4_S15](Test-Scenarios-IV4#iv4_s15) [Infra] Infra Node 라이프사이클 ②-2: Resume → Running 확인  (IV4_S04 Suspend 의 후속) |
 | spec | [IV4_S15](Test-Specs-IV4#iv4_s15) |
 | v0.6 TC-ID | TC-INFRA-LC-01 |
-| 판정 · 커버리지 | ✅ PASS · 2/9 |
+| 판정 · 커버리지 | ✅ PASS · 8/9 |
 
 **Provider 결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) · 녹화 `v07_IV4_S15_InfraWorkloads_NodeResume_AWS.webm`
-- **Azure** ⬜ 미실행
-- **Alibaba** ⬜ 미실행
-- **GCP** ⬜ 미실행
-- **Tencent** ⬜ 미실행
-- **NHN Cloud** ⬜ 미실행
-- **NCP** ⬜ 미실행
-- **IBM** ⬜ 미실행
+- **Azure** 🚧 BLOCKED (2026-10-16) · 녹화 `v07_IV4_S15_InfraWorkloads_NodeResume_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-16) · 녹화 `v07_IV4_S15_InfraWorkloads_NodeResume_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-16) · 녹화 `v07_IV4_S15_InfraWorkloads_NodeResume_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-16) · 녹화 `v07_IV4_S15_InfraWorkloads_NodeResume_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-16) · 녹화 `v07_IV4_S15_InfraWorkloads_NodeResume_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-16) · 녹화 `v07_IV4_S15_InfraWorkloads_NodeResume_NCP.webm`
+- **IBM** ✅ PASS (2026-10-16) · 녹화 `v07_IV4_S15_InfraWorkloads_NodeResume_IBM.webm`
 - **KT** ✅ PASS (2026-10-14) · 녹화 `v07_IV4_S15_InfraWorkloads_NodeResume_KT.webm`
 
 ### TC-INFRA-052

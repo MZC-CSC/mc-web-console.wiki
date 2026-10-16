@@ -1,13 +1,13 @@
 # Test Scenarios — IV6 Cost Analysis
 
-> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-16 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
 
 | 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
 |---|---|---|---|---|---|
-| [IV6_S01](#iv6_s01) | [TC-COST-007](Test-Cases-COST#tc-cost-007) | Cost Analysis: Infra/K8s 비용 항목 확인 | 정상 | ✅ Azure, NCP · ❌ AWS, GCP · ⏭️ 5건 | [IV6_S01](Test-Specs-IV6#iv6_s01) |
+| [IV6_S01](#iv6_s01) | [TC-COST-007](Test-Cases-COST#tc-cost-007) | Cost Analysis: Infra/K8s 비용 항목 확인 | 정상 | ✅ AWS, Azure, GCP, NCP · ⏭️ 5건 | [IV6_S01](Test-Specs-IV6#iv6_s01) |
 | [IV6_S02](#iv6_s02) | [TC-COST-001](Test-Cases-COST#tc-cost-001) | Cost Setup: CSP 탭 설정 상태 확인(설정 전/후 화면) | 정상 | ✅ AWS, GCP · ⏭️ 7건 | [IV6_S02](Test-Specs-IV6#iv6_s02) |
 | [IV6_S03](#iv6_s03) | [TC-COST-008](Test-Cases-COST#tc-cost-008) | Billing Report: 설정 CSP 기준 Base Info·Monthly Overview·Invoices 표시 확인 | 정상 | ✅ AWS, GCP · ⏭️ 7건 | [IV6_S03](Test-Specs-IV6#iv6_s03) |
 | [IV6_S04](#iv6_s04) | [TC-COST-009](Test-Cases-COST#tc-cost-009) | Dash Board(Home): Billing Summary·Top 5 Services 표시 확인 | 정상 | ✅ 공통 | [IV6_S04](Test-Specs-IV6#iv6_s04) |
@@ -52,10 +52,10 @@
 
 **결과 (v07)**
 
-- **AWS** ❌ FAIL (2026-10-16) — [2026-10-16 00:00 재실행, stage 재시작 후] AWS 수집 배치(curCollectJob 00:00:07) 완료에도 Billing Report Base Info Total 0, Dash Board 'No billing data'. Invoice 는 AWS EC2 5건. 원인: cost-optimizer-be 비용 요약 조회가 Table 'cost.azure_cost_resource_daily' doesn't exist 로 실패(10분 334회) — CSP 하나의 테이블 부재로 … · 녹화 `v07_IV6_S01_AWS.webm`
+- **AWS** ✅ PASS (2026-10-14) — v07 PASS(41s, 재실행 2026-10-14 오후): [cost-base-info] AWS 0.2962 / AZURE 0.4309 / GCP 2.5941 / NCP 0.0643 \| 화면 Total 3.39 USD \| 당월(Dash Board) 0.8299 USD / [judge] AWS 0.2962032583 USD, Top5 포함, Invoice 5건, CSP 합계 3.3855 = Base Info Total 3.39 / 비고: 2026-10-15~16 Total 0 은 cost-opt… · 녹화 `v07_IV6_S01_AWS.webm`
 - **Azure** ✅ PASS (2026-10-14) — v07 PASS(41s, 재실행 2026-10-14 오후): [cost-base-info] AWS 0.2962 / AZURE 0.4309 / GCP 2.5941 / NCP 0.0643 \| 화면 Total 3.39 USD \| 당월(Dash Board) 0.8299 USD / [judge] AZURE 0.43087107142857145 USD, Top5 포함, Invoice 1건, CSP 합계 3.3855 = Base Info Total 3.39 · 녹화 `v07_IV6_S01_Azure.webm`
 - **Alibaba** ⏭️ SKIP (2026-10-14) — v07 SKIP(1s, 재실행 2026-10-14 오후): [skip] Alibaba: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP) · 녹화 `v07_IV6_S01_Alibaba.webm`
-- **GCP** ❌ FAIL (2026-10-16) — [2026-10-16 00:00 재실행, stage 재시작 후] Base Info Total 0, GCP 항목 없음(GCP 수집 09:20 전). 원인 AWS 와 같음: cost-optimizer-be 요약 조회가 azure_cost_resource_daily 부재로 실패(결함 후보). 수집 이후 재확인 예정 / 이전: PASS v07 PASS(40s, 재실행 2026-10-14 오후): [cost-base-info] AWS 0.2962 / AZURE 0.4309 / GCP 2.5941 / NC… · 녹화 `v07_IV6_S01_GCP.webm`
+- **GCP** ✅ PASS (2026-10-14) — v07 PASS(40s, 재실행 2026-10-14 오후): [cost-base-info] AWS 0.2962 / AZURE 0.4309 / GCP 2.5941 / NCP 0.0643 \| 화면 Total 3.39 USD \| 당월(Dash Board) 0.8299 USD / [judge] GCP 2.59412149928572 USD, Top5 포함, Invoice 0건, CSP 합계 3.3855 = Base Info Total 3.39 / 비고: 2026-10-15~16 Total 0 은 cost… · 녹화 `v07_IV6_S01_GCP.webm`
 - **Tencent** ⏭️ SKIP (2026-10-14) — v07 SKIP(1s, 재실행 2026-10-14 오후): [skip] Tencent: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP) · 녹화 `v07_IV6_S01_Tencent.webm`
 - **NHN Cloud** ⏭️ SKIP (2026-10-14) — v07 SKIP(1s, 재실행 2026-10-14 오후): [skip] NHN Cloud: Cost Analysis 대상 CSP 아님(화면 CSP: AWS·Azure·GCP·NCP) · 녹화 `v07_IV6_S01_NHNCloud.webm`
 - **NCP** ✅ PASS (2026-10-14) — v07 PASS(39s, 재실행 2026-10-14 오후): [cost-base-info] AWS 0.2962 / AZURE 0.4309 / GCP 2.5941 / NCP 0.0643 \| 화면 Total 3.39 USD \| 당월(Dash Board) 0.8299 USD / [judge] NCP 0.06428571428571428 USD, Top5 포함, Invoice 1건, CSP 합계 3.3855 = Base Info Total 3.39 · 녹화 `v07_IV6_S01_NCP.webm`

@@ -29,8 +29,8 @@
 | [IV3_S20](#iv3_s20) | [TC-INFRA-034](Test-Cases-INFRA#tc-infra-034) | K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) | 정상 | ✅ AWS, GCP · ⬜ 7건 | [IV3_S20](Test-Specs-IV3#iv3_s20) |
 | [IV3_S21](#iv3_s21) | [TC-INFRA-033](Test-Cases-INFRA#tc-infra-033) | K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인 | 정상 | ✅ AWS, GCP · ⬜ 7건 | [IV3_S21](Test-Specs-IV3#iv3_s21) |
 | [IV3_S22](#iv3_s22) | [TC-INFRA-025](Test-Cases-INFRA#tc-infra-025) | K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패) | 예상실패 | ✅ AWS | [IV3_S22](Test-Specs-IV3#iv3_s22) |
-| [IV3_S23](#iv3_s23) | [TC-INFRA-016](Test-Cases-INFRA#tc-infra-016) | Infra Node Recommendation 확인 (Provider 별) | 정상 | ✅ AWS, GCP, KT · ⬜ 6건 | [IV3_S23](Test-Specs-IV3#iv3_s23) |
-| [IV3_S24](#iv3_s24) | [TC-INFRA-017](Test-Cases-INFRA#tc-infra-017) | Infra Image Recommendation 확인 (Spec 조회 선행) | 정상 | ✅ AWS, GCP, KT · ⬜ 6건 | [IV3_S24](Test-Specs-IV3#iv3_s24) |
+| [IV3_S23](#iv3_s23) | [TC-INFRA-016](Test-Cases-INFRA#tc-infra-016) | Infra Node Recommendation 확인 (Provider 별) | 정상 | ✅ 9건 | [IV3_S23](Test-Specs-IV3#iv3_s23) |
+| [IV3_S24](#iv3_s24) | [TC-INFRA-017](Test-Cases-INFRA#tc-infra-017) | Infra Image Recommendation 확인 (Spec 조회 선행) | 정상 | ✅ 8건 · ❌ NHN Cloud | [IV3_S24](Test-Specs-IV3#iv3_s24) |
 | [IV3_S25](#iv3_s25) | [TC-INFRA-042](Test-Cases-INFRA#tc-infra-042) | Data Disk attach — Create New (node 와 같은 AZ 에 새 disk 생성 후 attach) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S25](Test-Specs-IV3#iv3_s25) |
 | [IV3_S26](#iv3_s26) | [TC-IAM-055](Test-Cases-IAM#tc-iam-055) | Project 삭제 거부: Workspace 에 할당된 Project 는 삭제할 수 없다 (예상실패) | 예상실패 | ✅ 공통 | [IV3_S26](Test-Specs-IV3#iv3_s26) |
 | [IV3_S27](#iv3_s27) | [TC-IAM-054](Test-Cases-IAM#tc-iam-054) | Project 할당 해제: Workspace 에서 Project 를 Unassign | 정상 | ✅ 공통 | [IV3_S27](Test-Specs-IV3#iv3_s27) |
@@ -531,7 +531,7 @@ Cluster k1e(+NodeGroup g1e) 생성 요청이 접수되고 목록에 Creating 으
 - **AWS** ⏭️ SKIP (2026-10-07) — SKIP(2026-10-07): AWS 는 NodeGroup 을 따로 생성하는 타입(타입 A). IV3_S17 에서 폼에 NodeGroup 입력란 없음 확인(nodegroup-field 없음) → 타입 B 시나리오 대상 아님. AWS 는 IV3_S17 → S20 으로 진행 · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_AWS.webm`
 - **Azure** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-run1): p2 k2e + NodeGroup g2e(Standard_E4as_v6, node 1) Deploy → 'K8s create: k2e — in progress', 목록 Status N/A → 재조회 Creating → Active, NodeGroup g2e 표시(v1.36.4). 1차는 스크립트 오판(첫 N/A 상세로 NodeGroup 검사) → 재조회 상세로 판정하도록 수정 후 K8S_RECHECK=1 재확인 PASS / 비고: 생성 중 Status 'N… · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_Azure.webm`
 - **Alibaba** ⏭️ SKIP (2026-10-16) — SKIP(2026-10-16): 기본 폼에 NodeGroup 입력란 없음(타입 A) — 타입 B TC 비대상(Deploy 안 함) / 비고: 타입 A 는 TC-INFRA-022(IV3_S17) 대상 · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_Alibaba.webm`
-- **GCP** ✅ PASS (2026-10-16) — v07 PASS(134s, 2026-10-16 12:11 사용자 지시 재테스트, 사본 rf-k8sd): p4 에 k4e + NodeGroup g4e(e2-highmem-4, node 1) 타입 B 생성 → 목록 첫 조회 Status N/A, 재조회 Creating·NodeGroup g4e 표시(GKE 1.35.6-gke.1250001) / 비고: Creating 중 Delete 요청은 확인 창 후 무시되고 Active 로 전환(결함 후보) — Active 후 재삭제 · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_GCP.webm`
+- **GCP** ✅ PASS (2026-10-16) — v07 PASS(134s, 2026-10-16 12:11 사용자 지시 재테스트, 사본 rf-k8sd): p4 에 k4e + NodeGroup g4e(e2-highmem-4, node 1) 타입 B 생성 → 목록 첫 조회 Status N/A, 재조회 Creating·NodeGroup g4e 표시(GKE 1.35.6-gke.1250001) / 비고: Creating 중 Delete 요청은 확인 창 후 무시되고 Active 로 전환(결함 후보 — 이슈 2번 표) — Active 후 재삭제. 2026-… · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_GCP.webm`
 - **Tencent** ⏭️ SKIP (2026-10-16) — SKIP(2026-10-16): 기본 폼에 NodeGroup 입력란 없음(타입 A) — 타입 B TC 비대상(Deploy 안 함) / 비고: 타입 A 는 TC-INFRA-022(IV3_S17) 대상 · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_Tencent.webm`
 - **NHN Cloud** 🚧 BLOCKED (2026-10-16) — BLOCKED(2026-10-16): 타입 B 폼 입력(k6e/g6e r2.c4m16) 후 Deploy → 토스트 "failed to create vNet 'p6-shared-nhn-kr1' … 409 Quota exceeded for resources: ['vpc'] OverQuota". 클러스터·vNet 미생성 / 비고: CSP VPC 쿼터(사전 설정). 2026-10-13 과 같은 원인. default Project 재시도(2026-10-16 11:26·11:29, IV3_S18 K8S_P… · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_NHNCloud.webm`
 - **NCP** 🚧 BLOCKED (2026-10-16) — BLOCKED(2026-10-16): 타입 B 폼(k7e/g7e s4-g3) Deploy → "failed to create vNet 'p7-shared-ncp-kr' … returnCode 1015009 You can no longer create a product". 미생성 / 비고: CSP VPC 한도(사전 설정). default Project 재시도(2026-10-16 11:26·11:29, IV3_S18 K8S_PROJECT=default, 사본 rf-k8sd)도 CSP 계정 VPC 한… · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_NCP.webm`
@@ -661,7 +661,13 @@ AWS EKS 는 서로 다른 AZ 의 Subnet 2개 이상이 필요하므로 생성 �
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-06) — v07 PASS(19s): [spec-search] provider=aws, priority=seoul, mem=1~1, vCPU=2~2 → Showing 1-5 of 81 rows / 연결: aws-ap-northeast-2, aws-ap-northeast-3 · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_AWS.webm`
+- **Azure** ✅ PASS (2026-10-16) — [2026-10-16] Add Infra → + NodeGroup → Spec 검색(Node Recommendation), 해당 Provider spec 만 추천 목록에 표시. 생성 없이 Cancel · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-16) — [2026-10-16] Add Infra → + NodeGroup → Spec 검색(Node Recommendation), 해당 Provider spec 만 추천 목록에 표시. 생성 없이 Cancel · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-07) — v07 PASS(22s): [spec-search] provider=gcp, priority=seoul, mem=3~4, vCPU=1~1 → Showing 1-5 of 105 rows / 연결: gcp-asia-northeast3, gcp-asia-northeast2, gcp-asia-northeast1 · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-16) — [2026-10-16] Add Infra → + NodeGroup → Spec 검색(Node Recommendation), 해당 Provider spec 만 추천 목록에 표시. 생성 없이 Cancel · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-16) — [2026-10-16] Add Infra → + NodeGroup → Spec 검색(Node Recommendation), 해당 Provider spec 만 추천 목록에 표시. 생성 없이 Cancel · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-16) — [2026-10-16] Add Infra → + NodeGroup → Spec 검색(Node Recommendation), 해당 Provider spec 만 추천 목록에 표시. 생성 없이 Cancel · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_NCP.webm`
+- **IBM** ✅ PASS (2026-10-16) — [2026-10-16] Add Infra → + NodeGroup → Spec 검색(Node Recommendation), 해당 Provider spec 만 추천 목록에 표시. 생성 없이 Cancel · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_IBM.webm`
 - **KT** ✅ PASS (2026-10-12) — v07 PASS(20s): [spec-search] provider=kt, priority=seoul, mem=1~1, vCPU=1~1 → Showing 1-4 of 4 rows / 연결: kt-kr1 · 녹화 `v07_IV3_S23_InfraWorkloads_NodeRecommendation_KT.webm`
 
 ### IV3_S24
@@ -687,7 +693,13 @@ Spec 조회·선택 후 해당 Provider/Region 의 Image 추천 목록이 표시
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-06) — v07 PASS(24s): [spec-search] provider=aws, priority=seoul, mem=1~1, vCPU=2~2 → Showing 1-5 of 81 rows / 연결: aws-ap-northeast-2, aws-ap-northeast-3 / [spec-applied] spec=t3.micro, connection=aws-ap-northeast-2 / [image-search] os='ubuntu 22.04' → Showing 1-5 of 23 rows / 행 5개, Av… · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_AWS.webm`
+- **Azure** ✅ PASS (2026-10-16) — [2026-10-16] Spec Apply → Image Recommendation(ubuntu 22.04) Available 표시 → 이미지 선택 Apply 로 Image 입력. 저장 없이 종료 · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-16) — [2026-10-16] Spec Apply → Image Recommendation(ubuntu 22.04) Available 표시 → 이미지 선택 Apply 로 Image 입력. 저장 없이 종료 · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-07) — v07 PASS(25s): [spec-search] provider=gcp, priority=seoul, mem=3~4, vCPU=1~1 → Showing 1-5 of 105 rows / 연결: gcp-asia-northeast3, gcp-asia-northeast2, gcp-asia-northeast1 / [spec-applied] spec=n1-standard-1, connection=gcp-asia-northeast3 / [image-search] os='ubuntu 22.04' → Sho… · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-16) — [2026-10-16] Spec Apply → Image Recommendation(ubuntu 22.04) Available 표시 → 이미지 선택 Apply 로 Image 입력. 저장 없이 종료 · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_Tencent.webm`
+- **NHN Cloud** ❌ FAIL (2026-10-16) — [2026-10-16, 2회 재현] Spec(m2.c1m2, nhn-kr1) Apply 후 Image Recommendation 검색은 Available 5건 표시되지만, 행을 클릭해도 선택(tabulator selected)이 되지 않고 Apply 시 alert 'Please select an image first.'. 콘솔 오류 없음, 이미지 id(UUID) 중복 없음. 같은 절차로 Tencent 는 선택·Apply 정상 → 결함 후보(imagerecommendation.js, NHN 결과에… · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-16) — [2026-10-16] Spec Apply → Image Recommendation(ubuntu 22.04) Available 표시 → 이미지 선택 Apply 로 Image 입력. 저장 없이 종료 · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_NCP.webm`
+- **IBM** ✅ PASS (2026-10-16) — [2026-10-16] Spec Apply → Image Recommendation(ubuntu 22.04) Available 표시 → 이미지 선택 Apply 로 Image 입력. 저장 없이 종료 · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_IBM.webm`
 - **KT** ✅ PASS (2026-10-12) — v07 PASS(24s): [spec-search] provider=kt, priority=seoul, mem=1~1, vCPU=1~1 → Showing 1-4 of 4 rows / 연결: kt-kr1 / [spec-applied] spec=1x1.itl, connection=kt-kr1 / [image-search] os='ubuntu' → Showing 1-5 of 5 rows / 행 5개, Available 5개 / 예: - Ubuntu 24.04edbd8ef7-f120-4657-8be7-… · 녹화 `v07_IV3_S24_InfraWorkloads_ImageRecommendation_KT.webm`
 
 ### IV3_S25
