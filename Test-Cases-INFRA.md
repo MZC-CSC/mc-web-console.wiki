@@ -19,7 +19,7 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 54 · ❌ FAIL 5 · ⏭
 | [TC-INFRA-008](#tc-infra-008) | Security Group 생성 → 목록 표시 → CSP 필터 | 정상 | C4 Infra/K8s 생성 / 인프라 자원 | [IV2_S02](Test-Scenarios-IV2#iv2_s02) | ✅ PASS | 9/9 | ✅ 9건 |
 | [TC-INFRA-009](#tc-infra-009) | SSH Key 생성 → 목록 표시 → CSP 필터 | 정상 | C4 Infra/K8s 생성 / 인프라 자원 | [IV2_S03](Test-Scenarios-IV2#iv2_s03) | ✅ PASS | 9/9 | ✅ 9건 |
 | [TC-INFRA-010](#tc-infra-010) | Data Disk 생성 → 목록 표시 → CSP 필터 | 정상 | C4 Infra/K8s 생성 / 인프라 자원 | [IV2_S04](Test-Scenarios-IV2#iv2_s04) | ✅ PASS | 9/9 | ✅ 9건 |
-| [TC-INFRA-011](#tc-infra-011) | Data Disk 생성 (Infra 연결용, CreateDisk) | 정상 | C4 Infra/K8s 생성 / 인프라 자원 | [IV3_S14](Test-Scenarios-IV3#iv3_s14) | ✅ PASS | 2/9 | ✅ AWS, KT · ⬜ 7건 |
+| [TC-INFRA-011](#tc-infra-011) | Data Disk 생성 (Infra 연결용, CreateDisk) | 정상 | C4 Infra/K8s 생성 / 인프라 자원 | [IV3_S14](Test-Scenarios-IV3#iv3_s14) | ✅ PASS | 9/9 | ✅ 9건 |
 | [TC-INFRA-012](#tc-infra-012) | 자원 8종 통합 목록 조회 (멀티클라우드) → CSP 필터 | 정상 | C4 Infra/K8s 생성 / 인프라 자원 | [IV2_S05](Test-Scenarios-IV2#iv2_s05) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-INFRA-013](#tc-infra-013) | Resource Sync: vNet 동기화 → Networks 목록 표시 (NHN) | 정상 | C4 Infra/K8s 생성 / 인프라 자원 | [IV2_S06](Test-Scenarios-IV2#iv2_s06) | ✅ PASS | 1/1 | ✅ NHN Cloud |
 | [TC-INFRA-014](#tc-infra-014) | Resource Sync: vNet·Security Group 동기화 → 목록 표시 (NCP) | 정상 | C4 Infra/K8s 생성 / 인프라 자원 | [IV2_S07](Test-Scenarios-IV2#iv2_s07) | ✅ PASS | 1/1 | ✅ NCP |
@@ -294,18 +294,18 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 54 · ❌ FAIL 5 · ⏭
 | 테스트 시나리오 | [IV3_S14](Test-Scenarios-IV3#iv3_s14) Data Disk 생성 (CreateDisk) |
 | spec | [IV3_S14](Test-Specs-IV3#iv3_s14) |
 | v0.6 TC-ID | — |
-| 판정 · 커버리지 | ✅ PASS · 2/9 |
+| 판정 · 커버리지 | ✅ PASS · 9/9 |
 
 **Provider 결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-06) · 녹화 `v07_IV3_S14_Disks_CreateDisk_AWS.webm`
-- **Azure** ⬜ 미실행
-- **Alibaba** ⬜ 미실행
-- **GCP** ⬜ 미실행
-- **Tencent** ⬜ 미실행
-- **NHN Cloud** ⬜ 미실행
-- **NCP** ⬜ 미실행
-- **IBM** ⬜ 미실행
+- **Azure** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S14_Disks_CreateDisk_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S14_Disks_CreateDisk_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S14_Disks_CreateDisk_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S14_Disks_CreateDisk_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S14_Disks_CreateDisk_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S14_Disks_CreateDisk_NCP.webm`
+- **IBM** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S14_Disks_CreateDisk_IBM.webm`
 - **KT** ✅ PASS (2026-10-12) · 녹화 `v07_IV3_S14_Disks_CreateDisk_KT.webm`
 
 ### TC-INFRA-012
@@ -1377,7 +1377,7 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 54 · ❌ FAIL 5 · ⏭
 - **AWS** ⬜ 미실행 (2026-10-08) · 녹화 `v07_CL_S01_AWS.webm`
 - **Azure** ✅ PASS (2026-10-06) · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/CL_S01_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-06) · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/CL_S01_Alibaba.webm`
-- **GCP** ⬜ 미실행
+- **GCP** ⬜ 미실행 · 녹화 `v07_CL_S01_GCP.webm`
 - **Tencent** ⬜ 미실행
 - **NHN Cloud** ⬜ 미실행
 - **NCP** ⬜ 미실행

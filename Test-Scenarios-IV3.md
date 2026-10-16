@@ -20,7 +20,7 @@
 | [IV3_S11](#iv3_s11) | [TC-WF-008](Test-Cases-WF#tc-wf-008) | Workflow로 멀티 CSP Infra mc10 생성 (CSP별 nodegroup 1개, node 1개) | 정상 | 🚧 공통 | [IV3_S11](Test-Specs-IV3#iv3_s11) |
 | [IV3_S12](#iv3_s12) | [TC-IAM-052](Test-Cases-IAM#tc-iam-052) | Project 생성 → Workspace(ws01) 할당 | 정상 | ✅ 공통 | [IV3_S12](Test-Specs-IV3#iv3_s12) |
 | [IV3_S13](#iv3_s13) | [TC-WF-011](Test-Cases-WF#tc-wf-011) | Workflow로 K8s 클러스터 생성 (nodegroup 1개) | 정상 | ❌ AWS · ⬜ 8건 | [IV3_S13](Test-Specs-IV3#iv3_s13) |
-| [IV3_S14](#iv3_s14) | [TC-INFRA-011](Test-Cases-INFRA#tc-infra-011) | Data Disk 생성 (CreateDisk) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S14](Test-Specs-IV3#iv3_s14) |
+| [IV3_S14](#iv3_s14) | [TC-INFRA-011](Test-Cases-INFRA#tc-infra-011) | Data Disk 생성 (CreateDisk) | 정상 | ✅ 9건 | [IV3_S14](Test-Specs-IV3#iv3_s14) |
 | [IV3_S15](#iv3_s15) | [TC-INFRA-041](Test-Cases-INFRA#tc-infra-041) | Data Disk attach (AttachDisk) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S15](Test-Specs-IV3#iv3_s15) |
 | [IV3_S16](#iv3_s16) | [TC-INFRA-043](Test-Cases-INFRA#tc-infra-043) | Data Disk detach (DetachDisk) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S16](Test-Specs-IV3#iv3_s16) |
 | [IV3_S17](#iv3_s17) | [TC-INFRA-022](Test-Cases-INFRA#tc-infra-022) | K8s 직접 생성 타입 A: Cluster 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ AWS · ⬜ 8건 | [IV3_S17](Test-Specs-IV3#iv3_s17) |
@@ -415,6 +415,13 @@ K8s 클러스터(k1, CSP별 이름 규칙 확인) Active/Ready, nodegroup 1개(n
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-06) — v07 PASS(40s): [disk-create] Data Disk "disk1d" created successfully \| Data Disk "disk1d" created successfully \| Data Disk "disk1d" created successfully / [disk-available] {"name":"disk1d","_provider":"aws","_region":"ap-northeast-2","diskType":"standard","diskSize":"10","status… · 녹화 `v07_IV3_S14_Disks_CreateDisk_AWS.webm`
+- **Azure** ✅ PASS (2026-10-16) — [2026-10-16] Create Data Disk: disk2d 20GB → 토스트 'Data Disk "disk2d" created successfully', 목록 Available(Attached To '-'). VM 연결 없이 Connection 단위 생성이라 VM Resume 없이 진행. disk 는 이후 Attach TC 용으로 유지 · 녹화 `v07_IV3_S14_Disks_CreateDisk_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-16) — [2026-10-16] Create Data Disk: disk3d 20GB → 토스트 'Data Disk "disk3d" created successfully', 목록 Available(Attached To '-'). VM 연결 없이 Connection 단위 생성이라 VM Resume 없이 진행. disk 는 이후 Attach TC 용으로 유지 · 녹화 `v07_IV3_S14_Disks_CreateDisk_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-16) — [2026-10-16] Create Data Disk: disk4d 20GB → 토스트 'Data Disk "disk4d" created successfully', 목록 Available(Attached To '-'). VM 연결 없이 Connection 단위 생성이라 VM Resume 없이 진행. disk 는 이후 Attach TC 용으로 유지 · 녹화 `v07_IV3_S14_Disks_CreateDisk_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-16) — [2026-10-16] Create Data Disk: disk5d 20GB → 토스트 'Data Disk "disk5d" created successfully', 목록 Available(Attached To '-'). VM 연결 없이 Connection 단위 생성이라 VM Resume 없이 진행. disk 는 이후 Attach TC 용으로 유지 · 녹화 `v07_IV3_S14_Disks_CreateDisk_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-16) — [2026-10-16] Create Data Disk: disk6d 20GB → 토스트 'Data Disk "disk6d" created successfully', 목록 Available(Attached To '-'). VM 연결 없이 Connection 단위 생성이라 VM Resume 없이 진행. disk 는 이후 Attach TC 용으로 유지 · 녹화 `v07_IV3_S14_Disks_CreateDisk_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-16) — [2026-10-16] Create Data Disk: disk7d 100GB(SSD) → Available. 1차 20GB 는 실패: PostDataDisk 500 'It is not a configurable SIZE range [<ACCOUNT_ID>..17587891077120]'(NCP 최소 100GiB). 결함 후보: ① 화면 Disk Type 옵션은 'HDD\|10\|2000\|GB / SSD\|10\|2000\|GB'(10GB) 로 안내해 실제 최소값과 다름 ② 생성 실패 시 오류 토스트 없… · 녹화 `v07_IV3_S14_Disks_CreateDisk_NCP.webm`
+- **IBM** ✅ PASS (2026-10-16) — [2026-10-16] Create Data Disk: disk8d 20GB → 토스트 'Data Disk "disk8d" created successfully', 목록 Available(Attached To '-'). VM 연결 없이 Connection 단위 생성이라 VM Resume 없이 진행. disk 는 이후 Attach TC 용으로 유지 · 녹화 `v07_IV3_S14_Disks_CreateDisk_IBM.webm`
 - **KT** ✅ PASS (2026-10-12) — v07 PASS(34s): [disk-type] SSD → (옵션 없음, 기본 타입) / [disk-create] Data Disk "disk9d" created successfully \| Data Disk "disk9d" created successfully \| Data Disk "disk9d" created successfully / [disk-available] {"name":"disk9d","_provider":"kt","_region":"kr1","diskType":"HDD","disk… · 녹화 `v07_IV3_S14_Disks_CreateDisk_KT.webm`
 
 ### IV3_S15

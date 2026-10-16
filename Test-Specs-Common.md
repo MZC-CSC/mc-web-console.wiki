@@ -1,6 +1,6 @@
 # Test Specs — Common (lib · 헬퍼 · 설정)
 
-> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-16 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 여정별 spec 이 공통으로 쓰는 코드입니다. 실행 방법은 아래 요약을 참고하세요.
@@ -20,7 +20,7 @@
 | [lib/fixtures.ts](#libfixturests) | 84 | a71f8f2b |
 | [lib/forms.ts](#libformsts) | 184 | 097a9dfb |
 | [lib/groups.ts](#libgroupsts) | 206 | 22dfda0e |
-| [lib/infra.ts](#libinfrats) | 467 | dd95fb38 |
+| [lib/infra.ts](#libinfrats) | 476 | c4531357 |
 | [lib/iv3-k8s.ts](#libiv3-k8sts) | 298 | 628097d3 |
 | [lib/iv3-mc10.ts](#libiv3-mc10ts) | 149 | edd949fa |
 | [lib/iv3-wf.ts](#libiv3-wfts) | 314 | 475b2fb4 |
@@ -959,7 +959,7 @@ export const groupToasts = async (page: Page) =>
 
 ## lib/infra.ts
 
-해시 `dd95fb38` · 467줄
+해시 `c4531357` · 476줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -1426,6 +1426,15 @@ export const DISK_TARGET: Record<string, { infra: string; node?: string; disk: s
   //   (Disks 화면 Create Data Disk 는 Zone 선택이 없어 2a 에 생성됨 → 2d disk 는 Node Info 'Create New' 로 만든 뒤 detach 해서 준비)
   AWS: { infra: process.env.TARGET_INFRA ?? 'mc1', node: process.env.TARGET_NODE ?? 'g1b-2', disk: process.env.TARGET_DISK ?? 'disk1c',
     diskSplit: process.env.TARGET_DISK_SPLIT ?? 'disk1d', diskNew: 'disk1e', size: 10 },
+  // 2026-10-16 사용자 지시(TC-INFRA-011 미실행 CSP 진행): AWS·KT 와 같은 규칙(mc{n}/g{n}-1, disk{n}c/d/e), 크기는 CSP 최소값 차이(Alibaba cloud_essd 20GB 등)로 20GB 통일
+  Azure: { infra: 'mc2', node: 'g2-1', disk: 'disk2c', diskSplit: 'disk2d', diskNew: 'disk2e', size: 20 },
+  Alibaba: { infra: 'mc3', node: 'g3-1', disk: 'disk3c', diskSplit: 'disk3d', diskNew: 'disk3e', size: 20 },
+  GCP: { infra: 'mc4', node: 'g4-1', disk: 'disk4c', diskSplit: 'disk4d', diskNew: 'disk4e', size: 20 },
+  Tencent: { infra: 'mc5', node: 'g5-1', disk: 'disk5c', diskSplit: 'disk5d', diskNew: 'disk5e', size: 20 },
+  NHNCloud: { infra: 'mc6', node: 'g6-1', disk: 'disk6c', diskSplit: 'disk6d', diskNew: 'disk6e', size: 20 },
+  // NCP: 최소 100GiB(PostDataDisk 500 'not a configurable SIZE range [<ACCOUNT_ID>..]', 2026-10-16). 화면 Disk Type 옵션은 'HDD|10|2000|GB' 로 10GB 라고 안내(불일치)
+  NCP: { infra: 'mc7', node: 'g7-1', disk: 'disk7c', diskSplit: 'disk7d', diskNew: 'disk7e', size: 100 },
+  IBM: { infra: 'mc8', node: 'g8-1', disk: 'disk8c', diskSplit: 'disk8d', diskNew: 'disk8e', size: 20 },
 };
 export const diskTargetBlocker = (c: Csp) => (DISK_TARGET[c.code] ? undefined : `${c.name}: Disk 테스트 대상 Infra/node 미지정(사전점검 필요)`);
 ````
