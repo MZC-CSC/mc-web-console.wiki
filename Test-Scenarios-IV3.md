@@ -26,8 +26,8 @@
 | [IV3_S17](#iv3_s17) | [TC-INFRA-022](Test-Cases-INFRA#tc-infra-022) | K8s 직접 생성 타입 A: Cluster 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ AWS · ⬜ 8건 | [IV3_S17](Test-Specs-IV3#iv3_s17) |
 | [IV3_S18](#iv3_s18) | [TC-INFRA-023](Test-Cases-INFRA#tc-infra-023) | K8s 직접 생성 타입 B: Cluster 와 NodeGroup 한 번에 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ Azure, GCP, IBM · 🚧 NHN Cloud, NCP · ⏭️ AWS, Alibaba, Tencent, KT | [IV3_S18](Test-Specs-IV3#iv3_s18) |
 | [IV3_S19](#iv3_s19) | [TC-INFRA-024](Test-Cases-INFRA#tc-infra-024) | K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ AWS, Azure, GCP · ⬜ 6건 | [IV3_S19](Test-Specs-IV3#iv3_s19) |
-| [IV3_S20](#iv3_s20) | [TC-INFRA-034](Test-Cases-INFRA#tc-infra-034) | K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) | 정상 | ⬜ 9건 | [IV3_S20](Test-Specs-IV3#iv3_s20) |
-| [IV3_S21](#iv3_s21) | [TC-INFRA-033](Test-Cases-INFRA#tc-infra-033) | K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인 | 정상 | ✅ AWS · ⬜ 8건 | [IV3_S21](Test-Specs-IV3#iv3_s21) |
+| [IV3_S20](#iv3_s20) | [TC-INFRA-034](Test-Cases-INFRA#tc-infra-034) | K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) | 정상 | ✅ AWS, GCP · ⬜ 7건 | [IV3_S20](Test-Specs-IV3#iv3_s20) |
+| [IV3_S21](#iv3_s21) | [TC-INFRA-033](Test-Cases-INFRA#tc-infra-033) | K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인 | 정상 | ✅ AWS, GCP · ⬜ 7건 | [IV3_S21](Test-Specs-IV3#iv3_s21) |
 | [IV3_S22](#iv3_s22) | [TC-INFRA-025](Test-Cases-INFRA#tc-infra-025) | K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패) | 예상실패 | ✅ AWS | [IV3_S22](Test-Specs-IV3#iv3_s22) |
 | [IV3_S23](#iv3_s23) | [TC-INFRA-016](Test-Cases-INFRA#tc-infra-016) | Infra Node Recommendation 확인 (Provider 별) | 정상 | ✅ AWS, GCP, KT · ⬜ 6건 | [IV3_S23](Test-Specs-IV3#iv3_s23) |
 | [IV3_S24](#iv3_s24) | [TC-INFRA-017](Test-Cases-INFRA#tc-infra-017) | Infra Image Recommendation 확인 (Spec 조회 선행) | 정상 | ✅ AWS, GCP, KT · ⬜ 6건 | [IV3_S24](Test-Specs-IV3#iv3_s24) |
@@ -576,6 +576,11 @@ Cluster k1e(+NodeGroup g1e) 생성 요청이 접수되고 목록에 Creating 으
 
 NodeGroup 추가 요청이 접수되고 상세 NodeGroup List 에 g1d 가 표시되며, g1d 선택 시 NodeGroup Info 에 Status(Creating → Active) 표시
 
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1/k1s] NodeGroup 추가: g1t(spider 0.13.17) → Active, g1u·g1v·g1w(spider 0.13.17-mzc-eks-lt/lt2, Launch Template) → Active. spec 보완: 상세 NodeGroup List 카드는 이름만 표시해 이전 PASS 는 토스트 'K8s NG create' 문자열에 우연히 걸린 것 → NodeGroup Info Status 로 판정(최대 15분). 결함 후보: NodeGroup 생성 요청 중… · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_AWS.webm`
+- **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s] NodeGroup g4t(e2-highmem-4) 추가 → 'NodeGroup creation completed', NodeGroup Info Active. 시험 NodeGroup 은 IV4_S13/S14 로 삭제 · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_GCP.webm`
+
 ### IV3_S21
 
 **K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인**
@@ -599,6 +604,7 @@ NodeGroup g1d 의 node 가 1개 Ready 로 표시되고 Spec/Connection 정보가
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) — v07 PASS(36s): [cluster-info] Cluster Info Name k1d CspName tb96jf27cqfu6kaj292e CspId tb96jf27cqfu6kaj292e Version 1.35 Status Active VPC vpc-09e43546e8298271a Subnet subnet-01d31d88ec2a4b0a9 Security Group sg-0c1db9cb302f4630d Cloud Connection aws-ap-northeast-2 End Point http… · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_AWS.webm`
+- **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s] Cluster 선택 → NodeGroup g4t 선택 → NodeGroup Info(Status Active, Image COS_CONTAINERD, Spec e2-highmem-4, Root Disk pd-balanced 100) · node 1개 확인 · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_GCP.webm`
 
 ### IV3_S22
 

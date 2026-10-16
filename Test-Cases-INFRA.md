@@ -3,7 +3,7 @@
 > 생성: 2026-10-16 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 54 · ❌ FAIL 5 · ⏭️ SKIP 1 · ⬜ 미실행 1 (판정 집계는 기능목록 제외 1개 제외)
+TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭️ SKIP 1 (판정 집계는 기능목록 제외 1개 제외)
 
 ## 목록
 
@@ -41,8 +41,8 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 54 · ❌ FAIL 5 · ⏭
 | [TC-INFRA-030](#tc-infra-030) | 생성된 Infra 에 NodeGroup 추가 | 정상 | C5 서비스 확인 및 확장 / Infra | [IV3_S03](Test-Scenarios-IV3#iv3_s03) | ✅ PASS | 3/10 | ✅ AWS, AWS, KT · ⬜ 7건 |
 | [TC-INFRA-031](#tc-infra-031) | Infra NodeGroup Scale out (Scale Group Size) | 정상 | C5 서비스 확인 및 확장 / Infra | [IV4_S07](Test-Scenarios-IV4#iv4_s07) | ✅ PASS | 3/9 | ✅ AWS, GCP, KT · ⬜ 6건 |
 | [TC-INFRA-032](#tc-infra-032) | Scale Policy 등록 → 확인 | 정상 | C5 서비스 확인 및 확장 / Infra | [IV4_S08](Test-Scenarios-IV4#iv4_s08) | ❌ FAIL | 9/9 | ❌ 9건 |
-| [TC-INFRA-033](#tc-infra-033) | K8s Cluster → NodeGroup → node 조회 | 정상 | C5 서비스 확인 및 확장 / K8s | [IV3_S21](Test-Scenarios-IV3#iv3_s21) | ✅ PASS | 1/9 | ✅ AWS · ⬜ 8건 |
-| [TC-INFRA-034](#tc-infra-034) | K8s NodeGroup 추가 (Cluster Active 상태) | 정상 | C5 서비스 확인 및 확장 / K8s | [IV3_S20](Test-Scenarios-IV3#iv3_s20) | ⬜ 미실행 | 0/9 | ⬜ 9건 |
+| [TC-INFRA-033](#tc-infra-033) | K8s Cluster → NodeGroup → node 조회 | 정상 | C5 서비스 확인 및 확장 / K8s | [IV3_S21](Test-Scenarios-IV3#iv3_s21) | ✅ PASS | 2/9 | ✅ AWS, GCP · ⬜ 7건 |
+| [TC-INFRA-034](#tc-infra-034) | K8s NodeGroup 추가 (Cluster Active 상태) | 정상 | C5 서비스 확인 및 확장 / K8s | [IV3_S20](Test-Scenarios-IV3#iv3_s20) | ✅ PASS | 2/9 | ✅ AWS, GCP · ⬜ 7건 |
 | [TC-INFRA-035](#tc-infra-035) | K8s NodeGroup Scale out (1→2) | 정상 | C5 서비스 확인 및 확장 / K8s | [IV4_S02](Test-Scenarios-IV4#iv4_s02) | ✅ PASS | 3/9 | ✅ AWS, Alibaba, GCP · 🚧 Azure · ⏭️ KT · ⬜ Tencent, NHN Cloud, NCP, IBM |
 | [TC-INFRA-036](#tc-infra-036) | K8s NodeGroup Scale in (2→1) | 정상 | C5 서비스 확인 및 확장 / K8s | [IV4_S16](Test-Scenarios-IV4#iv4_s16) | ✅ PASS | 2/9 | ✅ AWS, GCP · ⏭️ KT · ⬜ 6건 |
 | [TC-INFRA-037](#tc-infra-037) | kubectl 접속 정보 획득 (kubeconfig / token) | 정상 | C5 서비스 확인 및 확장 / K8s | [IV4_S19](Test-Scenarios-IV4#iv4_s19) | ✅ PASS | 2/2 | ✅ AWS, GCP |
@@ -766,14 +766,14 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 54 · ❌ FAIL 5 · ⏭
 | 테스트 시나리오 | [IV3_S21](Test-Scenarios-IV3#iv3_s21) K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인 |
 | spec | [IV3_S21](Test-Specs-IV3#iv3_s21) |
 | v0.6 TC-ID | TC-INFRA-K8S-04 |
-| 판정 · 커버리지 | ✅ PASS · 1/9 |
+| 판정 · 커버리지 | ✅ PASS · 2/9 |
 
 **Provider 결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_AWS.webm`
 - **Azure** ⬜ 미실행
 - **Alibaba** ⬜ 미실행
-- **GCP** ⬜ 미실행 · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_GCP.webm`
+- **GCP** ✅ PASS (2026-10-15) · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_GCP.webm`
 - **Tencent** ⬜ 미실행
 - **NHN Cloud** ⬜ 미실행
 - **NCP** ⬜ 미실행
@@ -791,14 +791,14 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 54 · ❌ FAIL 5 · ⏭
 | 테스트 시나리오 | [IV3_S20](Test-Scenarios-IV3#iv3_s20) K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) |
 | spec | [IV3_S20](Test-Specs-IV3#iv3_s20) |
 | v0.6 TC-ID | TC-INFRA-K8S-03 |
-| 판정 · 커버리지 | ⬜ 미실행 · 0/9 |
+| 판정 · 커버리지 | ✅ PASS · 2/9 |
 
 **Provider 결과 (v07)**
 
-- **AWS** ⬜ 미실행 · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_AWS.webm`
 - **Azure** ⬜ 미실행
 - **Alibaba** ⬜ 미실행
-- **GCP** ⬜ 미실행 · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_GCP.webm`
+- **GCP** ✅ PASS (2026-10-15) · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_GCP.webm`
 - **Tencent** ⬜ 미실행
 - **NHN Cloud** ⬜ 미실행
 - **NCP** ⬜ 미실행
