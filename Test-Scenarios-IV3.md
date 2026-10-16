@@ -1,30 +1,30 @@
 # Test Scenarios — IV3 Infra / K8s 생성
 
-> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-16 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
 
 | 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
 |---|---|---|---|---|---|
-| [IV3_S01](#iv3_s01) | [TC-WF-007](Test-Cases-WF#tc-wf-007) | Workflow로 단일 CSP Infra 생성 | 정상 | ⬜ 9건 | [IV3_S01](Test-Specs-IV3#iv3_s01) |
+| [IV3_S01](#iv3_s01) | [TC-WF-007](Test-Cases-WF#tc-wf-007) | Workflow로 단일 CSP Infra 생성 | 정상 | ✅ 6건 · 🚧 NHN Cloud, NCP, KT | [IV3_S01](Test-Specs-IV3#iv3_s01) |
 | [IV3_S02](#iv3_s02) | [TC-INFRA-018](Test-Cases-INFRA#tc-infra-018) | 직접 Infra 생성 (Add Infra) | 정상 | ✅ 9건 | [IV3_S02](Test-Specs-IV3#iv3_s02) |
 | [IV3_S03](#iv3_s03) | [TC-INFRA-030](Test-Cases-INFRA#tc-infra-030) | 생성한 Infra에 nodegroup 추가 | 정상 | ✅ AWS, AWS, KT · ⬜ 7건 | [IV3_S03](Test-Specs-IV3#iv3_s03) |
 | [IV3_S04](#iv3_s04) | [TC-INFRA-039](Test-Cases-INFRA#tc-infra-039) | Disk attach/detach: Infra 상세에서 | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S04](Test-Specs-IV3#iv3_s04) |
 | [IV3_S05](#iv3_s05) | [TC-INFRA-040](Test-Cases-INFRA#tc-infra-040) | Disk attach/detach: Disks 화면 action item에서 | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S05](Test-Specs-IV3#iv3_s05) |
 | [IV3_S06](#iv3_s06) | [TC-INFRA-047](Test-Cases-INFRA#tc-infra-047) | Infra에서 Custom Image 생성 → MyImages 목록 표시 | 정상 | ✅ AWS · ⬜ 8건 | [IV3_S06](Test-Specs-IV3#iv3_s06) |
 | [IV3_S07](#iv3_s07) | [TC-INFRA-045](Test-Cases-INFRA#tc-infra-045) | NLB 생성 → 같은 Infra 의 NodeGroup node 할당 | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV3_S07](Test-Specs-IV3#iv3_s07) |
-| [IV3_S08](#iv3_s08) | [TC-WF-009](Test-Cases-WF#tc-wf-009) | Workflow 필수 파라미터 누락 RUN | 예상실패 | ⬜ 공통 | [IV3_S08](Test-Specs-IV3#iv3_s08) (stub) |
+| [IV3_S08](#iv3_s08) | [TC-WF-009](Test-Cases-WF#tc-wf-009) | Workflow 필수 파라미터 누락 RUN | 예상실패 | ✅ 공통 | [IV3_S08](Test-Specs-IV3#iv3_s08) |
 | [IV3_S09](#iv3_s09) | [TC-WF-010](Test-Cases-WF#tc-wf-010) | Workflow Infra 이름 중복 RUN | 예상실패 | ✅ AWS | [IV3_S09](Test-Specs-IV3#iv3_s09) |
 | [IV3_S10](#iv3_s10) | [TC-INFRA-019](Test-Cases-INFRA#tc-infra-019) | 직접 Infra 생성 이름 중복 (예상실패) | 예상실패 | ✅ AWS | [IV3_S10](Test-Specs-IV3#iv3_s10) |
-| [IV3_S11](#iv3_s11) | [TC-WF-008](Test-Cases-WF#tc-wf-008) | Workflow로 멀티 CSP Infra mc10 생성 (CSP별 nodegroup 1개, node 1개) | 정상 | ⬜ 공통 | [IV3_S11](Test-Specs-IV3#iv3_s11) (stub) |
+| [IV3_S11](#iv3_s11) | [TC-WF-008](Test-Cases-WF#tc-wf-008) | Workflow로 멀티 CSP Infra mc10 생성 (CSP별 nodegroup 1개, node 1개) | 정상 | 🚧 공통 | [IV3_S11](Test-Specs-IV3#iv3_s11) |
 | [IV3_S12](#iv3_s12) | [TC-IAM-052](Test-Cases-IAM#tc-iam-052) | Project 생성 → Workspace(ws01) 할당 | 정상 | ✅ 공통 | [IV3_S12](Test-Specs-IV3#iv3_s12) |
 | [IV3_S13](#iv3_s13) | [TC-WF-011](Test-Cases-WF#tc-wf-011) | Workflow로 K8s 클러스터 생성 (nodegroup 1개) | 정상 | ❌ AWS · ⬜ 8건 | [IV3_S13](Test-Specs-IV3#iv3_s13) |
 | [IV3_S14](#iv3_s14) | [TC-INFRA-011](Test-Cases-INFRA#tc-infra-011) | Data Disk 생성 (CreateDisk) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S14](Test-Specs-IV3#iv3_s14) |
 | [IV3_S15](#iv3_s15) | [TC-INFRA-041](Test-Cases-INFRA#tc-infra-041) | Data Disk attach (AttachDisk) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S15](Test-Specs-IV3#iv3_s15) |
 | [IV3_S16](#iv3_s16) | [TC-INFRA-043](Test-Cases-INFRA#tc-infra-043) | Data Disk detach (DetachDisk) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S16](Test-Specs-IV3#iv3_s16) |
 | [IV3_S17](#iv3_s17) | [TC-INFRA-022](Test-Cases-INFRA#tc-infra-022) | K8s 직접 생성 타입 A: Cluster 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ AWS · ⬜ 8건 | [IV3_S17](Test-Specs-IV3#iv3_s17) |
-| [IV3_S18](#iv3_s18) | [TC-INFRA-023](Test-Cases-INFRA#tc-infra-023) | K8s 직접 생성 타입 B: Cluster 와 NodeGroup 한 번에 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ GCP · ⏭️ AWS · ⬜ 7건 | [IV3_S18](Test-Specs-IV3#iv3_s18) |
+| [IV3_S18](#iv3_s18) | [TC-INFRA-023](Test-Cases-INFRA#tc-infra-023) | K8s 직접 생성 타입 B: Cluster 와 NodeGroup 한 번에 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ Azure, GCP, IBM · 🚧 NHN Cloud, NCP · ⏭️ AWS, Alibaba, Tencent, KT | [IV3_S18](Test-Specs-IV3#iv3_s18) |
 | [IV3_S19](#iv3_s19) | [TC-INFRA-024](Test-Cases-INFRA#tc-infra-024) | K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ AWS, Azure, GCP · ⬜ 6건 | [IV3_S19](Test-Specs-IV3#iv3_s19) |
 | [IV3_S20](#iv3_s20) | [TC-INFRA-034](Test-Cases-INFRA#tc-infra-034) | K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) | 정상 | ⬜ 9건 | [IV3_S20](Test-Specs-IV3#iv3_s20) |
 | [IV3_S21](#iv3_s21) | [TC-INFRA-033](Test-Cases-INFRA#tc-infra-033) | K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인 | 정상 | ✅ AWS · ⬜ 8건 | [IV3_S21](Test-Specs-IV3#iv3_s21) |
@@ -52,7 +52,7 @@
 | [IV3_S43](#iv3_s43) | [TC-WF-013](Test-Cases-WF#tc-wf-013) | Event Listener 를 통한 Workflow 실행 (POST) | 정상 | ✅ AWS | [IV3_S43](Test-Specs-IV3#iv3_s43) |
 | [IV3_S44](#iv3_s44) | [TC-WF-017](Test-Cases-WF#tc-wf-017) | Event Listener 상세 수정 → 호출 Build 에 수정값 반영 | 정상 | ✅ AWS | [IV3_S44](Test-Specs-IV3#iv3_s44) |
 | [IV3_S45](#iv3_s45) | [TC-WF-018](Test-Cases-WF#tc-wf-018) | Event Listener 삭제 → 삭제 URL 호출 거부 | 정상 | ✅ 공통 | [IV3_S45](Test-Specs-IV3#iv3_s45) |
-| [IV3_S46](#iv3_s46) | [TC-WF-019](Test-Cases-WF#tc-wf-019) | Workflow 로 오브젝트 스토리지 활용 (VM · Bucket 생성, 화면 확인 범위) | 정상 | ⬜ AWS | [IV3_S46](Test-Specs-IV3#iv3_s46) |
+| [IV3_S46](#iv3_s46) | [TC-WF-019](Test-Cases-WF#tc-wf-019) | Workflow 로 오브젝트 스토리지 활용 (VM · Bucket 생성, 화면 확인 범위) | 정상 | ✅ AWS | [IV3_S46](Test-Specs-IV3#iv3_s46) |
 | [IV3_S47](#iv3_s47) | [TC-INFRA-062](Test-Cases-INFRA#tc-infra-062) | Disks 화면 action item 에서 Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (예상실패) | 예상실패 | ✅ AWS | [IV3_S47](Test-Specs-IV3#iv3_s47) |
 | [IV3_S48](#iv3_s48) | [TC-INFRA-020](Test-Cases-INFRA#tc-infra-020) | CSP별 K8s 지원 현황 확인 (지원 버전 · 이미지 지정 방식) | 정상 | ✅ 공통 | [IV3_S48](Test-Specs-IV3#iv3_s48) |
 | [IV3_S49](#iv3_s49) | [TC-INFRA-021](Test-Cases-INFRA#tc-infra-021) | K8s 이미지 선택 (이미지 지정 필요 CSP, NHN) | 정상 | ✅ NHN Cloud | [IV3_S49](Test-Specs-IV3#iv3_s49) |
@@ -78,6 +78,18 @@
 **기대결과**
 
 Infra mw1 Running, Node Info [ g1-aws / g1-aws-1 ] 상세에 CSP, Node Status=Running, Node Spec, Image ID, Connection(Config Name), Public/Private IP 표시
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-run3, 2026-10-16): 기존 mw1(Stopped/Suspended 1) → Resume → Running, Node Info [g1-aws / g1-aws-1] CSP aws, Running, t3.micro, aws-ap-northeast-2, Public/Private IP 확인 → 다시 Suspend 이전(2026-10-07 미판정): v07 미판정(2026-10-07): Workflow 로 mw1 생성은 성공(Running, node g1-aws-1… · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_AWS.webm`
+- **Azure** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-run3): Run(Standard_B1s, Canonical:0001-com-ubuntu-server-jammy:22_04-lts-gen2:22.04.202608060) → mw2 Running, Node Info g2-azure-1 값 일치 / 비고: 생성 실행(rf-run2)은 판정 통과 후 녹화 저장만 실패(같은 사본 동시 실행) → rf-run3 에서 기존 mw2 상태 검증으로 녹화. mw2 는 이후 TC 용으로 유지(Running) · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-16) — v07 PASS(268s, 사본 rf-run3): mw3 Running(ecs.t6-c1m2.large, ubuntu_22_04_x64_20G_alibase_20260810.vhd) / 비고: mw3 유지(Running) · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-16) — v07 PASS(144s, 사본 rf-run3): mw4 Running(n1-standard-1, ubuntu-2204-jammy-v20260820) / 비고: mw4 유지(Running) · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-16) — v07 PASS(161s, 사본 rf-run3): mw5 Running(S5.MEDIUM2, img-487zeit5) / 비고: mw5 유지(Running) · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_Tencent.webm`
+- **NHN Cloud** 🚧 BLOCKED (2026-10-16) — BLOCKED(2026-10-16): mw6 Failed. Workflow LOG: "failed to create vNet 'default-shared-nhn-kr1-kr-pub-a' … 409 Quota exceeded for resources: ['vpc']" / 비고: CSP VPC 쿼터. Workflow 에는 기존 vNet 선택 파라미터 없음. Failed mw6 는 cleanup workflow 로 삭제 · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_NHNCloud.webm`
+- **NCP** 🚧 BLOCKED (2026-10-16) — BLOCKED(2026-10-16): mw7 Failed. LOG: "failed to create vNet 'default-shared-ncp-kr-KR-1' … 1015009 You can no longer create a product" / 비고: CSP VPC 한도. 1차는 Image 옵션 로딩 지연(스크립트) → 재실행. mw7 삭제 · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_NCP.webm`
+- **IBM** ✅ PASS (2026-10-16) — v07 PASS(153s, 사본 rf-run3): mw8 Running(bx2-2x8, Ubuntu 22.04 Minimal) / 비고: mw8 유지(Running) · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_IBM.webm`
+- **KT** 🚧 BLOCKED (2026-10-16) — BLOCKED(2026-10-16): mw9 Failed. LOG: "failed to create vNet 'default-shared-kt-kr1-DX-M1': vpc-kt-kr1 can have only 1 VPC, but already have a VPC tbg6tcag3uvmfabht270" / 비고: KT 계정 VPC 1개 제한(사전 설정). 입력 1x1.itl, Image img9(검색 결과 1건뿐). mw9 삭제 · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_KT.webm`
 
 ### IV3_S02
 
@@ -246,7 +258,7 @@ NLB 생성·목록 표시, 같은 Infra 의 Target NodeGroup node(g1-1, g1-2)가
 | 화면 | Workflows(iframe) → Run Workflow 팝업 |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
-| 자동화 | [IV3_S08](Test-Specs-IV3#iv3_s08) (stub) |
+| 자동화 | [IV3_S08](Test-Specs-IV3#iv3_s08) |
 
 **절차**
 
@@ -255,6 +267,10 @@ NLB 생성·목록 표시, 같은 Infra 의 Target NodeGroup node(g1-1, g1-2)가
 **기대결과**
 
 검증 에러 또는 실행 거부, 자원 미생성
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-16) — v07 PASS(255s, 예상실패 확인, 사본 rf-stub1): Workflow RUN 에서 AWS_IMAGE_ID 를 비우고 실행 → 오류 토스트 'Please reselect AWS_IMAGE_ID for the current Region/Connection.', 팝업 유지(실행 안 됨), 신규 Build 없음, Infra mcmp-e2e-v07-wf009 생성 안 됨 · 녹화 `v07_IV3_S08_Workflows_RunMissingParam_NG.webm`
 
 ### IV3_S09
 
@@ -314,7 +330,7 @@ NLB 생성·목록 표시, 같은 Infra 의 Target NodeGroup node(g1-1, g1-2)가
 | 화면 | Workflows(iframe) → multi-csp-vm-deploy RUN 팝업(CSP_LIST, CSP별 파라미터) → 실행 상태 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
-| 자동화 | [IV3_S11](Test-Specs-IV3#iv3_s11) (stub) |
+| 자동화 | [IV3_S11](Test-Specs-IV3#iv3_s11) |
 
 **절차**
 
@@ -323,6 +339,10 @@ NLB 생성·목록 표시, 같은 Infra 의 Target NodeGroup node(g1-1, g1-2)가
 **기대결과**
 
 Infra mc10 Running (CSP별 nodegroup 1개, node 1개)
+
+**결과 (v07)**
+
+- **공통** 🚧 BLOCKED (2026-10-16) — BLOCKED(부분 6/8, 2026-10-16, 사본 rf-stub1): mc10(CSP_LIST=alibaba,aws,azure,gcp,ibm,ncp,nhn,tencent, g10, size 1) Run → Jenkins Build #3 SUCCESS, mc10 Running 6/6 — g10-alibaba·aws·azure·gcp·ibm·tencent Running(Node Info CSP 일치). g10-ncp·g10-nhn 미생성: systemMessage 'Resource prepar… · 녹화 `v07_IV3_S11_Workflows_RunMultiCspVmDeploy.webm`
 
 ### IV3_S12
 
@@ -493,8 +513,15 @@ Cluster k1e(+NodeGroup g1e) 생성 요청이 접수되고 목록에 Creating 으
 
 **결과 (v07)**
 
-- **AWS** ⏭️ SKIP (2026-10-07) — SKIP(2026-10-07): AWS 는 NodeGroup 을 따로 생성하는 타입(타입 A). IV3_S17 에서 폼에 NodeGroup 입력란 없음 확인(nodegroup-field 없음) → 타입 B 시나리오 대상 아님. AWS 는 IV3_S17 → S20 으로 진행
-- **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4] k4e(NodeGroup g4e, e2-highmem-4) 생성 요청 → Active, NodeGroup 표시. 결함 후보: 생성 중 목록·상세 Status 'N/A'(VPC·Subnet·Version 도 N/A), 완료 후 Active. stage GCP 카탈로그에 e2-standard-2/4 없음 → vCPU=4 검색. 확인 후 삭제
+- **AWS** ⏭️ SKIP (2026-10-07) — SKIP(2026-10-07): AWS 는 NodeGroup 을 따로 생성하는 타입(타입 A). IV3_S17 에서 폼에 NodeGroup 입력란 없음 확인(nodegroup-field 없음) → 타입 B 시나리오 대상 아님. AWS 는 IV3_S17 → S20 으로 진행 · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_AWS.webm`
+- **Azure** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-run1): p2 k2e + NodeGroup g2e(Standard_E4as_v6, node 1) Deploy → 'K8s create: k2e — in progress', 목록 Status N/A → 재조회 Creating → Active, NodeGroup g2e 표시(v1.36.4). 1차는 스크립트 오판(첫 N/A 상세로 NodeGroup 검사) → 재조회 상세로 판정하도록 수정 후 K8S_RECHECK=1 재확인 PASS / 비고: 생성 중 Status 'N… · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_Azure.webm`
+- **Alibaba** ⏭️ SKIP (2026-10-16) — SKIP(2026-10-16): 기본 폼에 NodeGroup 입력란 없음(타입 A) — 타입 B TC 비대상(Deploy 안 함) / 비고: 타입 A 는 TC-INFRA-022(IV3_S17) 대상 · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-16) — v07 PASS(134s, 2026-10-16 12:11 사용자 지시 재테스트, 사본 rf-k8sd): p4 에 k4e + NodeGroup g4e(e2-highmem-4, node 1) 타입 B 생성 → 목록 첫 조회 Status N/A, 재조회 Creating·NodeGroup g4e 표시(GKE 1.35.6-gke.1250001) / 비고: Creating 중 Delete 요청은 확인 창 후 무시되고 Active 로 전환(결함 후보) — Active 후 재삭제 · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_GCP.webm`
+- **Tencent** ⏭️ SKIP (2026-10-16) — SKIP(2026-10-16): 기본 폼에 NodeGroup 입력란 없음(타입 A) — 타입 B TC 비대상(Deploy 안 함) / 비고: 타입 A 는 TC-INFRA-022(IV3_S17) 대상 · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_Tencent.webm`
+- **NHN Cloud** 🚧 BLOCKED (2026-10-16) — BLOCKED(2026-10-16): 타입 B 폼 입력(k6e/g6e r2.c4m16) 후 Deploy → 토스트 "failed to create vNet 'p6-shared-nhn-kr1' … 409 Quota exceeded for resources: ['vpc'] OverQuota". 클러스터·vNet 미생성 / 비고: CSP VPC 쿼터(사전 설정). 2026-10-13 과 같은 원인. default Project 재시도(2026-10-16 11:26·11:29, IV3_S18 K8S_P… · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_NHNCloud.webm`
+- **NCP** 🚧 BLOCKED (2026-10-16) — BLOCKED(2026-10-16): 타입 B 폼(k7e/g7e s4-g3) Deploy → "failed to create vNet 'p7-shared-ncp-kr' … returnCode 1015009 You can no longer create a product". 미생성 / 비고: CSP VPC 한도(사전 설정). default Project 재시도(2026-10-16 11:26·11:29, IV3_S18 K8S_PROJECT=default, 사본 rf-k8sd)도 CSP 계정 VPC 한… · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_NCP.webm`
+- **IBM** ✅ PASS (2026-10-16) — v07 PASS(250s, 사본 rf-run1): p8 k8e + g8e(bx2-4x16, node 1) Deploy → 목록 N/A → 재조회 상세 Status Creating, NodeGroup g8e 표시(v1.36.5_1535) / 비고: 기본 폼(Simple)도 이번엔 요청 성공. Creating 확인 후 삭제(목록 제거). 생성 중 'N/A' 표시. IBM 콘솔 정리 확인 요청됨 · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_IBM.webm`
+- **KT** ⏭️ SKIP (2026-10-16) — SKIP(2026-10-16): K8s 진행 대상 아님(lib/data KT k8s.note), ws01 에 Project p9 없음(GetAllK8sCluster nsId=p9 → 404) · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_KT.webm`
 
 ### IV3_S19
 
@@ -588,7 +615,7 @@ AWS EKS 는 서로 다른 AZ 의 Subnet 2개 이상이 필요하므로 생성 �
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1] spec 구현(stub 대체). Subnet 1개(2a)로 Deploy → 'Subnet Selection — AWS requires subnets in at least 2 different availability zones. Selected zones: ap-northeast-2a' 모달로 사전 차단, 클러스터 미생성(과금 없음)
+- **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1] spec 구현(stub 대체). Subnet 1개(2a)로 Deploy → 'Subnet Selection — AWS requires subnets in at least 2 different availability zones. Selected zones: ap-northeast-2a' 모달로 사전 차단, 클러스터 미생성(과금 없음) · 녹화 `v07_IV3_S22_K8sWorkloads_AddClusterExpert-SingleSubnet_AWS_NG.webm`
 
 ### IV3_S23
 
@@ -865,7 +892,7 @@ AZ 가 달라 attach 가 거부되고 사용자에게 원인(AZ 불일치)을 �
 
 | 항목 | 내용 |
 |---|---|
-| 기능 TC | [TC-WF-001](Test-Cases-WF#tc-wf-001) Workflow Engine(Jenkins) 등록 및 연동 확인 |
+| 기능 TC | [TC-WF-001](Test-Cases-WF#tc-wf-001) Workflow Engine(Jenkins) 수정 및 연동 확인 |
 | 화면 | mc-workflow-manager OSS 목록(:18083/web/oss/list) → SampleOss EDIT → Edit OSS 모달 (콘솔 메뉴에 없음) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. Jenkins 서버 구동 |
@@ -1166,6 +1193,10 @@ Listener 목록에서 삭제, 삭제 URL 응답 data=false 및 신규 Build 미�
 **기대결과**
 
 Jenkins SUCCESS 및 VM Running, 지정 Bucket 생성·연결
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-16) — v07 PASS(601s, 사본 rf-run3): vm-object-storage-data-lab-init #1 SUCCESS, wf-object-storage-test Running, 로그에 bucket-aws-01 생성·Available·broker 검증. cleanup #1 SUCCESS, Infra 목록 잔존 0. 1차 실패: Image ami-012a353bb3afb92ee 'No matches' → AWS Image 검색 결과가 custom image img1(Ubuntu 22.04 … · 녹화 `v07_IV3_S46_AWS.webm`
 
 ### IV3_S47
 

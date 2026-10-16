@@ -1,6 +1,6 @@
 # Test Specs — IV7 Monitoring (에이전트 설치)
 
-> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-16 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리오번호>` 섹션이 있고 앵커는 `#<시나리오번호 소문자>` 입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
@@ -13,12 +13,12 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV7_S04](#iv7_s04) | `tests/iv7/IV7_S04.spec.ts` | 53 | 4c18be18 |
 | [IV7_S05](#iv7_s05) | `tests/iv7/IV7_S05.spec.ts` | 33 | 858f38fc |
 | [IV7_S06](#iv7_s06) | `tests/iv7/IV7_S06.spec.ts` | 57 | ec132281 |
-| [IV7_S07](#iv7_s07) | `tests/iv7/IV7_S07.spec.ts` | 28 | ac736a8c |
-| [IV7_S08](#iv7_s08) | `tests/iv7/IV7_S08.spec.ts` | 25 | 0d31db7b |
-| [IV7_S09](#iv7_s09) | `tests/iv7/IV7_S09.spec.ts` | 23 | 08733ae5 |
-| [IV7_S10](#iv7_s10) | `tests/iv7/IV7_S10.spec.ts` | 34 | 2a51d86a |
-| [IV7_S11](#iv7_s11) | `tests/iv7/IV7_S11.spec.ts` | 25 | 0da02eea |
-| [IV7_S12](#iv7_s12) | `tests/iv7/IV7_S12.spec.ts` | 28 | d9f34955 |
+| [IV7_S07](#iv7_s07) | `tests/iv7/IV7_S07.spec.ts` | 65 | b044fbb8 |
+| [IV7_S08](#iv7_s08) | `tests/iv7/IV7_S08.spec.ts` | 30 | a6b7ce95 |
+| [IV7_S09](#iv7_s09) | `tests/iv7/IV7_S09.spec.ts` | 28 | e4e51c4a |
+| [IV7_S10](#iv7_s10) | `tests/iv7/IV7_S10.spec.ts` | 46 | 98f7c330 |
+| [IV7_S11](#iv7_s11) | `tests/iv7/IV7_S11.spec.ts` | 56 | a4126fd6 |
+| [IV7_S12](#iv7_s12) | `tests/iv7/IV7_S12.spec.ts` | 67 | aa108960 |
 | [IV7_S13](#iv7_s13) | `tests/iv7/IV7_S13.spec.ts` | 31 | f0125ce5 |
 | [IV7_S14](#iv7_s14) | `tests/iv7/IV7_S14.spec.ts` | 30 | c1c4f52b |
 | [IV7_S15](#iv7_s15) | `tests/iv7/IV7_S15.spec.ts` | 34 | db2d0c54 |
@@ -29,9 +29,9 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV7_S20](#iv7_s20) | `tests/iv7/IV7_S20.spec.ts` | 33 | 9e224647 |
 | [IV7_S21](#iv7_s21) | `tests/iv7/IV7_S21.spec.ts` | 44 | a51ea5a9 |
 | [IV7_S22](#iv7_s22) | `tests/iv7/IV7_S22.spec.ts` | 33 | 40bcbd88 |
-| [IV7_S23](#iv7_s23) | `tests/iv7/IV7_S23.spec.ts` | 29 | b5463123 |
+| [IV7_S23](#iv7_s23) | `tests/iv7/IV7_S23.spec.ts` | 91 | 6c91f225 |
 | [IV7_S24](#iv7_s24) | `tests/iv7/IV7_S24.spec.ts` | 38 | eb5eb930 |
-| [IV7_S25](#iv7_s25) | `tests/iv7/IV7_S25.spec.ts` | 27 | 2b86eb15 |
+| [IV7_S25](#iv7_s25) | `tests/iv7/IV7_S25.spec.ts` | 63 | 16450ba8 |
 | [IV7_S26](#iv7_s26) | `tests/iv7/IV7_S26.spec.ts` | 28 | 0a66fffe |
 | [IV7_S27](#iv7_s27) | `tests/iv7/IV7_S27.spec.ts` | 50 | 255e0125 |
 | [IV7_S28](#iv7_s28) | `tests/iv7/IV7_S28.spec.ts` | 44 | ee5cfc00 |
@@ -336,41 +336,78 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV7_S07
 
-`tests/iv7/IV7_S07.spec.ts` · 28줄 · 해시 `ac736a8c` · [시나리오 보기](Test-Scenarios-IV7#iv7_s07)
+`tests/iv7/IV7_S07.spec.ts` · 65줄 · 해시 `b044fbb8` · [시나리오 보기](Test-Scenarios-IV7#iv7_s07)
 
 ````ts
 // IV7_S07: TC-OBS-007 모니터링 플러그인(item) 등록 (Monitoring Agent) [정상, 공통]
 // v0.6 TC-ID: TC-OBS-AGENT-04
 // 화면: Monitorings > Config → Agent 설치 완료 node → 메트릭(플러그인) 토글 표
-// 시작 상태: admin(mcmp) 로그인, ws01/default. 대상 node Monitoring Agent SUCCESS(TC-OBS-AGENT-03)
+// 시작 상태: admin(mcmp) 로그인, ws01/default. 대상 node Monitoring Agent SUCCESS(TC-OBS-AGENT-03), node Running
 // 절차: 1.설치 완료 node 선택 2.등록 item(GET …/node/{nodeId}/item)·사용 가능 플러그인(GET /api/o11y/monitoring/plugins) 3.비활성 플러그인 ON 4.등록(POST …/node/{nodeId}/item) 5.item 목록 갱신 6.(원복) 켠 플러그인 OFF(DELETE …/item/{itemSeq})
 // 기대결과: 플러그인 등록 2xx, item 목록(seq, pluginName, state)
-// 실행 보류(사용자 결정 2026-10-14: 상태를 바꾸는 OBS TC 는 spec 만 작성). OBS_WRITE=1 일 때만 실행. 셀렉터는 2026-10-14 화면 문구 기준 — 첫 실행 때 확인 필요(미검증)
+// 실행 보류(사용자 결정 2026-10-14: 상태를 바꾸는 OBS TC 는 spec 만 작성). OBS_WRITE=1 일 때만 실행.
+// 2026-10-16 수정(rf-obs2 탐색, 실행 전): 화면 확인 결과 node 행(<td>) 클릭 → 표 아래 'Monitoring Metrics — {node}' 패널(플러그인 11개 체크박스 cpu…system + 'Apply',
+//   안내 'Enables the selected metrics and disables the rest.'). 행별 토글이 아니라 Apply 한 번에 선택 집합을 반영 → 이전 선택 상태를 기록하고 하나만 추가해 Apply, 원복은 이전 집합으로 다시 Apply.
+// 2026-10-16 보완(사용자 지시): 비활성 플러그인이 없으면 하나를 끄고 Apply → 다시 켜서 Apply → item 목록에 등록 확인(끝 상태 = 원래대로 모두 켜짐)
+//   node 가 Suspended 이면 item 조회가 없고 체크가 모두 비어 보여(Apply 시 전부 끄게 됨) 실행하지 않는다 — Running node(OBS_WRITE_NODE) 필요. Apply 이후 API(POST/DELETE item) 는 미검증
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
-import { openObs, collectResponses, OBS_NS, OBS_INFRA, OBS_NODE } from '../../lib/iv7-obs';
+import { openObs, collectResponses, clean, OBS_NS, OBS_INFRA } from '../../lib/iv7-obs';
 
 test('IV7_S07 TC-OBS-007 모니터링 플러그인(item) 등록', async ({ page }) => {
   test.skip(process.env.OBS_WRITE !== '1', '상태 변경 TC — OBS_WRITE=1 일 때만 실행(사용자 결정 2026-10-14)');
-  const items = collectResponses(page, new RegExp(`/api/o11y/monitoring/${OBS_NS}/${OBS_INFRA}/node/${OBS_NODE}/item`));
+  const node = process.env.OBS_WRITE_NODE ?? '';
+  test.skip(!node, 'OBS_WRITE_NODE 미지정(공용 node 보호)');
+  const items = collectResponses(page, new RegExp(`/api/o11y/monitoring/${OBS_NS}/${OBS_INFRA}/node/${node}/item`));
   await loginAsAdmin(page);
   const f = await openObs(page, 'config');
-  await f.locator('tr').filter({ hasText: OBS_NODE }).first().click();
-  await expect.poll(() => items.length, { timeout: 30_000 }).toBeGreaterThan(0);
-  const before: any[] = items.at(-1)!.json?.data ?? [];
-  const off = f.locator('tr').filter({ has: f.locator('input[type="checkbox"]:not(:checked)') }).first();
-  const name = (await off.innerText()).trim().split(/\s+/)[0];
-  await off.locator('input[type="checkbox"]').check();
-  await expect.poll(() => items.some((i) => i.method === 'POST' && i.status < 300), { timeout: 30_000 }).toBe(true);
-  test.info().annotations.push({ type: 'item', description: `${name} ON / 이전 ${before.length}개` });
-  await off.locator('input[type="checkbox"]').uncheck(); // 원복
-  await expect.poll(() => items.some((i) => i.method === 'DELETE' && i.status < 300), { timeout: 30_000 }).toBe(true);
+  const row = f.locator('tr').filter({ has: f.locator('td', { hasText: new RegExp(`^${node}$`) }) }).first();
+  const rowText = clean(await row.innerText());
+  test.info().annotations.push({ type: 'row', description: rowText });
+  test.skip(!/Running/.test(rowText), `BLOCKED: ${node} 가 Running 아님(${rowText}) — 플러그인 반영에 VM 접속 필요`);
+  await row.locator('td').first().click();
+  await expect(f.getByRole('button', { name: 'Apply', exact: true })).toBeVisible({ timeout: 30_000 });
+  await expect.poll(() => items.filter((i) => i.method === 'GET').length, { message: 'item 목록 GET', timeout: 30_000 }).toBeGreaterThan(0);
+  const before: any[] = items.filter((i) => i.method === 'GET').at(-1)!.json?.data ?? [];
+  test.info().annotations.push({ type: 'items-before', description: JSON.stringify(before).slice(0, 600) });
+  const boxes = f.locator('label').filter({ has: f.locator('input[type="checkbox"]') });
+  const names = (await boxes.allInnerTexts()).map((s) => s.trim());
+  const checked = await boxes.locator('input[type="checkbox"]').evaluateAll((els) => els.map((e) => (e as HTMLInputElement).checked));
+  const apply = async (label: string) => {
+    const n0 = items.length;
+    await f.getByRole('button', { name: 'Apply', exact: true }).click();
+    await expect.poll(() => items.slice(n0).some((i) => i.method !== 'GET' && i.status < 300), { message: `${label} 2xx`, timeout: 60_000 }).toBe(true);
+    test.info().annotations.push({ type: label, description: items.slice(n0).filter((i) => i.method !== 'GET').map((i) => `${i.status} ${i.method} ${i.url.split('/api/')[1]}`).join(' | ').slice(0, 600) });
+  };
+  let offIdx = checked.findIndex((c, i) => !c && !/nvidia/.test(names[i]));
+  // 2026-10-16 보완(사용자 지시): 모든 플러그인이 켜져 있으면(비활성 없음) 하나를 먼저 끄고 Apply → 그 플러그인을 다시 켜서 등록되는지 확인한다.
+  //   끈 플러그인은 마지막에 켠 상태로 끝나므로 원래 상태(모두 켜짐)로 돌아간다.
+  let restoreOff = true; // 원래 꺼져 있던 것을 켰으면 마지막에 다시 끈다
+  if (offIdx < 0) {
+    offIdx = names.findIndex((n) => !/nvidia/.test(n) && !/^cpu$/i.test(n)); // cpu 는 기본 수집이라 피함
+    expect(offIdx, '끄고 다시 켤 플러그인').toBeGreaterThanOrEqual(0);
+    await boxes.nth(offIdx).locator('input').uncheck();
+    await apply('pre-off');
+    restoreOff = false;
+  }
+  const name = names[offIdx];
+  await boxes.nth(offIdx).locator('input').check();
+  await apply('register');
+  // 등록 확인: item 목록을 다시 읽어 그 플러그인이 있는지
+  await f.locator('tr').filter({ has: f.locator('td', { hasText: new RegExp(`^${node}$`) }) }).first().locator('td').first().click();
+  await expect.poll(() => (items.filter((i) => i.method === 'GET').at(-1)?.json?.data ?? []).some((x: any) => new RegExp(name, 'i').test(x.pluginName ?? x.name ?? JSON.stringify(x))),
+    { message: `item 목록에 ${name}`, timeout: 60_000 }).toBe(true);
+  test.info().annotations.push({ type: 'items-after', description: JSON.stringify(items.filter((i) => i.method === 'GET').at(-1)?.json?.data ?? []).slice(0, 600) });
+  if (restoreOff) { // (원복) 원래 꺼져 있던 플러그인은 다시 끔
+    await boxes.nth(offIdx).locator('input').uncheck();
+    await apply('restore-off');
+  }
 });
 ````
 
 ## IV7_S08
 
-`tests/iv7/IV7_S08.spec.ts` · 25줄 · 해시 `0d31db7b` · [시나리오 보기](Test-Scenarios-IV7#iv7_s08)
+`tests/iv7/IV7_S08.spec.ts` · 30줄 · 해시 `a6b7ce95` · [시나리오 보기](Test-Scenarios-IV7#iv7_s08)
 
 ````ts
 // IV7_S08: TC-OBS-008 Monitoring Agent 제거 (Uninstall) [정상, 공통]
@@ -379,11 +416,13 @@ test('IV7_S07 TC-OBS-007 모니터링 플러그인(item) 등록', async ({ page 
 // 시작 상태: admin(mcmp) 로그인, ws01/default. 설치된 node(OBS_WRITE_NODE — 다른 세션이 쓰는 node 는 지정 금지)
 // 절차: 1.node 행 Monitoring Agent Uninstall → 확인 2.제거 호출(DELETE /api/o11y/monitoring/{ns}/{infra}/node/{node}) 3.미등록 상태 전환 4.(원복) 재설치는 IV7_S01 절차
 // 기대결과: 제거 응답 2xx, node 미등록 상태
-// 실행 보류(사용자 결정 2026-10-14: 상태를 바꾸는 OBS TC 는 spec 만 작성). OBS_WRITE=1 일 때만 실행. 셀렉터는 2026-10-14 화면 문구 기준 — 첫 실행 때 확인 필요(미검증)
+// 실행 보류(사용자 결정 2026-10-14: 상태를 바꾸는 OBS TC 는 spec 만 작성). OBS_WRITE=1 일 때만 실행. 셀렉터는 IV7_S03 과 같은 monitoring.ts agentAction(검증됨)
+// 2026-10-16 수정(rf-obs2): node 가 Running 이 아니면 BLOCKED skip 추가 — Suspended node 에서 Uninstall 하면 VM 접속 실패로 FAILED 가 남는다(mc9 g9-1 사례).
+//   2026-10-16 시점 대상 후보 mc1/g1-2(두 에이전트 SERVICE_INACTIVE=설치됨, Suspended)는 Resume 이 필요해 미실행
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
 import { openObs, collectResponses, OBS_NS, OBS_INFRA } from '../../lib/iv7-obs';
-import { agentAction, cellText } from './monitoring';
+import { agentAction, cellText, rowStatus } from './monitoring';
 
 test('IV7_S08 TC-OBS-008 Monitoring Agent 제거 (Uninstall)', async ({ page, dialogs }) => {
   test.skip(process.env.OBS_WRITE !== '1', '상태 변경 TC — OBS_WRITE=1 일 때만 실행(사용자 결정 2026-10-14)');
@@ -393,6 +432,9 @@ test('IV7_S08 TC-OBS-008 Monitoring Agent 제거 (Uninstall)', async ({ page, di
   await loginAsAdmin(page);
   const f = page.frameLocator('iframe').first();
   await openObs(page, 'config');
+  const st = await rowStatus(f, node);
+  test.info().annotations.push({ type: 'node-status', description: `${node}:${st || '행 없음'} / Monitoring: ${await cellText(f, node, 'Monitoring')} / Log: ${await cellText(f, node, 'Log')}` });
+  test.skip(st !== 'Running', `BLOCKED: ${node} 가 Running 아님(${st || '행 없음'}) — 에이전트 제거는 VM 접속 필요('Cannot connect to the VM — it must be running')`);
   await agentAction(page, f, dialogs, node, 'Monitoring', 'Uninstall');
   test.info().annotations.push({ type: 'api', description: del.map((d) => `${d.status} ${d.method} ${d.url}`).join(' | ') });
   expect(await cellText(f, node, 'Monitoring')).toMatch(/NOT[_ ]INSTALLED|Install/i);
@@ -401,7 +443,7 @@ test('IV7_S08 TC-OBS-008 Monitoring Agent 제거 (Uninstall)', async ({ page, di
 
 ## IV7_S09
 
-`tests/iv7/IV7_S09.spec.ts` · 23줄 · 해시 `08733ae5` · [시나리오 보기](Test-Scenarios-IV7#iv7_s09)
+`tests/iv7/IV7_S09.spec.ts` · 28줄 · 해시 `e4e51c4a` · [시나리오 보기](Test-Scenarios-IV7#iv7_s09)
 
 ````ts
 // IV7_S09: TC-OBS-009 Log Agent 제거 (Uninstall) [정상, 공통]
@@ -410,11 +452,13 @@ test('IV7_S08 TC-OBS-008 Monitoring Agent 제거 (Uninstall)', async ({ page, di
 // 시작 상태: admin(mcmp) 로그인, ws01/default. Log Agent 설치 node(OBS_WRITE_NODE)
 // 절차: 1.node 행 Log Agent Uninstall → 확인 2.제거 호출 3.미등록 상태 4.(원복) 재설치는 IV7_S03 절차
 // 기대결과: 제거 응답 2xx, node 미등록 상태
-// 실행 보류(사용자 결정 2026-10-14: 상태를 바꾸는 OBS TC 는 spec 만 작성). OBS_WRITE=1 일 때만 실행. 셀렉터는 2026-10-14 화면 문구 기준 — 첫 실행 때 확인 필요(미검증)
+// 실행 보류(사용자 결정 2026-10-14: 상태를 바꾸는 OBS TC 는 spec 만 작성). OBS_WRITE=1 일 때만 실행. 셀렉터는 IV7_S03 과 같은 monitoring.ts agentAction(검증됨)
+// 2026-10-16 수정(rf-obs2): node 가 Running 이 아니면 BLOCKED skip 추가 — Suspended node 에서 Uninstall 하면 VM 접속 실패로 FAILED 가 남는다(mc9 g9-1 사례).
+//   2026-10-16 시점 대상 후보 mc1/g1-2(두 에이전트 SERVICE_INACTIVE=설치됨, Suspended)는 Resume 이 필요해 미실행
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
 import { openObs } from '../../lib/iv7-obs';
-import { agentAction, cellText } from './monitoring';
+import { agentAction, cellText, rowStatus } from './monitoring';
 
 test('IV7_S09 TC-OBS-009 Log Agent 제거 (Uninstall)', async ({ page, dialogs }) => {
   test.skip(process.env.OBS_WRITE !== '1', '상태 변경 TC — OBS_WRITE=1 일 때만 실행(사용자 결정 2026-10-14)');
@@ -423,6 +467,9 @@ test('IV7_S09 TC-OBS-009 Log Agent 제거 (Uninstall)', async ({ page, dialogs }
   await loginAsAdmin(page);
   const f = page.frameLocator('iframe').first();
   await openObs(page, 'config');
+  const st = await rowStatus(f, node);
+  test.info().annotations.push({ type: 'node-status', description: `${node}:${st || '행 없음'} / Monitoring: ${await cellText(f, node, 'Monitoring')} / Log: ${await cellText(f, node, 'Log')}` });
+  test.skip(st !== 'Running', `BLOCKED: ${node} 가 Running 아님(${st || '행 없음'}) — 에이전트 제거는 VM 접속 필요('Cannot connect to the VM — it must be running')`);
   await agentAction(page, f, dialogs, node, 'Log', 'Uninstall');
   expect(await cellText(f, node, 'Log')).toMatch(/NOT[_ ]INSTALLED|Install/i);
 });
@@ -430,7 +477,7 @@ test('IV7_S09 TC-OBS-009 Log Agent 제거 (Uninstall)', async ({ page, dialogs }
 
 ## IV7_S10
 
-`tests/iv7/IV7_S10.spec.ts` · 34줄 · 해시 `2a51d86a` · [시나리오 보기](Test-Scenarios-IV7#iv7_s10)
+`tests/iv7/IV7_S10.spec.ts` · 46줄 · 해시 `98f7c330` · [시나리오 보기](Test-Scenarios-IV7#iv7_s10)
 
 ````ts
 // IV7_S10: TC-OBS-010 Trigger Policy 생성/목록/삭제 [정상, 공통]
@@ -439,38 +486,50 @@ test('IV7_S09 TC-OBS-009 Log Agent 제거 (Uninstall)', async ({ page, dialogs }
 // 시작 상태: admin(mcmp) 로그인, ws01/default. mc-o11y-manager / Grafana(알림) 기동
 // 절차: 1.Policies 탭 2.목록(GET /api/o11y/trigger/policy) 3.+ New Policy: title/description/resourceType CPU/aggregation AVG/holdDuration 5m/repeatInterval 1h/threshold info·warning·critical → 생성(POST) 4.목록 반영 5.삭제(202) → 목록에서 제거
 // 기대결과: 생성 201(id), 목록(content[], totalElements), 삭제 202
-// 실행 보류(사용자 결정 2026-10-14: 상태를 바꾸는 OBS TC 는 spec 만 작성). OBS_WRITE=1 일 때만 실행. 셀렉터는 2026-10-14 화면 문구 기준 — 첫 실행 때 확인 필요(미검증)
+// 실행 보류(사용자 결정 2026-10-14: 상태를 바꾸는 OBS TC 는 spec 만 작성). OBS_WRITE=1 일 때만 실행.
+// 2026-10-16 수정(첫 실행, rf-obs2): 2026-10-14 추정 셀렉터(getByLabel)가 화면과 달라 교체 — 폼 라벨이 <label> 이 아닌 <div> 라서
+//   lib/iv7-obs.ts policyField/createPolicy/deletePolicy 사용. 삭제 확인은 JS confirm('Delete this policy?')이라 fixtures dialogs 가 수락. 실패해도 finally 에서 정책 삭제(정리)
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
-import { openObs, collectResponses } from '../../lib/iv7-obs';
+import { openObs, collectResponses, createPolicy, deletePolicy, policyRow, clean } from '../../lib/iv7-obs';
 
 export const POLICY = 'iv7-s10-cpu-policy';
 test('IV7_S10 TC-OBS-010 Trigger Policy 생성/목록/삭제', async ({ page }) => {
   test.skip(process.env.OBS_WRITE !== '1', '상태 변경 TC — OBS_WRITE=1 일 때만 실행(사용자 결정 2026-10-14)');
-  const api = collectResponses(page, /\/api\/o11y\/trigger\/policy/);
+  const list = collectResponses(page, /\/api\/o11y\/trigger\/policy\?/);
   await loginAsAdmin(page);
   const f = await openObs(page, 'alerts');
-  await f.getByRole('button', { name: '+ New Policy' }).click();
-  await f.getByLabel(/title/i).first().fill(POLICY);
-  await f.getByLabel(/description/i).first().fill('IV7_S10 test policy');
-  await f.locator('select').filter({ has: f.locator('option', { hasText: 'CPU' }) }).first().selectOption({ label: 'CPU' });
-  await f.locator('select').filter({ has: f.locator('option', { hasText: 'AVG' }) }).first().selectOption({ label: 'AVG' });
-  await f.getByLabel(/hold/i).first().fill('5m');
-  await f.getByLabel(/repeat/i).first().fill('1h');
-  for (const [lv, v] of [['info', '50'], ['warning', '70'], ['critical', '90']]) await f.getByLabel(new RegExp(lv, 'i')).first().fill(v);
-  await f.getByRole('button', { name: /^(Create|Save)$/ }).first().click();
-  await expect.poll(() => api.some((a) => a.method === 'POST' && a.status < 300), { timeout: 30_000 }).toBe(true);
-  await expect(f.getByText(POLICY).first()).toBeVisible();
-  await f.locator('tr').filter({ hasText: POLICY }).getByRole('button', { name: /Delete/i }).click();
-  await f.getByRole('button', { name: /^(Delete|Confirm|OK)$/ }).last().click();
-  await expect.poll(() => api.some((a) => a.method === 'DELETE' && a.status < 300), { timeout: 30_000 }).toBe(true);
-  await expect(f.getByText(POLICY)).toHaveCount(0);
+  try {
+    await test.step('1~2. Policies 목록', async () => {
+      await expect.poll(() => list.length, { timeout: 30_000 }).toBeGreaterThan(0);
+      const d = list.at(-1)!.json?.data;
+      test.info().annotations.push({ type: 'list-before', description: `${list.at(-1)!.status} totalElements=${d?.totalElements} content=${(d?.content ?? []).map((p: any) => p.title).join(',')}` });
+      expect(Array.isArray(d?.content)).toBe(true);
+    });
+    const c = await test.step('3. + New Policy → Create', async () =>
+      createPolicy(page, f, { title: POLICY, description: 'IV7_S10 test policy', resource: 'CPU', aggregation: 'AVG', hold: '5m', repeat: '1h', info: '50', warning: '70', critical: '90' }));
+    expect(c.status, '생성 201').toBe(201);
+    expect(c.id, '생성 id').toBeTruthy();
+    await test.step('4. 목록 반영', async () => {
+      const row = clean(await policyRow(f, POLICY).innerText());
+      test.info().annotations.push({ type: 'row', description: row });
+      expect(row).toMatch(/cpu/i);
+      expect(row).toContain('I:50 W:70 C:90');
+      const d = list.at(-1)!.json?.data;
+      expect((d?.content ?? []).some((p: any) => p.title === POLICY && p.holdDuration === '5m' && p.repeatInterval === '1h' && /avg/i.test(p.aggregationType))).toBe(true);
+    });
+    await test.step('5. 삭제 202 → 목록에서 제거', async () => {
+      expect(await deletePolicy(page, f, POLICY)).toBe(202);
+    });
+  } finally {
+    await deletePolicy(page, f, POLICY).catch(() => 0); // 정리(이미 지웠으면 아무것도 안 함)
+  }
 });
 ````
 
 ## IV7_S11
 
-`tests/iv7/IV7_S11.spec.ts` · 25줄 · 해시 `0da02eea` · [시나리오 보기](Test-Scenarios-IV7#iv7_s11)
+`tests/iv7/IV7_S11.spec.ts` · 56줄 · 해시 `a4126fd6` · [시나리오 보기](Test-Scenarios-IV7#iv7_s11)
 
 ````ts
 // IV7_S11: TC-OBS-011 정책 ↔ Node/Infra 연결 [정상, 공통]
@@ -479,29 +538,60 @@ test('IV7_S10 TC-OBS-010 Trigger Policy 생성/목록/삭제', async ({ page }) 
 // 시작 상태: admin(mcmp) 로그인, ws01/default. 정책 존재(IV7_S10 절차로 생성), 대상 node 존재
 // 절차: 1.Manage → Alarm targets 2.Infra 선택 → 레벨 Node(단일 VM) 3.Add targets(POST /api/o11y/trigger/policy/{id}/node) 4.정책 vms 목록 갱신 5.(정리) 대상 제거 · 정책 삭제
 // 기대결과: 202 ACCEPTED, 정책 vms 목록 갱신
-// 실행 보류(사용자 결정 2026-10-14: 상태를 바꾸는 OBS TC 는 spec 만 작성). OBS_WRITE=1 일 때만 실행. 셀렉터는 2026-10-14 화면 문구 기준 — 첫 실행 때 확인 필요(미검증)
+// 실행 보류(사용자 결정 2026-10-14: 상태를 바꾸는 OBS TC 는 spec 만 작성). OBS_WRITE=1 일 때만 실행.
+// 2026-10-16 수정(첫 실행, rf-obs2): 추정 셀렉터 교체 — 정책이 없으면 Manage 가 없으므로 이 spec 이 정책을 만들고(IV7_S10 절차) 끝에 지운다.
+//   Alarm targets 패널은 'Infra / Cluster' select + node 체크박스(label 'g1-2 (g1-2)') + 'Add targets'. 레벨(Infra/Node) 선택 UI 는 없고 node 체크가 단일 VM 연결.
+//   대상 node 는 OBS_TARGET_NODE(기본 OBS_NODE) — 연결만 하고 node 상태는 바꾸지 않음. 알림 채널은 비워 두어 발송 없음
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
-import { openObs, collectResponses, OBS_INFRA, OBS_NODE } from '../../lib/iv7-obs';
+import { openObs, collectResponses, createPolicy, deletePolicy, policyRow, clean, OBS_INFRA, OBS_NODE } from '../../lib/iv7-obs';
 
+const POLICY = 'iv7-s11-target-policy';
+const NODE = process.env.OBS_TARGET_NODE ?? OBS_NODE;
 test('IV7_S11 TC-OBS-011 정책 ↔ Node/Infra 연결', async ({ page }) => {
   test.skip(process.env.OBS_WRITE !== '1', '상태 변경 TC — OBS_WRITE=1 일 때만 실행(사용자 결정 2026-10-14)');
   const api = collectResponses(page, /\/api\/o11y\/trigger\/policy\/\d+\/node/);
+  const list = collectResponses(page, /\/api\/o11y\/trigger\/policy\?/);
   await loginAsAdmin(page);
   const f = await openObs(page, 'alerts');
-  await f.getByRole('button', { name: 'Manage' }).first().click();
-  await f.locator('select').filter({ has: f.locator('option', { hasText: OBS_INFRA }) }).first().selectOption({ label: OBS_INFRA });
-  await f.getByText('Node', { exact: true }).first().click();
-  await f.getByText(OBS_NODE, { exact: true }).first().click();
-  await f.getByRole('button', { name: 'Add targets' }).click();
-  await expect.poll(() => api.some((a) => a.method === 'POST' && a.status < 300), { timeout: 30_000 }).toBe(true);
-  await expect(f.getByText(OBS_NODE).first()).toBeVisible();
+  try {
+    await test.step('0. 사전: 정책 생성(IV7_S10 절차)', async () => { await createPolicy(page, f, { title: POLICY, description: 'IV7_S11 target test' }); });
+    await test.step('1~3. Manage → Alarm targets → Infra·Node → Add targets', async () => {
+      await policyRow(f, POLICY).getByRole('button', { name: 'Manage', exact: true }).click();
+      await expect(f.getByRole('button', { name: 'Add targets' })).toBeVisible();
+      const sel = f.locator('select').filter({ has: f.locator('option', { hasText: new RegExp(`^${OBS_INFRA}$`) }) }).first();
+      await sel.selectOption({ label: OBS_INFRA });
+      await page.waitForTimeout(2000);
+      await f.locator('label').filter({ hasText: new RegExp(`^\\s*${NODE} \\(`) }).first().locator('input[type="checkbox"]').check()
+        .catch(async () => f.getByLabel(new RegExp(`^${NODE} \\(`)).first().check());
+      await f.getByRole('button', { name: 'Add targets' }).click();
+      await expect.poll(() => api.find((a) => a.method === 'POST')?.status ?? 0, { message: 'Add targets POST', timeout: 30_000 }).toBeGreaterThan(0);
+      const p = api.find((a) => a.method === 'POST')!;
+      test.info().annotations.push({ type: 'add-targets', description: `${p.status} POST ${p.url} ${JSON.stringify(p.json ?? '').slice(0, 300)}` });
+      expect(p.status, '202 ACCEPTED').toBe(202);
+    });
+    await test.step('4. 정책 vms 목록 갱신', async () => {
+      await expect.poll(() => (list.at(-1)?.json?.data?.content ?? []).find((x: any) => x.title === POLICY)?.vms?.length ?? 0, { timeout: 30_000 }).toBeGreaterThan(0);
+      const vms = (list.at(-1)!.json.data.content as any[]).find((x) => x.title === POLICY).vms;
+      test.info().annotations.push({ type: 'vms', description: JSON.stringify(vms).slice(0, 500) });
+      expect(JSON.stringify(vms)).toContain(NODE);
+      const row = clean(await policyRow(f, POLICY).innerText());
+      test.info().annotations.push({ type: 'row', description: row });
+      test.info().annotations.push({ type: 'panel', description: clean(await f.locator('body').innerText()).slice(0, 1200) });
+    });
+  } finally {
+    await test.step('5. (정리) 정책 삭제 — 연결된 대상도 함께 제거', async () => {
+      await page.keyboard.press('Escape').catch(() => {});
+      const st = await deletePolicy(page, f, POLICY).catch((e) => { test.info().annotations.push({ type: 'cleanup-error', description: String(e).slice(0, 200) }); return -1; });
+      test.info().annotations.push({ type: 'cleanup', description: `정책 삭제 ${st}` });
+    });
+  }
 });
 ````
 
 ## IV7_S12
 
-`tests/iv7/IV7_S12.spec.ts` · 28줄 · 해시 `d9f34955` · [시나리오 보기](Test-Scenarios-IV7#iv7_s12)
+`tests/iv7/IV7_S12.spec.ts` · 67줄 · 해시 `aa108960` · [시나리오 보기](Test-Scenarios-IV7#iv7_s12)
 
 ````ts
 // IV7_S12: TC-OBS-012 알림 채널 설정 [정상, 공통]
@@ -511,25 +601,64 @@ test('IV7_S11 TC-OBS-011 정책 ↔ Node/Infra 연결', async ({ page }) => {
 // 절차: 1.Notification channels 2.지원 채널(GET /api/o11y/trigger/noti/channel) 3.Email 체크 · 수신자 입력 4.Test(POST /api/o11y/trigger/noti/test) 5.Save channels(PUT /api/o11y/trigger/policy/{id}/channel)
 // 기대결과: 202, notiChannels 갱신, (테스트 시) 발송 결과
 // 비고: 채널 자격(SMTP·Slack 토큰 등)이 없으면 SKIP(지침 4-0). 수신자는 OBS_NOTI_EMAIL
-// 실행 보류(사용자 결정 2026-10-14: 상태를 바꾸는 OBS TC 는 spec 만 작성). OBS_WRITE=1 일 때만 실행. 셀렉터는 2026-10-14 화면 문구 기준 — 첫 실행 때 확인 필요(미검증)
+// 실행 보류(사용자 결정 2026-10-14: 상태를 바꾸는 OBS TC 는 spec 만 작성). OBS_WRITE=1 일 때만 실행.
+// 2026-10-16 수정(첫 실행, rf-obs2): 추정 셀렉터 교체 — 이 spec 이 정책을 만들고(IV7_S10 절차, 대상 node 없음) Manage → Notification channels → Email 체크·수신자 → Save channels 후 정책 삭제.
+//   수신자 기본값은 발송되지 않는 예약 도메인 mcmp-e2e@example.com(OBS_NOTI_EMAIL 로 변경). 'Test' 는 실제 메시지를 보내므로('Test delivers a real message through RabbitMQ')
+//   수신자·발송 승인이 있을 때만(OBS_NOTI_TEST=1) 누른다. 정책에 대상 node 가 없어 저장만으로는 알림이 발송되지 않는다
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
-import { openObs, collectResponses } from '../../lib/iv7-obs';
+import { openObs, collectResponses, createPolicy, deletePolicy, policyRow, clean } from '../../lib/iv7-obs';
 
+const POLICY = 'iv7-s12-channel-policy';
 test('IV7_S12 TC-OBS-012 알림 채널 설정', async ({ page }) => {
   test.skip(process.env.OBS_WRITE !== '1', '상태 변경 TC — OBS_WRITE=1 일 때만 실행(사용자 결정 2026-10-14)');
-  const to = process.env.OBS_NOTI_EMAIL ?? '';
-  test.skip(!to, 'OBS_NOTI_EMAIL 미지정 — 알림 채널 자격·수신자 사전 설정 필요');
+  const to = process.env.OBS_NOTI_EMAIL || 'mcmp-e2e@example.com';
   const api = collectResponses(page, /\/api\/o11y\/trigger\/(noti|policy\/\d+\/channel)/);
+  const list = collectResponses(page, /\/api\/o11y\/trigger\/policy\?/);
   await loginAsAdmin(page);
   const f = await openObs(page, 'alerts');
-  await f.getByRole('button', { name: 'Manage' }).first().click();
-  await f.getByLabel(/email/i).first().check();
-  await f.getByPlaceholder(/email|recipient/i).first().fill(to);
-  await f.getByRole('button', { name: 'Test', exact: true }).first().click();
-  await f.getByRole('button', { name: 'Save channels' }).click();
-  await expect.poll(() => api.some((a) => a.method === 'PUT' && a.status < 300), { timeout: 30_000 }).toBe(true);
-  test.info().annotations.push({ type: 'api', description: api.map((a) => `${a.status} ${a.method} ${a.url}`).join(' | ') });
+  try {
+    await test.step('2. 지원 채널 목록', async () => {
+      await expect.poll(() => api.filter((a) => /noti\/channel/.test(a.url)).length, { timeout: 30_000 }).toBeGreaterThan(0);
+      const ch = api.filter((a) => /noti\/channel/.test(a.url)).at(-1)!.json?.data?.notiChannels ?? [];
+      test.info().annotations.push({ type: 'channels', description: ch.map((c: any) => `${c.id}:${c.name}(${c.type}/${c.provider}, active=${c.isActive})`).join(', ') });
+      expect(ch.some((c: any) => c.type === 'email' && c.isActive), 'email 채널 활성').toBe(true);
+    });
+    await test.step('0. 사전: 정책 생성(IV7_S10 절차, 대상 없음)', async () => { await createPolicy(page, f, { title: POLICY, description: 'IV7_S12 channel test' }); });
+    await test.step('1·3. Manage → Notification channels → Email 체크 · 수신자', async () => {
+      await policyRow(f, POLICY).getByRole('button', { name: 'Manage', exact: true }).click();
+      await expect(f.getByRole('button', { name: 'Save channels' })).toBeVisible();
+      const email = f.locator('label').filter({ hasText: /^\s*Email\s*$/ }).first();
+      const cb = email.locator('input[type="checkbox"]');
+      if (await cb.count()) await cb.check(); else await email.click();
+      await f.getByPlaceholder(/Email addresses/).first().fill(to);
+      test.info().annotations.push({ type: 'recipient', description: to });
+    });
+    await test.step('4. Test 발송(OBS_NOTI_TEST=1 일 때만)', async () => {
+      if (process.env.OBS_NOTI_TEST !== '1') { test.info().annotations.push({ type: 'test-send', description: '미실행 — 실제 메시지 발송(수신자·발송 승인 필요)' }); return; }
+      const row = f.locator('div').filter({ has: f.getByPlaceholder(/Email addresses/) }).filter({ has: f.getByRole('button', { name: 'Test', exact: true }) }).last();
+      await row.getByRole('button', { name: 'Test', exact: true }).click();
+      await expect.poll(() => api.some((a) => /noti\/test/.test(a.url)), { timeout: 60_000 }).toBe(true);
+      const t = api.find((a) => /noti\/test/.test(a.url))!;
+      test.info().annotations.push({ type: 'test-send', description: `${t.status} ${t.method} ${t.url} ${JSON.stringify(t.json ?? '').slice(0, 300)}` });
+    });
+    await test.step('5. Save channels → 202, notiChannels 갱신', async () => {
+      await f.getByRole('button', { name: 'Save channels' }).click();
+      await expect.poll(() => api.find((a) => a.method === 'PUT')?.status ?? 0, { message: 'Save channels PUT', timeout: 30_000 }).toBeGreaterThan(0);
+      const p = api.find((a) => a.method === 'PUT')!;
+      test.info().annotations.push({ type: 'save-channels', description: `${p.status} PUT ${p.url} ${JSON.stringify(p.json ?? '').slice(0, 300)}` });
+      expect(p.status, 'Save channels 202').toBe(202);
+      await expect.poll(() => JSON.stringify((list.at(-1)?.json?.data?.content ?? []).find((x: any) => x.title === POLICY)?.notiChannels ?? []), { timeout: 30_000 }).toMatch(/email/i);
+      const nc = (list.at(-1)!.json.data.content as any[]).find((x) => x.title === POLICY).notiChannels;
+      test.info().annotations.push({ type: 'notiChannels', description: JSON.stringify(nc).slice(0, 500) });
+      test.info().annotations.push({ type: 'row', description: clean(await policyRow(f, POLICY).innerText()) });
+    });
+  } finally {
+    await test.step('(정리) 정책 삭제', async () => {
+      const st = await deletePolicy(page, f, POLICY).catch((e) => { test.info().annotations.push({ type: 'cleanup-error', description: String(e).slice(0, 200) }); return -1; });
+      test.info().annotations.push({ type: 'cleanup', description: `정책 삭제 ${st}` });
+    });
+  }
 });
 ````
 
@@ -926,7 +1055,7 @@ test('IV7_S22_AWS TC-OBS-022 K8s Cluster 노드 메트릭', async ({ page }) => 
 
 ## IV7_S23
 
-`tests/iv7/IV7_S23.spec.ts` · 29줄 · 해시 `b5463123` · [시나리오 보기](Test-Scenarios-IV7#iv7_s23)
+`tests/iv7/IV7_S23.spec.ts` · 91줄 · 해시 `6c91f225` · [시나리오 보기](Test-Scenarios-IV7#iv7_s23)
 
 ````ts
 // IV7_S23: TC-OBS-023 Anomaly Detection 설정 [정상, 공통]
@@ -935,27 +1064,89 @@ test('IV7_S22_AWS TC-OBS-022 K8s Cluster 노드 메트릭', async ({ page }) => 
 // 시작 상태: admin(mcmp) 로그인, ws01/default. 수집 데이터(TC-OBS-AGENT-04), insight 엔진 기동
 // 절차: 1.Anomaly Detection 탭 2.옵션·측정항목(GET …/anomaly-detection/options, /measurement) 3.측정항목 mem · 대상 node · 주기 5m → 생성(POST …/settings) 4.설정 목록 반영 5.(정리) 삭제(DELETE …/settings/{seq})
 // 기대결과: 생성된 설정(settingSeq), 설정 목록 표시
-// 실행 보류(사용자 결정 2026-10-14: 상태를 바꾸는 OBS TC 는 spec 만 작성). OBS_WRITE=1 일 때만 실행. 셀렉터는 2026-10-14 화면 문구 기준 — 첫 실행 때 확인 필요(미검증)
+// 실행 보류(사용자 결정 2026-10-14: 상태를 바꾸는 OBS TC 는 spec 만 작성). OBS_WRITE=1 일 때만 실행.
+// 2026-10-16 수정(첫 실행, rf-obs2): 추정 셀렉터 교체 — '+ New Setting' 폼의 select 는 <label>(Scope — Infra / Cluster *, Scope — Node *, Measurement *, Execution Interval *) 다음 select.
+//   Node select 는 Infra 선택 전 disabled. 목록 행 'default/{infra}/{node} | mem | 5m | Last Run | Delete'. 대상 node 는 OBS_TARGET_NODE(기본 OBS_NODE) —
+//   IV7_S24(이력 조회)가 쓰는 기존 설정(mc1/g1-1 cpu)과 겹치지 않게 다른 node 를 지정한다. 실패해도 finally 에서 만든 설정 삭제
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
-import { openObs, collectResponses, OBS_INFRA, OBS_NODE } from '../../lib/iv7-obs';
+import { openObs, collectResponses, clean, OBS_NS, OBS_INFRA, OBS_NODE } from '../../lib/iv7-obs';
 
+const NODE = process.env.OBS_TARGET_NODE ?? OBS_NODE;
 test('IV7_S23 TC-OBS-023 Anomaly Detection 설정', async ({ page }) => {
   test.skip(process.env.OBS_WRITE !== '1', '상태 변경 TC — OBS_WRITE=1 일 때만 실행(사용자 결정 2026-10-14)');
-  const api = collectResponses(page, /\/anomaly-detection\/settings/);
+  const api = collectResponses(page, /\/anomaly-detection\/(settings|options|measurement)/);
   await loginAsAdmin(page);
-  const f = await openObs(page, 'insight');
-  await f.getByRole('button', { name: '+ New Setting' }).click();
-  await f.locator('select').filter({ has: f.locator('option', { hasText: OBS_INFRA }) }).last().selectOption({ label: OBS_INFRA });
-  await f.locator('select').filter({ has: f.locator('option', { hasText: OBS_NODE }) }).last().selectOption({ label: OBS_NODE });
-  await f.locator('select').filter({ has: f.locator('option', { hasText: 'mem' }) }).last().selectOption({ label: 'mem' });
-  await f.locator('select').filter({ has: f.locator('option', { hasText: '5m' }) }).last().selectOption({ label: '5m' });
-  await f.getByRole('button', { name: /^(Create|Save)$/ }).last().click();
-  await expect.poll(() => api.some((a) => a.method === 'POST' && a.status < 300), { timeout: 30_000 }).toBe(true);
-  const row = f.locator('tr').filter({ hasText: `${OBS_INFRA}/${OBS_NODE}` }).filter({ hasText: 'mem' }).first();
-  await expect(row).toBeVisible();
-  await row.getByRole('button', { name: 'Delete' }).click();
-  await expect.poll(() => api.some((a) => a.method === 'DELETE' && a.status < 300), { timeout: 30_000 }).toBe(true);
+  let f0 = await openObs(page, 'insight');
+  // iframe 이 프로젝트 선택 뒤 다시 로드되어 Frame 이 detach 되는 경우가 있어(2026-10-16 2차 실행) 매번 현재 insight frame 을 찾는다
+  const cur = () => page.frames().filter((x) => !x.isDetached() && x.url().includes(':18081') && x.url().includes('/embed/insight')).at(-1) ?? f0;
+  const sel = (label: string) => cur().locator(`xpath=//label[starts-with(normalize-space(),"${label}")]/following::select[1]`).first();
+  const rowOf = () => cur().locator('tr').filter({ hasText: `${OBS_NS}/${OBS_INFRA}/${NODE}` }).filter({ has: cur().locator('td', { hasText: /^\s*mem\s*$/ }) }).filter({ has: cur().locator('td', { hasText: /^\s*5m\s*$/ }) }); // 셀 단위로 비교(textContent 는 셀 사이 공백이 없어 \b 정규식이 안 맞음)
+  const settingsList = () => (api.filter((a) => a.method === 'GET' && /settings$/.test(a.url)).at(-1)?.json?.data ?? []) as any[];
+  let created = false;
+  try {
+    await test.step('1~2. Anomaly Detection 탭 · 옵션/측정항목', async () => {
+      await cur().getByRole('button', { name: 'Anomaly Detection', exact: true }).click();
+      await expect.poll(() => api.filter((a) => /options|measurement/.test(a.url)).length, { timeout: 30_000 }).toBeGreaterThan(1);
+      await expect.poll(() => api.filter((a) => a.method === 'GET' && /settings$/.test(a.url)).length, { timeout: 30_000 }).toBeGreaterThan(0);
+      for (const a of api.filter((x) => /options|measurement/.test(x.url))) test.info().annotations.push({ type: 'api', description: `${a.status} ${a.url} ${JSON.stringify(a.json?.data ?? '').slice(0, 300)}` });
+      test.info().annotations.push({ type: 'settings-before', description: settingsList().map((s) => `${s.seq}:${s.ns_id}/${s.infra_id}/${s.node_id} ${s.measurement} ${s.execution_interval}`).join(', ') });
+      // 이전 실행이 남긴 같은 설정(이 spec 전용 대상)은 먼저 지운다 — 표가 응답보다 늦게 그려지므로 API 목록으로 판단 후 행을 기다린다
+      if (settingsList().some((s) => s.infra_id === OBS_INFRA && s.node_id === NODE && s.measurement === 'mem')) {
+        test.info().annotations.push({ type: 'frames', description: page.frames().map((x) => x.url().replace(/^https?:\/\/[^/]+/, '')).join(' , ') + ' / rows: ' + (await cur().locator('tr').allInnerTexts()).map(clean).join(' || ') });
+        await expect(rowOf().first()).toBeVisible({ timeout: 30_000 });
+        await rowOf().first().getByRole('button', { name: 'Delete' }).click();
+        await expect(rowOf()).toHaveCount(0, { timeout: 30_000 });
+        test.info().annotations.push({ type: 'precondition', description: `이전 실행이 남긴 ${OBS_INFRA}/${NODE} mem 5m 설정 삭제` });
+      }
+    });
+    await test.step('3. + New Setting → mem · node · 5m → Create', async () => {
+      await cur().getByRole('button', { name: '+ New Setting' }).click();
+      await sel('Scope — Infra').selectOption(OBS_INFRA);
+      await expect(sel('Scope — Node')).toBeEnabled({ timeout: 30_000 });
+      await expect.poll(async () => (await sel('Scope — Node').locator('option').allInnerTexts()).join('|'), { timeout: 30_000 }).toContain(NODE);
+      const opt = (await sel('Scope — Node').locator('option').allInnerTexts()).map((s) => s.trim()).find((s) => s === NODE || s.startsWith(`${NODE} `))!;
+      await sel('Scope — Node').selectOption({ label: opt });
+      await sel('Measurement').selectOption('mem');
+      await sel('Execution Interval').selectOption('5m');
+      await cur().getByRole('button', { name: 'Create', exact: true }).click();
+      await expect.poll(() => api.find((a) => a.method === 'POST')?.status ?? 0, { message: '설정 생성 POST', timeout: 30_000 }).toBeGreaterThan(0);
+      const p = api.find((a) => a.method === 'POST')!;
+      created = p.status < 300;
+      test.info().annotations.push({ type: 'create', description: `${p.status} POST ${p.url} ${JSON.stringify(p.json ?? '').slice(0, 300)}` });
+      expect(p.status, '생성 2xx').toBeLessThan(300);
+    });
+    await test.step('4. 설정 목록 반영', async () => {
+      if (!(await rowOf().first().isVisible({ timeout: 15_000 }).catch(() => false))) {
+        // 2026-10-16 1차 실행: 생성 200('Target Registered Successfully') 후 목록이 바로 갱신되지 않음 → 화면을 다시 열어 확인
+        test.info().annotations.push({ type: 'list-refresh', description: `생성 후 15초 안에 목록 미반영(화면: ${clean(await cur().locator('table').first().innerText().catch(() => '')).slice(0, 200)}) → 화면 다시 열기` });
+        f0 = await openObs(page, 'insight');
+      }
+      await expect(rowOf().first()).toBeVisible({ timeout: 30_000 });
+      test.info().annotations.push({ type: 'row', description: clean(await rowOf().first().innerText()) });
+      const s = settingsList().find((x) => x.infra_id === OBS_INFRA && x.node_id === NODE && x.measurement === 'mem');
+      test.info().annotations.push({ type: 'setting', description: JSON.stringify(s ?? null) });
+      expect(s?.seq, 'settingSeq').toBeTruthy();
+    });
+    await test.step('5. (정리) 삭제', async () => {
+      const seq = settingsList().find((x) => x.infra_id === OBS_INFRA && x.node_id === NODE && x.measurement === 'mem')?.seq;
+      await rowOf().first().getByRole('button', { name: 'Delete' }).click();
+      const mine = () => api.find((a) => a.method === 'DELETE' && a.url.endsWith(`/settings/${seq}`));
+      await expect.poll(() => mine()?.status ?? 0, { message: `설정 #${seq} 삭제 DELETE`, timeout: 30_000 }).toBeGreaterThan(0);
+      const d = mine()!;
+      test.info().annotations.push({ type: 'delete', description: `${d.status} DELETE ${d.url}` });
+      expect(d.status).toBeLessThan(300);
+      await expect(rowOf()).toHaveCount(0, { timeout: 30_000 });
+      created = false;
+    });
+  } finally {
+    if (created && !(await rowOf().first().isVisible().catch(() => false))) f0 = await openObs(page, 'insight').catch(() => f0);
+    if (created && await rowOf().first().isVisible().catch(() => false)) { // 실패 시 정리
+      await rowOf().first().getByRole('button', { name: 'Delete' }).click().catch(() => {});
+      await page.waitForTimeout(5000);
+      test.info().annotations.push({ type: 'cleanup', description: `finally 삭제 시도 → 남은 행 ${await rowOf().count()}` });
+    }
+  }
 });
 ````
 
@@ -1005,7 +1196,7 @@ test('IV7_S24 TC-OBS-024 Anomaly History 조회', async ({ page }) => {
 
 ## IV7_S25
 
-`tests/iv7/IV7_S25.spec.ts` · 27줄 · 해시 `2b86eb15` · [시나리오 보기](Test-Scenarios-IV7#iv7_s25)
+`tests/iv7/IV7_S25.spec.ts` · 63줄 · 해시 `16450ba8` · [시나리오 보기](Test-Scenarios-IV7#iv7_s25)
 
 ````ts
 // IV7_S25: TC-OBS-025 Prediction (예측) [정상, 공통]
@@ -1014,25 +1205,61 @@ test('IV7_S24 TC-OBS-024 Anomaly History 조회', async ({ page }) => {
 // 시작 상태: admin(mcmp) 로그인, ws01/default. 수집 데이터, insight 엔진 기동
 // 절차: 1.Prediction 탭 2.옵션(GET …/predictions/options) 3.Infra·Node·측정항목 cpu 선택 → 예측 실행(POST …/predictions/ns/{ns}/infra/{infra}/node/{node}) 4.예측 이력(GET …/history) 5.predicted_value 차트(과거+미래, CPU 는 100-usage_idle)
 // 기대결과: {values:[{timestamp, predicted_value}]}, 예측 차트
-// 실행 보류(사용자 결정 2026-10-14: 상태를 바꾸는 OBS TC 는 spec 만 작성). OBS_WRITE=1 일 때만 실행. 셀렉터는 2026-10-14 화면 문구 기준 — 첫 실행 때 확인 필요(미검증)
+// 실행 보류(사용자 결정 2026-10-14: 상태를 바꾸는 OBS TC 는 spec 만 작성). OBS_WRITE=1 일 때만 실행.
+// 2026-10-16 수정(첫 실행, rf-obs2): 추정 셀렉터 교체 — Prediction 탭 폼은 <label>(Scope — Infra / Cluster *, Scope — Node *, Measurement *, Prediction Range *) 다음 select,
+//   버튼 'Run Prediction' / 'Load Saved'. 화면 안내: 'Predictions become available about one day after the monitoring agent is installed'. 예측 범위는 OBS_PRED_RANGE(기본 '1 day').
+//   예측 POST 응답·이력 응답을 모두 기록(오류 응답이면 그 내용으로 판정). 실제 응답 값 필드는 'value'(시트 기대 'predicted_value') — 둘 다 허용
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
-import { openObs, collectResponses, OBS_INFRA, OBS_NODE } from '../../lib/iv7-obs';
+import { openObs, collectResponses, clean, OBS_INFRA, OBS_NODE } from '../../lib/iv7-obs';
 
+const NODE = process.env.OBS_TARGET_NODE ?? OBS_NODE;
 test('IV7_S25 TC-OBS-025 Prediction (예측)', async ({ page }) => {
   test.skip(process.env.OBS_WRITE !== '1', '상태 변경 TC — OBS_WRITE=1 일 때만 실행(사용자 결정 2026-10-14)');
-  const api = collectResponses(page, /\/insight\/predictions\//);
+  const api = collectResponses(page, /\/insight\/predictions/);
   await loginAsAdmin(page);
   const f = await openObs(page, 'insight');
-  await f.getByRole('button', { name: 'Prediction', exact: true }).click();
-  await f.locator('select').filter({ has: f.locator('option', { hasText: OBS_INFRA }) }).first().selectOption({ label: OBS_INFRA });
-  await f.locator('select').filter({ has: f.locator('option', { hasText: OBS_NODE }) }).first().selectOption({ label: OBS_NODE });
-  await f.locator('select').filter({ has: f.locator('option', { hasText: 'cpu' }) }).first().selectOption({ label: 'cpu' });
-  await f.getByRole('button', { name: /Predict|Run|Load/ }).first().click();
-  await expect.poll(() => api.some((a) => a.method === 'POST' && a.status < 300), { timeout: 120_000 }).toBe(true);
-  const h = api.filter((a) => /history/.test(a.url)).at(-1);
-  expect((h?.json?.data?.values ?? []).length).toBeGreaterThan(0);
-  await expect(f.locator('svg:visible, canvas:visible').first()).toBeVisible();
+  const sel = (label: string) => f.locator(`xpath=//label[starts-with(normalize-space(),"${label}")]/following::select[1]`).first();
+  await test.step('1~2. Prediction 탭 · 옵션', async () => {
+    await f.getByRole('button', { name: 'Prediction', exact: true }).click();
+    await expect.poll(() => api.filter((a) => /options/.test(a.url)).length, { timeout: 30_000 }).toBeGreaterThan(0);
+    const o = api.find((a) => /options/.test(a.url))!;
+    test.info().annotations.push({ type: 'options', description: `${o.status} ${JSON.stringify(o.json?.data ?? '').slice(0, 300)}` });
+    test.info().annotations.push({ type: 'notice', description: clean(await f.locator('body').innerText()).match(/Predictions become available[^.]*\./)?.[0] ?? '' });
+  });
+  await test.step('3. Infra·Node·cpu 선택 → Run Prediction', async () => {
+    await sel('Scope — Infra').selectOption(OBS_INFRA);
+    await expect(sel('Scope — Node')).toBeEnabled({ timeout: 30_000 });
+    await expect.poll(async () => (await sel('Scope — Node').locator('option').allInnerTexts()).join('|'), { timeout: 30_000 }).toContain(NODE);
+    const opt = (await sel('Scope — Node').locator('option').allInnerTexts()).map((s) => s.trim()).find((s) => s === NODE || s.startsWith(`${NODE} `))!;
+    await sel('Scope — Node').selectOption({ label: opt });
+    await sel('Measurement').selectOption('cpu');
+    await sel('Prediction Range').selectOption({ label: process.env.OBS_PRED_RANGE ?? '1 day' });
+    await f.getByRole('button', { name: 'Run Prediction' }).click();
+    await expect.poll(() => api.find((a) => a.method === 'POST')?.status ?? 0, { message: '예측 POST', timeout: 180_000 }).toBeGreaterThan(0);
+    const p = api.find((a) => a.method === 'POST')!;
+    test.info().annotations.push({ type: 'predict', description: `${p.status} POST ${p.url} ${JSON.stringify(p.json ?? '').slice(0, 600)}` });
+    await page.waitForTimeout(5000);
+    test.info().annotations.push({ type: 'screen', description: clean(await f.locator('body').innerText()).slice(0, 800) });
+    expect(p.status, '예측 실행 2xx').toBeLessThan(300);
+  });
+  await test.step('4~5. 예측 값 · 차트', async () => {
+    const p = api.find((a) => a.method === 'POST')!;
+    let vals: any[] = p.json?.data?.values ?? [];
+    if (!vals.length) { // 응답에 값이 없으면 저장된 예측(이력) 조회
+      await f.getByRole('button', { name: 'Load Saved' }).click();
+      await expect.poll(() => api.filter((a) => /history/.test(a.url)).length, { timeout: 60_000 }).toBeGreaterThan(0);
+      const h = api.filter((a) => /history/.test(a.url)).at(-1)!;
+      test.info().annotations.push({ type: 'history', description: `${h.status} GET ${h.url} ${JSON.stringify(h.json ?? '').slice(0, 600)}` });
+      vals = h.json?.data?.values ?? [];
+    }
+    test.info().annotations.push({ type: 'values', description: `${vals.length}건 ${JSON.stringify(vals.slice(0, 3))}` });
+    // 2026-10-16: 실제 응답 필드는 predicted_value 가 아니라 value({timestamp, value}) — 둘 다 허용하고 차이는 비고에 기록
+    const pv = (v: any) => v.predicted_value ?? v.value;
+    test.info().annotations.push({ type: 'field', description: `값 필드: ${Object.keys(vals[0] ?? {}).join(',')}` });
+    expect(vals.filter((v) => pv(v) !== null && pv(v) !== undefined && !Number.isNaN(Number(pv(v)))).length, '예측 값(predicted_value/value)').toBeGreaterThan(0);
+    await expect(f.locator('svg:visible, canvas:visible').first()).toBeVisible();
+  });
 });
 ````
 

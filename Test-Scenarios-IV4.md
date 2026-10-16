@@ -1,6 +1,6 @@
 # Test Scenarios — IV4 Infra / K8s 제어
 
-> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-16 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
@@ -9,12 +9,12 @@
 |---|---|---|---|---|---|
 | [IV4_S01](#iv4_s01) | [TC-INFRA-048](Test-Cases-INFRA#tc-infra-048) | Infra Node 라이프사이클 ①: 상세(nodegroup·node) 확인 → Node Reboot | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV4_S01](Test-Specs-IV4#iv4_s01) |
 | [IV4_S02](#iv4_s02) | [TC-INFRA-035](Test-Cases-INFRA#tc-infra-035) | [K8s] K8s NodeGroup(K8s node) Scale out (1→2)  ※ Scale in 은 IV4_S16, Infra NodeGroup scale 은 IV4_S07 | 정상 | ✅ AWS, Alibaba, GCP · 🚧 Azure · ⏭️ KT · ⬜ Tencent, NHN Cloud, NCP, IBM | [IV4_S02](Test-Specs-IV4#iv4_s02) |
-| [IV4_S03](#iv4_s03) | [TC-INFRA-049](Test-Cases-INFRA#tc-infra-049) | 멀티 CSP Infra 제어: nodegroup별 CSP 확인 → Node reboot | 정상 | ⬜ 공통 | [IV4_S03](Test-Specs-IV4#iv4_s03) (stub) |
+| [IV4_S03](#iv4_s03) | [TC-INFRA-049](Test-Cases-INFRA#tc-infra-049) | 멀티 CSP Infra 제어: nodegroup별 CSP 확인 → Node reboot | 정상 | ✅ 공통 | [IV4_S03](Test-Specs-IV4#iv4_s03) |
 | [IV4_S04](#iv4_s04) | [TC-INFRA-050](Test-Cases-INFRA#tc-infra-050) | [Infra] Infra Node 라이프사이클 ②-1: Suspend → Suspended 확인  (Resume 은 IV4_S15) | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV4_S04](Test-Specs-IV4#iv4_s04) |
-| [IV4_S05](#iv4_s05) | [TC-INFRA-052](Test-Cases-INFRA#tc-infra-052) | CSP 테스트 종료: Infra 전체 중지 (비용 방지, 녹화 선택) | 정상 | ⬜ 9건 | [IV4_S05](Test-Specs-IV4#iv4_s05) (stub) |
-| [IV4_S06](#iv4_s06) | [TC-INFRA-028](Test-Cases-INFRA#tc-infra-028) | Infra Terminal 접속 (Infra/Node) | 정상 | ⬜ 9건 | [IV4_S06](Test-Specs-IV4#iv4_s06) (stub) |
+| [IV4_S05](#iv4_s05) | [TC-INFRA-052](Test-Cases-INFRA#tc-infra-052) | CSP 테스트 종료: Infra 전체 중지 (비용 방지, 녹화 선택) | 정상 | ✅ 9건 | [IV4_S05](Test-Specs-IV4#iv4_s05) |
+| [IV4_S06](#iv4_s06) | [TC-INFRA-028](Test-Cases-INFRA#tc-infra-028) | Infra Terminal 접속 (Infra/Node) | 정상 | ✅ 8건 · ❌ KT | [IV4_S06](Test-Specs-IV4#iv4_s06) |
 | [IV4_S07](#iv4_s07) | [TC-INFRA-031](Test-Cases-INFRA#tc-infra-031) | Infra NodeGroup Scale (Scale Group Size) out | 정상 | ✅ AWS, GCP, KT · ⬜ 6건 | [IV4_S07](Test-Specs-IV4#iv4_s07) |
-| [IV4_S08](#iv4_s08) | [TC-INFRA-032](Test-Cases-INFRA#tc-infra-032) | Scale Policy 등록 → 확인 | 정상 | ⬜ 9건 | [IV4_S08](Test-Specs-IV4#iv4_s08) (stub) |
+| [IV4_S08](#iv4_s08) | [TC-INFRA-032](Test-Cases-INFRA#tc-infra-032) | Scale Policy 등록 → 확인 | 정상 | ❌ 9건 | [IV4_S08](Test-Specs-IV4#iv4_s08) |
 | [IV4_S09](#iv4_s09) | [TC-INFRA-053](Test-Cases-INFRA#tc-infra-053) | Infra Node 라이프사이클 ③: Node Terminate | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV4_S09](Test-Specs-IV4#iv4_s09) |
 | [IV4_S10](#iv4_s10) | [TC-INFRA-054](Test-Cases-INFRA#tc-infra-054) | Infra Node 라이프사이클 ④: Terminated Node Delete | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV4_S10](Test-Specs-IV4#iv4_s10) |
 | [IV4_S11](#iv4_s11) | [TC-INFRA-055](Test-Cases-INFRA#tc-infra-055) | NodeGroup 삭제 (nodegroup 내 node 전체 삭제) | 정상 | ✅ AWS, GCP, KT · ⬜ 6건 | [IV4_S11](Test-Specs-IV4#iv4_s11) |
@@ -93,7 +93,7 @@ K8s node 수가 1→2 로 늘고 NodeGroup 은 Active 로 복귀한다. 판단�
 | 화면 | Infra 목록(검색) → mc10 상세(nodegroup 8개) → Node reboot 확인 팝업 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3_S11 완료 |
-| 자동화 | [IV4_S03](Test-Specs-IV4#iv4_s03) (stub) |
+| 자동화 | [IV4_S03](Test-Specs-IV4#iv4_s03) |
 
 **절차**
 
@@ -102,6 +102,10 @@ K8s node 수가 1→2 로 늘고 NodeGroup 은 Active 로 복귀한다. 판단�
 **기대결과**
 
 nodegroup별 CSP 표시, 상태 전이 후 Running 복귀
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-stub1): mc10 Group 탭 NodeGroup 6개, NodeGroup별 Node Info CSP 일치(alibaba/aws/azure/gcp/ibm/tencent). Node List ⌄ Reboot → 'Node reboot: g10-aws-1 · Completed', 목록·Node Status Running 유지 / 비고: g10-ncp·nhn 은 TC-WF-008 에서 미생성. Drive 문구 g10a~g10h 는 Workflow 결과 g10-<csp>… · 녹화 `v07_IV4_S03.webm`
 
 ### IV4_S04
 
@@ -138,7 +142,7 @@ Suspend 후 node 가 Suspended 로 전이하고 목록 Suspended 열이 +1 된�
 | 화면 | Infra Workloads > Infra 선택 → Suspend |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 해당 CSP 의 IV2~IV7 완료 |
-| 자동화 | [IV4_S05](Test-Specs-IV4#iv4_s05) (stub) |
+| 자동화 | [IV4_S05](Test-Specs-IV4#iv4_s05) |
 
 **절차**
 
@@ -147,6 +151,18 @@ Suspend 후 node 가 Suspended 로 전이하고 목록 Suspended 열이 +1 된�
 **기대결과**
 
 다른 CSP 테스트 진행 중 해당 CSP VM 이 과금되지 않도록 중지
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-16) — v07 PASS(2026-10-16 12:01~12:19, 사본 rf-stub1): mc1·mw1 이미 Stopped(기록만) / 비고: 범위: ws01/default 의 mc{n}·mw{n}(mc10·K8s·다른 Project 제외) · 녹화 `v07_IV4_S05_AWS.webm`
+- **Azure** ✅ PASS (2026-10-16) — v07 PASS(2026-10-16 12:01~12:19, 사본 rf-stub1): mw2 Running → Stopped(mc2 이미 Stopped) / 비고: 범위: ws01/default 의 mc{n}·mw{n}(mc10·K8s·다른 Project 제외) · 녹화 `v07_IV4_S05_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-16) — v07 PASS(2026-10-16 12:01~12:19, 사본 rf-stub1): mw3 Running → Stopped(mc3 이미 Stopped) / 비고: 범위: ws01/default 의 mc{n}·mw{n}(mc10·K8s·다른 Project 제외) · 녹화 `v07_IV4_S05_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-16) — v07 PASS(2026-10-16 12:01~12:19, 사본 rf-stub1): mw4 Running → Stopped(mc4 이미 Stopped) / 비고: 범위: ws01/default 의 mc{n}·mw{n}(mc10·K8s·다른 Project 제외) · 녹화 `v07_IV4_S05_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-16) — v07 PASS(2026-10-16 12:01~12:19, 사본 rf-stub1): mw5 Running → Stopped(mc5 이미 Stopped) / 비고: 범위: ws01/default 의 mc{n}·mw{n}(mc10·K8s·다른 Project 제외) · 녹화 `v07_IV4_S05_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-16) — v07 PASS(2026-10-16 12:01~12:19, 사본 rf-stub1): mc6 Running → Stopped(mw6 없음) / 비고: 범위: ws01/default 의 mc{n}·mw{n}(mc10·K8s·다른 Project 제외) · 녹화 `v07_IV4_S05_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-16) — v07 PASS(2026-10-16 12:01~12:19, 사본 rf-stub1): mc7 Running → Stopped(mw7 없음) / 비고: 범위: ws01/default 의 mc{n}·mw{n}(mc10·K8s·다른 Project 제외) · 녹화 `v07_IV4_S05_NCP.webm`
+- **IBM** ✅ PASS (2026-10-16) — v07 PASS(2026-10-16 12:01~12:19, 사본 rf-stub1): mc8·mw8 Running → Stopped / 비고: 범위: ws01/default 의 mc{n}·mw{n}(mc10·K8s·다른 Project 제외) · 녹화 `v07_IV4_S05_IBM.webm`
+- **KT** ✅ PASS (2026-10-16) — v07 PASS(2026-10-16 12:01~12:19, 사본 rf-stub1): mc9 Running → Stopped(mw9 없음) / 비고: 범위: ws01/default 의 mc{n}·mw{n}(mc10·K8s·다른 Project 제외) · 녹화 `v07_IV4_S05_KT.webm`
 
 ### IV4_S06
 
@@ -158,7 +174,7 @@ Suspend 후 node 가 Suspended 로 전이하고 목록 Suspended 열이 +1 된�
 | 화면 | Infra Workloads > Infra 선택 > 상세 우상단 Terminal / Node Info Public IP 옆 Terminal / Group 탭 Terminal |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra Running |
-| 자동화 | [IV4_S06](Test-Specs-IV4#iv4_s06) (stub) |
+| 자동화 | [IV4_S06](Test-Specs-IV4#iv4_s06) |
 
 **절차**
 
@@ -167,6 +183,18 @@ Suspend 후 node 가 Suspended 로 전이하고 목록 Suspended 열이 +1 된�
 **기대결과**
 
 터미널이 열리고 SSH 접속 성공, 명령 응답 표시
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-stub2, 대상 mc10 / g10-aws-1): Node Terminal: whoami=cb-user, hostname=ip-10-35-39-77 / Infra Terminal: 6/6 Success / NodeGroup Terminal: 1/1 Success / 비고: 1~3차 실패는 스크립트(결과 모달 위치, 상세 닫힘, 실행 확인 Run on N node 버튼) · 녹화 `v07_IV4_S06_AWS.webm`
+- **Azure** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-stub2, 대상 mw2 / g2-azure-1): Node Terminal: whoami=cb-user, hostname tbjtfn0clvvfkorikgi2 / Infra·NodeGroup Terminal 1/1 Success · 녹화 `v07_IV4_S06_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-stub2, 대상 mw3 / g3-alibaba-1): Node Terminal: whoami=cb-user, hostname 확인 / Infra·NodeGroup Terminal 1/1 Success · 녹화 `v07_IV4_S06_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-stub2, 대상 mw4 / g4-gcp-1): Node Terminal: whoami=cb-user, hostname 확인 / Infra·NodeGroup Terminal 1/1 Success · 녹화 `v07_IV4_S06_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-stub2, 대상 mw5 / g5-tencent-1): Node Terminal: whoami=cb-user, hostname 확인 / Infra·NodeGroup Terminal 1/1 Success · 녹화 `v07_IV4_S06_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-stub2, 대상 mc6 / g6-1): Node Terminal: whoami=cb-user, hostname 확인 / Infra·NodeGroup Terminal 1/1 Success / 비고: mc6 는 다른 세션이 Resume 해 둔 Running 상태로 테스트. 1차는 mc6 Suspended 로 SKIP → Resume 규칙 반영 후 재실행 · 녹화 `v07_IV4_S06_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-stub2, 대상 mc7 / g7-1): Node Terminal: whoami=cb-user, hostname 확인 / Infra·NodeGroup Terminal 1/1 Success / 비고: mc7 은 다른 세션이 Resume 해 둔 Running 상태로 테스트 · 녹화 `v07_IV4_S06_NCP.webm`
+- **IBM** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-stub2, 대상 mw8 / g8-ibm-1): Node Terminal: whoami=cb-user, hostname 확인 / Infra·NodeGroup Terminal 1/1 Success · 녹화 `v07_IV4_S06_IBM.webm`
+- **KT** ❌ FAIL (2026-10-16) — v07 FAIL(91s, 사본 rf-kt): mc9 g9-1(Running, <PUBLIC_IP>, Ubuntu 24.04, 1x1.itl) Node Info Public IP 옆 Terminal → 'Would you like to connect?' Confirm 후 터미널 창(#cmdtestmodal)이 20초 안에 열리지 않음 / 비고: KT SSH 접속 문제 — 같은 원인의 기존 KT FAIL(TC-INFRA-029 KT, TC-OBS-001/002 KT, APP KT)과 동일. … · 녹화 `v07_IV4_S06_KT.webm`
 
 ### IV4_S07
 
@@ -204,7 +232,7 @@ scale out 시 node 1개 추가 후 Running, 목록 Total Nodes 갱신 (Infra 는
 | 화면 | Infra Workloads > Infra 선택 > 상세 Policy 탭(Add Policy) / Group 탭(Check Scale Policy) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra Running |
-| 자동화 | [IV4_S08](Test-Specs-IV4#iv4_s08) (stub) |
+| 자동화 | [IV4_S08](Test-Specs-IV4#iv4_s08) |
 
 **절차**
 
@@ -213,6 +241,18 @@ scale out 시 node 1개 추가 후 Running, 목록 Total Nodes 갱신 (Infra 는
 **기대결과**
 
 정책이 목록에 등록·표시되고 Check Scale Policy 결과 확인, 삭제 시 목록에서 제거
+
+**결과 (v07)**
+
+- **AWS** ❌ FAIL (2026-10-16) — v07 FAIL(사본 rf-stub1, 대상 mc10): Create Policy(cpu > 99, Node Name sp1) Deploy → alert 'Error deploying policy occurred: Request failed with status code 400', PostInfraPolicy 400 'Unmarshal type error: expected=int, got=string, field=policy.autoAction.nodeGroupDynamicReq.nodeGrou… · 녹화 `v07_IV4_S08_AWS.webm`
+- **Azure** ❌ FAIL (2026-10-16) — v07 FAIL(사본 rf-stub1, 대상 mw2): Create Policy(cpu > 99, Node Name sp1) Deploy → alert 'Error deploying policy occurred: Request failed with status code 400', PostInfraPolicy 400 'Unmarshal type error: expected=int, got=string, field=policy.autoAction.nodeGroupDynamicReq.nodeGroup… · 녹화 `v07_IV4_S08_Azure.webm`
+- **Alibaba** ❌ FAIL (2026-10-16) — v07 FAIL(사본 rf-stub1, 대상 mw3): Create Policy(cpu > 99, Node Name sp1) Deploy → alert 'Error deploying policy occurred: Request failed with status code 400', PostInfraPolicy 400 'Unmarshal type error: expected=int, got=string, field=policy.autoAction.nodeGroupDynamicReq.nodeGroup… · 녹화 `v07_IV4_S08_Alibaba.webm`
+- **GCP** ❌ FAIL (2026-10-16) — v07 FAIL(사본 rf-stub1, 대상 mw4): Create Policy(cpu > 99, Node Name sp1) Deploy → alert 'Error deploying policy occurred: Request failed with status code 400', PostInfraPolicy 400 'Unmarshal type error: expected=int, got=string, field=policy.autoAction.nodeGroupDynamicReq.nodeGroup… · 녹화 `v07_IV4_S08_GCP.webm`
+- **Tencent** ❌ FAIL (2026-10-16) — v07 FAIL(사본 rf-stub1, 대상 mw5): Create Policy(cpu > 99, Node Name sp1) Deploy → alert 'Error deploying policy occurred: Request failed with status code 400', PostInfraPolicy 400 'Unmarshal type error: expected=int, got=string, field=policy.autoAction.nodeGroupDynamicReq.nodeGroup… · 녹화 `v07_IV4_S08_Tencent.webm`
+- **NHN Cloud** ❌ FAIL (2026-10-16) — v07 FAIL(사본 rf-stub1, 대상 mc6): Create Policy(cpu > 99, Node Name sp1) Deploy → alert 'Error deploying policy occurred: Request failed with status code 400', PostInfraPolicy 400 'Unmarshal type error: expected=int, got=string, field=policy.autoAction.nodeGroupDynamicReq.nodeGroup… · 녹화 `v07_IV4_S08_NHNCloud.webm`
+- **NCP** ❌ FAIL (2026-10-16) — v07 FAIL(사본 rf-stub1, 대상 mc7): Create Policy(cpu > 99, Node Name sp1) Deploy → alert 'Error deploying policy occurred: Request failed with status code 400', PostInfraPolicy 400 'Unmarshal type error: expected=int, got=string, field=policy.autoAction.nodeGroupDynamicReq.nodeGroup… · 녹화 `v07_IV4_S08_NCP.webm`
+- **IBM** ❌ FAIL (2026-10-16) — v07 FAIL(사본 rf-stub1, 대상 mw8): Create Policy(cpu > 99, Node Name sp1) Deploy → alert 'Error deploying policy occurred: Request failed with status code 400', PostInfraPolicy 400 'Unmarshal type error: expected=int, got=string, field=policy.autoAction.nodeGroupDynamicReq.nodeGroup… · 녹화 `v07_IV4_S08_IBM.webm`
+- **KT** ❌ FAIL (2026-10-16) — v07 FAIL(80s, 사본 rf-kt): mc9 대상 Create Policy(sp9, cpu > 99, 1x1.itl) Deploy → alert 'Error deploying policy occurred: Request failed with status code 400', PostInfraPolicy 400 'Unmarshal type error: expected=int, got=string, field=policy.autoAction.nodeGroupDynamicReq.nodeGroup… · 녹화 `v07_IV4_S08_KT.webm`
 
 ### IV4_S09
 

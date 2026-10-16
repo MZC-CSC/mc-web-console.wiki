@@ -14,7 +14,7 @@
 
 | 파일 | 줄 | 해시 |
 |---|---|---|
-| [lib/cost.ts](#libcostts) | 102 | 08a856e4 |
+| [lib/cost.ts](#libcostts) | 139 | d69da166 |
 | [lib/credentials.ts](#libcredentialsts) | 119 | 0acb8c5e |
 | [lib/data.ts](#libdatats) | 138 | 2f346d65 |
 | [lib/fixtures.ts](#libfixturests) | 84 | a71f8f2b |
@@ -22,6 +22,7 @@
 | [lib/groups.ts](#libgroupsts) | 206 | 22dfda0e |
 | [lib/infra.ts](#libinfrats) | 467 | dd95fb38 |
 | [lib/iv3-k8s.ts](#libiv3-k8sts) | 298 | 628097d3 |
+| [lib/iv3-mc10.ts](#libiv3-mc10ts) | 149 | edd949fa |
 | [lib/iv3-wf.ts](#libiv3-wfts) | 314 | 475b2fb4 |
 | [lib/iv4-infra.ts](#libiv4-infrats) | 448 | 450851f7 |
 | [lib/iv4-k8s.ts](#libiv4-k8sts) | 70 | aac3d6e6 |
@@ -31,7 +32,7 @@
 | [lib/iv5-objstore.ts](#libiv5-objstorets) | 238 | 04dddc19 |
 | [lib/iv5.ts](#libiv5ts) | 280 | 7ae5fb5b |
 | [lib/iv7-obs-logs.ts](#libiv7-obs-logsts) | 24 | baf23c89 |
-| [lib/iv7-obs.ts](#libiv7-obsts) | 68 | c7e62ead |
+| [lib/iv7-obs.ts](#libiv7-obsts) | 111 | ad7aa6e1 |
 | [lib/iv8-nrdb.ts](#libiv8-nrdbts) | 225 | d4d2856a |
 | [lib/iv8-os.ts](#libiv8-osts) | 245 | 93c3f995 |
 | [lib/iv8-rdb.ts](#libiv8-rdbts) | 327 | 0da9732e |
@@ -44,7 +45,7 @@
 | [lib/runtag.ts](#libruntagts) | 7 | d6bac09c |
 | [lib/sync.ts](#libsyncts) | 118 | f0046219 |
 | [lib/ui.ts](#libuits) | 137 | bab45566 |
-| [lib/workflow.ts](#libworkflowts) | 151 | bf9f5da6 |
+| [lib/workflow.ts](#libworkflowts) | 164 | 426003f4 |
 | [tests/iv7/monitoring.ts](#testsiv7monitoringts) | 168 | 5f35b1cd |
 | [playwright.config.ts](#playwrightconfigts) | 33 | 4d3a401d |
 
@@ -1730,6 +1731,161 @@ export async function fillExpertCluster(page: Page, inp: ExpertClusterInput) {
   });
   test.info().annotations.push({ type: 'expert-form', description: vals });
   return vals;
+}
+````
+
+## lib/iv3-mc10.ts
+
+해시 `edd949fa` · 149줄
+
+````ts
+import { test, expect } from '@playwright/test';
+import type { Page, FrameLocator } from '@playwright/test';
+import { gotoWorkflows, openRun } from './workflow';
+import { openInfraDetail, gotoInfraList, waitInfraStatus, infraRowText } from './iv4-infra';
+
+// IV3_S08·S11, IV4_S03·S06·S08, CL_S02 (TC-WF-008·009, TC-INFRA-028·032·049·056) 공용 — 2026-10-16
+// 멀티 CSP Infra mc10: Workflow multi-csp-vm-deploy 로 만든 Infra. NodeGroup 이름은 {INFRA_NODEGROUP_PREFIX}-{csp}(예 g10-aws), node g10-aws-1
+// (Drive TC-INFRA-049 문구의 g10a~g10h 는 직접 생성 계획 이름 — Workflow 생성 결과와 다름)
+export const MC10_NAME = 'mc10';
+export const MC10_PREFIX = 'g10';
+/** Drive TC-WF-008 입력값 CSP_LIST 순서(KT 제외) */
+export const MC10_CSPS = ['alibaba', 'aws', 'azure', 'gcp', 'ibm', 'ncp', 'nhn', 'tencent'];
+/** data.ts Csp.code → Workflow CSP 이름 */
+export const WF_CSP: Record<string, string> = { AWS: 'aws', Azure: 'azure', Alibaba: 'alibaba', GCP: 'gcp', Tencent: 'tencent', NHNCloud: 'nhn', NCP: 'ncp', IBM: 'ibm', KT: 'kt' };
+export const mc10Ng = (wfCsp: string) => `${MC10_PREFIX}-${wfCsp}`;
+export const mc10Node = (wfCsp: string) => `${mc10Ng(wfCsp)}-1`;
+
+export interface NodeTarget { infra: string; ng: string; node: string; why: string; resume?: boolean; origStatus?: string }
+
+/**
+ * CSP별 Infra 화면 TC(IV4_S06 Terminal, IV4_S08 Scale Policy)의 대상 node 고르기 — 화면 목록이 부르는 GetAllInfra(ns default) 응답 기준.
+ * 우선순위(사용자 지시 2026-10-16):
+ *   1) 환경변수 IV4_TARGET_INFRA(+IV4_TARGET_NODE) 지정값  2) IV3_S01 Workflow 결과 mw{n} 의 해당 CSP node 가 Running
+ *   3) 이 세션이 IV3_S11 로 만든 mc10 의 g10-<csp>-1 이 Running
+ *   4) Running 이 없으면 Suspended 인 mw{n} → Drive 입력값 Infra mc{n}(node g{n}-1) 순으로 골라 resume=true
+ *      ("Test에 필요한 infra가 suspended 상태면 resume 후 테스트 한다. 테스트 완료 후 다시 suspended 한다." — withResumed 사용)
+ *   5) 없으면 undefined(사전 조건 없음 → SKIP)
+ * 반환 why: 선택 근거 / seen: 관찰한 상태
+ */
+export async function pickNodeTarget(page: Page, n: number, code: string): Promise<{ target?: NodeTarget; seen: string }> {
+  const csp = WF_CSP[code];
+  const all: { id: string; nodes: { ng: string; id: string; status: string; conn: string }[] }[] = await page.evaluate(async () => {
+    const r = await fetch('/api/mc-infra-manager/GetAllInfra', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pathParams: { nsId: 'default' } }) }).catch(() => null);
+    const j = r ? await r.json().catch(() => null) : null;
+    return (j?.responseData?.infra ?? []).map((m: any) => ({ id: m.id, nodes: (m.node ?? m.vm ?? []).map((v: any) => ({ ng: v.nodeGroupId ?? v.subGroupId ?? '', id: v.id, status: v.status, conn: v.connectionName ?? '' })) }));
+  });
+  const seen = all.filter((m) => new RegExp(`^(mw${n}|mc10|mc${n})$`).test(m.id)).map((m) => `${m.id}[${m.nodes.map((v) => `${v.id}:${v.status}`).join(',')}]`).join(' ') || '(mw*·mc10 없음)';
+  const env = process.env.IV4_TARGET_INFRA;
+  const find = (infra: string, pred: (v: { ng: string; id: string; status: string; conn: string }) => boolean) =>
+    all.find((m) => m.id === infra)?.nodes.find((v) => pred(v) && /^Running/i.test(v.status));
+  if (env) {
+    const v = find(env, (x) => (process.env.IV4_TARGET_NODE ? x.id === process.env.IV4_TARGET_NODE : x.conn.startsWith(`${csp}-`)));
+    return { target: v ? { infra: env, ng: v.ng, node: v.id, why: `환경변수 지정 ${env}` } : undefined, seen };
+  }
+  const mw = find(`mw${n}`, (x) => x.conn.startsWith(`${csp}-`));
+  if (mw) return { target: { infra: `mw${n}`, ng: mw.ng, node: mw.id, why: `IV3_S01 Workflow 결과 mw${n}` }, seen };
+  const mc = find(MC10_NAME, (x) => x.id === mc10Node(csp));
+  if (mc) return { target: { infra: MC10_NAME, ng: mc.ng, node: mc.id, why: `IV3_S11 결과 mc10 의 ${csp} node(이 세션 생성)` }, seen };
+  // 4) Suspended → Resume 대상
+  for (const [infra, pred, why] of [
+    [`mw${n}`, (x: { conn: string }) => x.conn.startsWith(`${csp}-`), `IV3_S01 Workflow 결과 mw${n}(Suspended → Resume)`],
+    [`mc${n}`, (x: { id: string; conn: string }) => x.id === `g${n}-1` || x.conn.startsWith(`${csp}-`), `Drive 입력값 Infra mc${n}(Suspended → Resume)`],
+  ] as const) {
+    const m = all.find((x) => x.id === infra);
+    const run = m?.nodes.find((x) => (pred as any)(x) && /^Running/i.test(x.status));
+    if (m && run) return { target: { infra, ng: run.ng, node: run.id, why: why.replace('(Suspended → Resume)', '(Running — 다른 세션이 이미 Resume)') }, seen };
+    const v = m?.nodes.find((x) => (pred as any)(x) && /^Suspended/i.test(x.status));
+    if (m && v && m.nodes.every((x) => /^(Suspended|Running)/i.test(x.status))) {
+      return { target: { infra, ng: v.ng, node: v.id, why, resume: true, origStatus: m.nodes.map((x) => `${x.id}:${x.status}`).join(',') }, seen };
+    }
+  }
+  return { seen };
+}
+
+/**
+ * Suspended 대상 Infra 를 화면에서 Resume → fn 실행 → (성공·실패와 무관하게) 다시 Suspend.
+ * 사용자 지시 2026-10-16: "Test에 필요한 infra가 suspended 상태면 resume 후 테스트 한다. 테스트 완료 후 다시 suspended 한다."
+ * 원래 상태·Resume·재 Suspend 결과를 annotation(resume-restore)으로 남긴다.
+ */
+export async function withResumed<T>(page: Page, t: NodeTarget, fn: () => Promise<T>): Promise<T> {
+  if (!t.resume) return fn();
+  const log: string[] = [`원래 상태 ${t.infra}: ${t.origStatus}`];
+  try {
+    await infraListAction(page, t.infra, 'Resume');
+    await gotoInfraList(page);
+    log.push(`Resume → ${await waitInfraStatus(page, t.infra, /^Running/i, 15 * 60_000)}`);
+    await page.waitForTimeout(60_000); // 부팅 후 SSH 준비(KT 는 30초로 Terminal 미표시, 2026-10-16)
+    return await fn();
+  } finally {
+    try {
+      await page.keyboard.press('Escape').catch(() => {});
+      await page.goto('/webconsole/operations/manage/workloads/infraworkloads').catch(() => {});
+      await gotoInfraList(page);
+      const now = await infraRowText(page, t.infra);
+      // 2026-10-16: 목록은 Suspend 완료 상태를 'Stopped'(counts Suspended=전체)로 표시(mw1) → Stopped 도 완료로 본다
+      if (!/^(Suspended|Stopped)/i.test(now)) {
+        await infraListAction(page, t.infra, 'Suspend');
+        await gotoInfraList(page);
+        log.push(`재 Suspend → ${await waitInfraStatus(page, t.infra, /^(Suspended|Stopped)/i, 15 * 60_000)}`);
+      } else log.push(`이미 Suspended: ${now}`);
+    } catch (e) {
+      log.push(`재 Suspend 실패: ${String(e).split('\n')[0].slice(0, 200)}`);
+    }
+    test.info().annotations.push({ type: 'resume-restore', description: log.join(' / ') });
+  }
+}
+
+/**
+ * Infra 단위 제어(목록 카드 'List of Infra' 툴바 ⌄ 메뉴: MciSuspend / MciTerminate / MciDelete …) — IV4_S05·CL_S02(TC-INFRA-052·056)
+ * 대상 Infra 행을 클릭해 상세(Infra Info [ name ])를 연 상태에서 실행한다. 체크박스만 선택하면 대상 ID 가 빈 값으로 전송되는 결함이 있었음
+ * (2026-10-02 'DelInfra infraId:""' 404) → 행 클릭으로 현재 Infra 를 지정하고, Confirm 이후 제어 API 요청 본문에 이름이 있는지 확인한다.
+ * 반환: 확인 모달 문구, 제어 API 기록
+ */
+export async function infraListAction(page: Page, name: string, item: 'Suspend' | 'Resume' | 'Terminate' | 'Delete' | 'Reboot') {
+  await openInfraDetail(page, name);
+  const card = page.locator('.card').filter({ has: page.locator('.card-title', { hasText: 'List of Infra' }) }).first();
+  const menu = card.locator('.dropdown-menu').filter({ hasText: 'Terminate' }).first();
+  await menu.locator('xpath=preceding-sibling::*[@data-bs-toggle="dropdown"][1]').click();
+  await card.locator('.dropdown-menu.show .dropdown-item', { hasText: new RegExp(`^\\s*${item}\\s*$`) }).first().click();
+  const modal = page.locator('#commonDefaultModal');
+  await expect(modal).toBeVisible();
+  const msg = (await modal.innerText()).replace(/\s+/g, ' ').trim();
+  test.info().annotations.push({ type: `infra-${item.toLowerCase()}-modal`, description: `${name}: ${msg}` });
+  expect(msg, 'Infra 단위 제어 확인 모달').toMatch(/Infra/);
+  const api: string[] = [];
+  const onReq = (r: import('@playwright/test').Request) => {
+    if (r.url().includes('/api/') && !/GetAll|GetWorkspace|GetProject|GetRequest|GetInfra\b/i.test(r.url())) api.push(`${r.method()} ${r.url().split('/api/')[1]} ${(r.postData() ?? '').slice(0, 300)}`);
+  };
+  page.on('request', onReq);
+  await modal.locator('#commonDefaultModal-confirm-btn').click();
+  await expect(modal).toBeHidden({ timeout: 15_000 });
+  await page.waitForTimeout(6000);
+  page.off('request', onReq);
+  test.info().annotations.push({ type: `infra-${item.toLowerCase()}-api`, description: api.join(' || ').slice(0, 1200) || '(요청 없음)' });
+  expect(api.join(' '), `제어 요청 본문에 대상 Infra ${name}`).toContain(name);
+  return { msg, api };
+}
+
+/**
+ * RUN 팝업 열기(재시도). RUN 클릭 직후 팝업 본문이 20초 넘게 비어 있는 경우가 있음(2026-10-16 IV3_S08 1차) → Cancel 후 목록부터 다시, 최대 3회
+ */
+export async function openRunRetry(page: Page, name: string): Promise<FrameLocator> {
+  for (let attempt = 1; ; attempt++) {
+    const f = await gotoWorkflows(page);
+    const ps = f.locator('.tabulator-page-size').first();
+    if (await ps.count()) await ps.selectOption('100').catch(() => {});
+    await page.waitForTimeout(1500);
+    try {
+      await openRun(f, name);
+      return f;
+    } catch (e) {
+      if (attempt >= 3) throw e;
+      test.info().annotations.push({ type: 'run-popup-retry', description: `시도 ${attempt}: RUN 팝업 파라미터 미표시 → 다시 열기` });
+      await f.locator('.modal.show').getByText('Cancel', { exact: true }).click().catch(() => page.keyboard.press('Escape'));
+      await page.waitForTimeout(3000);
+    }
+  }
 }
 ````
 
@@ -3423,7 +3579,7 @@ export async function logSearch(page: Page, f: Frame, workload: string, keyword:
 
 ## lib/iv7-obs.ts
 
-해시 `c7e62ead` · 68줄
+해시 `ad7aa6e1` · 111줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -3490,6 +3646,49 @@ export async function selectNear(f: Frame, label: string, option: string | RegEx
   if (!pick) throw new Error(`${label} 옵션 ${option} 없음: ${opts.join('|')}`);
   await sel.selectOption({ label: pick });
   return pick;
+}
+
+// ---- Alert(Trigger Policy) 화면 — 2026-10-16 탐색(rf-obs2, 정책 생성·삭제 1회)으로 확인 ----
+// - Policies 탭: '+ New Policy' → 폼(라벨은 <div>, 입력란은 같은 줄의 input/select): Title(input[required]) / Description / Resource(select CPU|MEMORY|DISK)
+//   / Aggregation(select AVG|MAX|MIN|LAST) / Thresholds Info·Warning·Critical(number, 기본 20·50·80) / Hold Duration(5m) / Repeat Interval(1h)
+//   / Alarm targets(select Infra + node 체크박스 + Add) / Notification channels(Teams·Kakao·Slack·Email·Sms·Discord 체크 + 수신자 입력 + Test) / Create
+// - 목록 표: ID | Title | Resource | Thresholds(I:20 W:50 C:80) | Targets(개수) | Channels | Actions(Manage, Delete)
+// - Delete → JS confirm 'Delete this policy?'(fixtures dialogs 가 수락) → DELETE /api/o11y/trigger/policy/{id} 202
+// - Manage → 행 아래 패널: Close / Delete / ▸ Policy settings / Alarm targets(select + 체크박스 + 'Add targets') / Notification channels(… 'Save channels')
+/** 폼의 한 줄(라벨 <div> 텍스트)에 있는 input/select */
+export const policyField = (f: Frame, label: string) =>
+  f.locator(`xpath=//div[normalize-space()="${label}"]/ancestor::div[contains(@class,"items-start")][1]//*[self::input or self::select]`).first();
+export const policyRow = (f: Frame, title: string) => f.locator('tr').filter({ has: f.locator('td', { hasText: new RegExp(`^${title}$`) }) }).first();
+
+/** + New Policy → 값 입력 → Create. POST 응답(id) 을 돌려준다 */
+export async function createPolicy(page: Page, f: Frame, p: { title: string; description?: string; resource?: string; aggregation?: string; info?: string; warning?: string; critical?: string; hold?: string; repeat?: string }) {
+  const api = collectResponses(page, /\/api\/o11y\/trigger\/policy$/);
+  await f.getByRole('button', { name: '+ New Policy' }).click();
+  await expect(policyField(f, 'Title')).toBeVisible();
+  await policyField(f, 'Title').fill(p.title);
+  if (p.description !== undefined) await policyField(f, 'Description').fill(p.description);
+  if (p.resource) await policyField(f, 'Resource').selectOption({ label: p.resource });
+  if (p.aggregation) await policyField(f, 'Aggregation').selectOption({ label: p.aggregation });
+  for (const [lb, v] of [['Info', p.info], ['Warning', p.warning], ['Critical', p.critical], ['Hold Duration', p.hold], ['Repeat Interval', p.repeat]] as const) if (v !== undefined) await policyField(f, lb).fill(v);
+  await f.getByRole('button', { name: 'Create', exact: true }).click();
+  await expect.poll(() => api.find((a) => a.method === 'POST')?.status ?? 0, { message: '정책 생성 POST', timeout: 30_000 }).toBeGreaterThan(0);
+  const post = api.find((a) => a.method === 'POST')!;
+  note('policy-create', `${post.status} POST ${post.url} → ${JSON.stringify(post.json?.data ?? post.json)}`);
+  await expect(policyRow(f, p.title)).toBeVisible({ timeout: 30_000 });
+  return { status: post.status, id: post.json?.data?.id as number | undefined };
+}
+
+/** 목록에서 정책 Delete(확인창 수락) → DELETE 응답 상태 */
+export async function deletePolicy(page: Page, f: Frame, title: string) {
+  const api = collectResponses(page, /\/api\/o11y\/trigger\/policy\/\d+$/);
+  const row = policyRow(f, title);
+  if (!(await row.isVisible().catch(() => false))) return 0;
+  await row.getByRole('button', { name: 'Delete', exact: true }).click();
+  await expect.poll(() => api.find((a) => a.method === 'DELETE')?.status ?? 0, { message: '정책 삭제 DELETE', timeout: 30_000 }).toBeGreaterThan(0);
+  const d = api.find((a) => a.method === 'DELETE')!;
+  note('policy-delete', `${d.status} DELETE ${d.url}`);
+  await expect(policyRow(f, title)).toHaveCount(0, { timeout: 30_000 });
+  return d.status;
 }
 
 export { expect };
@@ -5284,7 +5483,7 @@ export const lastDialog = (dialogs: string[]) => dialogs[dialogs.length - 1] ?? 
 
 ## lib/workflow.ts
 
-해시 `bf9f5da6` · 151줄
+해시 `426003f4` · 164줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -5353,7 +5552,18 @@ export async function pickSearchable(f: FrameLocator, placeholder: string, query
 export interface VmDeployInput { csp: string; specQuery: string; specOption: string; imageQuery: string }
 export const VM_DEPLOY_INPUT: Record<string, VmDeployInput | undefined> = {
   // Image: v07(clean 설치) 카탈로그에서 ami-0efae34c528c68a9c 는 ubuntu-noble-24.04 minimal(Image 칸 기본값). Ubuntu 22.04 server 는 ami-012a353bb3afb92ee (IV3_S24 에서 추천 목록으로 확인, 2026-10-07)
-  AWS: { csp: 'aws', specQuery: 't3.micro', specOption: 'aws+ap-northeast-2+t3.micro', imageQuery: 'ami-012a353bb3afb92ee' },
+  AWS: { csp: 'aws', specQuery: 't3.micro', specOption: 'aws+ap-northeast-2+t3.micro', imageQuery: process.env.WF_AWS_IMAGE ?? 'ami-012a353bb3afb92ee' },
+  // 2026-10-16 9 CSP 확장(IV3_S01): RUN 모달 상단 CSP 를 먼저 바꿔야 Spec/Image 검색 목록이 그 CSP 로 바뀐다(runVmDeploy).
+  //   값은 2026-10-16 화면 검색 결과(Ubuntu 22.04 계열). AWS 는 Image 검색 결과가 custom image img1(ubuntu-jammy-22.04 server 20260731 기반) 1건뿐 → WF_AWS_IMAGE=img1
+  //   KT: Ubuntu 22.04 없음, Image 검색 결과 img9(os-ubuntu24.04-image-20260929) 1건뿐. Spec 은 Infra 생성 이력 1x1.itl
+  Azure: { csp: 'azure', specQuery: 'Standard_B1s', specOption: 'azure+koreacentral+Standard_B1s', imageQuery: 'Canonical:0001-com-ubuntu-server-jammy:22_04-lts-gen2:22.04.202608060' },
+  Alibaba: { csp: 'alibaba', specQuery: 'ecs.t6-c1m2.large', specOption: 'alibaba+ap-northeast-2+ecs.t6-c1m2.large', imageQuery: 'ubuntu_22_04_x64_20G_alibase_20260810.vhd' },
+  GCP: { csp: 'gcp', specQuery: 'n1-standard-1', specOption: 'gcp+asia-northeast3+n1-standard-1 /', imageQuery: 'https://www.googleapis.com/compute/v1/projects/ubuntu-os-cloud/global/images/ubuntu-2204-jammy-v20260820' },
+  Tencent: { csp: 'tencent', specQuery: 'S5.MEDIUM2', specOption: 'tencent+ap-seoul+S5.MEDIUM2', imageQuery: 'img-487zeit5' },
+  NHNCloud: { csp: 'nhn', specQuery: 'm2.c1m2', specOption: 'nhn+kr1+m2.c1m2', imageQuery: '0f07c795-2a46-44fc-a61b-fa0d96763ce2' },
+  NCP: { csp: 'ncp', specQuery: 'ci2-g3', specOption: 'ncp+kr+ci2-g3', imageQuery: '23214590' },
+  IBM: { csp: 'ibm', specQuery: 'bx2-2x8', specOption: 'ibm+jp-tok+bx2-2x8', imageQuery: 'r022-f1f5d21f-f498-45c2-8bb6-ce5cf0709bd0' },
+  KT: { csp: 'kt', specQuery: '1x1.itl', specOption: 'kt+kr1+1x1.itl /', imageQuery: 'img9' },
 };
 
 /**
@@ -5363,6 +5573,8 @@ export const VM_DEPLOY_INPUT: Record<string, VmDeployInput | undefined> = {
 export async function runVmDeploy(page: Page, inp: VmDeployInput, infraId: string, ngPrefix: string, size = '1') {
   const f = await gotoWorkflows(page);
   await openRun(f, 'multi-csp-vm-deploy');
+  // 상단 CSP 기본값은 aws. 다른 CSP 는 먼저 CSP 를 바꿔야 Spec/Image 검색이 그 CSP 목록으로 바뀐다(2026-10-16)
+  if (inp.csp !== 'aws') { await pickSearchable(f, 'CSP', inp.csp, new RegExp(`^\\s*${inp.csp}\\s*$`)); await page.waitForTimeout(4000); }
   await pickSearchable(f, 'VM/K8s Spec', inp.specQuery, inp.specOption);
   // Image 도 상단 검색 선택으로 고른다. 파라미터 표의 {CSP}_IMAGE_ID 를 직접 바꾸면 값은 보이지만 Run 시 상단 선택값(기본 ubuntu-noble)으로 실행됨(2026-10-07 IV3_S01)
   await pickSearchable(f, 'Image', inp.imageQuery, inp.imageQuery);

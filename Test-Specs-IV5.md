@@ -1,6 +1,6 @@
 # Test Specs — IV5 SW 설치 (SW Catalog / App Status)
 
-> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-16 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리오번호>` 섹션이 있고 앵커는 `#<시나리오번호 소문자>` 입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
@@ -29,7 +29,7 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV5_S20](#iv5_s20) | `tests/iv5/IV5_S20.spec.ts` | 29 | a0bc955e |
 | [IV5_S21](#iv5_s21) | `tests/iv5/IV5_S21.spec.ts` | 42 | 27d1329c |
 | [IV5_S22](#iv5_s22) | `tests/iv5/IV5_S22.spec.ts` | 53 | 619a390d |
-| [IV5_S23](#iv5_s23) | `tests/iv5/IV5_S23.spec.ts` | 67 | e3a5d830 |
+| [IV5_S23](#iv5_s23) | `tests/iv5/IV5_S23.spec.ts` | 79 | 62189d52 |
 | [IV5_S24](#iv5_s24) | `tests/iv5/IV5_S24.spec.ts` | 35 | 57f7eb94 |
 | [IV5_S25](#iv5_s25) | `tests/iv5/IV5_S25.spec.ts` | 57 | ce7516d4 |
 | [IV5_S26](#iv5_s26) | `tests/iv5/IV5_S26.spec.ts` | 60 | af800887 |
@@ -1093,7 +1093,7 @@ test('IV5_S22 TC-APP-018 애플리케이션 Rating 제출', async ({ page }) => 
 
 ## IV5_S23
 
-`tests/iv5/IV5_S23.spec.ts` · 67줄 · 해시 `e3a5d830` · [시나리오 보기](Test-Scenarios-IV5#iv5_s23)
+`tests/iv5/IV5_S23.spec.ts` · 79줄 · 해시 `62189d52` · [시나리오 보기](Test-Scenarios-IV5#iv5_s23)
 
 ````ts
 // IV5_S23: TC-APP-015 VM 다중 배포 (Clustering) [정상, AWS]
@@ -1106,6 +1106,10 @@ test('IV5_S22 TC-APP-018 애플리케이션 Rating 제출', async ({ page }) => 
 // 기대결과: Elasticsearch clustering 배포 요청 생성, 선택한 VM 들에 node 구성, Apps Status 에서 배포 성공
 // 비고: 💰 VM 2대 이상 MCI 가 필요(WF 로 생성) → 실행 보류(사용자 결정 2026-10-14). 대상 Infra 는 환경변수 WF_CLUSTER_INFRA(기본 없음 → SKIP)
 //   Clustering 라디오는 Redis/Elasticsearch 카탈로그·VM 대상에서만 표시(FE 확인)
+// 2026-10-16 실행: WF multi-csp-vm-deploy 로 mwc1(AWS t3.medium ×2, gc1-aws-1·2, Image img1) 생성 후 WF_CLUSTER_INFRA=mwc1. 1차 실패 — #vm-namespace 가 disabled(고정) → 값 확인으로 수정
+//   2차 실행 FAIL: 배포 로그 'All VM deployments successful' 이후 두 VM 모두 Stopped/Unhealthy. Terminal 확인: 컨테이너 Exited(78),
+//   'bootstrap checks failed [1]', VM vm.max_map_count=65530(ES 요구 262144) — 설치가 커널 설정을 맞추지 않음(결함 후보). 7단계는 상태 재조회로 보강
+//   Clustering 에서 #vm-name 은 선택한 VM 이 칩(X)으로 쌓이고 목록에서 빠짐(2026-10-16 프로브). 정리: multi-csp-vm-cleanup(INFRA_ID_LIST=mwc1)
 
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
@@ -1125,7 +1129,9 @@ test('IV5_S23_AWS TC-APP-015 VM 다중 배포 (Clustering)', async ({ page }) =>
     await f.getByRole('button', { name: 'Deploy', exact: true }).click();
     await expect(m.getByText('Application Installation')).toBeVisible();
     await m.locator('#infra').selectOption({ label: 'VM' });
-    await m.locator('#vm-namespace').selectOption({ label: NS }).catch(() => m.locator('#vm-namespace').fill(NS));
+    // 2026-10-16: Namespace 는 헤더 Project 로 고정(disabled, 'Deployment targets are scoped to ws01 / default') → 값만 확인
+    if (await m.locator('#vm-namespace').isDisabled()) await expect(m.locator('#vm-namespace')).toHaveValue(NS);
+    else await m.locator('#vm-namespace').selectOption({ label: NS });
     await m.locator('#vm-mci').selectOption({ label: INFRA });
   });
   const vms: string[] = [];
@@ -1154,11 +1160,17 @@ test('IV5_S23_AWS TC-APP-015 VM 다중 배포 (Clustering)', async ({ page }) =>
     await expect(m.getByText('Deployment completed.')).toBeVisible({ timeout: 30 * 60_000 });
   });
   await test.step('7. App Status: 선택 VM 들의 Elasticsearch Running', async () => {
-    const resP = page.waitForResponse((r) => /\/api\/applications\/status\/groups/.test(r.url()), { timeout: 90_000 });
-    await gotoApp(page, STATUS_URL, /status/, NS);
-    const groups = ((await (await resP).json())?.data ?? []) as any[];
-    const es = groups.filter((g) => /Elasticsearch/.test(g.applicationName) && g.mciId === INFRA);
-    test.info().annotations.push({ type: 'status', description: es.map((g) => `${g.vmId}:${g.status}`).join(', ') });
+    // 2026-10-16: 배포 직후 상태는 SUCCESS(배포 완료) → 이후 RUNNING/STOPPED 로 바뀜. 1차 실행에서 SUCCESS 를 바로 읽고 판정 → 최대 5분 재조회
+    let es: any[] = [];
+    for (let i = 0; i < 6; i++) {
+      const resP = page.waitForResponse((r) => /\/api\/applications\/status\/groups/.test(r.url()), { timeout: 90_000 });
+      await gotoApp(page, STATUS_URL, /status/, NS);
+      const groups = ((await (await resP).json())?.data ?? []) as any[];
+      es = groups.filter((g) => /Elasticsearch/.test(g.applicationName) && g.mciId === INFRA);
+      test.info().annotations.push({ type: `status-${i}`, description: es.map((g) => `${g.vmId}:${g.status}`).join(', ') });
+      if (es.length && es.every((g) => /RUNNING|STOPPED|FAIL/i.test(g.status))) break;
+      await page.waitForTimeout(50_000);
+    }
     expect(es.filter((g) => /RUNNING/i.test(g.status)).length).toBeGreaterThanOrEqual(2);
   });
 });

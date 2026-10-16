@@ -1,6 +1,6 @@
 # Test Scenarios — CL 정리 (자원 삭제)
 
-> 생성: 2026-10-14 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-16 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
@@ -8,7 +8,7 @@
 | 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
 |---|---|---|---|---|---|
 | [CL_S01](#cl_s01) | [TC-INFRA-059](Test-Cases-INFRA#tc-infra-059) | CSP 테스트 자원 전체 삭제 (비용 방지, 녹화 선택) | 정상 | ✅ Azure, Alibaba · ⬜ 7건 | [CL_S01](Test-Specs-CL#cl_s01) |
-| [CL_S02](#cl_s02) | [TC-INFRA-056](Test-Cases-INFRA#tc-infra-056) | 멀티 CSP Infra mc10 삭제 (비용 방지, 녹화 선택) | 정상 | ⬜ 공통 | [CL_S02](Test-Specs-CL#cl_s02) (stub) |
+| [CL_S02](#cl_s02) | [TC-INFRA-056](Test-Cases-INFRA#tc-infra-056) | 멀티 CSP Infra mc10 삭제 (비용 방지, 녹화 선택) | 정상 | ✅ 공통 | [CL_S02](Test-Specs-CL#cl_s02) |
 
 ## 상세
 
@@ -47,7 +47,7 @@
 | 화면 | Infra 목록 → 삭제 확인 팝업 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV 종료 |
-| 자동화 | [CL_S02](Test-Specs-CL#cl_s02) (stub) |
+| 자동화 | [CL_S02](Test-Specs-CL#cl_s02) |
 
 **절차**
 
@@ -56,3 +56,7 @@
 **기대결과**
 
 과금 자원 잔존 없음
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-16) — v07 PASS(139s, 2026-10-16 11:59, 사본 rf-stub2): ws01/default 의 mc10 만 Terminate(GetControlInfra action=terminate → Terminated) → Delete(DelInfra option=terminate) 200, output 에 Node 6개·NodeGroup 6개 [Done], 목록에서 mc10 제거(잔존 없음) / 비고: 공용 vNet/SG/SSH Key(default-shared-*)는 삭제 대상 아님. … · 녹화 `v07_CL_S02.webm`

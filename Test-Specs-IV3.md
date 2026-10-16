@@ -1,30 +1,30 @@
 # Test Specs — IV3 Infra / K8s 생성
 
-> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-16 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리오번호>` 섹션이 있고 앵커는 `#<시나리오번호 소문자>` 입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
 
 | 시나리오 | 파일 | 줄 | 해시 |
 |---|---|---|---|
-| [IV3_S01](#iv3_s01) | `tests/iv3/IV3_S01.spec.ts` | 52 | cc62fc0b |
+| [IV3_S01](#iv3_s01) | `tests/iv3/IV3_S01.spec.ts` | 76 | 3f84b370 |
 | [IV3_S02](#iv3_s02) | `tests/iv3/IV3_S02.spec.ts` | 47 | 0bdd9421 |
 | [IV3_S03](#iv3_s03) | `tests/iv3/IV3_S03.spec.ts` | 114 | 6dc2fb54 |
 | [IV3_S04](#iv3_s04) | `tests/iv3/IV3_S04.spec.ts` | 39 | 8963fc65 |
 | [IV3_S05](#iv3_s05) | `tests/iv3/IV3_S05.spec.ts` | 68 | 4716cc61 |
 | [IV3_S06](#iv3_s06) | `tests/iv3/IV3_S06.spec.ts` | 59 | a599079f |
 | [IV3_S07](#iv3_s07) | `tests/iv3/IV3_S07.spec.ts` | 92 | a384e36c |
-| [IV3_S08](#iv3_s08) | `tests/iv3/IV3_S08.spec.ts` | 13 | 9b18bb87 |
+| [IV3_S08](#iv3_s08) | `tests/iv3/IV3_S08.spec.ts` | 75 | 3ff7df20 |
 | [IV3_S09](#iv3_s09) | `tests/iv3/IV3_S09.spec.ts` | 50 | cd4aef28 |
 | [IV3_S10](#iv3_s10) | `tests/iv3/IV3_S10.spec.ts` | 59 | 78dd8aaf |
-| [IV3_S11](#iv3_s11) | `tests/iv3/IV3_S11.spec.ts` | 13 | f533641e |
+| [IV3_S11](#iv3_s11) | `tests/iv3/IV3_S11.spec.ts` | 142 | 153bb4b6 |
 | [IV3_S12](#iv3_s12) | `tests/iv3/IV3_S12.spec.ts` | 49 | 3c3db986 |
 | [IV3_S13](#iv3_s13) | `tests/iv3/IV3_S13.spec.ts` | 66 | 1af3342f |
 | [IV3_S14](#iv3_s14) | `tests/iv3/IV3_S14.spec.ts` | 22 | c06a830c |
 | [IV3_S15](#iv3_s15) | `tests/iv3/IV3_S15.spec.ts` | 36 | 64ad8fcf |
 | [IV3_S16](#iv3_s16) | `tests/iv3/IV3_S16.spec.ts` | 37 | 1a6c14fd |
 | [IV3_S17](#iv3_s17) | `tests/iv3/IV3_S17.spec.ts` | 38 | 47efaf32 |
-| [IV3_S18](#iv3_s18) | `tests/iv3/IV3_S18.spec.ts` | 63 | 74a0cbcc |
+| [IV3_S18](#iv3_s18) | `tests/iv3/IV3_S18.spec.ts` | 89 | 868a6f71 |
 | [IV3_S19](#iv3_s19) | `tests/iv3/IV3_S19.spec.ts` | 63 | dcbc63f5 |
 | [IV3_S20](#iv3_s20) | `tests/iv3/IV3_S20.spec.ts` | 65 | b0c34936 |
 | [IV3_S21](#iv3_s21) | `tests/iv3/IV3_S21.spec.ts` | 55 | 395ed504 |
@@ -52,14 +52,14 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV3_S43](#iv3_s43) | `tests/iv3/IV3_S43.spec.ts` | 43 | 8a0f9a50 |
 | [IV3_S44](#iv3_s44) | `tests/iv3/IV3_S44.spec.ts` | 62 | 37b5dd5e |
 | [IV3_S45](#iv3_s45) | `tests/iv3/IV3_S45.spec.ts` | 62 | 67c732ba |
-| [IV3_S46](#iv3_s46) | `tests/iv3/IV3_S46.spec.ts` | 107 | 452c47cb |
+| [IV3_S46](#iv3_s46) | `tests/iv3/IV3_S46.spec.ts` | 110 | 0b90e9d2 |
 | [IV3_S47](#iv3_s47) | `tests/iv3/IV3_S47.spec.ts` | 95 | 1a6ba850 |
 | [IV3_S48](#iv3_s48) | `tests/iv3/IV3_S48.spec.ts` | 52 | 9c5cc10c |
 | [IV3_S49](#iv3_s49) | `tests/iv3/IV3_S49.spec.ts` | 60 | 333eb26c |
 
 ## IV3_S01
 
-`tests/iv3/IV3_S01.spec.ts` · 52줄 · 해시 `cc62fc0b` · [시나리오 보기](Test-Scenarios-IV3#iv3_s01)
+`tests/iv3/IV3_S01.spec.ts` · 76줄 · 해시 `3f84b370` · [시나리오 보기](Test-Scenarios-IV3#iv3_s01)
 
 ````ts
 // IV3_S01: Workflow로 단일 CSP Infra 생성 [정상, CSP별]
@@ -70,28 +70,47 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 //   5.mw1 선택 → Infra Info > Node List 에서 NodeGroup g1-aws 의 node g1-aws-1 선택 → Node Info 상세 확인
 // 기대결과: Infra mw1 Running, Node Info [ g1-aws / g1-aws-1 ] 에 CSP=aws, Node Status=Running, Spec=t3.micro, Image ID, Connection, Public/Private IP 표시
 // 멱등: mw1 이 이미 있으면 Run 은 건너뛰고(annotation preexisting) 상태만 검증한다(이름 중복 Run 은 IV3_S09 대상).
+// 2026-10-16 수정(9 CSP 실행): lib/workflow VM_DEPLOY_INPUT 에 Azure~KT 입력값 추가, runVmDeploy 가 상단 CSP 를 먼저 선택.
+//   기존 Infra 가 Suspended 면 Resume → 검증 → 다시 Suspend(사용자 지시 2026-10-16, lib/iv3-mc10 withResumed). 기존 Infra 는 Image ID 값만 기록. 새 이름은 WF_INFRA_NAME. 테스트 시간 40분
+//   만든 mw{n} 은 이후 TC(INFRA-028 Terminal·032 Scale Policy·052 전체 중지)용으로 삭제하지 않는다
 
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid, wfInfraName } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
-import { gotoInfraList, infraRow, nodeField, openInfraDetail, openNodeInfo, rowCells, waitInfraRunning } from '../../lib/infra';
+import { gotoInfraList, infraRow, nodeField, openInfraDetail, openNodeInfo, rowCells, statusOf, waitInfraRunning } from '../../lib/infra';
 import { VM_DEPLOY_INPUT as WF_INPUT, runVmDeploy } from '../../lib/workflow';
+import { withResumed } from '../../lib/iv3-mc10';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
   test(`${tid("IV3_S01", c)} ` + "Workflow로 단일 CSP Infra 생성", async ({ page }) => {
     const inp = WF_INPUT[c.code];
     test.skip(!inp, `${c.name}: Workflow Run 입력값 미확정(사전점검 필요) → AWS 확정 후 확장`);
-    const name = wfInfraName(c);
+    test.setTimeout(40 * 60_000);
+    // WF_INFRA_NAME: 기존 mw{n} 을 다른 세션이 중지(Suspended)해 둔 경우 등 새 이름으로 생성할 때(2026-10-16, AWS mw1 Suspended → mw1b)
+    const name = process.env.WF_INFRA_NAME || wfInfraName(c);
     const ng = `g${c.n}`;
     await loginAsAdmin(page);
     await gotoInfraList(page);
     if (await infraRow(page, name).count()) {
-      test.info().annotations.push({ type: 'preexisting', description: `${name} 이미 존재 → Run 건너뜀: ${JSON.stringify(await rowCells(infraRow(page, name).first()))}` });
+      const pre = await rowCells(infraRow(page, name).first());
+      test.info().annotations.push({ type: 'preexisting', description: `${name} 이미 존재 → Run 건너뜀: ${JSON.stringify(pre)}` });
+      // 2026-10-16 사용자 지시: "Test에 필요한 infra가 suspended 상태면 resume 후 테스트 한다. 테스트 완료 후 다시 suspended 한다." → withResumed
+      // 목록 status 는 'Stopped' 로 보이고 statusCount.countSuspended 가 node 수(2026-10-16 mw1) → Suspended 로 본다
+      if (/suspend/i.test(statusOf(pre)) || (Number(pre['statusCount.countSuspended'] ?? 0) > 0 && Number(pre['statusCount.countSuspended']) === Number(pre['statusCount.countTotal']))) {
+        await withResumed(page, { infra: name, ng: '', node: '', why: `기존 ${name} Suspended → Resume`, resume: true, origStatus: statusOf(pre) }, () => verify(true));
+        return;
+      }
+      test.skip(/terminat|fail/i.test(statusOf(pre)), `${name} 이 ${statusOf(pre)} 상태 — 검증 불가`);
+      await verify(true);
+      return;
     } else {
       const { toasts } = await runVmDeploy(page, inp!, name, ng);
       const err = toasts.find((t) => /fail|error|invalid|not found/i.test(t));
       expect(err, `Run 직후 오류 토스트 없음`).toBeUndefined();
     }
+    await verify(false);
+
+    async function verify(preexisting: boolean) {
     const cells = await waitInfraRunning(page, name, 25 * 60_000);
     test.info().annotations.push({ type: 'list-row', description: JSON.stringify(cells) });
     await openInfraDetail(page, name);
@@ -107,10 +126,15 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     expect(nodeField(info, 'CSP'), 'CSP').toBe(inp!.csp);
     expect(nodeField(info, 'Node Status'), 'Node Status').toBe('Running');
     expect(nodeField(info, 'Node Spec'), 'Node Spec').toBe(inp!.specQuery);
-    expect(nodeField(info, 'Image ID'), 'Image ID').toBe(inp!.imageQuery);
+    // 기존 Infra(이전 실행에서 생성)는 생성 당시 이미지라 현재 입력값과 다를 수 있음 → 값만 기록
+    if (preexisting) {
+      test.info().annotations.push({ type: 'preexisting-image', description: `Image ID ${nodeField(info, 'Image ID')} (현재 입력값 ${inp!.imageQuery})` });
+      expect(nodeField(info, 'Image ID'), 'Image ID').not.toBe('');
+    } else expect(nodeField(info, 'Image ID'), 'Image ID').toBe(inp!.imageQuery);
     expect(nodeField(info, 'Config Name'), 'Connection').toBe(c.infra.conn);
     expect(nodeField(info, 'Public IP\\(IPv4\\)'), 'Public IP').toMatch(/^\d+\.\d+\.\d+\.\d+$/);
     expect(nodeField(info, 'Private IP'), 'Private IP').toMatch(/^\d+\.\d+\.\d+\.\d+$/);
+    }
   });
 }
 ````
@@ -572,9 +596,84 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV3_S08
 
-`tests/iv3/IV3_S08.spec.ts` · 13줄 · 해시 `9b18bb87` · [시나리오 보기](Test-Scenarios-IV3#iv3_s08)
+`tests/iv3/IV3_S08.spec.ts` · 75줄 · 해시 `3ff7df20` · [시나리오 보기](Test-Scenarios-IV3#iv3_s08)
 
-> 미구현(stub) — 시나리오 설명만 있고 테스트 코드는 아직 없습니다.
+````ts
+// IV3_S08: Workflow 필수 파라미터 누락 RUN [예상실패, 공통] — TC-WF-009
+// 화면: Workflows(iframe) → multi-csp-vm-deploy RUN 팝업(Run Workflow) → Run → 토스트 / Infra Workloads
+// 시작 상태: admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. TC-WF-001 완료(seed Workflow 존재)
+// 절차: 1.Workflows 진입 → multi-csp-vm-deploy RUN 2.정상 입력값 설정: CSP_LIST=aws, Spec=t3.micro(상단 VM/K8s Spec), INFRA_ID=mcmp-e2e-v07-wf009,
+//   INFRA_NODEGROUP_PREFIX=g1, INFRA_NODEGROUP_SIZE=1 3.AWS_IMAGE_ID 만 공란(상단 Image 미선택 + 파라미터 공란) 4.Run → 토스트 기록
+//   5.약 2분 동안 Jenkins Build 목록(GET /workflow/log/{idx} — Workflows LOG 화면과 같은 출처)과 Infra 목록 관찰
+// 입력값(Drive): CSP_LIST aws / 누락 항목 AWS_SPEC_ID 또는 AWS_IMAGE_ID 공란(이 spec 은 AWS_IMAGE_ID) / 나머지 유효한 값. INFRA_ID 공란은 기본 이름을 쓰므로 대상 아님
+// 기대결과: 누락 값 검증 오류로 실행 요청 차단, 신규 Jenkins Build 와 자원(Infra mcmp-e2e-v07-wf009) 미생성
+// 판정: 오류 안내가 있고 Build 수·Infra 변화가 없으면 PASS. Build 가 새로 생기거나 Infra 가 생기면 FAIL(검증 없이 실행)
+// 비고: 2026-10-16 구현(stub 대체). 잘못 생성되면(결함) Infra mcmp-e2e-v07-wf009 는 정리 대상으로 결과 문서에 기록
+
+import { test, expect } from '../../lib/fixtures';
+import { tid } from '../../lib/data';
+import { loginAsAdmin } from '../../lib/ui';
+import { gotoInfraList, infraRow } from '../../lib/infra';
+import { VM_DEPLOY_INPUT, pickSearchable, setParam, getParam, runAndCollectToasts } from '../../lib/workflow';
+import { openRunRetry } from '../../lib/iv3-mc10';
+import { workflowDetailByName, workflowBuilds } from '../../lib/iv3-wf';
+
+const INFRA_ID = process.env.WF009_INFRA ?? 'mcmp-e2e-v07-wf009';
+
+test(`${tid('IV3_S08')} Workflow 필수 파라미터 누락 RUN`, async ({ page }) => {
+  test.setTimeout(15 * 60_000);
+  const inp = VM_DEPLOY_INPUT.AWS!;
+  await loginAsAdmin(page);
+  await gotoInfraList(page);
+  expect(await infraRow(page, INFRA_ID).count(), `${INFRA_ID} 미존재(시작 상태)`).toBe(0);
+
+  const wf = await workflowDetailByName(page, 'multi-csp-vm-deploy');
+  expect(wf, 'seed Workflow multi-csp-vm-deploy 존재(TC-WF-001)').toBeTruthy();
+  const idx = Number(wf!.workflowInfo.workflowIdx);
+  const before = await workflowBuilds(page, idx);
+  const lastBefore = Math.max(0, ...before.map((b) => Number(b.buildIdx)));
+  test.info().annotations.push({ type: 'builds-before', description: `workflowIdx ${idx} / Build ${before.length}건, 마지막 #${lastBefore}` });
+
+  // 1~3. RUN 팝업: 정상값 + AWS_IMAGE_ID 공란
+  const f = await openRunRetry(page, 'multi-csp-vm-deploy');
+  await pickSearchable(f, 'VM/K8s Spec', inp.specQuery, inp.specOption);
+  await setParam(f, 'CSP_LIST', inp.csp);
+  await setParam(f, 'INFRA_ID', INFRA_ID);
+  await setParam(f, 'INFRA_NODEGROUP_PREFIX', 'g1');
+  await setParam(f, 'INFRA_NODEGROUP_SIZE', '1');
+  await setParam(f, 'AWS_IMAGE_ID', '');
+  const keys = ['NAMESPACE', 'INFRA_ID', 'INFRA_NODEGROUP_PREFIX', 'INFRA_NODEGROUP_SIZE', 'CSP_LIST', 'AWS_REGION', 'AWS_CONNECTION_NAME', 'AWS_ZONE', 'AWS_SPEC_ID', 'AWS_IMAGE_ID'];
+  const vals: string[] = [];
+  for (const k of keys) vals.push(`${k}=${await getParam(f, k).catch(() => '?')}`);
+  test.info().annotations.push({ type: 'run-params', description: vals.join(', ') });
+  test.info().annotations.push({ type: 'top-image', description: `상단 Image='${await f.getByPlaceholder('Image', { exact: true }).inputValue()}'` });
+  expect(await getParam(f, 'AWS_IMAGE_ID'), 'AWS_IMAGE_ID 공란').toBe('');
+  expect(await getParam(f, 'AWS_SPEC_ID'), 'AWS_SPEC_ID 정상값').toContain(inp.specQuery);
+
+  // 4. Run
+  const toasts = await runAndCollectToasts(page, f, 20_000);
+  const modalOpen = await f.locator('.modal.show').isVisible().catch(() => false);
+  const modalErr = modalOpen ? (await f.locator('.modal.show .invalid-feedback:visible, .modal.show .text-danger:visible, .modal.show .is-invalid').allInnerTexts().catch(() => [])).join(' | ') : '';
+  test.info().annotations.push({ type: 'after-run', description: `팝업 ${modalOpen ? '열림(실행 안 됨)' : '닫힘'}${modalErr ? ` / 표시 오류: ${modalErr}` : ''}` });
+  await page.waitForTimeout(3000); // 녹화용
+
+  // 5. 관찰: 신규 Build·Infra
+  let newBuild: { buildIdx: number; buildLog: string } | undefined;
+  for (let i = 0; i < 4; i++) {
+    await page.waitForTimeout(30_000);
+    newBuild = (await workflowBuilds(page, idx)).find((b) => Number(b.buildIdx) > lastBefore);
+    if (newBuild) break;
+  }
+  await gotoInfraList(page);
+  const created = await infraRow(page, INFRA_ID).count();
+  const tail = newBuild ? newBuild.buildLog.split(/\r?\n/).filter((l) => /ERROR|error|Finished|IMAGE/i.test(l)).slice(-5).join(' / ').slice(0, 600) : '';
+  test.info().annotations.push({ type: 'result', description: `오류 토스트: ${toasts.join(' | ') || '(없음)'} / 신규 Build: ${newBuild ? `#${newBuild.buildIdx} ${tail}` : '없음'} / Infra ${INFRA_ID}: ${created ? '생성됨' : '없음'}` });
+
+  expect(toasts.join(' '), '누락 값 검증 오류 안내').toMatch(/IMAGE|image|required|empty|missing|invalid|fail|error|select/i);
+  expect(newBuild, '신규 Jenkins Build 미생성').toBeUndefined();
+  expect(created, `Infra ${INFRA_ID} 미생성`).toBe(0);
+});
+````
 
 ## IV3_S09
 
@@ -699,9 +798,151 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV3_S11
 
-`tests/iv3/IV3_S11.spec.ts` · 13줄 · 해시 `f533641e` · [시나리오 보기](Test-Scenarios-IV3#iv3_s11)
+`tests/iv3/IV3_S11.spec.ts` · 142줄 · 해시 `153bb4b6` · [시나리오 보기](Test-Scenarios-IV3#iv3_s11)
 
-> 미구현(stub) — 시나리오 설명만 있고 테스트 코드는 아직 없습니다.
+````ts
+// IV3_S11: Workflow로 멀티 CSP Infra mc10 생성 (CSP별 nodegroup 1개, node 1개) [정상, 공통] — TC-WF-008
+// 화면: Workflows(iframe) → multi-csp-vm-deploy RUN 팝업(Tumblebug Parameter Selection + Parameters) → Run → Infra Workloads(mc10 목록·상세 Node List·Node Info)
+// 시작 상태: admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. TC-WF-001 완료, 같은 Namespace(default)에 mc10 없음
+// 절차: 1.Workflows 진입 → multi-csp-vm-deploy RUN 2.상단 CSP=aws 에서 Spec=t3.micro(IV3_S01 과 같음)·Image=목록의 Ubuntu 22.04 server(IV3_S01 값 ami-012a353bb3afb92ee 가 목록에 없으면 목록 값 — 2026-10-16 후보는 img1 1개) 선택
+//   3.파라미터: NAMESPACE=default, INFRA_ID=mc10, INFRA_NODEGROUP_PREFIX=g10, INFRA_NODEGROUP_SIZE=1, CSP_LIST=alibaba,aws,azure,gcp,ibm,ncp,nhn,tencent(KT 제외)
+//      나머지 CSP 의 <CSP>_REGION/CONNECTION_NAME/ZONE/SPEC_ID/IMAGE_ID 는 팝업이 현재 카탈로그 목록에서 채운 값 그대로(run-params 에 전부 기록)
+//   4.Run → 토스트 기록 5.Jenkins Build(Workflows LOG 와 같은 GET /workflow/log/{idx}) 완료와 Infra 목록 mc10 상태를 최대 45분 관찰
+//   6.mc10 상세 Node List 에서 CSP별 NodeGroup g10-<csp> 의 node g10-<csp>-1 을 하나씩 선택해 Node Info 의 CSP·Node Status 확인
+// 입력값(Drive): Workspace ws01 / Project default / NAMESPACE default / INFRA_ID mc10 / CSP_LIST alibaba,aws,azure,gcp,ibm,ncp,nhn,tencent /
+//   INFRA_NODEGROUP_PREFIX g10 / INFRA_NODEGROUP_SIZE 1 / <CSP>_REGION·CONNECTION_NAME·ZONE·SPEC_ID·IMAGE_ID = 현재 목록에서 선택한 값
+// 기대결과: Jenkins SUCCESS 및 mc10 Running, CSP별 g10-<csp> NodeGroup 1개·Node 1개 Running
+// 멱등: mc10 이 이미 있으면 Run 은 건너뛰고(annotation preexisting) 상태만 검증
+// 과금: CSP 8개 VM 각 1대(테스트 후 CL_S02 로 삭제 — 사용자 지시 시 실행). IV4_S03(TC-INFRA-049)·IV4_S06·S08 대상으로도 사용
+// 비고: 2026-10-16 구현(stub 대체)
+
+import { test, expect } from '../../lib/fixtures';
+import type { Page, FrameLocator } from '@playwright/test';
+import { MC10, tid } from '../../lib/data';
+import { loginAsAdmin } from '../../lib/ui';
+import { VM_DEPLOY_INPUT, pickSearchable, setParam, getParam, runAndCollectToasts } from '../../lib/workflow';
+import { openRunRetry } from '../../lib/iv3-mc10';
+import { workflowDetailByName, workflowBuilds, failureLines } from '../../lib/iv3-wf';
+import { gotoInfraList, refreshInfraList, infraRow, infraRowText, waitInfraListed, openInfraDetail, nodeNames, readNodeInfo } from '../../lib/iv4-infra';
+
+import { MC10_CSPS } from '../../lib/iv3-mc10'; // Drive 입력값 순서(KT 제외)
+/** 상단 Image 검색형 목록에서 선택: preferId 가 있으면 그것, 없으면 fallback 에 맞는 첫 옵션. 반환: 선택된 Image ID(옵션 'ID / 이름' 의 ID) */
+async function pickImageFromList(page: Page, f: FrameLocator, preferId: string, fallback: RegExp) {
+  const input = f.getByPlaceholder('Image', { exact: true });
+  await input.click({ force: true });
+  await input.evaluate((el) => { (el as HTMLInputElement).value = ''; el.dispatchEvent(new Event('input', { bubbles: true })); });
+  await page.waitForTimeout(3000);
+  const opts = f.locator('.searchable-select-option');
+  if (!(await opts.count())) { await input.click({ force: true }); await page.waitForTimeout(3000); }
+  const texts = (await opts.allInnerTexts()).map((t) => t.replace(/\s+/g, ' ').trim());
+  test.info().annotations.push({ type: 'aws-image-options', description: texts.slice(0, 20).join(' | ') || '(없음)' });
+  let i = texts.findIndex((t) => t.startsWith(`${preferId} `) || t === preferId);
+  if (i < 0) i = texts.findIndex((t) => fallback.test(t));
+  expect(i, `Image 목록에 ${preferId} 또는 ${fallback}`).toBeGreaterThanOrEqual(0);
+  await opts.nth(i).click();
+  const id = texts[i].split(' / ')[0].trim();
+  test.info().annotations.push({ type: 'aws-image', description: `선택: ${texts[i]}${id !== preferId ? ` (${preferId} 는 목록에 없음)` : ''}` });
+  return id;
+}
+
+const NAME = MC10.name;
+const PREFIX = 'g10';
+
+test(`${tid('IV3_S11')} Workflow로 멀티 CSP Infra mc10 생성 (CSP별 nodegroup 1개, node 1개)`, async ({ page }) => {
+  test.setTimeout(70 * 60_000);
+  const aws = VM_DEPLOY_INPUT.AWS!;
+  await loginAsAdmin(page);
+  await gotoInfraList(page);
+  const exists = await infraRow(page, NAME).first().waitFor({ timeout: 15_000 }).then(() => true, () => false);
+  const wf = await workflowDetailByName(page, 'multi-csp-vm-deploy');
+  expect(wf, 'seed Workflow multi-csp-vm-deploy 존재(TC-WF-001)').toBeTruthy();
+  const idx = Number(wf!.workflowInfo.workflowIdx);
+  const lastBefore = Math.max(0, ...(await workflowBuilds(page, idx)).map((b) => Number(b.buildIdx)));
+
+  let finished = '';
+  if (exists) {
+    test.info().annotations.push({ type: 'preexisting', description: `${NAME} 이미 존재 → Run 건너뜀: ${await infraRowText(page, NAME)}` });
+  } else {
+    // 1~3. RUN 팝업
+    const f = await openRunRetry(page, 'multi-csp-vm-deploy');
+    await pickSearchable(f, 'VM/K8s Spec', aws.specQuery, aws.specOption);
+    // Image: 현재 목록에서 선택(Drive 입력값 '<선택 Spec과 호환되는 Image ID>'). IV3_S01 값(ami-012a353bb3afb92ee)이 없으면 목록의 Ubuntu 22.04 server 이미지
+    // (2026-10-16 t3.micro 의 후보는 'img1 / ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-20260731' 1개뿐 — ami 는 No matches)
+    const awsImage = await pickImageFromList(page, f, aws.imageQuery, /ubuntu-jammy-22\.04-amd64-server/);
+    await setParam(f, 'NAMESPACE', 'default');
+    await setParam(f, 'INFRA_ID', NAME);
+    await setParam(f, 'INFRA_NODEGROUP_PREFIX', PREFIX);
+    await setParam(f, 'INFRA_NODEGROUP_SIZE', '1');
+    await setParam(f, 'CSP_LIST', MC10_CSPS.join(','));
+    const keys = ['NAMESPACE', 'INFRA_ID', 'INFRA_PREFIX', 'INFRA_NODEGROUP_PREFIX', 'INFRA_NODEGROUP_SIZE', 'PROVIDER', 'CSP', 'CSP_LIST',
+      ...MC10_CSPS.flatMap((c) => ['REGION', 'CONNECTION_NAME', 'ZONE', 'SPEC_ID', 'IMAGE_ID'].map((k) => `${c.toUpperCase()}_${k}`))];
+    const vals: Record<string, string> = {};
+    for (const k of keys) vals[k] = await getParam(f, k).catch(() => '?');
+    test.info().annotations.push({ type: 'run-params', description: Object.entries(vals).map(([k, v]) => `${k}=${v}`).join(', ') });
+    for (const c of MC10_CSPS) {
+      expect(vals[`${c.toUpperCase()}_SPEC_ID`], `${c} SPEC_ID 값`).toMatch(new RegExp(`^${c}\\+`));
+      expect(vals[`${c.toUpperCase()}_IMAGE_ID`], `${c} IMAGE_ID 값`).not.toBe('');
+    }
+    expect(vals.AWS_IMAGE_ID, 'AWS_IMAGE_ID 선택됨').toBe(awsImage);
+    await page.waitForTimeout(2000); // 녹화용
+    // 4. Run
+    const toasts = await runAndCollectToasts(page, f, 30_000);
+    const err = toasts.find((t) => /fail|error|invalid|not found|reselect/i.test(t));
+    expect(err, 'Run 직후 오류 토스트 없음').toBeUndefined();
+  }
+
+  // 5. Build 완료 + mc10 상태 관찰(최대 45분)
+  const trail: string[] = [];
+  const start = Date.now();
+  let row = '';
+  // Build 는 같은 Workflow 를 다른 세션도 실행하므로(2026-10-16 IV3_S01 mw* 동시 실행) payload 의 "name":"mc10" 으로 찾는다(1차 실행은 다른 세션 Build 를 잡음)
+  const myBuild = async () => (await workflowBuilds(page, idx))
+    .filter((x) => x.buildLog.includes(`payload: {"name":"${NAME}"`) && (exists || Number(x.buildIdx) > lastBefore))
+    .sort((a, b) => Number(b.buildIdx) - Number(a.buildIdx))[0];
+  while (Date.now() - start < 45 * 60_000) {
+    if (!finished) {
+      const b = await myBuild();
+      finished = b?.buildLog.match(/Finished: (\w+)/)?.[1] ?? '';
+      if (finished) {
+        const resp = b!.buildLog.split(/\r?\n/).find((l) => l.startsWith('{"resourceType":"infra"')) ?? '';
+        const sys = resp.match(/"systemMessage":(\[[^\]]*\]|null)/)?.[1] ?? '';
+        test.info().annotations.push({ type: 'build', description: `#${b!.buildIdx} Finished: ${finished}${finished !== 'SUCCESS' ? ' / ' + failureLines(b!.buildLog).join(' / ') : ''}` });
+        test.info().annotations.push({ type: 'build-systemMessage', description: sys.slice(0, 1500) || '(없음)' });
+      }
+    }
+    await refreshInfraList(page);
+    row = await infraRowText(page, NAME);
+    const st = row.split(' ')[0] || '(행 없음)';
+    if (trail[trail.length - 1]?.split('@')[0] !== st) trail.push(`${st}@${Math.round((Date.now() - start) / 1000)}s`);
+    const done = /^Running/i.test(st) && !/partial/i.test(row);
+    if (finished && (done || /Failed|Partial/i.test(st))) break;
+    await page.waitForTimeout(30_000);
+  }
+  test.info().annotations.push({ type: 'status-trail', description: trail.join(' → ') });
+  test.info().annotations.push({ type: 'list-row', description: row });
+
+  // 6. CSP별 NodeGroup·node 확인
+  expect(await waitInfraListed(page, NAME), `${NAME} 목록 표시`).toBeTruthy();
+  await openInfraDetail(page, NAME);
+  const nodes = await nodeNames(page);
+  test.info().annotations.push({ type: 'nodes', description: nodes.join(', ') });
+  const bad: string[] = [];
+  for (const c of MC10_CSPS) {
+    const ng = `${PREFIX}-${c}`;
+    const node = `${ng}-1`;
+    if (!nodes.includes(node)) { bad.push(`${node} 없음`); continue; }
+    const info = await readNodeInfo(page, ng, node);
+    if (!info.csp.toLowerCase().includes(c)) bad.push(`${node} CSP=${info.csp}`);
+    if (!/^Running/i.test(info.status)) bad.push(`${node} ${info.status || '(상태 빈 값)'}`);
+  }
+  const extra = nodes.filter((n) => !MC10_CSPS.some((c) => n === `${PREFIX}-${c}-1`));
+  if (extra.length) bad.push(`예상 외 node: ${extra.join(',')}`);
+  test.info().annotations.push({ type: 'per-csp', description: bad.length ? bad.join(' / ') : `8개 CSP 모두 g10-<csp>-1 Running` });
+  expect(finished, 'Jenkins Build SUCCESS').toBe('SUCCESS');
+  expect(bad, 'CSP별 NodeGroup 1개·Node 1개 Running').toEqual([]);
+  expect(row, `${NAME} Running`).toMatch(/^Running/i);
+});
+````
 
 ## IV3_S12
 
@@ -989,7 +1230,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV3_S18
 
-`tests/iv3/IV3_S18.spec.ts` · 63줄 · 해시 `74a0cbcc` · [시나리오 보기](Test-Scenarios-IV3#iv3_s18)
+`tests/iv3/IV3_S18.spec.ts` · 89줄 · 해시 `868a6f71` · [시나리오 보기](Test-Scenarios-IV3#iv3_s18)
 
 ````ts
 // IV3_S18: K8s 직접 생성 타입 B: Cluster 와 NodeGroup 한 번에 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) [정상, CSP별]
@@ -999,6 +1240,9 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 // Spec: Standard_B2s(2 vCPU)는 stage 카탈로그에 없음(azure-koreacentral 819개, 최소 4 vCPU — 2026-10-06 확인) → 사용자 지시로 B4ms → 실패 시 B4as_v2 → D4s_v5 (env AZ_SPEC 로 지정)
 // Deploy 는 실제 과금 → K8S_DEPLOY_OK=1 일 때만 Deploy. K8S_DRY=1 이면 폼 입력까지만 확인
 // AWS 는 타입 A(기본 폼에 NodeGroup 입력란 없음) → SKIP 기록 완료
+// 2026-10-16 수정(9 CSP 실행): NHN·NCP·IBM 입력값 추가, Azure 기본 Spec Standard_E4as_v6, 폼에 NodeGroup 입력란이 없으면(타입 A: AWS·Alibaba·Tencent) Deploy 없이 SKIP,
+//   KT 는 SKIP_REASON(Project p9 없음). 정리: wsl/probe/k8s-cycle.spec.ts K8S_ACTION=delete CYCLE_CLUSTER=k{n}e TC_VARIANT=<csp>
+//   테스트 시간: GKE·IBM 등 N/A 재조회 포함 최대 40분 → test.setTimeout 지정
 
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid, k8sProject } from '../../lib/data';
@@ -1007,23 +1251,39 @@ import { clusterCells, deployCluster, fillCreateCluster, fillDynamicNodeGroup, g
 
 const SPECS: Record<string, { mem: number; cpu: number }> = {
   Standard_B4ms: { mem: 16, cpu: 4 }, Standard_B4as_v2: { mem: 16, cpu: 4 }, Standard_D4s_v5: { mem: 16, cpu: 4 },
+  // 2026-10-13 IV5: 16GB 급은 검색 버그로 불가 → 사용자 지시로 Standard_E4as_v6 사용(약 6분 Active). 2026-10-16 Azure 기본값으로 지정
+  Standard_E4as_v6: { mem: 0, cpu: 4 }, 'r2.c4m16': { mem: 0, cpu: 4 }, 's4-g3': { mem: 0, cpu: 4 }, 'bx2-4x16': { mem: 0, cpu: 4 },
   // GCP: stage 카탈로그(asia-northeast3)에 e2-standard 4vCPU 이하 없음 · 메모리 정확 일치 검색 0건 → vCPU=4 로 검색(mem 0 = 조건 없음, 2026-10-15)
   'e2-highmem-4': { mem: 0, cpu: 4 },
 };
 
 const INPUT: Record<string, { name: string; provider: string; conn: string; ng: string; spec: string } | undefined> = {
-  Azure: { name: process.env.K8S_CLUSTER || 'k2e', provider: 'AZURE', conn: 'azure-koreacentral', ng: process.env.K8S_NG || 'g2e', spec: process.env.AZ_SPEC || 'Standard_B4ms' },
+  Azure: { name: process.env.K8S_CLUSTER || 'k2e', provider: 'AZURE', conn: 'azure-koreacentral', ng: process.env.K8S_NG || 'g2e', spec: process.env.AZ_SPEC || 'Standard_E4as_v6' },
   // GCP(2026-10-15 K8s CSP 사이클): p4 에 k4e(NodeGroup g4e, e2-highmem-4). Creating 확인 후 사이클 유틸로 삭제
   GCP: { name: process.env.K8S_CLUSTER || 'k4e', provider: 'GCP', conn: 'gcp-asia-northeast3', ng: process.env.K8S_NG || 'g4e', spec: 'e2-highmem-4' },
+  // 2026-10-16 9 CSP 확장(미실행 TC 실행): 2026-10-13 IV5 K8s 확장 기록 기준 타입 B 후보 NHN·NCP·IBM 입력값 추가.
+  //   Spec 검색 팝업 메모리 하한 버그(16 고정·근사값) 때문에 vCPU=4 로만 검색하고 이름으로 고른다(mem 0)
+  NHNCloud: { name: process.env.K8S_CLUSTER || 'k6e', provider: 'NHN', conn: 'nhn-kr1', ng: process.env.K8S_NG || 'g6e', spec: 'r2.c4m16' },
+  NCP: { name: process.env.K8S_CLUSTER || 'k7e', provider: 'NCP', conn: 'ncp-kr', ng: process.env.K8S_NG || 'g7e', spec: 's4-g3' }, // c2-g3 는 검색 불가(2026-10-13), NG 이름 3자 이상
+  IBM: { name: process.env.K8S_CLUSTER || 'k8e', provider: 'IBM', conn: 'ibm-jp-tok', ng: process.env.K8S_NG || 'g8e', spec: 'bx2-4x16' },
+  // 타입 A 확인용(폼에 NodeGroup 입력란이 없으면 SKIP — Deploy 안 함): AWS·Alibaba·Tencent (2026-10-05·10-13 기록)
+  AWS: { name: 'k1e', provider: 'AWS', conn: 'aws-ap-northeast-2', ng: 'g1e', spec: 't3.medium' },
+  Alibaba: { name: process.env.K8S_CLUSTER || 'k3e', provider: 'ALIBABA', conn: 'alibaba-ap-northeast-2', ng: process.env.K8S_NG || 'g3e', spec: 'ecs.e-c1m4.xlarge' },
+  Tencent: { name: process.env.K8S_CLUSTER || 'k5e', provider: 'TENCENT', conn: 'tencent-ap-seoul', ng: process.env.K8S_NG || 'g5e', spec: 'S8.LARGE16' },
 };
+// KT: K8s 는 AWS 에 한해 진행(lib/data.ts KT k8s.note), ws01 에 Project p9 없음(2026-10-16 확인) → SKIP
+const SKIP_REASON: Record<string, string> = { KT: 'KT: K8s 진행 대상 아님(lib/data KT k8s.note "K8s 는 AWS 에 한해 진행"), ws01 에 Project p9 없음(GetAllK8sCluster nsId=p9 → 404, 2026-10-16)' };
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
   test(`${tid("IV3_S18", c)} ` + "K8s 직접 생성 타입 B: Cluster 와 NodeGroup 한 번에 생성 요청 → 목록에서 Creating 확인 (K8s Workloads)", async ({ page }) => {
+    test.setTimeout(45 * 60_000);
+    test.skip(!!SKIP_REASON[c.code], SKIP_REASON[c.code]);
     const inp = INPUT[c.code];
     test.skip(!inp, `${c.name}: 입력값 미지정(별도 지시)`);
     const dry = process.env.K8S_DRY === '1';
     test.skip(!dry && process.env.K8S_DEPLOY_OK !== '1', 'Deploy 전 사용자 확인 필요(K8S_DEPLOY_OK=1)');
-    const prj = k8sProject(c);
+    // K8S_PROJECT: CSP 기본 Project(p{n})의 VPC 쿼터·한도 초과 시 다른 Project 로 실행(2026-10-16 사용자 지시: NHN·NCP 는 default)
+    const prj = process.env.K8S_PROJECT || k8sProject(c);
     await loginAsAdmin(page);
     await gotoK8s(page, prj);
     const before = await clusterCells(page, inp!.name);
@@ -1031,7 +1291,10 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     // K8S_RECHECK=1: 이미 요청한 클러스터(같은 이름)를 Deploy 없이 상태만 재확인(2026-10-15 GKE: 생성 중 Status N/A)
     if (!(process.env.K8S_RECHECK === '1' && Object.keys(before).length > 0)) {
           await fillCreateCluster(page, { name: inp!.name, provider: inp!.provider, conn: inp!.conn, desc: 'IV3_S18 타입 B' });
-      await expect(page.locator('#nodegroup_name_dynamic'), '타입 B: NodeGroup 입력란 표시').toBeVisible({ timeout: 15_000 });
+      // 2026-10-16: 기본 폼에 NodeGroup 입력란이 없으면 타입 A → 이 TC(타입 B) 비대상으로 SKIP(Deploy 안 함)
+      const typeB = await page.locator('#nodegroup_name_dynamic').waitFor({ state: 'visible', timeout: 15_000 }).then(() => true, () => false);
+      test.info().annotations.push({ type: 'form-type', description: typeB ? '타입 B(NodeGroup 입력란 있음)' : '타입 A(NodeGroup 입력란 없음)' });
+      test.skip(!typeB, `${c.name}: 기본 폼에 NodeGroup 입력란 없음(타입 A) — 타입 B TC 비대상`);
       const found = await fillDynamicNodeGroup(page, { name: inp!.ng, spec: inp!.spec, ...SPECS[inp!.spec], size: 1 });
       expect(found, `Spec 검색 결과에 ${inp!.spec}`).toBe(true);
       if (dry) { test.info().annotations.push({ type: 'dry', description: 'K8S_DRY=1: Deploy 안 함' }); return; }
@@ -1044,14 +1307,18 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     const st = info.match(/Status (\S+)/)?.[1] ?? '?';
     test.info().annotations.push({ type: 'result', description: `${inp!.name} 목록 Status: ${cells.status}, Node Group: ${cells.nodegroup} / 상세 Status: ${st}, NodeGroup ${inp!.ng} ${info.includes(inp!.ng) ? '표시' : '없음'}` });
     // GKE 는 생성 중 목록·상세 Status 가 'N/A'(2026-10-15, 결함 후보) → Active/Failed 로 바뀔 때까지 최대 25분 재조회해 생성 결과로 판정
+    // 2026-10-16: 재조회한 상세(info)로 판정(이전엔 첫 N/A 상세로 NodeGroup 을 검사해 오판 — Azure k2e). 상세 NodeGroup List 는 클러스터 생성 중엔 비어 있을 수 있어
+    //   NodeGroup 이 보이거나 Active/Failed 가 될 때까지 최대 30분 재조회
     let final = st;
-    if (/^N\/A$|^\?$/.test(st)) {
-      const end = Date.now() + 25 * 60_000;
-      while (Date.now() < end && /^N\/A$|^\?$/.test(final)) { await page.waitForTimeout(60_000); await gotoK8s(page, prj); final = (await openCluster(page, inp!.name)).match(/Status (\S+)/)?.[1] ?? '?'; }
-      test.info().annotations.push({ type: 'status-na', description: `생성 중 Status N/A 표시 → 재조회 결과 ${final}` });
+    let last = info;
+    const end = Date.now() + 30 * 60_000;
+    while (Date.now() < end && (/^N\/A$|^\?$/.test(final) || (!last.includes(inp!.ng) && !/active|fail/i.test(final)))) {
+      await page.waitForTimeout(60_000); await gotoK8s(page, prj);
+      last = await openCluster(page, inp!.name); final = last.match(/Status (\S+)/)?.[1] ?? '?';
     }
+    if (final !== st || last !== info) test.info().annotations.push({ type: 'recheck', description: `첫 상세 Status ${st} → 재조회 Status ${final}, NodeGroup ${inp!.ng} ${last.includes(inp!.ng) ? '표시' : '없음'}: ${last.slice(0, 400)}` });
     expect(final, '상세 Status Creating 계열(또는 생성 완료 Active)').toMatch(/creat|provision|pending|progress|active/i);
-    expect(info, `NodeGroup ${inp!.ng} 표시`).toContain(inp!.ng);
+    expect(last, `NodeGroup ${inp!.ng} 표시`).toContain(inp!.ng);
   });
 }
 ````
@@ -2659,7 +2926,7 @@ test('IV3_S45 TC-WF-018 Event Listener 삭제', async ({ page }) => {
 
 ## IV3_S46
 
-`tests/iv3/IV3_S46.spec.ts` · 107줄 · 해시 `452c47cb` · [시나리오 보기](Test-Scenarios-IV3#iv3_s46)
+`tests/iv3/IV3_S46.spec.ts` · 110줄 · 해시 `0b90e9d2` · [시나리오 보기](Test-Scenarios-IV3#iv3_s46)
 
 ````ts
 // IV3_S46: TC-WF-019 Workflow 로 오브젝트 스토리지 활용 [정상, AWS]
@@ -2686,6 +2953,9 @@ const CLEANUP = 'vm-object-storage-data-lab-cleanup';
 const INFRA_ID = 'wf-object-storage-test';
 const BUCKET = 'bucket-aws-01';
 const NS = 'default';
+// 2026-10-16: ami-012a353bb3afb92ee 가 Image 검색에서 'No matches'(1차 실행 실패). 같은 날 AWS Image 검색 결과는 custom image img1(ubuntu-jammy-22.04 server 20260731 기반) 1건뿐
+//   → WF_AWS_IMAGE 로 화면에 있는 이미지 지정(실행: WF_AWS_IMAGE=img1)
+const IMAGE = process.env.WF_AWS_IMAGE ?? 'ami-012a353bb3afb92ee';
 
 async function waitBuild(page: import('@playwright/test').Page, wfIdx: number, after: number, maxMs: number) {
   const end = Date.now() + maxMs;
@@ -2715,7 +2985,7 @@ test('IV3_S46_AWS TC-WF-019 Workflow 로 오브젝트 스토리지 활용', asyn
       await showAllRows(f);
       await openRun(f, INIT);
       await pickSearchable(f, 'VM/K8s Spec', 't3.medium', 'aws+ap-northeast-2+t3.medium');
-      await pickSearchable(f, 'Image', 'ami-012a353bb3afb92ee', 'ami-012a353bb3afb92ee');
+      await pickSearchable(f, 'Image', IMAGE, IMAGE);
       const vals: Record<string, string> = {
         NAMESPACE: NS, INFRA_ID, CSP: 'aws', REGION: 'ap-northeast-2', CONNECTION_NAME: 'aws-ap-northeast-2',
         OBJECT_STORAGE_PROVIDER: 'aws', OBJECT_STORAGE_REGION: 'ap-northeast-2', OBJECT_STORAGE_NAMESPACE: NS, OBJECT_STORAGE_BUCKET: BUCKET,
@@ -2726,7 +2996,7 @@ test('IV3_S46_AWS TC-WF-019 Workflow 로 오브젝트 스토리지 활용', asyn
       const shown: string[] = [];
       for (const k of keys) shown.push(`${k}=${await getParam(f, k).catch(() => '?')}`);
       test.info().annotations.push({ type: 'run-params', description: shown.join(', ') });
-      expect(await getParam(f, 'IMAGE_ID')).toBe('ami-012a353bb3afb92ee');
+      expect(await getParam(f, 'IMAGE_ID')).toBe(IMAGE);
       expect(await getParam(f, 'SPEC_ID')).toContain('t3.medium');
       await runAndCollectToasts(page, f);
       ran = true;
@@ -2740,7 +3010,7 @@ test('IV3_S46_AWS TC-WF-019 Workflow 로 오브젝트 스토리지 활용', asyn
       test.info().annotations.push({ type: 'bucket-log', description: bucketLines.join(' / ') || '(없음)' });
       const jupyter = log.split(/\r?\n/).filter((l) => /jupyter|:8888/i.test(l) && /http/i.test(l)).slice(-2).map((l) => l.replace(/token=\w+/g, 'token=***').slice(0, 200));
       test.info().annotations.push({ type: 'jupyter-url', description: `${jupyter.join(' / ') || '(로그에 없음)'} — 접속 확인은 화면 밖 작업이라 수행하지 않음` });
-      test.info().annotations.push({ type: 'log-tail', description: log.slice(-1000).replace(/token=\w+/g, 'token=***') });
+      test.info().annotations.push({ type: 'log-tail', description: log.slice(-1000).replace(/token=\w+/g, 'token=***').replace(/(jupyter token\s*:\s*)\w+/gi, '$1***') }); // 2026-10-16: 'jupyter token : …' 줄도 마스킹
       expect(finished, 'Jenkins 결과').toBe('SUCCESS');
       await gotoInfraList(page);
       const cells = await rowCells(infraRow(page, INFRA_ID).first());

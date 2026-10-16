@@ -1,6 +1,6 @@
 # Test Scenarios — IV5 SW 설치 (SW Catalog / App Status)
 
-> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-16 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
@@ -24,12 +24,12 @@
 | [IV5_S15](#iv5_s15) | [TC-APP-009](Test-Cases-APP#tc-app-009) | 외부 검색 결과 업로드 (Public Registry → Import & Create) | 정상 | ✅ 공통 | [IV5_S15](Test-Specs-IV5#iv5_s15) |
 | [IV5_S16](#iv5_s16) | [TC-APP-010](Test-Cases-APP#tc-app-010) | Catalog 신규 등록 (Register, Existing Package: Ghost CMS) | 정상 | 🚧 공통 | [IV5_S16](Test-Specs-IV5#iv5_s16) |
 | [IV5_S17](#iv5_s17) | [TC-APP-011](Test-Cases-APP#tc-app-011) | Catalog 수정 (Edit) | 정상 | 🚧 공통 | [IV5_S17](Test-Specs-IV5#iv5_s17) |
-| [IV5_S18](#iv5_s18) | [TC-APP-004](Test-Cases-APP#tc-app-004) | Repository 컴포넌트 삭제 | 정상 | 🚧 공통 | [IV5_S18](Test-Specs-IV5#iv5_s18) |
+| [IV5_S18](#iv5_s18) | [TC-APP-004](Test-Cases-APP#tc-app-004) | Repository 컴포넌트 삭제 | 정상 | ✅ 공통 | [IV5_S18](Test-Specs-IV5#iv5_s18) |
 | [IV5_S19](#iv5_s19) | [TC-APP-012](Test-Cases-APP#tc-app-012) | Catalog 삭제 (Trash) | 정상 | 🚧 공통 | [IV5_S19](Test-Specs-IV5#iv5_s19) |
-| [IV5_S20](#iv5_s20) | [TC-APP-005](Test-Cases-APP#tc-app-005) | Repository 삭제 | 정상 | ⬜ 공통 | [IV5_S20](Test-Specs-IV5#iv5_s20) |
+| [IV5_S20](#iv5_s20) | [TC-APP-005](Test-Cases-APP#tc-app-005) | Repository 삭제 | 정상 | ✅ 공통 | [IV5_S20](Test-Specs-IV5#iv5_s20) |
 | [IV5_S21](#iv5_s21) | [TC-APP-017](Test-Cases-APP#tc-app-017) | 애플리케이션 배포 상태 목록 갱신 (Refresh) | 정상 | ✅ 공통 | [IV5_S21](Test-Specs-IV5#iv5_s21) |
 | [IV5_S22](#iv5_s22) | [TC-APP-018](Test-Cases-APP#tc-app-018) | 애플리케이션 Rating 제출 | 정상 | ⏭️ 공통 | [IV5_S22](Test-Specs-IV5#iv5_s22) |
-| [IV5_S23](#iv5_s23) | [TC-APP-015](Test-Cases-APP#tc-app-015) | VM 다중 배포 (Clustering, Elasticsearch) | 정상 | ⬜ AWS | [IV5_S23](Test-Specs-IV5#iv5_s23) |
+| [IV5_S23](#iv5_s23) | [TC-APP-015](Test-Cases-APP#tc-app-015) | VM 다중 배포 (Clustering, Elasticsearch) | 정상 | ❌ AWS | [IV5_S23](Test-Specs-IV5#iv5_s23) |
 | [IV5_S24](#iv5_s24) | [TC-APP-024](Test-Cases-APP#tc-app-024) | 등록된 Object Storage 조회·선택 | 정상 | ✅ Alibaba | [IV5_S24](Test-Specs-IV5#iv5_s24) |
 | [IV5_S25](#iv5_s25) | [TC-APP-025](Test-Cases-APP#tc-app-025) | Object Storage 연결 사전 확인 (Storage Check) | 정상 | ✅ Alibaba | [IV5_S25](Test-Specs-IV5#iv5_s25) |
 | [IV5_S26](#iv5_s26) | [TC-APP-026](Test-Cases-APP#tc-app-026) | VM Jupyter Object Storage 연동 배포·읽기/쓰기 | 정상 | ✅ Alibaba | [IV5_S26](Test-Specs-IV5#iv5_s26) |
@@ -466,7 +466,7 @@ Built-in Catalog 목록 표시, 이름·요약·Category·Rating 영역 표시
 
 | 항목 | 내용 |
 |---|---|
-| 기능 TC | [TC-APP-010](Test-Cases-APP#tc-app-010) Catalog 신규 등록 (Regist) |
+| 기능 TC | [TC-APP-010](Test-Cases-APP#tc-app-010) Catalog 신규 등록 (Register) |
 | 화면 | Applications > SW Catalogs (iframe :18084/web/applications/swcatalog) → Register → Existing Package |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV5_S15(ghost 반입) 완료 |
@@ -530,7 +530,7 @@ Catalog 수정 성공 메시지, 상세 재조회 시 수정값, 목록 갱신
 
 **결과 (v07)**
 
-- **공통** 🚧 BLOCKED (2026-10-14) — v07 BLOCKED: am-test-docker-hosted 에 Component 0건(IV5_S15 반입 실패). Nexus docker 레지스트리(:5000)가 403 "You must accept the End User License Agreement" 로 push 거부 → 반입 실패(콘솔 밖 사전 설정: Nexus EULA 수락 필요)
+- **공통** ✅ PASS (2026-10-16) — v07 PASS(31s, 2026-10-16 재실행, 사본 rf-run3): am-test-docker-hosted 컴포넌트 1건(ghost) Delete → 확인 모달 Delete → 'Deleted successfully.', Component 목록 1→0건. 이전 BLOCKED(2026-10-14): Component 0건(Nexus EULA 403 로 반입 불가). 사용자 결정(2026-10-16)으로 PASS. 이후 TC-APP-005 에서 Repository 삭제됨 · 녹화 `v07_IV5_S18.webm`
 
 ### IV5_S19
 
@@ -575,6 +575,10 @@ Catalog 수정 성공 메시지, 상세 재조회 시 수정값, 목록 갱신
 **기대결과**
 
 Repository 삭제 성공 메시지, 목록에서 제거, Nexus 에서도 제거
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-10-16) — v07 PASS(55s, 사본 rf-run3): 선행 IV5_S18(Component ghost 삭제) PASS 후 am-test-docker-hosted Repository Delete → 확인 모달 Delete → 'Deleted successfully.' → 목록·Nexus 목록 API 에서 제거 / 비고: 선행 IV5_S18 영상 ..\results-v07\rf-run3\v07_IV5_S18.webm · 녹화 `v07_IV5_S20.webm`
 
 ### IV5_S21
 
@@ -643,6 +647,10 @@ Rating 제출 성공 메시지, Rating 점수 또는 건수 갱신
 **기대결과**
 
 Elasticsearch clustering 배포 요청 생성, 선택 VM 들에 node 구성, Apps Status 배포 성공
+
+**결과 (v07)**
+
+- **AWS** ❌ FAIL (2026-10-16) — v07 FAIL(사본 rf-run2): 선행 MCI mwc1(Workflow, t3.medium×2)에 Elasticsearch 8.11.0 Clustering(gc1-aws-1·2, 9200) Deploy → 200 QUEUED, 배포 로그 'All VM deployments successful'. 이후 App Status 두 VM 모두 Stopped / Health Unhealthy. Terminal 확인: 컨테이너 Exited(78), 'node validation exception [1]… · 녹화 `v07_IV5_S23_AWS.webm`
 
 ### IV5_S24
 

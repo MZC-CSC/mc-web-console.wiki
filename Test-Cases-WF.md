@@ -1,9 +1,9 @@
 # Test Cases — mc-workflow-manager (TC-WF)
 
-> 생성: 2026-10-15 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
+> 생성: 2026-10-16 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 14 · ❌ FAIL 1 · ⬜ 미실행 4
+TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 17 · ❌ FAIL 1 · 🚧 BLOCKED 1
 
 ## 목록
 
@@ -15,9 +15,9 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 14 · ❌ FAIL 1 · ⬜
 | [TC-WF-004](#tc-wf-004) | Workflow 목록 조회 | 정상 | C3 등록된 WF 조회 및 수정 / Workflow | [IV3_S33](Test-Scenarios-IV3#iv3_s33) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-WF-005](#tc-wf-005) | Workflow 상세 수정 | 정상 | C3 등록된 WF 조회 및 수정 / Workflow | [IV3_S37](Test-Scenarios-IV3#iv3_s37) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-WF-006](#tc-wf-006) | Workflow 로그 모달 표시 | 정상 | C3 등록된 WF 조회 및 수정 / Workflow | [IV3_S38](Test-Scenarios-IV3#iv3_s38) | ✅ PASS | 1/1 | ✅ 공통 |
-| [TC-WF-007](#tc-wf-007) | Workflow 로 단일 CSP Infra 생성 | 정상 | C3 서비스 생성용 WF 실행 / Infra | [IV3_S01](Test-Scenarios-IV3#iv3_s01) | ⬜ 미실행 | 0/9 | ⬜ 9건 |
-| [TC-WF-008](#tc-wf-008) | Workflow 로 멀티 CSP Infra 생성 (CSP별 nodegroup 1개) | 정상 | C3 서비스 생성용 WF 실행 / Infra | [IV3_S11](Test-Scenarios-IV3#iv3_s11) | ⬜ 미실행 | 0/1 | ⬜ 공통 |
-| [TC-WF-009](#tc-wf-009) | Workflow 필수 파라미터 누락 RUN 거부 | 예외 | C3 서비스 생성용 WF 실행 / Infra | [IV3_S08](Test-Scenarios-IV3#iv3_s08) | ⬜ 미실행 | 0/1 | ⬜ 공통 |
+| [TC-WF-007](#tc-wf-007) | Workflow 로 단일 CSP Infra 생성 | 정상 | C3 서비스 생성용 WF 실행 / Infra | [IV3_S01](Test-Scenarios-IV3#iv3_s01) | ✅ PASS | 6/9 | ✅ 6건 · 🚧 NHN Cloud, NCP, KT |
+| [TC-WF-008](#tc-wf-008) | Workflow 로 멀티 CSP Infra 생성 (CSP별 nodegroup 1개) | 정상 | C3 서비스 생성용 WF 실행 / Infra | [IV3_S11](Test-Scenarios-IV3#iv3_s11) | 🚧 BLOCKED | 0/1 | 🚧 공통 |
+| [TC-WF-009](#tc-wf-009) | Workflow 필수 파라미터 누락 RUN 거부 | 예외 | C3 서비스 생성용 WF 실행 / Infra | [IV3_S08](Test-Scenarios-IV3#iv3_s08) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-WF-010](#tc-wf-010) | Workflow Infra 이름 중복 RUN 거부 | 예외 | C3 서비스 생성용 WF 실행 / Infra | [IV3_S09](Test-Scenarios-IV3#iv3_s09) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-WF-011](#tc-wf-011) | Workflow 로 K8s 클러스터 생성 (nodegroup 1개) | 정상 | C3 서비스 생성용 WF 실행 / K8s | [IV3_S13](Test-Scenarios-IV3#iv3_s13) | ❌ FAIL | 1/9 | ❌ AWS · ⬜ 8건 |
 | [TC-WF-012](#tc-wf-012) | Event Listener 를 통한 Workflow 실행 (GET) | 정상 | C3 서비스 생성용 WF 실행 / Event Listener | [IV3_S42](Test-Scenarios-IV3#iv3_s42) | ✅ PASS | 1/1 | ✅ AWS |
@@ -27,7 +27,7 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 14 · ❌ FAIL 1 · ⬜
 | [TC-WF-016](#tc-wf-016) | Event Listener 이름 중복 검사 | 예외 | C3 Event Listener 관리 / Event Listener | [IV3_S41](Test-Scenarios-IV3#iv3_s41) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-WF-017](#tc-wf-017) | Event Listener 상세 수정 | 정상 | C3 Event Listener 관리 / Event Listener | [IV3_S44](Test-Scenarios-IV3#iv3_s44) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-WF-018](#tc-wf-018) | Event Listener 삭제 | 정상 | C3 Event Listener 관리 / Event Listener | [IV3_S45](Test-Scenarios-IV3#iv3_s45) | ✅ PASS | 1/1 | ✅ 공통 |
-| [TC-WF-019](#tc-wf-019) | Workflow 로 오브젝트 스토리지 활용 | 정상 | C3 서비스 생성용 WF 실행 / Infra | [IV3_S46](Test-Scenarios-IV3#iv3_s46) | ⬜ 미실행 | 0/1 | ⬜ AWS |
+| [TC-WF-019](#tc-wf-019) | Workflow 로 오브젝트 스토리지 활용 | 정상 | C3 서비스 생성용 WF 실행 / Infra | [IV3_S46](Test-Scenarios-IV3#iv3_s46) | ✅ PASS | 1/1 | ✅ AWS |
 
 ## 상세 (테스트 시나리오가 있는 TC)
 
@@ -144,19 +144,19 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 14 · ❌ FAIL 1 · ⬜
 | 테스트 시나리오 | [IV3_S01](Test-Scenarios-IV3#iv3_s01) Workflow로 단일 CSP Infra 생성 |
 | spec | [IV3_S01](Test-Specs-IV3#iv3_s01) |
 | v0.6 TC-ID | TC-WF-FLOW-06, TC-INFRA-DEPLOY-05 |
-| 판정 · 커버리지 | ⬜ 미실행 · 0/9 |
+| 판정 · 커버리지 | ✅ PASS · 6/9 |
 
 **Provider 결과 (v07)**
 
-- **AWS** ⬜ 미실행 · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_AWS.webm`
-- **Azure** ⬜ 미실행
-- **Alibaba** ⬜ 미실행
-- **GCP** ⬜ 미실행
-- **Tencent** ⬜ 미실행
-- **NHN Cloud** ⬜ 미실행
-- **NCP** ⬜ 미실행
-- **IBM** ⬜ 미실행
-- **KT** ⬜ 미실행
+- **AWS** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_AWS.webm`
+- **Azure** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_Tencent.webm`
+- **NHN Cloud** 🚧 BLOCKED (2026-10-16) · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_NHNCloud.webm`
+- **NCP** 🚧 BLOCKED (2026-10-16) · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_NCP.webm`
+- **IBM** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_IBM.webm`
+- **KT** 🚧 BLOCKED (2026-10-16) · 녹화 `v07_IV3_S01_Workflows_RunVmDeploy_KT.webm`
 
 ### TC-WF-008
 
@@ -167,13 +167,13 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 14 · ❌ FAIL 1 · ⬜
 | 분류 | C3 [사용자]서비스 생성 및 활용 (WF 활용) / 서비스 생성용 WF 실행 / Infra |
 | 유형 | 정상 |
 | 테스트 시나리오 | [IV3_S11](Test-Scenarios-IV3#iv3_s11) Workflow로 멀티 CSP Infra mc10 생성 (CSP별 nodegroup 1개, node 1개) |
-| spec | [IV3_S11](Test-Specs-IV3#iv3_s11) (stub) |
+| spec | [IV3_S11](Test-Specs-IV3#iv3_s11) |
 | v0.6 TC-ID | TC-WF-FLOW-06, TC-INFRA-DEPLOY-05 |
-| 판정 · 커버리지 | ⬜ 미실행 · 0/1 |
+| 판정 · 커버리지 | 🚧 BLOCKED · 0/1 |
 
 **Provider 결과 (v07)**
 
-- **공통** ⬜ 미실행
+- **공통** 🚧 BLOCKED (2026-10-16) · 녹화 `v07_IV3_S11_Workflows_RunMultiCspVmDeploy.webm`
 
 ### TC-WF-009
 
@@ -184,13 +184,13 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 14 · ❌ FAIL 1 · ⬜
 | 분류 | C3 [사용자]서비스 생성 및 활용 (WF 활용) / 서비스 생성용 WF 실행 / Infra |
 | 유형 | 예외 |
 | 테스트 시나리오 | [IV3_S08](Test-Scenarios-IV3#iv3_s08) Workflow 필수 파라미터 누락 RUN |
-| spec | [IV3_S08](Test-Specs-IV3#iv3_s08) (stub) |
+| spec | [IV3_S08](Test-Specs-IV3#iv3_s08) |
 | v0.6 TC-ID | TC-WF-FLOW-06 |
-| 판정 · 커버리지 | ⬜ 미실행 · 0/1 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
 
 **Provider 결과 (v07)**
 
-- **공통** ⬜ 미실행
+- **공통** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S08_Workflows_RunMissingParam_NG.webm`
 
 ### TC-WF-010
 
@@ -364,8 +364,8 @@ TC 19개 · 테스트 시나리오 있음 19 · ✅ PASS 14 · ❌ FAIL 1 · ⬜
 | 테스트 시나리오 | [IV3_S46](Test-Scenarios-IV3#iv3_s46) Workflow 로 오브젝트 스토리지 활용 (VM · Bucket 생성, 화면 확인 범위) |
 | spec | [IV3_S46](Test-Specs-IV3#iv3_s46) |
 | v0.6 TC-ID | — |
-| 판정 · 커버리지 | ⬜ 미실행 · 0/1 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
 
 **Provider 결과 (v07)**
 
-- **AWS** ⬜ 미실행
+- **AWS** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S46_AWS.webm`
