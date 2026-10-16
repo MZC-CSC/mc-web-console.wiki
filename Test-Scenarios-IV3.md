@@ -504,7 +504,7 @@ disk1d 가 node 에서 해제되어 Available
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) — v07 PASS(55s): [form] cluster_name_dynamic=k1d, cluster_provider_dynamic=AWS, cluster_region_dynamic=[AWS] aws-ap-northeast-2, cluster_cloudconnection_dynamic=aws-ap-northeast-2, cluster_version_dynamic= / [nodegroup-field] 없음(타입 A) / [deploy-toast] Loading... K8s create: k1d — … · 녹화 `v07_IV3_S17_K8sWorkloads_AddCluster-Creating_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) — [2026-10-15 재실행 p1] 기본 폼(NodeGroup 입력란 없음, 타입 A)으로 k1d 생성 요청 → 목록 Creating. 확인 후 삭제 / 이전: 2026-10-07 PASS · 녹화 `v07_IV3_S17_K8sWorkloads_AddCluster-Creating_AWS.webm`
 
 ### IV3_S18
 

@@ -67,7 +67,7 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭
 | [TC-INFRA-056](#tc-infra-056) | 멀티 CSP Infra 삭제 (자원 잔존 없음 확인) | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [CL_S02](Test-Scenarios-CL#cl_s02) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-INFRA-057](#tc-infra-057) | K8s NodeGroup 삭제 요청 → Deleting 확인 | 정상 | C7 VM/K8s 인프라 라이프 사이클 / K8s | [IV4_S13](Test-Scenarios-IV4#iv4_s13) | ✅ PASS | 4/9 | ✅ AWS, Azure, Alibaba, GCP · ⏭️ KT · ⬜ Tencent, NHN Cloud, NCP, IBM |
 | [TC-INFRA-058](#tc-infra-058) | K8s NodeGroup 삭제 완료 확인 (목록/상세에서 제거) | 정상 | C7 VM/K8s 인프라 라이프 사이클 / K8s | [IV4_S14](Test-Scenarios-IV4#iv4_s14) | ❌ FAIL | 3/9 | ✅ AWS, GCP · ❌ Alibaba · ⏭️ Azure, KT · ⬜ Tencent, NHN Cloud, NCP, IBM |
-| [TC-INFRA-059](#tc-infra-059) | K8s 클러스터 삭제 (테스트 자원 정리) | 정상 | C7 VM/K8s 인프라 라이프 사이클 / K8s | [CL_S01](Test-Scenarios-CL#cl_s01) | ✅ PASS | 2/9 | ✅ Azure, Alibaba · ⬜ 7건 |
+| [TC-INFRA-059](#tc-infra-059) | K8s 클러스터 삭제 (테스트 자원 정리) | 정상 | C7 VM/K8s 인프라 라이프 사이클 / K8s | [CL_S01](Test-Scenarios-CL#cl_s01) | ✅ PASS | 4/9 | ✅ AWS, Azure, Alibaba, GCP · ⬜ 5건 |
 | [TC-INFRA-060](#tc-infra-060) | Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 | 예외 | C5 인프라 자원 운용 / Data Disk | [IV3_S31](Test-Scenarios-IV3#iv3_s31) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-INFRA-061](#tc-infra-061) | NLB 삭제 | 정상 | C5 인프라 자원 운용 / NLB | [IV3_S32](Test-Scenarios-IV3#iv3_s32) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-INFRA-062](#tc-infra-062) | Disks 화면 action item 에서 Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 | 예외 | C5 인프라 자원 운용 / Data Disk | [IV3_S47](Test-Scenarios-IV3#iv3_s47) | ✅ PASS | 1/1 | ✅ AWS |
@@ -518,7 +518,7 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-10-07) · 녹화 `v07_IV3_S17_K8sWorkloads_AddCluster-Creating_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) · 녹화 `v07_IV3_S17_K8sWorkloads_AddCluster-Creating_AWS.webm`
 - **Azure** ⬜ 미실행
 - **Alibaba** ⬜ 미실행
 - **GCP** ⬜ 미실행
@@ -1370,14 +1370,14 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭
 | 테스트 시나리오 | [CL_S01](Test-Scenarios-CL#cl_s01) CSP 테스트 자원 전체 삭제 (비용 방지, 녹화 선택) |
 | spec | [CL_S01](Test-Specs-CL#cl_s01) |
 | v0.6 TC-ID | TC-INFRA-K8S-08, TC-INFRA-LC-02 |
-| 판정 · 커버리지 | ✅ PASS · 2/9 |
+| 판정 · 커버리지 | ✅ PASS · 4/9 |
 
 **Provider 결과 (v07)**
 
-- **AWS** ⬜ 미실행 (2026-10-08) · 녹화 `v07_CL_S01_AWS.webm`
+- **AWS** ✅ PASS (2026-10-15) · 녹화 `v07_CL_S01_AWS.webm`
 - **Azure** ✅ PASS (2026-10-06) · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/CL_S01_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-06) · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/CL_S01_Alibaba.webm`
-- **GCP** ⬜ 미실행 · 녹화 `v07_CL_S01_GCP.webm`
+- **GCP** ✅ PASS (2026-10-16) · 녹화 `v07_CL_S01_GCP.webm`
 - **Tencent** ⬜ 미실행
 - **NHN Cloud** ⬜ 미실행
 - **NCP** ⬜ 미실행

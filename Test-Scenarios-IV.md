@@ -15,5 +15,5 @@
 | IV6 | Cost Analysis 제어 (인프라가 있는 상태에서) | Cost Analysis | 20 | 15 | 3 | 0 | 26 | 0 | [시나리오](Test-Scenarios-IV6) · [spec](Test-Specs-IV6) |
 | IV7 | Monitoring 제어 (인프라가 있는 상태에서) | Monitoring (에이전트 설치) | 34 | 53 | 6 | 2 | 22 | 0 | [시나리오](Test-Scenarios-IV7) · [spec](Test-Specs-IV7) |
 | IV8 | Data Migrations 제어 | Data Migrations | 20 | 98 | 0 | 0 | 6 | 0 | [시나리오](Test-Scenarios-IV8) · [spec](Test-Specs-IV8) |
-| CL | 정리 (v07 실행 후 자원 삭제) | 정리 (자원 삭제) | 2 | 3 | 0 | 0 | 0 | 7 | [시나리오](Test-Scenarios-CL) · [spec](Test-Specs-CL) |
-| **합계** | | | 219 | 484 | 29 | 14 | 65 | 172 | [공용 코드](Test-Specs-Common) |
+| CL | 정리 (v07 실행 후 자원 삭제) | 정리 (자원 삭제) | 2 | 5 | 0 | 0 | 0 | 5 | [시나리오](Test-Scenarios-CL) · [spec](Test-Specs-CL) |
+| **합계** | | | 219 | 486 | 29 | 14 | 65 | 170 | [공용 코드](Test-Specs-Common) |
