@@ -23,12 +23,12 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | mc-admin-cli | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | [Test-Cases-ADMIN](Test-Cases-ADMIN) |
 | mc-iam-manager | 52 | 31 | 31 | 0 | 0 | 0 | 0 | 21 | [Test-Cases-IAM](Test-Cases-IAM) |
 | mc-infra-manager | 61 | 61 | 55 | 5 | 0 | 1 | 0 | 0 | [Test-Cases-INFRA](Test-Cases-INFRA) |
-| mc-application-manager | 29 | 29 | 19 | 6 | 3 | 1 | 0 | 0 | [Test-Cases-APP](Test-Cases-APP) |
+| mc-application-manager | 29 | 29 | 20 | 6 | 2 | 1 | 0 | 0 | [Test-Cases-APP](Test-Cases-APP) |
 | mc-workflow-manager | 19 | 19 | 17 | 1 | 1 | 0 | 0 | 0 | [Test-Cases-WF](Test-Cases-WF) |
 | mc-data-manager | 21 | 20 | 20 | 0 | 0 | 0 | 0 | 1 | [Test-Cases-DATA](Test-Cases-DATA) |
 | mc-observability | 34 | 34 | 26 | 6 | 1 | 1 | 0 | 0 | [Test-Cases-OBS](Test-Cases-OBS) |
 | mc-cost-optimizer | 20 | 20 | 11 | 2 | 0 | 7 | 0 | 0 | [Test-Cases-COST](Test-Cases-COST) |
-| **합계** | 262 | 214 | 179 | 20 | 5 | 10 | 0 | 48 | |
+| **합계** | 262 | 214 | 180 | 20 | 4 | 10 | 0 | 48 | |
 
 ## 분류 (명칭 > 대분류 > 중분류 > 소분류)
 
@@ -57,14 +57,14 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C4 | 서비스 생성 및 활용 (WF 미활용) | Infra/K8s 생성 | Infra | [TC-INFRA-016 ~ 019](Test-Cases-INFRA) | 4/4 | ✅ 4 | 16/28 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | Infra/K8s 생성 | K8s | [TC-INFRA-021 ~ 025](Test-Cases-INFRA) | 5/5 | ✅ 5 | 9/29 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | Repository | [TC-APP-001 ~ 005](Test-Cases-APP) | 5/5 | ✅ 5 | 5/5 |
-| C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | SW Catalog | [TC-APP-006 ~ 012](Test-Cases-APP) | 7/7 | ✅ 4 🚧 3 | 4/7 |
+| C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | SW Catalog | [TC-APP-006 ~ 012](Test-Cases-APP) | 7/7 | ✅ 5 🚧 2 | 5/7 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | VM | [TC-APP-013 ~ 015](Test-Cases-APP) | 3/3 | ❌ 3 | 19/19 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | K8s | [TC-APP-016](Test-Cases-APP) | 1/1 | ❌ 1 | 8/9 |
 | C5 | 운용 중 서비스 관리1 | 서비스 확인 및 확장 | Infra | [TC-INFRA-026 ~ 032](Test-Cases-INFRA) | 7/7 | ✅ 4 ❌ 3 | 35/48 |
 | C5 | 운용 중 서비스 관리1 | 서비스 확인 및 확장 | K8s | [TC-INFRA-033 ~ 038](Test-Cases-INFRA) | 6/6 | ✅ 6 | 13/40 |
 | C5 | 운용 중 서비스 관리1 | 인프라 자원 운용 | Data Disk | [TC-INFRA-039 ~ 044<br>TC-INFRA-060<br>TC-INFRA-062](Test-Cases-INFRA) | 8/8 | ✅ 8 | 13/48 |
 | C5 | 운용 중 서비스 관리1 | 인프라 자원 운용 | NLB | [TC-INFRA-045 ~ 046<br>TC-INFRA-061](Test-Cases-INFRA) | 3/3 | ✅ 2 ❌ 1 | 4/11 |
-| C5 | 운용 중 서비스 관리1 | 인프라 자원 운용 | Custom Image | [TC-INFRA-047](Test-Cases-INFRA) | 1/1 | ✅ 1 | 1/9 |
+| C5 | 운용 중 서비스 관리1 | 인프라 자원 운용 | Custom Image | [TC-INFRA-047](Test-Cases-INFRA) | 1/1 | ✅ 1 | 9/9 |
 | C5 | 운용 중 서비스 관리1 | 애플리케이션 접속 및 활용 | 공통 | [TC-APP-017 ~ 018](Test-Cases-APP) | 2/2 | ✅ 1 ⏭️ 1 | 1/2 |
 | C5 | 운용 중 서비스 관리1 | 애플리케이션 접속 및 활용 | VM | [TC-APP-019 ~ 021](Test-Cases-APP) | 3/3 | ✅ 1 ❌ 2 | 26/27 |
 | C5 | 운용 중 서비스 관리1 | 애플리케이션 접속 및 활용 | K8s | [TC-APP-022 ~ 023](Test-Cases-APP) | 2/2 | ✅ 2 | 14/18 |

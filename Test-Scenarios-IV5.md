@@ -22,7 +22,7 @@
 | [IV5_S13](#iv5_s13) | [TC-APP-007](Test-Cases-APP#tc-app-007) | Catalog 상세 펼침/접힘 (Elasticsearch) | 정상 | ✅ 공통 | [IV5_S13](Test-Specs-IV5#iv5_s13) |
 | [IV5_S14](#iv5_s14) | [TC-APP-008](Test-Cases-APP#tc-app-008) | 외부 검색 결과 표시 (Docker Hub / Artifact Hub) | 정상 | ✅ 공통 | [IV5_S14](Test-Specs-IV5#iv5_s14) |
 | [IV5_S15](#iv5_s15) | [TC-APP-009](Test-Cases-APP#tc-app-009) | 외부 검색 결과 업로드 (Public Registry → Import & Create) | 정상 | ✅ 공통 | [IV5_S15](Test-Specs-IV5#iv5_s15) |
-| [IV5_S16](#iv5_s16) | [TC-APP-010](Test-Cases-APP#tc-app-010) | Catalog 신규 등록 (Register, Existing Package: Ghost CMS) | 정상 | 🚧 공통 | [IV5_S16](Test-Specs-IV5#iv5_s16) |
+| [IV5_S16](#iv5_s16) | [TC-APP-010](Test-Cases-APP#tc-app-010) | Catalog 신규 등록 (Register, Existing Package: Ghost CMS) | 정상 | ✅ 공통 | [IV5_S16](Test-Specs-IV5#iv5_s16) |
 | [IV5_S17](#iv5_s17) | [TC-APP-011](Test-Cases-APP#tc-app-011) | Catalog 수정 (Edit) | 정상 | 🚧 공통 | [IV5_S17](Test-Specs-IV5#iv5_s17) |
 | [IV5_S18](#iv5_s18) | [TC-APP-004](Test-Cases-APP#tc-app-004) | Repository 컴포넌트 삭제 | 정상 | ✅ 공통 | [IV5_S18](Test-Specs-IV5#iv5_s18) |
 | [IV5_S19](#iv5_s19) | [TC-APP-012](Test-Cases-APP#tc-app-012) | Catalog 삭제 (Trash) | 정상 | 🚧 공통 | [IV5_S19](Test-Specs-IV5#iv5_s19) |
@@ -338,7 +338,7 @@ Repository 생성 성공 메시지, 목록에 신규 항목, Nexus 에 동일 re
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: "Repository created successfully." → 목록 표시, Nexus docker/hosted, url …/repository/am-test-docker-hosted · 녹화 `v07_IV5_S10.webm`
+- **공통** ✅ PASS (2026-10-16) — [2026-10-16 재실행] am-test-docker-hosted(docker hosted) 생성 'Repository created successfully.' → Nexus :5000 커넥터 기동 확인(stage 재시작으로 Nexus 초기화된 상태에서 IV5_S15 선행으로 재실행) · 녹화 `v07_IV5_S10.webm`
 
 ### IV5_S11
 
@@ -458,7 +458,7 @@ Built-in Catalog 목록 표시, 이름·요약·Category·Rating 영역 표시
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS: 반입 요청(POST /catalog/docker/register) 접수 → 실패 메시지 표시. Nexus docker 레지스트리(:5000)가 403 "You must accept the End User License Agreement" 로 push 거부 → 반입 실패(콘솔 밖 사전 설정: Nexus EULA 수락 필요) · 녹화 `v07_IV5_S15.webm`
+- **공통** ✅ PASS (2026-10-16) — [2026-10-16] Public Registry ghost:bookworm → Import & Create → 'Registration Success', Nexus am-test-docker-hosted(:5000) 에 push 성공, 카탈로그 ghost-import-test 표시. 이전 실패 원인: EULA 는 이미 수락 상태였고 stage 재시작으로 Nexus 초기화되어 docker 저장소(:5000) 없음 → IV5_S10 재실행 후 성공. 선행 조건: IV5_S10 필수. 결함 후보:… · 녹화 `v07_IV5_S15.webm`
 
 ### IV5_S16
 
@@ -482,7 +482,7 @@ Catalog 등록 성공 메시지, Ghost CMS 목록 표시, 상세에 설명·spec
 
 **결과 (v07)**
 
-- **공통** 🚧 BLOCKED (2026-10-14) — v07 BLOCKED: 선행 IV5_S15 반입 실패로 Existing Package 의 Category 목록이 비어 진행 불가. Nexus docker 레지스트리(:5000)가 403 "You must accept the End User License Agreement" 로 push 거부 → 반입 실패(콘솔 밖 사전 설정: Nexus EULA 수락 필요) · 녹화 `v07_IV5_S16.webm`
+- **공통** ✅ PASS (2026-10-16) — [2026-10-16] Existing Package CONTENT_MANAGEMENT_SYSTEM / ghost / bookworm → Ghost CMS 등록 'Registration Success', 상세에 설명·Recommended Spec(CPU 1 / MEM 2GB / DISK 5GB) 표시. 이전 BLOCKED(10-14, 선행 반입 실패) 해소 · 녹화 `v07_IV5_S16.webm`
 
 ### IV5_S17
 

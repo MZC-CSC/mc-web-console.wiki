@@ -55,7 +55,7 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭
 | [TC-INFRA-044](#tc-infra-044) | Disks 상세에서 Data Disk Detach | 정상 | C5 인프라 자원 운용 / Data Disk | [IV3_S30](Test-Scenarios-IV3#iv3_s30) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-INFRA-045](#tc-infra-045) | NLB 생성 → 실행 중인 여러 Infra 할당 | 정상 | C5 인프라 자원 운용 / NLB | [IV3_S07](Test-Scenarios-IV3#iv3_s07) | ❌ FAIL | 2/9 | ✅ AWS · ❌ KT · ⬜ 7건 |
 | [TC-INFRA-046](#tc-infra-046) | NLB Edit: 대상 node 할당 해제 / 재할당 | 정상 | C5 인프라 자원 운용 / NLB | [IV3_S29](Test-Scenarios-IV3#iv3_s29) | ✅ PASS | 1/1 | ✅ AWS |
-| [TC-INFRA-047](#tc-infra-047) | Infra 에서 Custom Image 생성 → MyImages 목록 표시 | 정상 | C5 인프라 자원 운용 / Custom Image | [IV3_S06](Test-Scenarios-IV3#iv3_s06) | ✅ PASS | 1/9 | ✅ AWS · ⬜ 8건 |
+| [TC-INFRA-047](#tc-infra-047) | Infra 에서 Custom Image 생성 → MyImages 목록 표시 | 정상 | C5 인프라 자원 운용 / Custom Image | [IV3_S06](Test-Scenarios-IV3#iv3_s06) | ✅ PASS | 9/9 | ✅ 9건 |
 | [TC-INFRA-048](#tc-infra-048) | Infra 상세(nodegroup·node) 확인 → Node Reboot | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [IV4_S01](Test-Scenarios-IV4#iv4_s01) | ✅ PASS | 2/9 | ✅ AWS, KT · ⬜ 7건 |
 | [TC-INFRA-049](#tc-infra-049) | 멀티 CSP Infra: nodegroup별 CSP 확인 → Node Reboot | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [IV4_S03](Test-Scenarios-IV4#iv4_s03) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-INFRA-050](#tc-infra-050) | Infra Node Suspend → Suspended 확인 | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [IV4_S04](Test-Scenarios-IV4#iv4_s04) | ✅ PASS | 2/9 | ✅ AWS, KT · ⬜ 7건 |
@@ -1086,19 +1086,19 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭
 | 테스트 시나리오 | [IV3_S06](Test-Scenarios-IV3#iv3_s06) Infra에서 Custom Image 생성 → MyImages 목록 표시 |
 | spec | [IV3_S06](Test-Specs-IV3#iv3_s06) |
 | v0.6 TC-ID | TC-INFRA-IMG-02 |
-| 판정 · 커버리지 | ✅ PASS · 1/9 |
+| 판정 · 커버리지 | ✅ PASS · 9/9 |
 
 **Provider 결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-08) · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_AWS.webm`
-- **Azure** ⬜ 미실행
-- **Alibaba** ⬜ 미실행
-- **GCP** ⬜ 미실행
-- **Tencent** ⬜ 미실행
-- **NHN Cloud** ⬜ 미실행
-- **NCP** ⬜ 미실행
-- **IBM** ⬜ 미실행
-- **KT** ⬜ 미실행 · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_KT.webm`
+- **Azure** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_NCP.webm`
+- **IBM** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_IBM.webm`
+- **KT** ✅ PASS (2026-10-16) · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_KT.webm`
 
 ### TC-INFRA-048
 

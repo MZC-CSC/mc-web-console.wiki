@@ -12,7 +12,7 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV3_S03](#iv3_s03) | `tests/iv3/IV3_S03.spec.ts` | 114 | 6dc2fb54 |
 | [IV3_S04](#iv3_s04) | `tests/iv3/IV3_S04.spec.ts` | 39 | 8963fc65 |
 | [IV3_S05](#iv3_s05) | `tests/iv3/IV3_S05.spec.ts` | 68 | 4716cc61 |
-| [IV3_S06](#iv3_s06) | `tests/iv3/IV3_S06.spec.ts` | 59 | a599079f |
+| [IV3_S06](#iv3_s06) | `tests/iv3/IV3_S06.spec.ts` | 61 | bd1a1b79 |
 | [IV3_S07](#iv3_s07) | `tests/iv3/IV3_S07.spec.ts` | 92 | a384e36c |
 | [IV3_S08](#iv3_s08) | `tests/iv3/IV3_S08.spec.ts` | 75 | 3ff7df20 |
 | [IV3_S09](#iv3_s09) | `tests/iv3/IV3_S09.spec.ts` | 50 | cd4aef28 |
@@ -433,7 +433,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV3_S06
 
-`tests/iv3/IV3_S06.spec.ts` · 59줄 · 해시 `a599079f` · [시나리오 보기](Test-Scenarios-IV3#iv3_s06)
+`tests/iv3/IV3_S06.spec.ts` · 61줄 · 해시 `bd1a1b79` · [시나리오 보기](Test-Scenarios-IV3#iv3_s06)
 
 ````ts
 // IV3_S06: Infra에서 Custom Image 생성 → MyImages 목록 표시 [정상, CSP별]
@@ -491,7 +491,9 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     await expect.poll(async () => { await openMyImages(page); return await imgRow(page).count(); }, { timeout: 15 * 60_000, intervals: [30_000] }).toBeGreaterThan(0);
     const cells = await rowCells(imgRow(page).first());
     test.info().annotations.push({ type: 'myimage-row', description: JSON.stringify(cells) });
-    expect(JSON.stringify(cells).toLowerCase(), `Provider ${c.code}`).toContain(c.code.toLowerCase());
+    // Provider 열은 driver 기준 소문자(nhn 등) — CSP 코드(NHNCloud)와 다를 수 있어 매핑(2026-10-16 NHN 오판 수정)
+    const providerKey = ({ NHNCloud: 'nhn' } as Record<string, string>)[c.code] ?? c.code.toLowerCase();
+    expect(JSON.stringify(cells).toLowerCase(), `Provider ${c.code}`).toContain(providerKey);
   });
 }
 ````

@@ -12,7 +12,7 @@
 | [IV3_S03](#iv3_s03) | [TC-INFRA-030](Test-Cases-INFRA#tc-infra-030) | 생성한 Infra에 nodegroup 추가 | 정상 | ✅ AWS, AWS, KT · ⬜ 7건 | [IV3_S03](Test-Specs-IV3#iv3_s03) |
 | [IV3_S04](#iv3_s04) | [TC-INFRA-039](Test-Cases-INFRA#tc-infra-039) | Disk attach/detach: Infra 상세에서 | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S04](Test-Specs-IV3#iv3_s04) |
 | [IV3_S05](#iv3_s05) | [TC-INFRA-040](Test-Cases-INFRA#tc-infra-040) | Disk attach/detach: Disks 화면 action item에서 | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV3_S05](Test-Specs-IV3#iv3_s05) |
-| [IV3_S06](#iv3_s06) | [TC-INFRA-047](Test-Cases-INFRA#tc-infra-047) | Infra에서 Custom Image 생성 → MyImages 목록 표시 | 정상 | ✅ AWS · ⬜ 8건 | [IV3_S06](Test-Specs-IV3#iv3_s06) |
+| [IV3_S06](#iv3_s06) | [TC-INFRA-047](Test-Cases-INFRA#tc-infra-047) | Infra에서 Custom Image 생성 → MyImages 목록 표시 | 정상 | ✅ 9건 | [IV3_S06](Test-Specs-IV3#iv3_s06) |
 | [IV3_S07](#iv3_s07) | [TC-INFRA-045](Test-Cases-INFRA#tc-infra-045) | NLB 생성 → 같은 Infra 의 NodeGroup node 할당 | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV3_S07](Test-Specs-IV3#iv3_s07) |
 | [IV3_S08](#iv3_s08) | [TC-WF-009](Test-Cases-WF#tc-wf-009) | Workflow 필수 파라미터 누락 RUN | 예상실패 | ✅ 공통 | [IV3_S08](Test-Specs-IV3#iv3_s08) |
 | [IV3_S09](#iv3_s09) | [TC-WF-010](Test-Cases-WF#tc-wf-010) | Workflow Infra 이름 중복 RUN | 예상실패 | ✅ AWS | [IV3_S09](Test-Specs-IV3#iv3_s09) |
@@ -222,6 +222,14 @@ img1 생성, MyImages 목록에 표시
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-08) — v07 PASS(40s): [node-fallback] (지정 없음) Running 아님 → g1-1 사용 / [target] mc1 / g1-1 / [myimage-create] Loading... Create MyImage: img1 (from g1-1) — in progress... \| Loading... Create MyImage: img1 (from g1-1) — in progress... \| Loading... Create MyImage: img1 (from g1-1) — in pro… · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_AWS.webm`
+- **Azure** ✅ PASS (2026-10-16) — [2026-10-16] mc2/g2-1 선택 → Create MyImage img2 → MyImages 목록 표시(상태 Available, Provider 확인). 노드 Suspended → Resume 후 진행, 끝나고 Suspend · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-16) — [2026-10-16] mc3/g3-1 선택 → Create MyImage img3 → MyImages 목록 표시(상태 Available, Provider 확인). 노드 Suspended → Resume 후 진행, 끝나고 Suspend. 1차는 mc3 노드가 Running 아니어서 실패 → Resume 후 PASS · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-16) — [2026-10-16] mc4/g4-1 선택 → Create MyImage img4 → MyImages 목록 표시(상태 Available, Provider 확인). 노드 Suspended → Resume 후 진행, 끝나고 Suspend · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-16) — [2026-10-16] mc5/g5-1 선택 → Create MyImage img5 → MyImages 목록 표시(상태 Creating, Provider 확인). 노드 Suspended → Resume 후 진행, 끝나고 Suspend · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-16) — [2026-10-16] mc6/g6-1 선택 → Create MyImage img6 → MyImages 목록 표시(상태 Available, Provider 확인). 노드 Suspended → Resume 후 진행, 끝나고 Suspend. 1차 판정 실패는 spec 오판(Provider 표기 'nhn' ↔ CSP 코드 NHNCloud) — spec 수정 후 PASS · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-16) — [2026-10-16] mc7/g7-1 선택 → Create MyImage img7 → MyImages 목록 표시(상태 Available, Provider 확인). 노드 Suspended → Resume 후 진행, 끝나고 Suspend · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_NCP.webm`
+- **IBM** ✅ PASS (2026-10-16) — [2026-10-16] mc8/g8-1 선택 → Create MyImage img8 → MyImages 목록 표시(상태 Creating, Provider 확인). 노드 Suspended → Resume 후 진행, 끝나고 Suspend · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_IBM.webm`
+- **KT** ✅ PASS (2026-10-16) — [2026-10-16] img9(2026-10-12 생성, Available)가 MyImages 목록에 Provider kt 로 표시 — 이미 있어 생성 단계는 건너뜀(preexisting) · 녹화 `v07_IV3_S06_InfraWorkloads_CreateMyImage_KT.webm`
 
 ### IV3_S07
 

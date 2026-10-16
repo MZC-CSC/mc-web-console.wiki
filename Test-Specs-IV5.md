@@ -21,7 +21,7 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV5_S12](#iv5_s12) | `tests/iv5/IV5_S12.spec.ts` | 38 | c7838d9c |
 | [IV5_S13](#iv5_s13) | `tests/iv5/IV5_S13.spec.ts` | 37 | 2a4b2ab8 |
 | [IV5_S14](#iv5_s14) | `tests/iv5/IV5_S14.spec.ts` | 34 | 2693d893 |
-| [IV5_S15](#iv5_s15) | `tests/iv5/IV5_S15.spec.ts` | 62 | 6f5bb1fa |
+| [IV5_S15](#iv5_s15) | `tests/iv5/IV5_S15.spec.ts` | 69 | 3fa4aae3 |
 | [IV5_S16](#iv5_s16) | `tests/iv5/IV5_S16.spec.ts` | 56 | e6af5efe |
 | [IV5_S17](#iv5_s17) | `tests/iv5/IV5_S17.spec.ts` | 57 | d7291202 |
 | [IV5_S18](#iv5_s18) | `tests/iv5/IV5_S18.spec.ts` | 39 | 6d1a0d83 |
@@ -671,13 +671,13 @@ test('IV5_S14 TC-APP-008 외부 검색 결과 표시 (DockerHub/ArtifactHub)', a
 
 ## IV5_S15
 
-`tests/iv5/IV5_S15.spec.ts` · 62줄 · 해시 `6f5bb1fa` · [시나리오 보기](Test-Scenarios-IV5#iv5_s15)
+`tests/iv5/IV5_S15.spec.ts` · 69줄 · 해시 `3fa4aae3` · [시나리오 보기](Test-Scenarios-IV5#iv5_s15)
 
 ````ts
 // IV5_S15: TC-APP-009 외부 검색 결과 업로드 (Public Registry → Import & Create) [정상, 공통]
 // v0.6 TC-ID: TC-APP-CAT-04 — 기존 spec(mcmp-e2e mc-web-console/specs/sw/TC-APP-CAT-04-외부-검색-결과-업로드.spec.ts)은 절차만 참고(사용자 결정 2026-10-14)
 // 화면: Applications > SW Catalogs → Register → 1. Source & Package(Public Registry) → 2~4단계 → Import & Create
-// 시작 상태: admin(mcmp) 로그인, ws01/default. IV5_S10(Nexus docker repository) 완료, Docker Hub 접근 가능
+// 시작 상태: admin(mcmp) 로그인, ws01/default. **IV5_S10(Nexus docker repository, :5000) 완료 필수**, Docker Hub 접근 가능
 // 절차: 1.Public Registry · Target VM 에서 ghost 검색 → 결과 ghost 선택 2.Version(Tag) 6.44.0-bookworm 선택 · Category 선택 3.General/Resource/Network 입력 4.Import & Create
 //   5.결과 메시지 확인 · 카탈로그 목록에 반입 항목 표시
 // 입력값(시트): Source DockerHub / Package ghost / Tag 6.44.0-bookworm (화면 Version 목록에 없으면 bookworm) / Category CONTENT_MANAGEMENT_SYSTEM
@@ -685,10 +685,14 @@ test('IV5_S14 TC-APP-008 외부 검색 결과 표시 (DockerHub/ArtifactHub)', a
 // 비고: 외부 검색 결과를 저장소로 올리는 별도 업로드 화면(uploadForm)은 v0.7 FE 에서 쓰이지 않고 Import & Create 가 반입(POST /catalog/docker/register)을 겸함(2026-10-14 소스 확인)
 //   반입으로 생긴 카탈로그(ghost-import-test)는 IV5_S19(삭제) 단계에서 함께 정리
 //   2026-10-14 stage: Nexus docker 레지스트리(:5000)가 'You must accept the End User License Agreement' 403 → 반입 실패(메시지 표시). EULA 수락은 콘솔 밖 사전 설정
+// 선행 조건(2026-10-16 확인): Nexus 에 5000 커넥터를 가진 docker hosted 저장소가 있어야 한다 — IV5_S10(Repository 신규 생성, docker)이 콘솔에서 만들면 httpPort 5000 으로 생성.
+//   Docker Hub 반입 경로(DockerHubService.registerDockerHubImage → pushImageToNexus)는 저장소 존재를 확인하지 않는다(자동 생성 ensureDockerRepositoryExists 는 registerToInternalNexus 경로에서만 호출).
+//   저장소가 없으면(예: stage 재시작으로 Nexus 초기화) :5000 미기동 → 'Failed to copy image to Nexus … connection refused' 로 실패. S15 단독 실행 전 S10 선행 필요
+//   2026-10-16: EULA 는 이미 수락 상태(accepted:true). Nexus 초기화로 docker 저장소가 없어 실패 → IV5_S10 재실행 후 반입·등록 성공(PASS)
 
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
-import { openRegister, publicSearch, selectByText, fillWizardRest, catalogList, clean } from '../../lib/iv5-app';
+import { openRegister, publicSearch, selectByText, fillWizardRest, catalogList, collectToasts, clean } from '../../lib/iv5-app';
 
 const NAME = 'ghost-import-test';
 const TAG = '6.44.0-bookworm';
@@ -720,7 +724,10 @@ test('IV5_S15 TC-APP-009 외부 검색 결과 업로드 (Public Registry → Imp
   });
   let toasts: string[] = [];
   await test.step('3~4. General · Resource · Network 입력 → Import & Create', async () => {
+    // 반입(이미지 push)이 성공하면 30초를 넘길 수 있어(2026-10-16: 6개 이미지 복사) 카탈로그 생성 응답(POST /catalog/software)까지 기다린 뒤 토스트를 다시 모은다
+    const created = page.waitForResponse((r) => /\/catalog\/software$/.test(r.url()) && r.request().method() === 'POST', { timeout: 10 * 60_000 }).catch(() => null);
     toasts = await fillWizardRest(page, f, m, { name: NAME, summary: 'ghost import test', desc: 'Imported from Docker Hub by IV5_S15', cpu: [1, 2], mem: [1, 2], disk: [1, 5], port: '2368' }, /Import & Create/);
+    if (!toasts.length && (await created)) toasts = await collectToasts(page, f, 15_000);
     test.info().annotations.push({ type: 'toasts', description: toasts.join(' | ') || '(토스트 없음)' });
     test.info().annotations.push({ type: 'api', description: imports.join(' || ') || '(기록 없음)' });
   });
