@@ -30,7 +30,7 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV3_S21](#iv3_s21) | `tests/iv3/IV3_S21.spec.ts` | 55 | 395ed504 |
 | [IV3_S22](#iv3_s22) | `tests/iv3/IV3_S22.spec.ts` | 49 | 98db18d2 |
 | [IV3_S23](#iv3_s23) | `tests/iv3/IV3_S23.spec.ts` | 26 | a78a0309 |
-| [IV3_S24](#iv3_s24) | `tests/iv3/IV3_S24.spec.ts` | 38 | 05eff554 |
+| [IV3_S24](#iv3_s24) | `tests/iv3/IV3_S24.spec.ts` | 39 | 3ed7ee76 |
 | [IV3_S25](#iv3_s25) | `tests/iv3/IV3_S25.spec.ts` | 40 | 1e0b4b83 |
 | [IV3_S26](#iv3_s26) | `tests/iv3/IV3_S26.spec.ts` | 28 | 534d4261 |
 | [IV3_S27](#iv3_s27) | `tests/iv3/IV3_S27.spec.ts` | 42 | c785f6cf |
@@ -1615,7 +1615,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV3_S24
 
-`tests/iv3/IV3_S24.spec.ts` · 38줄 · 해시 `05eff554` · [시나리오 보기](Test-Scenarios-IV3#iv3_s24)
+`tests/iv3/IV3_S24.spec.ts` · 39줄 · 해시 `3ed7ee76` · [시나리오 보기](Test-Scenarios-IV3#iv3_s24)
 
 ````ts
 // IV3_S24: Infra Image Recommendation 확인 (Spec 조회 선행) [정상, CSP별]
@@ -1649,7 +1649,8 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     const { im, avail } = await searchImage(page, inp?.os ?? 'ubuntu 22.04');
     expect(await avail.count(), `${c.name} Available 이미지 수`).toBeGreaterThan(0);
     // 5. 이미지 선택 → Apply
-    await avail.first().click();
+    // 행 중앙 클릭 금지: 설명이 긴 이미지(NHN kr1 등)는 행이 표 영역보다 넓어(가로 스크롤) 중앙점이 모달 본문에 떨어져 선택되지 않는다 → 보이는 셀을 클릭
+    await avail.first().locator('.tabulator-cell').nth(2).click();
     await im.getByRole('button', { name: 'Apply' }).click();
     expect(await page.locator('#ep_imageId').inputValue(), 'Image 선택(Apply) 후 Image 입력란').not.toBe('');
     // 6. 저장 없이 종료(Done/Deploy 클릭 안 함)

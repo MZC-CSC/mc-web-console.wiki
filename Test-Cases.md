@@ -22,13 +22,13 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 |---|---|---|---|---|---|---|---|---|---|
 | mc-admin-cli | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | [Test-Cases-ADMIN](Test-Cases-ADMIN) |
 | mc-iam-manager | 52 | 31 | 31 | 0 | 0 | 0 | 0 | 21 | [Test-Cases-IAM](Test-Cases-IAM) |
-| mc-infra-manager | 61 | 61 | 54 | 6 | 0 | 1 | 0 | 0 | [Test-Cases-INFRA](Test-Cases-INFRA) |
+| mc-infra-manager | 61 | 61 | 55 | 5 | 0 | 1 | 0 | 0 | [Test-Cases-INFRA](Test-Cases-INFRA) |
 | mc-application-manager | 29 | 29 | 20 | 6 | 2 | 1 | 0 | 0 | [Test-Cases-APP](Test-Cases-APP) |
 | mc-workflow-manager | 19 | 19 | 17 | 1 | 1 | 0 | 0 | 0 | [Test-Cases-WF](Test-Cases-WF) |
 | mc-data-manager | 21 | 20 | 20 | 0 | 0 | 0 | 0 | 1 | [Test-Cases-DATA](Test-Cases-DATA) |
 | mc-observability | 34 | 34 | 26 | 6 | 1 | 1 | 0 | 0 | [Test-Cases-OBS](Test-Cases-OBS) |
 | mc-cost-optimizer | 20 | 20 | 12 | 1 | 0 | 7 | 0 | 0 | [Test-Cases-COST](Test-Cases-COST) |
-| **합계** | 262 | 214 | 180 | 20 | 4 | 10 | 0 | 48 | |
+| **합계** | 262 | 214 | 181 | 19 | 4 | 10 | 0 | 48 | |
 
 ## 분류 (명칭 > 대분류 > 중분류 > 소분류)
 
@@ -54,7 +54,7 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C3 | [사용자]서비스 생성 및 활용 (WF 활용) | 서비스 생성용 WF 실행 | Event Listener | [TC-WF-012 ~ 013](Test-Cases-WF) | 2/2 | ✅ 2 | 2/2 |
 | C3 | [사용자]서비스 생성 및 활용 (WF 활용) | Event Listener 관리 | Event Listener | [TC-WF-014 ~ 018](Test-Cases-WF) | 5/5 | ✅ 5 | 5/5 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | Infra/K8s 생성 | 인프라 자원 | [TC-INFRA-007 ~ 015](Test-Cases-INFRA) | 9/9 | ✅ 9 | 50/50 |
-| C4 | 서비스 생성 및 활용 (WF 미활용) | Infra/K8s 생성 | Infra | [TC-INFRA-016 ~ 019](Test-Cases-INFRA) | 4/4 | ✅ 3 ❌ 1 | 28/28 |
+| C4 | 서비스 생성 및 활용 (WF 미활용) | Infra/K8s 생성 | Infra | [TC-INFRA-016 ~ 019](Test-Cases-INFRA) | 4/4 | ✅ 4 | 28/28 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | Infra/K8s 생성 | K8s | [TC-INFRA-021 ~ 025](Test-Cases-INFRA) | 5/5 | ✅ 5 | 9/29 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | Repository | [TC-APP-001 ~ 005](Test-Cases-APP) | 5/5 | ✅ 5 | 5/5 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | SW Catalog | [TC-APP-006 ~ 012](Test-Cases-APP) | 7/7 | ✅ 5 🚧 2 | 5/7 |
