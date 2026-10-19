@@ -9,9 +9,9 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 |---|---|---|---|
 | [IV3_S01](#iv3_s01) | `tests/iv3/IV3_S01.spec.ts` | 76 | 3f84b370 |
 | [IV3_S02](#iv3_s02) | `tests/iv3/IV3_S02.spec.ts` | 47 | 0bdd9421 |
-| [IV3_S03](#iv3_s03) | `tests/iv3/IV3_S03.spec.ts` | 114 | 6dc2fb54 |
+| [IV3_S03](#iv3_s03) | `tests/iv3/IV3_S03.spec.ts` | 120 | 89f4320f |
 | [IV3_S04](#iv3_s04) | `tests/iv3/IV3_S04.spec.ts` | 39 | 8963fc65 |
-| [IV3_S05](#iv3_s05) | `tests/iv3/IV3_S05.spec.ts` | 68 | 4716cc61 |
+| [IV3_S05](#iv3_s05) | `tests/iv3/IV3_S05.spec.ts` | 69 | c6e6379d |
 | [IV3_S06](#iv3_s06) | `tests/iv3/IV3_S06.spec.ts` | 61 | bd1a1b79 |
 | [IV3_S07](#iv3_s07) | `tests/iv3/IV3_S07.spec.ts` | 92 | a384e36c |
 | [IV3_S08](#iv3_s08) | `tests/iv3/IV3_S08.spec.ts` | 75 | 3ff7df20 |
@@ -23,11 +23,11 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV3_S14](#iv3_s14) | `tests/iv3/IV3_S14.spec.ts` | 22 | c06a830c |
 | [IV3_S15](#iv3_s15) | `tests/iv3/IV3_S15.spec.ts` | 36 | 64ad8fcf |
 | [IV3_S16](#iv3_s16) | `tests/iv3/IV3_S16.spec.ts` | 37 | 1a6c14fd |
-| [IV3_S17](#iv3_s17) | `tests/iv3/IV3_S17.spec.ts` | 38 | 47efaf32 |
+| [IV3_S17](#iv3_s17) | `tests/iv3/IV3_S17.spec.ts` | 41 | d753f0f2 |
 | [IV3_S18](#iv3_s18) | `tests/iv3/IV3_S18.spec.ts` | 89 | 868a6f71 |
-| [IV3_S19](#iv3_s19) | `tests/iv3/IV3_S19.spec.ts` | 63 | dcbc63f5 |
-| [IV3_S20](#iv3_s20) | `tests/iv3/IV3_S20.spec.ts` | 65 | b0c34936 |
-| [IV3_S21](#iv3_s21) | `tests/iv3/IV3_S21.spec.ts` | 55 | 395ed504 |
+| [IV3_S19](#iv3_s19) | `tests/iv3/IV3_S19.spec.ts` | 74 | f7e2fcb2 |
+| [IV3_S20](#iv3_s20) | `tests/iv3/IV3_S20.spec.ts` | 72 | 301a2095 |
+| [IV3_S21](#iv3_s21) | `tests/iv3/IV3_S21.spec.ts` | 60 | 9701e009 |
 | [IV3_S22](#iv3_s22) | `tests/iv3/IV3_S22.spec.ts` | 49 | 98db18d2 |
 | [IV3_S23](#iv3_s23) | `tests/iv3/IV3_S23.spec.ts` | 26 | a78a0309 |
 | [IV3_S24](#iv3_s24) | `tests/iv3/IV3_S24.spec.ts` | 39 | 3ed7ee76 |
@@ -194,7 +194,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV3_S03
 
-`tests/iv3/IV3_S03.spec.ts` · 114줄 · 해시 `6dc2fb54` · [시나리오 보기](Test-Scenarios-IV3#iv3_s03)
+`tests/iv3/IV3_S03.spec.ts` · 120줄 · 해시 `89f4320f` · [시나리오 보기](Test-Scenarios-IV3#iv3_s03)
 
 ````ts
 // IV3_S03: 생성한 Infra에 nodegroup 추가 [정상, CSP별]
@@ -204,6 +204,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 //   3.Deploy → mc1 노드 2개 Running 대기 4.상세 Group 탭에 g1, g1b 표시 확인 5.Default 탭 Node List 에서 g1b-1 선택 → Node Info 상세(CSP, Running, Spec, Image ID, Connection, IP)
 // 기대결과: mc1 에 nodegroup 2개(g1, g1b), 신규 node g1b-1 Running, Node Info 상세 표시
 // 멱등: g1b 가 이미 있으면 추가는 건너뛰고(preexisting) 확인만 한다.
+// MYIMAGE=<이름>: Image 를 Image Source=MyImage 에서 고른다(2026-10-19 Azure: IV3_S06 의 img2 로 g2b 추가 — 원본 g2-1 이 일반화돼 재시작 불가). Image ID 는 기록만.
 
 import { test, expect } from '../../lib/fixtures';
 import { CSPS, activeCsps, tid, infraName, infraNodegroups } from '../../lib/data';
@@ -230,10 +231,13 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     if (await page.locator(`[id^="server_status_icon_${ngB}-"]`).count()) {
       test.info().annotations.push({ type: 'preexisting', description: `${ngB} 이미 존재 → 추가 건너뜀` });
     } else {
-      ({ image } = await addNodeGroupToInfra(page, c, name, ngB, 1));
+      ({ image } = await addNodeGroupToInfra(page, c, name, ngB, 1, { myImage: process.env.MYIMAGE }));
       expectNodes += 1;
     }
-    const cells = await waitInfraNodes(page, name, expectNodes);
+    // MYIMAGE 모드: 기존 node(g2-1)는 일반화돼 Running 이 될 수 없음 → 기존 Running 수 + 1 만 기다린다
+    const cells = process.env.MYIMAGE
+      ? await waitInfraNodes(page, name, expectNodes, 20 * 60_000, Number(before['statusCount.countRunning']) + 1)
+      : await waitInfraNodes(page, name, expectNodes);
     test.info().annotations.push({ type: 'after', description: JSON.stringify(cells) });
 
     // Group 탭: g1, g1b
@@ -254,7 +258,9 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     expect(nodeField(info, 'CSP'), 'CSP').toBe(inp.provider);
     expect(nodeField(info, 'Node Status'), 'Node Status').toBe('Running');
     expect(nodeField(info, 'Node Spec'), 'Node Spec').toBe(inp.spec);
-    expect(nodeField(info, 'Image ID'), 'Image ID').toBe(image);
+    if (process.env.MYIMAGE) test.info().annotations.push({ type: 'myimage', description: `MyImage ${process.env.MYIMAGE}: 입력 Image=${image} / Node Info Image ID=${nodeField(info, 'Image ID')}` });
+    // 지정 이미지명은 접두어일 수 있다(Alibaba ubuntu_22_04_x64_20G_alibase → 실제 …_20260810.vhd, 2026-10-19) → 포함 여부로 판정
+    else expect(nodeField(info, 'Image ID'), 'Image ID').toContain(image);
     expect(nodeField(info, 'Config Name'), 'Connection').toBe(c.infra.conn);
     expect(nodeField(info, 'Public IP\\(IPv4\\)'), 'Public IP').toMatch(/^\d+\.\d+\.\d+\.\d+$/);
     expect(nodeField(info, 'Private IP'), 'Private IP').toMatch(/^\d+\.\d+\.\d+\.\d+$/);
@@ -359,7 +365,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV3_S05
 
-`tests/iv3/IV3_S05.spec.ts` · 68줄 · 해시 `4716cc61` · [시나리오 보기](Test-Scenarios-IV3#iv3_s05)
+`tests/iv3/IV3_S05.spec.ts` · 69줄 · 해시 `c6e6379d` · [시나리오 보기](Test-Scenarios-IV3#iv3_s05)
 
 ````ts
 // IV3_S05: Disk attach/detach: Disks 화면 action item에서 [정상, CSP별] — Disk 테스트 (Infra 상세에서 하는 S04 와 구분)
@@ -375,12 +381,13 @@ import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin, toasts } from '../../lib/ui';
 import { DISK_TARGET, createDisk, diskCells, diskRow, diskTargetBlocker, gotoDisks, nodeField, openNodeInfo, pickRunningNode, waitDiskState } from '../../lib/infra';
 
-const DISK_B = process.env.TARGET_DISK_B ?? 'disk1b'; // node 와 같은 AZ 의 disk 로 바꿀 때 지정(2026-10-12)
+// disk 이름: CSP 별 disk{n}b (2026-10-19: 'disk1b' 고정이라 Alibaba 에서 AWS 의 disk1b 를 집어 attach 모달 선택 실패). node 와 같은 AZ 의 disk 로 바꿀 때 TARGET_DISK_B 지정(2026-10-12)
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
   test(`${tid("IV3_S05", c)} ` + "Disk attach/detach: Disks 화면 action item에서", async ({ page }) => {
     const why = diskTargetBlocker(c);
     test.skip(!!why, why);
     const tg = DISK_TARGET[c.code]!;
+    const DISK_B = process.env.TARGET_DISK_B ?? `disk${c.n}b`;
     await loginAsAdmin(page);
     await createDisk(page, c.infra.conn, DISK_B, tg.size, tg.diskType);
     const node = await pickRunningNode(page, tg.infra, tg.node);
@@ -408,7 +415,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
       await m.getByRole('button', { name: 'Cancel' }).click();
       const st = await diskCells(page, DISK_B);
       test.info().annotations.push({ type: 'disk-after-attach', description: JSON.stringify(st) });
-      expect(st.status, `attach 실패(disk1b 기본 AZ 와 ${node}(${nodeField(info, 'Zone')}) 불일치 추정, IV3_S15 참고)`).toMatch(/attached/i);
+      expect(st.status, `attach 실패(${DISK_B} 기본 AZ 와 ${node}(${nodeField(info, 'Zone')}) 불일치 추정, IV3_S15 참고)`).toMatch(/attached/i);
     }
     await page.waitForTimeout(3000);
     const t1 = (await toasts(page)).map((s) => s.replace(/\s+/g, ' ')).filter(Boolean);
@@ -1188,7 +1195,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV3_S17
 
-`tests/iv3/IV3_S17.spec.ts` · 38줄 · 해시 `47efaf32` · [시나리오 보기](Test-Scenarios-IV3#iv3_s17)
+`tests/iv3/IV3_S17.spec.ts` · 41줄 · 해시 `d753f0f2` · [시나리오 보기](Test-Scenarios-IV3#iv3_s17)
 
 ````ts
 // IV3_S17: K8s 직접 생성 타입 A: Cluster 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) [정상, CSP별]
@@ -1202,10 +1209,13 @@ import { activeCsps, tid, k8sProject } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
 import { clusterCells, deployCluster, fillCreateCluster, gotoK8s, waitClusterStatus } from '../../lib/iv3-k8s';
 
-const INPUT: Record<string, { name: string; provider: string; conn: string } | undefined> = {
+const INPUT: Record<string, { name: string; provider: string; conn: string; version?: string } | undefined> = {
   AWS: { name: 'k1d', provider: 'AWS', conn: 'aws-ap-northeast-2' },
   // Azure(2026-10-06): 기본 폼에 NodeGroup 입력란이 나타나는 타입 B — 입력란을 비우고 Cluster 만 요청해 허용/거부를 기록(사용자 지시)
   Azure: { name: 'k2d', provider: 'AZURE', conn: 'azure-koreacentral' },
+  // 2026-10-19 미실행 CSP(사용자 지시): 타입 A(기본 폼 NodeGroup 입력란 없음) Alibaba·Tencent. Version 은 허용값만(Alibaba aliyun 접미사)
+  Alibaba: { name: 'k3d', provider: 'ALIBABA', conn: 'alibaba-ap-northeast-2', version: '1.35.7-aliyun.1' },
+  Tencent: { name: 'k5d', provider: 'TENCENT', conn: 'tencent-ap-seoul', version: '1.34.1' },
 };
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
@@ -1327,7 +1337,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV3_S19
 
-`tests/iv3/IV3_S19.spec.ts` · 63줄 · 해시 `dcbc63f5` · [시나리오 보기](Test-Scenarios-IV3#iv3_s19)
+`tests/iv3/IV3_S19.spec.ts` · 74줄 · 해시 `f7e2fcb2` · [시나리오 보기](Test-Scenarios-IV3#iv3_s19)
 
 ````ts
 // IV3_S19: K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) [정상, CSP별]
@@ -1349,9 +1359,20 @@ const INPUT: Record<string, { name: string; provider: string; conn: string; vpc:
   // 2026-10-15: p1 의 v1k 가 없어 10-07 SKIP → p1 공용 vNet(p1-shared-aws-ap-northeast-2, subnet 2a·2b 다중 선택, SG …-sg-k8s) 사용
   AWS: { name: process.env.K8S_CLUSTER || 'k1f', provider: 'AWS', conn: 'aws-ap-northeast-2', vpc: 'p1-shared-aws-ap-northeast-2', subnet: 'p1-shared-aws-ap-northeast-2', sg: 'p1-shared-aws-ap-northeast-2-sg-k8s', version: '1.35' },
   // Azure(2026-10-06, 사용자 지시): p2 에 vNet v2k(10.12.0.0/16, subnet s2k-1 10.12.1.0/24)·SG sg2k(TCP 22/80) 생성 후 사용. Version 은 env K8S_VERSION(없으면 첫 옵션)
-  Azure: { name: 'k2f', provider: 'AZURE', conn: 'azure-koreacentral', vpc: 'v2k', subnet: 's2k-1', sg: 'sg2k', version: process.env.K8S_VERSION,
-    ng: { name: 'g2f', spec: 'Standard_B4ms', mem: 16, cpu: 4, size: 1 } }, // S18_Azure 와 같은 Spec(B2s 는 카탈로그에 없음)
+  // 2026-10-19: v2k 는 p2 에 없음(선택지 p2-shared 뿐) → 공용 vNet. Spec 은 B 계열 vCPU 할당량 부족(IV4_S02 BLOCKED 이력) → S18_Azure 와 같은 Standard_E4as_v6
+  Azure: { name: process.env.K8S_CLUSTER || 'k2f', provider: 'AZURE', conn: 'azure-koreacentral', vpc: 'p2-shared-azure-koreacentral', subnet: 'p2-shared-azure-koreacentral', sg: 'p2-shared-azure-koreacentral-sg-k8s', version: process.env.K8S_VERSION ?? '1.35.8',
+    ng: { name: 'g2f', spec: 'Standard_E4as_v6', mem: 0, cpu: 4, size: 1 } },
   // GCP(2026-10-15): p4 공용 vNet(subnet 단일 선택), Version 1.35/1.34, NodeGroup 필수 → g4f e2-highmem-4(vCPU=4 검색)
+  // 2026-10-19 미실행 CSP(사용자 지시): p{n} 공용 vNet(p{n}-shared-<conn>, SG …-sg-k8s). 타입 A(Alibaba·Tencent)는 NodeGroup 없이, 타입 B(IBM·Azure)는 NodeGroup 포함
+  Alibaba: { name: process.env.K8S_CLUSTER || 'k3f', provider: 'ALIBABA', conn: 'alibaba-ap-northeast-2', vpc: 'p3-shared-alibaba-ap-northeast-2', subnet: 'p3-shared-alibaba-ap-northeast-2', sg: 'p3-shared-alibaba-ap-northeast-2-sg-k8s', version: '1.35.7-aliyun.1' },
+  Tencent: { name: process.env.K8S_CLUSTER || 'k5f', provider: 'TENCENT', conn: 'tencent-ap-seoul', vpc: 'p5-shared-tencent-ap-seoul', subnet: 'p5-shared-tencent-ap-seoul', sg: 'p5-shared-tencent-ap-seoul-sg-k8s', version: '1.34.1' },
+  IBM: { name: process.env.K8S_CLUSTER || 'k8f', provider: 'IBM', conn: 'ibm-jp-tok', vpc: 'p8-shared-ibm-jp-tok', subnet: 'p8-shared-ibm-jp-tok', sg: 'p8-shared-ibm-jp-tok-sg-k8s', version: '1.35.9',
+    ng: { name: 'g8f', spec: 'bx2-4x16', mem: 0, cpu: 4, size: 1 } },
+  // NHN·NCP: 계정 VPC 한도(연결당 3) 정리 후(2026-10-19) IV3_S18 이 만든 p{n}-shared vNet 사용. 타입 B → NodeGroup 포함
+  NHNCloud: { name: process.env.K8S_CLUSTER || 'k6f', provider: 'NHN', conn: 'nhn-kr1', vpc: 'p6-shared-nhn-kr1', subnet: 'p6-shared-nhn-kr1', sg: 'p6-shared-nhn-kr1-sg-k8s', version: 'v1.34.3',
+    ng: { name: 'g6f', spec: 'r2.c4m16', mem: 0, cpu: 4, size: 1 } },
+  NCP: { name: process.env.K8S_CLUSTER || 'k7f', provider: 'NCP', conn: 'ncp-kr', vpc: 'p7-shared-ncp-kr', subnet: 'p7-shared-ncp-kr', sg: 'p7-shared-ncp-kr-sg-k8s', version: '1.34.3-nks.2',
+    ng: { name: 'g7f', spec: 's4-g3', mem: 0, cpu: 4, size: 1 } },
   GCP: { name: process.env.K8S_CLUSTER || 'k4f', provider: 'GCP', conn: 'gcp-asia-northeast3', vpc: 'p4-shared-gcp-asia-northeast3', subnet: 'p4-shared-gcp-asia-northeast3', sg: 'p4-shared-gcp-asia-northeast3-sg-k8s', version: '1.35',
     ng: { name: 'g4f', spec: 'e2-highmem-4', mem: 0, cpu: 4, size: 1 } },
 };
@@ -1396,7 +1417,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV3_S20
 
-`tests/iv3/IV3_S20.spec.ts` · 65줄 · 해시 `b0c34936` · [시나리오 보기](Test-Scenarios-IV3#iv3_s20)
+`tests/iv3/IV3_S20.spec.ts` · 72줄 · 해시 `301a2095` · [시나리오 보기](Test-Scenarios-IV3#iv3_s20)
 
 ````ts
 // IV3_S20: K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) [정상, CSP별]
@@ -1411,10 +1432,17 @@ import { loginAsAdmin } from '../../lib/ui';
 import { addNodeGroupForm, clusterCells, deployNodeGroup, gotoK8s, openCluster, selectNodeGroup } from '../../lib/iv3-k8s';
 
 // AWS: c6g.2xlarge(arm64) 는 'Use Default' 이미지(AL2023_x86_64_STANDARD)와 맞지 않아 실패(1차) → 이미지 검색에서 ARM 이미지 선택(사용자 지시 2026-10-05)
-const INPUT: Record<string, { cluster: string; ng: { name: string; spec: string; mem: number; cpu: number; size: number; image?: string } } | undefined> = {
+const INPUT: Record<string, { cluster: string; ng: { name: string; spec: string; mem: number; cpu: number; size: number; image?: string; rootDisk?: string; rootDiskSize?: number } } | undefined> = {
   // K8S_CLUSTER / K8S_NG 로 대상 변경 가능(2026-10-06 localhost:3009 Expert 클러스터 k1f / g1f)
   AWS: { cluster: process.env.K8S_CLUSTER ?? 'k1d', ng: { name: process.env.K8S_NG ?? 'g1d', spec: 'c6g.2xlarge', mem: 16, cpu: 8, size: 1, image: 'AL2023_ARM_64_STANDARD' } },
   // GCP: K8s CSP 사이클 k4s(p4). stage 카탈로그에 e2-standard-2/4 없음 → vCPU=4 최저가 e2-highmem-4, 메모리 조건 없이 검색(2026-10-15)
+  // 2026-10-19 미실행 CSP: 타입 A 는 IV3_S17 클러스터(k{n}d)에 g{n}d, 타입 B 는 IV3_S19 클러스터(k{n}f)에 g{n}t. vCPU=4 검색(메모리 조건 없음)
+  Alibaba: { cluster: process.env.K8S_CLUSTER ?? 'k3d', ng: { name: process.env.K8S_NG ?? 'g3d', spec: 'ecs.e-c1m4.xlarge', mem: 0, cpu: 4, size: 1, rootDisk: 'cloud_essd', rootDiskSize: 40 } },
+  Tencent: { cluster: process.env.K8S_CLUSTER ?? 'k5d', ng: { name: process.env.K8S_NG ?? 'g5d', spec: 'S8.LARGE16', mem: 0, cpu: 4, size: 1, rootDisk: 'CLOUD_BSSD', rootDiskSize: 50 } },
+  IBM: { cluster: process.env.K8S_CLUSTER ?? 'k8f', ng: { name: process.env.K8S_NG ?? 'g8t', spec: 'bx2-4x16', mem: 0, cpu: 4, size: 1 } },
+  NHNCloud: { cluster: process.env.K8S_CLUSTER ?? 'k6e', ng: { name: process.env.K8S_NG ?? 'g6t', spec: 'r2.c4m16', mem: 0, cpu: 4, size: 1 } }, // IV3_S18 클러스터(타입 B)
+  NCP: { cluster: process.env.K8S_CLUSTER ?? 'k7e', ng: { name: process.env.K8S_NG ?? 'g7t', spec: 's4-g3', mem: 0, cpu: 4, size: 1 } },
+  Azure: { cluster: process.env.K8S_CLUSTER ?? 'k2f', ng: { name: process.env.K8S_NG ?? 'g2t', spec: 'Standard_E4as_v6', mem: 0, cpu: 4, size: 1 } },
   GCP: { cluster: process.env.K8S_CLUSTER ?? 'k4s', ng: { name: process.env.K8S_NG ?? 'g4t', spec: 'e2-highmem-4', mem: 0, cpu: 4, size: 1 } },
 };
 
@@ -1467,7 +1495,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV3_S21
 
-`tests/iv3/IV3_S21.spec.ts` · 55줄 · 해시 `395ed504` · [시나리오 보기](Test-Scenarios-IV3#iv3_s21)
+`tests/iv3/IV3_S21.spec.ts` · 60줄 · 해시 `9701e009` · [시나리오 보기](Test-Scenarios-IV3#iv3_s21)
 
 ````ts
 // IV3_S21: K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인 [정상, CSP별]
@@ -1484,7 +1512,12 @@ import { gotoK8s, selectNodeGroup } from '../../lib/iv3-k8s';
 
 const INPUT: Record<string, { cluster: string; ng: string; spec: string } | undefined> = {
   AWS: { cluster: process.env.K8S_CLUSTER ?? 'k1d', ng: process.env.K8S_NG ?? 'g1d', spec: 'c6g.2xlarge' }, // K8S_CLUSTER/K8S_NG: K8s CSP 사이클(k1s/g1s, 2026-10-15)
-  Azure: { cluster: 'k2e', ng: 'g2e', spec: 'Standard_B4ms' }, // IV3_S18_Azure 로 생성(타입 B, p2)
+  Azure: { cluster: process.env.K8S_CLUSTER ?? 'k2f', ng: process.env.K8S_NG ?? 'g2f', spec: 'Standard_E4as_v6' }, // 2026-10-19 IV3_S19 클러스터(이전 k2e 는 삭제됨)
+  Alibaba: { cluster: process.env.K8S_CLUSTER ?? 'k3d', ng: process.env.K8S_NG ?? 'g3d', spec: 'ecs.e-c1m4.xlarge' },
+  Tencent: { cluster: process.env.K8S_CLUSTER ?? 'k5d', ng: process.env.K8S_NG ?? 'g5d', spec: 'S8.LARGE16' },
+  IBM: { cluster: process.env.K8S_CLUSTER ?? 'k8f', ng: process.env.K8S_NG ?? 'g8f', spec: 'bx2-4x16' },
+  NHNCloud: { cluster: process.env.K8S_CLUSTER ?? 'k6e', ng: process.env.K8S_NG ?? 'g6e', spec: 'r2.c4m16' }, // IV3_S18 클러스터
+  NCP: { cluster: process.env.K8S_CLUSTER ?? 'k7e', ng: process.env.K8S_NG ?? 'g7e', spec: 's4-g3' },
   GCP: { cluster: process.env.K8S_CLUSTER ?? 'k4s', ng: process.env.K8S_NG ?? 'g4s', spec: 'e2-highmem-4' }, // K8s CSP 사이클(타입 B, p4, 2026-10-15)
 };
 

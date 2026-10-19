@@ -22,13 +22,13 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 |---|---|---|---|---|---|---|---|---|---|
 | mc-admin-cli | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | [Test-Cases-ADMIN](Test-Cases-ADMIN) |
 | mc-iam-manager | 52 | 31 | 31 | 0 | 0 | 0 | 0 | 21 | [Test-Cases-IAM](Test-Cases-IAM) |
-| mc-infra-manager | 61 | 61 | 55 | 5 | 0 | 1 | 0 | 0 | [Test-Cases-INFRA](Test-Cases-INFRA) |
+| mc-infra-manager | 61 | 61 | 49 | 11 | 0 | 1 | 0 | 0 | [Test-Cases-INFRA](Test-Cases-INFRA) |
 | mc-application-manager | 29 | 29 | 20 | 6 | 2 | 1 | 0 | 0 | [Test-Cases-APP](Test-Cases-APP) |
 | mc-workflow-manager | 19 | 19 | 17 | 1 | 1 | 0 | 0 | 0 | [Test-Cases-WF](Test-Cases-WF) |
 | mc-data-manager | 21 | 20 | 20 | 0 | 0 | 0 | 0 | 1 | [Test-Cases-DATA](Test-Cases-DATA) |
 | mc-observability | 34 | 34 | 26 | 6 | 1 | 1 | 0 | 0 | [Test-Cases-OBS](Test-Cases-OBS) |
 | mc-cost-optimizer | 20 | 20 | 12 | 1 | 0 | 7 | 0 | 0 | [Test-Cases-COST](Test-Cases-COST) |
-| **합계** | 262 | 214 | 181 | 19 | 4 | 10 | 0 | 48 | |
+| **합계** | 262 | 214 | 175 | 25 | 4 | 10 | 0 | 48 | |
 
 ## 분류 (명칭 > 대분류 > 중분류 > 소분류)
 
@@ -55,14 +55,14 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C3 | [사용자]서비스 생성 및 활용 (WF 활용) | Event Listener 관리 | Event Listener | [TC-WF-014 ~ 018](Test-Cases-WF) | 5/5 | ✅ 5 | 5/5 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | Infra/K8s 생성 | 인프라 자원 | [TC-INFRA-007 ~ 015](Test-Cases-INFRA) | 9/9 | ✅ 9 | 50/50 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | Infra/K8s 생성 | Infra | [TC-INFRA-016 ~ 019](Test-Cases-INFRA) | 4/4 | ✅ 4 | 28/28 |
-| C4 | 서비스 생성 및 활용 (WF 미활용) | Infra/K8s 생성 | K8s | [TC-INFRA-021 ~ 025](Test-Cases-INFRA) | 5/5 | ✅ 5 | 9/29 |
+| C4 | 서비스 생성 및 활용 (WF 미활용) | Infra/K8s 생성 | K8s | [TC-INFRA-021 ~ 025](Test-Cases-INFRA) | 5/5 | ✅ 4 ❌ 1 | 14/29 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | Repository | [TC-APP-001 ~ 005](Test-Cases-APP) | 5/5 | ✅ 5 | 5/5 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | SW Catalog | [TC-APP-006 ~ 012](Test-Cases-APP) | 7/7 | ✅ 5 🚧 2 | 5/7 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | VM | [TC-APP-013 ~ 015](Test-Cases-APP) | 3/3 | ❌ 3 | 19/19 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | K8s | [TC-APP-016](Test-Cases-APP) | 1/1 | ❌ 1 | 8/9 |
-| C5 | 운용 중 서비스 관리1 | 서비스 확인 및 확장 | Infra | [TC-INFRA-026 ~ 032](Test-Cases-INFRA) | 7/7 | ✅ 4 ❌ 3 | 35/48 |
-| C5 | 운용 중 서비스 관리1 | 서비스 확인 및 확장 | K8s | [TC-INFRA-033 ~ 038](Test-Cases-INFRA) | 6/6 | ✅ 6 | 13/40 |
-| C5 | 운용 중 서비스 관리1 | 인프라 자원 운용 | Data Disk | [TC-INFRA-039 ~ 044<br>TC-INFRA-060<br>TC-INFRA-062](Test-Cases-INFRA) | 8/8 | ✅ 8 | 13/48 |
+| C5 | 운용 중 서비스 관리1 | 서비스 확인 및 확장 | Infra | [TC-INFRA-026 ~ 032](Test-Cases-INFRA) | 7/7 | ✅ 4 ❌ 3 | 40/48 |
+| C5 | 운용 중 서비스 관리1 | 서비스 확인 및 확장 | K8s | [TC-INFRA-033 ~ 038](Test-Cases-INFRA) | 6/6 | ✅ 5 ❌ 1 | 15/40 |
+| C5 | 운용 중 서비스 관리1 | 인프라 자원 운용 | Data Disk | [TC-INFRA-039 ~ 044<br>TC-INFRA-060<br>TC-INFRA-062](Test-Cases-INFRA) | 8/8 | ✅ 5 ❌ 3 | 32/48 |
 | C5 | 운용 중 서비스 관리1 | 인프라 자원 운용 | NLB | [TC-INFRA-045 ~ 046<br>TC-INFRA-061](Test-Cases-INFRA) | 3/3 | ✅ 2 ❌ 1 | 4/11 |
 | C5 | 운용 중 서비스 관리1 | 인프라 자원 운용 | Custom Image | [TC-INFRA-047](Test-Cases-INFRA) | 1/1 | ✅ 1 | 9/9 |
 | C5 | 운용 중 서비스 관리1 | 애플리케이션 접속 및 활용 | 공통 | [TC-APP-017 ~ 018](Test-Cases-APP) | 2/2 | ✅ 1 ⏭️ 1 | 1/2 |
@@ -78,7 +78,7 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C6 | 인프라 모니터링/트레이싱/로깅 | 인사이트 | 이상 탐지·예측 | [TC-OBS-023 ~ 025](Test-Cases-OBS) | 3/3 | ✅ 2 ❌ 1 | 3/3 |
 | C6 | 인프라 모니터링/트레이싱/로깅 | 트레이싱/로깅 | 로깅 | [TC-OBS-026 ~ 027<br>TC-OBS-031 ~ 034](Test-Cases-OBS) | 6/6 | ✅ 5 ❌ 1 | 6/6 |
 | C6 | 인프라 모니터링/트레이싱/로깅 | 트레이싱/로깅 | 트레이싱 | [TC-OBS-028 ~ 030](Test-Cases-OBS) | 3/3 | ✅ 3 | 3/3 |
-| C7 | 운용 중 서비스 관리2 | VM/K8s 인프라 라이프 사이클 | Infra | [TC-INFRA-048 ~ 056](Test-Cases-INFRA) | 9/9 | ✅ 9 | 42/65 |
+| C7 | 운용 중 서비스 관리2 | VM/K8s 인프라 라이프 사이클 | Infra | [TC-INFRA-048 ~ 056](Test-Cases-INFRA) | 9/9 | ✅ 8 ❌ 1 | 52/65 |
 | C7 | 운용 중 서비스 관리2 | VM/K8s 인프라 라이프 사이클 | K8s | [TC-INFRA-057 ~ 059](Test-Cases-INFRA) | 3/3 | ✅ 2 ❌ 1 | 11/27 |
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | 사전 작업 | [TC-DATA-001](Test-Cases-DATA) | 0/1 | 📝 1 | 0/0 |
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | 콘솔 연동 | [TC-DATA-002 ~ 003](Test-Cases-DATA) | 2/2 | ✅ 2 | 2/2 |

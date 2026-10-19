@@ -7,22 +7,22 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 
 | 시나리오 | 파일 | 줄 | 해시 |
 |---|---|---|---|
-| [IV4_S01](#iv4_s01) | `tests/iv4/IV4_S01.spec.ts` | 79 | 7a101d88 |
-| [IV4_S02](#iv4_s02) | `tests/iv4/IV4_S02.spec.ts` | 51 | 738a1434 |
+| [IV4_S01](#iv4_s01) | `tests/iv4/IV4_S01.spec.ts` | 81 | 4419b04d |
+| [IV4_S02](#iv4_s02) | `tests/iv4/IV4_S02.spec.ts` | 58 | 4b739234 |
 | [IV4_S03](#iv4_s03) | `tests/iv4/IV4_S03.spec.ts` | 74 | c2dd181d |
-| [IV4_S04](#iv4_s04) | `tests/iv4/IV4_S04.spec.ts` | 51 | c607d05b |
+| [IV4_S04](#iv4_s04) | `tests/iv4/IV4_S04.spec.ts` | 52 | 182566fa |
 | [IV4_S05](#iv4_s05) | `tests/iv4/IV4_S05.spec.ts` | 52 | 5c97b822 |
 | [IV4_S06](#iv4_s06) | `tests/iv4/IV4_S06.spec.ts` | 116 | 969c710b |
 | [IV4_S07](#iv4_s07) | `tests/iv4/IV4_S07.spec.ts` | 133 | d31bf558 |
 | [IV4_S08](#iv4_s08) | `tests/iv4/IV4_S08.spec.ts` | 181 | ed079740 |
-| [IV4_S09](#iv4_s09) | `tests/iv4/IV4_S09.spec.ts` | 63 | a296c449 |
-| [IV4_S10](#iv4_s10) | `tests/iv4/IV4_S10.spec.ts` | 63 | f1ab3590 |
+| [IV4_S09](#iv4_s09) | `tests/iv4/IV4_S09.spec.ts` | 75 | 39c83114 |
+| [IV4_S10](#iv4_s10) | `tests/iv4/IV4_S10.spec.ts` | 72 | 6403b327 |
 | [IV4_S11](#iv4_s11) | `tests/iv4/IV4_S11.spec.ts` | 154 | 843bc4e6 |
 | [IV4_S12](#iv4_s12) | `tests/iv4/IV4_S12.spec.ts` | 85 | e7a5e620 |
 | [IV4_S13](#iv4_s13) | `tests/iv4/IV4_S13.spec.ts` | 91 | e725873d |
 | [IV4_S14](#iv4_s14) | `tests/iv4/IV4_S14.spec.ts` | 54 | afbc3978 |
-| [IV4_S15](#iv4_s15) | `tests/iv4/IV4_S15.spec.ts` | 47 | 72fbae64 |
-| [IV4_S16](#iv4_s16) | `tests/iv4/IV4_S16.spec.ts` | 49 | 5a2517b7 |
+| [IV4_S15](#iv4_s15) | `tests/iv4/IV4_S15.spec.ts` | 48 | c5ec5286 |
+| [IV4_S16](#iv4_s16) | `tests/iv4/IV4_S16.spec.ts` | 56 | 6508d95a |
 | [IV4_S17](#iv4_s17) | `tests/iv4/IV4_S17.spec.ts` | 33 | 70952fab |
 | [IV4_S18](#iv4_s18) | `tests/iv4/IV4_S18.spec.ts` | 45 | 07d046aa |
 | [IV4_S19](#iv4_s19) | `tests/iv4/IV4_S19.spec.ts` | 40 | 99e3f989 |
@@ -30,7 +30,7 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 
 ## IV4_S01
 
-`tests/iv4/IV4_S01.spec.ts` · 79줄 · 해시 `7a101d88` · [시나리오 보기](Test-Scenarios-IV4#iv4_s01)
+`tests/iv4/IV4_S01.spec.ts` · 81줄 · 해시 `4419b04d` · [시나리오 보기](Test-Scenarios-IV4#iv4_s01)
 
 ````ts
 // IV4_S01: Infra Node 라이프사이클 ①: 상세(nodegroup·node) 확인 → Node Reboot [정상, CSP별]
@@ -56,7 +56,9 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
   test(`${tid("IV4_S01", c)} ` + "Infra Node 라이프사이클 ①: 상세(nodegroup·node) 확인 → Node Reboot", async ({ page }) => {
     test.setTimeout(20 * 60_000);
     const name = infraName(c);
-    const [ng, ngB] = infraNodegroups(c);
+    const [ng0, ngB] = infraNodegroups(c);
+    // IV4_POWER_NG=<nodegroup>: 대상 nodegroup 지정(IV4_S11 의 IV4_NG=삭제 대상과 구분)(2026-10-19 Azure: g2-1 일반화로 삭제 → MyImage 로 추가한 g2b 로 진행)
+    const ng = process.env.IV4_POWER_NG || ng0;
 
     await loginAndSettle(page, ADMIN.id, ADMIN.pw);
     await gotoInfraList(page);
@@ -115,7 +117,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV4_S02
 
-`tests/iv4/IV4_S02.spec.ts` · 51줄 · 해시 `738a1434` · [시나리오 보기](Test-Scenarios-IV4#iv4_s02)
+`tests/iv4/IV4_S02.spec.ts` · 58줄 · 해시 `4b739234` · [시나리오 보기](Test-Scenarios-IV4#iv4_s02)
 
 ````ts
 // IV4_S02: [K8s] K8s NodeGroup(K8s node) Scale out (1→2) [정상, CSP별]  (Scale in 은 IV4_S16 으로 분리, 사용자 지시 2026-10-07)
@@ -132,7 +134,14 @@ import { editScaling, gotoK8s, selectNodeGroup } from '../../lib/iv3-k8s';
 
 const INPUT: Record<string, { cluster: string; ng: string } | undefined> = {
   AWS: { cluster: process.env.K8S_CLUSTER ?? 'k1d', ng: process.env.K8S_NG ?? 'g1d' },
-  GCP: { cluster: process.env.K8S_CLUSTER ?? 'k4s', ng: process.env.K8S_NG ?? 'g4s' }, // K8s CSP 사이클(p4, 2026-10-15)
+  GCP: { cluster: process.env.K8S_CLUSTER ?? 'k4s', ng: process.env.K8S_NG ?? 'g4s' },
+  // 2026-10-19 미실행 CSP: 타입 A 는 k{n}d/g{n}d, 타입 B 는 k{n}f/g{n}f
+  Alibaba: { cluster: process.env.K8S_CLUSTER ?? 'k3d', ng: process.env.K8S_NG ?? 'g3d' },
+  Tencent: { cluster: process.env.K8S_CLUSTER ?? 'k5d', ng: process.env.K8S_NG ?? 'g5d' },
+  IBM: { cluster: process.env.K8S_CLUSTER ?? 'k8f', ng: process.env.K8S_NG ?? 'g8f' },
+  Azure: { cluster: process.env.K8S_CLUSTER ?? 'k2f', ng: process.env.K8S_NG ?? 'g2f' },
+  NHNCloud: { cluster: process.env.K8S_CLUSTER ?? 'k6e', ng: process.env.K8S_NG ?? 'g6e' }, // IV3_S18 클러스터(2026-10-19)
+  NCP: { cluster: process.env.K8S_CLUSTER ?? 'k7e', ng: process.env.K8S_NG ?? 'g7e' }, // K8s CSP 사이클(p4, 2026-10-15)
 };
 
 async function scaleTo(page: import('@playwright/test').Page, prj: string, cluster: string, ng: string, target: number) {
@@ -252,7 +261,7 @@ test(`${tid('IV4_S03')} 멀티 CSP Infra 제어: nodegroup별 CSP 확인 → Nod
 
 ## IV4_S04
 
-`tests/iv4/IV4_S04.spec.ts` · 51줄 · 해시 `c607d05b` · [시나리오 보기](Test-Scenarios-IV4#iv4_s04)
+`tests/iv4/IV4_S04.spec.ts` · 52줄 · 해시 `182566fa` · [시나리오 보기](Test-Scenarios-IV4#iv4_s04)
 
 ````ts
 // IV4_S04: Infra Node 라이프사이클 ②-1: Suspend → Suspended 확인 [정상, CSP별]  (Resume 은 IV4_S15 로 분리, 사용자 승인 2026-10-07)
@@ -275,7 +284,8 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
   test(`${tid("IV4_S04", c)} ` + "[Infra] Infra Node 라이프사이클 ②-1: Suspend → Suspended 확인", async ({ page }) => {
     test.setTimeout(40 * 60_000);
     const name = infraName(c);
-    const ng = infraNodegroups(c)[0];
+    // IV4_POWER_NG=<nodegroup>: 대상 nodegroup 지정(IV4_S11 의 IV4_NG=삭제 대상과 구분)(2026-10-19 Azure: g2-1 일반화로 삭제 → MyImage 로 추가한 g2b 로 진행)
+    const ng = process.env.IV4_POWER_NG || infraNodegroups(c)[0];
     test.info().annotations.push({ type: 'target', description: `Infra node (K8s 아님): infra=${name}, nodegroup=${ng}` });
 
     await loginAndSettle(page, ADMIN.id, ADMIN.pw);
@@ -815,7 +825,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV4_S09
 
-`tests/iv4/IV4_S09.spec.ts` · 63줄 · 해시 `a296c449` · [시나리오 보기](Test-Scenarios-IV4#iv4_s09)
+`tests/iv4/IV4_S09.spec.ts` · 75줄 · 해시 `39c83114` · [시나리오 보기](Test-Scenarios-IV4#iv4_s09)
 
 ````ts
 // IV4_S09: Infra Node 라이프사이클 ③: Node Terminate [정상, CSP별]
@@ -829,6 +839,8 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 // 안전: 대상은 g{n}-1 이 아닌 node(IV4_S07 추가분)만. 없으면 선행 미충족으로 실패(g{n}-1 을 대신 지우지 않는다).
 // nodeMenuAction 이 대상 외 체크를 모두 해제하고 "체크된 node 가 대상 하나"임을 확인한 뒤 실행한다.
 // 목록(List of Infra) ⌄ 메뉴 Terminate 는 Infra 전체 대상(MciTerminate) → 사용하지 않는다. 2026-10-02 기준 미실행.
+// IV4_TARGET_NODE=<node>: 대상 node 직접 지정(2026-10-19 Azure: IV3_S06 MyImage 로 일반화돼 재시작 불가한 g2-1 을 Terminate/Delete — 사용자 결정).
+//   지정 시 시작 상태 Running 조건은 기록만 하고, 대상 외 node(다른 nodegroup 포함)의 상태 불변을 확인한다.
 
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid, infraName, infraNodegroups, ADMIN } from '../../lib/data';
@@ -840,7 +852,9 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     test.setTimeout(30 * 60_000);
     const name = infraName(c);
     const ng = infraNodegroups(c)[0];
-    const keep = `${ng}-1`;
+    const forced = process.env.IV4_TARGET_NODE;
+    const ngOf = (n: string) => n.replace(/-\d+$/, '');
+    let keep = `${ng}-1`;
 
     await loginAndSettle(page, ADMIN.id, ADMIN.pw);
     await gotoInfraList(page);
@@ -852,13 +866,21 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     await openInfraDetail(page, name);
     const nodes = await nodeNames(page);
     test.info().annotations.push({ type: 'nodes', description: nodes.join(', ') });
-    const candidates = nodes.filter((n) => n.startsWith(`${ng}-`) && n !== keep);
-    expect(candidates.length, `선행: IV4_S07 로 추가된 node 존재 (${ng}-1 외)`).toBeGreaterThan(0);
-    const target = candidates[candidates.length - 1];
+    let target: string;
+    if (forced) {
+      expect(nodes, `지정 대상 ${forced} 존재`).toContain(forced);
+      target = forced;
+      keep = nodes.find((n) => n !== forced) ?? '';
+    } else {
+      const candidates = nodes.filter((n) => n.startsWith(`${ng}-`) && n !== keep);
+      expect(candidates.length, `선행: IV4_S07 로 추가된 node 존재 (${ng}-1 외)`).toBeGreaterThan(0);
+      target = candidates[candidates.length - 1];
+    }
     // 대상 외 node 는 '영향 없음' = Terminate 전후 상태 동일(Running 이어야 한다는 가정은 하지 않는다: 앞 시나리오에서 Suspended 일 수 있음, 2026-10-07)
-    const keepBefore = nodes.includes(keep) ? (await readNodeInfo(page, ng, keep)).status : '';
-    const info = await readNodeInfo(page, ng, target);
-    expect(info.status, `${target} 시작 Node Status`).toMatch(/^Running/i);
+    const keepBefore = nodes.includes(keep) ? (await readNodeInfo(page, ngOf(keep), keep)).status : '';
+    const info = await readNodeInfo(page, ngOf(target), target);
+    test.info().annotations.push({ type: 'target', description: `${target} 시작 상태=${info.status}${forced ? ' (IV4_TARGET_NODE 지정)' : ''} / 대상 외=${keep}:${keepBefore}` });
+    if (!forced) expect(info.status, `${target} 시작 Node Status`).toMatch(/^Running/i);
 
     // 3~4. Terminate → Completed
     const reqId = await nodeMenuAction(page, target, 'Terminate');
@@ -866,14 +888,14 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     await waitAsyncRequest(page, reqId, 15 * 60_000);
 
     // 5. Terminated
-    expect(await waitNodeStatus(page, name, ng, target, /^Terminated/i), `${target} Terminated`).toMatch(/^Terminated/i);
+    expect(await waitNodeStatus(page, name, ngOf(target), target, /^Terminated/i), `${target} Terminated`).toMatch(/^Terminated/i);
     const c1 = await infraCounts(page, name);
     test.info().annotations.push({ type: 'list-after', description: c1.cells });
     expect(c1.terminated, '목록 Terminated 열 +1').toBe(c0.terminated + 1);
 
     // 6. 나머지 node 영향 없음
     if (nodes.includes(keep)) {
-      const keepAfter = (await readNodeInfo(page, ng, keep)).status;
+      const keepAfter = (await readNodeInfo(page, ngOf(keep), keep)).status;
       test.info().annotations.push({ type: 'non-target', description: `${keep}: ${keepBefore} → ${keepAfter} (대상 외 node 상태 변화 없어야 함)` });
       expect(keepAfter, `${keep} 상태 변화 없음(Terminate 대상 ${target} 외)`).toBe(keepBefore);
     }
@@ -884,7 +906,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV4_S10
 
-`tests/iv4/IV4_S10.spec.ts` · 63줄 · 해시 `f1ab3590` · [시나리오 보기](Test-Scenarios-IV4#iv4_s10)
+`tests/iv4/IV4_S10.spec.ts` · 72줄 · 해시 `6403b327` · [시나리오 보기](Test-Scenarios-IV4#iv4_s10)
 
 ````ts
 // IV4_S10: Infra Node 라이프사이클 ④: Terminated Node Delete [정상, CSP별]
@@ -897,6 +919,8 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 //
 // 안전: 대상은 Node Status=Terminated 인 node 만(Running node 는 지우지 않는다). 없으면 선행 미충족으로 실패.
 // 목록(List of Infra) ⌄ 메뉴 Delete 는 Infra 전체 삭제(MciDelete) → 사용하지 않는다(Infra 삭제는 CL_S01). 2026-10-02 기준 미실행.
+// IV4_TARGET_NODE=<node>: 대상 node 직접 지정(2026-10-19 Azure: IV3_S06 MyImage 로 일반화돼 재시작 불가한 g2-1 을 Delete(IV4_S09 로 Terminated) — 사용자 결정).
+//   지정 시 시작 상태 Running 조건은 기록만 하고, 대상 외 node(다른 nodegroup 포함)의 상태 불변을 확인한다.
 
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid, infraName, infraNodegroups, ADMIN } from '../../lib/data';
@@ -908,7 +932,9 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     test.setTimeout(30 * 60_000);
     const name = infraName(c);
     const ng = infraNodegroups(c)[0];
-    const keep = `${ng}-1`;
+    const forced = process.env.IV4_TARGET_NODE;
+    const ngOf = (n: string) => n.replace(/-\d+$/, '');
+    let keep = `${ng}-1`;
 
     await loginAndSettle(page, ADMIN.id, ADMIN.pw);
     await gotoInfraList(page);
@@ -921,12 +947,17 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     const nodes = await nodeNames(page);
     test.info().annotations.push({ type: 'nodes', description: nodes.join(', ') });
     let target = '';
-    for (const n of nodes.filter((x) => x.startsWith(`${ng}-`) && x !== keep).reverse()) {
-      if (/^Terminated/i.test((await readNodeInfo(page, ng, n)).status)) { target = n; break; }
+    if (forced) {
+      keep = nodes.find((n) => n !== forced) ?? '';
+      if (nodes.includes(forced) && /^Terminated/i.test((await readNodeInfo(page, ngOf(forced), forced)).status)) target = forced;
+    } else {
+      for (const n of nodes.filter((x) => x.startsWith(`${ng}-`) && x !== keep).reverse()) {
+        if (/^Terminated/i.test((await readNodeInfo(page, ng, n)).status)) { target = n; break; }
+      }
     }
     expect(target, '선행: IV4_S09 로 Terminated 된 node 존재').not.toBe('');
     // 대상 외 node 는 '영향 없음' = Delete 전후 상태 동일(Running 이어야 한다는 가정은 하지 않는다, 2026-10-07)
-    const keepBefore = nodes.includes(keep) ? (await readNodeInfo(page, ng, keep)).status : '';
+    const keepBefore = nodes.includes(keep) ? (await readNodeInfo(page, ngOf(keep), keep)).status : '';
 
     // 3~4. Delete → Completed
     const reqId = await nodeMenuAction(page, target, 'Delete');
@@ -934,7 +965,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     await waitAsyncRequest(page, reqId, 15 * 60_000);
 
     // 5. Node List 에서 사라짐, Total Nodes -1, Terminated 감소
-    expect(await waitNodeStatus(page, name, ng, target, /^\(없음\)$/), `${target} Node List 에서 삭제`).toBe('(없음)');
+    expect(await waitNodeStatus(page, name, ngOf(target), target, /^\(없음\)$/), `${target} Node List 에서 삭제`).toBe('(없음)');
     const c1 = await infraCounts(page, name);
     test.info().annotations.push({ type: 'list-after', description: c1.cells });
     expect(c1.total, '목록 Total Nodes -1').toBe(c0.total - 1);
@@ -942,7 +973,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
     // 6. 나머지 node 영향 없음
     if ((await nodeNames(page)).includes(keep)) {
-      const keepAfter = (await readNodeInfo(page, ng, keep)).status;
+      const keepAfter = (await readNodeInfo(page, ngOf(keep), keep)).status;
       test.info().annotations.push({ type: 'non-target', description: `${keep}: ${keepBefore} → ${keepAfter} (대상 외 node 상태 변화 없어야 함)` });
       expect(keepAfter, `${keep} 상태 변화 없음(Delete 대상 ${target} 외)`).toBe(keepBefore);
     }
@@ -1361,7 +1392,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV4_S15
 
-`tests/iv4/IV4_S15.spec.ts` · 47줄 · 해시 `72fbae64` · [시나리오 보기](Test-Scenarios-IV4#iv4_s15)
+`tests/iv4/IV4_S15.spec.ts` · 48줄 · 해시 `c5ec5286` · [시나리오 보기](Test-Scenarios-IV4#iv4_s15)
 
 ````ts
 // IV4_S15: Infra Node 라이프사이클 ②-2: Resume → Running 확인 [정상, CSP별]  (IV4_S04 Suspend 의 후속, 사용자 승인 2026-10-07)
@@ -1380,7 +1411,8 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
   test(`${tid("IV4_S15", c)} ` + "[Infra] Infra Node 라이프사이클 ②-2: Resume → Running 확인", async ({ page }) => {
     test.setTimeout(40 * 60_000);
     const name = infraName(c);
-    const ng = infraNodegroups(c)[0];
+    // IV4_POWER_NG=<nodegroup>: 대상 nodegroup 지정(IV4_S11 의 IV4_NG=삭제 대상과 구분)(2026-10-19 Azure: g2-1 일반화로 삭제 → MyImage 로 추가한 g2b 로 진행)
+    const ng = process.env.IV4_POWER_NG || infraNodegroups(c)[0];
     test.info().annotations.push({ type: 'target', description: `Infra node (K8s 아님): infra=${name}, nodegroup=${ng}` });
 
     await loginAndSettle(page, ADMIN.id, ADMIN.pw);
@@ -1414,7 +1446,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV4_S16
 
-`tests/iv4/IV4_S16.spec.ts` · 49줄 · 해시 `5a2517b7` · [시나리오 보기](Test-Scenarios-IV4#iv4_s16)
+`tests/iv4/IV4_S16.spec.ts` · 56줄 · 해시 `6508d95a` · [시나리오 보기](Test-Scenarios-IV4#iv4_s16)
 
 ````ts
 // IV4_S16: [K8s] K8s NodeGroup(K8s node) Scale in (2→1) [정상, CSP별]  (IV4_S02 Scale out 의 후속, 사용자 지시 2026-10-07)
@@ -1431,7 +1463,14 @@ import { editScaling, gotoK8s, selectNodeGroup } from '../../lib/iv3-k8s';
 
 const INPUT: Record<string, { cluster: string; ng: string } | undefined> = {
   AWS: { cluster: process.env.K8S_CLUSTER ?? 'k1d', ng: process.env.K8S_NG ?? 'g1d' },
-  GCP: { cluster: process.env.K8S_CLUSTER ?? 'k4s', ng: process.env.K8S_NG ?? 'g4s' }, // K8s CSP 사이클(p4, 2026-10-15)
+  GCP: { cluster: process.env.K8S_CLUSTER ?? 'k4s', ng: process.env.K8S_NG ?? 'g4s' },
+  // 2026-10-19 미실행 CSP: 타입 A 는 k{n}d/g{n}d, 타입 B 는 k{n}f/g{n}f
+  Alibaba: { cluster: process.env.K8S_CLUSTER ?? 'k3d', ng: process.env.K8S_NG ?? 'g3d' },
+  Tencent: { cluster: process.env.K8S_CLUSTER ?? 'k5d', ng: process.env.K8S_NG ?? 'g5d' },
+  IBM: { cluster: process.env.K8S_CLUSTER ?? 'k8f', ng: process.env.K8S_NG ?? 'g8f' },
+  Azure: { cluster: process.env.K8S_CLUSTER ?? 'k2f', ng: process.env.K8S_NG ?? 'g2f' },
+  NHNCloud: { cluster: process.env.K8S_CLUSTER ?? 'k6e', ng: process.env.K8S_NG ?? 'g6e' }, // IV3_S18 클러스터(2026-10-19)
+  NCP: { cluster: process.env.K8S_CLUSTER ?? 'k7e', ng: process.env.K8S_NG ?? 'g7e' }, // K8s CSP 사이클(p4, 2026-10-15)
 };
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {

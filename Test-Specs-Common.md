@@ -17,11 +17,11 @@
 | [lib/cost.ts](#libcostts) | 139 | d69da166 |
 | [lib/credentials.ts](#libcredentialsts) | 119 | 0acb8c5e |
 | [lib/data.ts](#libdatats) | 138 | 2f346d65 |
-| [lib/fixtures.ts](#libfixturests) | 84 | a71f8f2b |
+| [lib/fixtures.ts](#libfixturests) | 86 | 7dc87fb6 |
 | [lib/forms.ts](#libformsts) | 184 | 097a9dfb |
 | [lib/groups.ts](#libgroupsts) | 206 | 22dfda0e |
-| [lib/infra.ts](#libinfrats) | 476 | c4531357 |
-| [lib/iv3-k8s.ts](#libiv3-k8sts) | 298 | 628097d3 |
+| [lib/infra.ts](#libinfrats) | 505 | e5c38d1b |
+| [lib/iv3-k8s.ts](#libiv3-k8sts) | 304 | 863e3d37 |
 | [lib/iv3-mc10.ts](#libiv3-mc10ts) | 149 | edd949fa |
 | [lib/iv3-wf.ts](#libiv3-wfts) | 314 | 475b2fb4 |
 | [lib/iv4-infra.ts](#libiv4-infrats) | 448 | 450851f7 |
@@ -466,7 +466,7 @@ export const tid = (scn: string, csp?: Csp) => (csp ? `${scn}_${csp.code}` : scn
 
 ## lib/fixtures.ts
 
-해시 `a71f8f2b` · 84줄
+해시 `7dc87fb6` · 86줄
 
 ````ts
 import { test as base, expect } from '@playwright/test';
@@ -536,6 +536,8 @@ export const test = base.extend<{ dialogs: string[]; recording: void; netRetry: 
   recording: [
     async ({ page }, use, testInfo) => {
       await use();
+      // 마지막 액션 결과가 녹화에 남도록 3초 뒤 종료(사용자 지시 2026-10-19, PASS/FAIL 공통)
+      if (!page.isClosed()) await page.waitForTimeout(3000).catch(() => {});
       const video = page.video();
       await page.close();
       if (!video) return;
@@ -959,7 +961,7 @@ export const groupToasts = async (page: Page) =>
 
 ## lib/infra.ts
 
-해시 `c4531357` · 476줄
+해시 `e5c38d1b` · 505줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -1074,7 +1076,7 @@ export async function waitInfraRunning(page: Page, name: string, timeoutMs = 20 
  * plus: 폼을 여는 버튼 — Add Infra 는 '+ NodeGroup', 기존 Infra 의 Add server(#addserver) 화면은 '+ Node'(#vm_plusVmIcon).
  * 반환: 선택된 connection, image
  */
-export async function addNodeGroup(page: Page, c: Csp, ngName: string, size = 1, plus?: Locator) {
+export async function addNodeGroup(page: Page, c: Csp, ngName: string, size = 1, plus?: Locator, opts: { myImage?: string } = {}) {
   const inp = INFRA_INPUT[c.code]!;
   await (plus ?? page.getByText('+ NodeGroup').first()).click();
   await page.locator('#ep_name').waitFor();
@@ -1105,6 +1107,24 @@ export async function addNodeGroup(page: Page, c: Csp, ngName: string, size = 1,
   // Image: Image Recommendation 팝업(#image-search). Provider/Region 은 Spec 에서 자동 입력
   await page.locator('a[onclick*="validateAndOpenImageModal"]:visible').first().click();
   const im = page.locator('#image-search');
+  if (opts.myImage) {
+    // Image Source=MyImage 라디오 → 같은 Provider/Region 의 MyImage 목록(GetAllCustomImage)에서 이름으로 선택(2026-10-19 Azure img2)
+    await im.locator('#image-source-myimage').check();
+    const mine = im.locator('.tabulator-row').filter({ hasText: opts.myImage }).first();
+    await expect(mine, `MyImage 목록에 ${opts.myImage}`).toBeVisible({ timeout: 60_000 });
+    test.info().annotations.push({ type: 'myimage-row', description: (await mine.innerText()).replace(/\s+/g, ' ').slice(0, 200) });
+    await mine.locator('.tabulator-cell').nth(2).click(); // 행 중앙 클릭 금지(가로 스크롤 시 빗나감)
+    await im.getByRole('button', { name: 'Apply' }).click();
+    const image = await page.locator('#ep_imageId').inputValue();
+    expect(image, `Image 선택(MyImage ${opts.myImage})`).not.toBe('');
+    await applyExpertNet(page, inp);
+    await page.locator('#ep_vm_add_cnt').fill(String(size));
+    await page.locator('#express_done_btn').click();
+    await confirmModal(page, 'NodeGroup Done');
+    await expect(page.getByText(`${ngName}(${size})`).first(), `NodeGroup 카드 ${ngName}(${size})`).toBeVisible();
+    test.info().annotations.push({ type: 'nodegroup', description: `${ngName}: conn=${conn}, spec=${inp.spec}, image=${image}(MyImage ${opts.myImage}), size=${size}` });
+    return { conn, image };
+  }
   await im.locator('#assist_os_type').fill(inp.os);
   await im.locator('a[onclick*="getRecommendImageInfo"]').click();
   // 지정 이미지(inp.image)가 결과에 있으면 BASIC/GPU/상태 열 조건 없이 그 행을 선택 — KT 는 열이 BASIC / OS TYPE / IMAGE NAME 뿐이라 아래 필터가 맞지 않는다(2026-10-08)
@@ -1168,21 +1188,32 @@ async function applyExpertNet(page: Page, inp: InfraInput) {
  * 기존 Infra 에 NodeGroup 추가: 상세 Node List 'Add server'(#addserver, ⌄ 메뉴 'New' 와 같은 화면) → '+ Node' → Node Configuration → Done → Deploy.
  * 2026-10-05 프로브 확인: #extend_mci_name(Infra 이름 고정), #vm_deploy_algorithm, #vm_plusVmIcon, Deploy(deployVm)
  */
-export async function addNodeGroupToInfra(page: Page, c: Csp, infra: string, ngName: string, size = 1) {
+export async function addNodeGroupToInfra(page: Page, c: Csp, infra: string, ngName: string, size = 1, opts: { myImage?: string } = {}) {
+  // Deploy 요청의 API 기록(2026-10-19 Azure g2b: 'NodeGroup add — in progress' 토스트만 뜨고 PostInfraNodeGroupDynamic 이 서버에 도달하지 않음)
+  const apiLog: string[] = [];
+  page.on('console', (m) => { if (m.type() === 'error') apiLog.push(`console.error ${m.text().slice(0, 300)}`); });
+  page.on('pageerror', (e) => apiLog.push(`pageerror ${e.message.slice(0, 300)}`));
+  page.on('request', (r) => { if (r.method() === 'POST' && /\/api\/mc-infra-manager\//.test(r.url())) apiLog.push(`→ POST ${r.url().replace(/^.*mc-infra-manager\//, '')} ${(r.postData() ?? '').slice(0, 400)}`); });
+  page.on('response', async (r) => {
+    if (r.request().method() === 'POST' && /\/api\/mc-infra-manager\//.test(r.url())) apiLog.push(`← ${r.status()} ${r.url().replace(/^.*mc-infra-manager\//, '')} ${(await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 400)}`);
+  });
+  page.on('requestfailed', (r) => { if (/\/api\//.test(r.url())) apiLog.push(`✗ ${r.method()} ${r.url().replace(/^.*\/api\//, '')} ${r.failure()?.errorText}`); });
   await openInfraDetail(page, infra);
   await page.getByText('Add server').first().click();
   await expect(page.locator('#extend_mci_name')).toHaveValue(infra, { timeout: 20_000 });
-  const r = await addNodeGroup(page, c, ngName, size, page.locator('#vm_plusVmIcon'));
+  const r = await addNodeGroup(page, c, ngName, size, page.locator('#vm_plusVmIcon'), opts);
   await page.getByRole('button', { name: 'Deploy', exact: true }).click();
   await confirmModal(page, 'Add server Deploy', 10_000);
   await page.waitForTimeout(3000);
   const t = (await toasts(page)).map((s) => s.replace(/\s+/g, ' ')).filter(Boolean);
   test.info().annotations.push({ type: 'deploy-toast', description: t.join(' | ').slice(0, 300) || '(없음)' });
+  await page.waitForTimeout(15_000);
+  test.info().annotations.push({ type: 'deploy-api-log', description: apiLog.join(' || ').slice(0, 3000) || '(POST 없음)' });
   return r;
 }
 
 /** 목록에서 Infra 의 전체 노드 수가 n 이상이고 Running 수 = 전체 가 될 때까지 대기 */
-export async function waitInfraNodes(page: Page, name: string, n: number, timeoutMs = 20 * 60_000) {
+export async function waitInfraNodes(page: Page, name: string, n: number, timeoutMs = 20 * 60_000, minRunning?: number) {
   const end = Date.now() + timeoutMs;
   let cells: Record<string, string> = {};
   for (;;) {
@@ -1191,7 +1222,7 @@ export async function waitInfraNodes(page: Page, name: string, n: number, timeou
     if (await row.count()) {
       cells = await rowCells(row.first());
       const total = Number(cells['statusCount.countTotal']); const run = Number(cells['statusCount.countRunning']);
-      if (total >= n && run === total) return cells;
+      if (total >= n && (minRunning !== undefined ? run >= minRunning : run === total)) return cells;
       if (Number(cells['statusCount.countFailed']) > 0) throw new Error(`${name} 노드 Failed: ${JSON.stringify(cells)}`);
     }
     if (Date.now() > end) throw new Error(`${name} 노드 ${n}개 Running 미도달: ${JSON.stringify(cells)}`);
@@ -1441,7 +1472,7 @@ export const diskTargetBlocker = (c: Csp) => (DISK_TARGET[c.code] ? undefined : 
 
 ## lib/iv3-k8s.ts
 
-해시 `628097d3` · 298줄
+해시 `863e3d37` · 304줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -1541,7 +1572,7 @@ export async function openCluster(page: Page, name: string) {
   return body.slice(i, i + 2500);
 }
 
-export interface NodeGroupInput { name: string; spec: string; mem: number; cpu: number; size: number; image?: string }
+export interface NodeGroupInput { name: string; spec: string; mem: number; cpu: number; size: number; image?: string; rootDisk?: string; rootDiskSize?: number }
 
 /**
  * 상세 'Add NodeGroup' → Add node(#addnode) → '+ NodeGroup'(#addnodegroup_plusIcon) → NodeGroup Configuration:
@@ -1582,6 +1613,12 @@ export async function addNodeGroupForm(page: Page, ng: NodeGroupInput, opts: { e
   }
   const keys = await page.locator('#node_sshkey option').evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value).filter(Boolean));
   if (keys.length) await page.locator('#node_sshkey').selectOption(keys[0]);
+  // 루트 디스크(2026-10-19): Alibaba cloud_essd 40GB, Tencent CLOUD_BSSD 50GB 필수(기본값이면 실패/node 0대)
+  for (const [id, v] of [['node_rootdisk', ng.rootDisk], ['node_rootdisksize', ng.rootDiskSize]] as const) {
+    if (v === undefined) continue;
+    const el = page.locator(`#${id}`);
+    if ((await el.evaluate((e) => e.tagName)) === 'SELECT') await el.selectOption(String(v)); else await el.fill(String(v));
+  }
   await page.locator('#node_desirednodesize').fill(String(ng.size));
   const vals = await page.evaluate(() => ['node_cluster_name', 'node_name', 'node_specid', 'node_imageid', 'node_sshkey', 'node_rootdisk', 'node_rootdisksize', 'node_desirednodesize']
     .map((i) => `${i}=${(document.getElementById(i) as any)?.value}`).join(', '));

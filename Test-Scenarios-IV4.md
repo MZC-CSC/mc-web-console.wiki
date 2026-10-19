@@ -7,21 +7,21 @@
 
 | 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
 |---|---|---|---|---|---|
-| [IV4_S01](#iv4_s01) | [TC-INFRA-048](Test-Cases-INFRA#tc-infra-048) | Infra Node 라이프사이클 ①: 상세(nodegroup·node) 확인 → Node Reboot | 정상 | ✅ 8건 · 🚧 Azure | [IV4_S01](Test-Specs-IV4#iv4_s01) |
+| [IV4_S01](#iv4_s01) | [TC-INFRA-048](Test-Cases-INFRA#tc-infra-048) | Infra Node 라이프사이클 ①: 상세(nodegroup·node) 확인 → Node Reboot | 정상 | ✅ 9건 | [IV4_S01](Test-Specs-IV4#iv4_s01) |
 | [IV4_S02](#iv4_s02) | [TC-INFRA-035](Test-Cases-INFRA#tc-infra-035) | [K8s] K8s NodeGroup(K8s node) Scale out (1→2)  ※ Scale in 은 IV4_S16, Infra NodeGroup scale 은 IV4_S07 | 정상 | ✅ AWS, Alibaba, GCP · 🚧 Azure · ⏭️ KT · ⬜ Tencent, NHN Cloud, NCP, IBM | [IV4_S02](Test-Specs-IV4#iv4_s02) |
 | [IV4_S03](#iv4_s03) | [TC-INFRA-049](Test-Cases-INFRA#tc-infra-049) | 멀티 CSP Infra 제어: nodegroup별 CSP 확인 → Node reboot | 정상 | ✅ 공통 | [IV4_S03](Test-Specs-IV4#iv4_s03) |
-| [IV4_S04](#iv4_s04) | [TC-INFRA-050](Test-Cases-INFRA#tc-infra-050) | [Infra] Infra Node 라이프사이클 ②-1: Suspend → Suspended 확인  (Resume 은 IV4_S15) | 정상 | ✅ 8건 · 🚧 Azure | [IV4_S04](Test-Specs-IV4#iv4_s04) |
+| [IV4_S04](#iv4_s04) | [TC-INFRA-050](Test-Cases-INFRA#tc-infra-050) | [Infra] Infra Node 라이프사이클 ②-1: Suspend → Suspended 확인  (Resume 은 IV4_S15) | 정상 | ✅ 9건 | [IV4_S04](Test-Specs-IV4#iv4_s04) |
 | [IV4_S05](#iv4_s05) | [TC-INFRA-052](Test-Cases-INFRA#tc-infra-052) | CSP 테스트 종료: Infra 전체 중지 (비용 방지, 녹화 선택) | 정상 | ✅ 9건 | [IV4_S05](Test-Specs-IV4#iv4_s05) |
 | [IV4_S06](#iv4_s06) | [TC-INFRA-028](Test-Cases-INFRA#tc-infra-028) | Infra Terminal 접속 (Infra/Node) | 정상 | ✅ 8건 · ❌ KT | [IV4_S06](Test-Specs-IV4#iv4_s06) |
-| [IV4_S07](#iv4_s07) | [TC-INFRA-031](Test-Cases-INFRA#tc-infra-031) | Infra NodeGroup Scale (Scale Group Size) out | 정상 | ✅ AWS, GCP, KT · ⬜ 6건 | [IV4_S07](Test-Specs-IV4#iv4_s07) |
+| [IV4_S07](#iv4_s07) | [TC-INFRA-031](Test-Cases-INFRA#tc-infra-031) | Infra NodeGroup Scale (Scale Group Size) out | 정상 | ✅ 6건 · ⬜ NHN Cloud, NCP, IBM | [IV4_S07](Test-Specs-IV4#iv4_s07) |
 | [IV4_S08](#iv4_s08) | [TC-INFRA-032](Test-Cases-INFRA#tc-infra-032) | Scale Policy 등록 → 확인 | 정상 | ❌ 9건 | [IV4_S08](Test-Specs-IV4#iv4_s08) |
-| [IV4_S09](#iv4_s09) | [TC-INFRA-053](Test-Cases-INFRA#tc-infra-053) | Infra Node 라이프사이클 ③: Node Terminate | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV4_S09](Test-Specs-IV4#iv4_s09) |
-| [IV4_S10](#iv4_s10) | [TC-INFRA-054](Test-Cases-INFRA#tc-infra-054) | Infra Node 라이프사이클 ④: Terminated Node Delete | 정상 | ✅ AWS, KT · ⬜ 7건 | [IV4_S10](Test-Specs-IV4#iv4_s10) |
-| [IV4_S11](#iv4_s11) | [TC-INFRA-055](Test-Cases-INFRA#tc-infra-055) | NodeGroup 삭제 (nodegroup 내 node 전체 삭제) | 정상 | ✅ AWS, GCP, KT · ⬜ 6건 | [IV4_S11](Test-Specs-IV4#iv4_s11) |
+| [IV4_S09](#iv4_s09) | [TC-INFRA-053](Test-Cases-INFRA#tc-infra-053) | Infra Node 라이프사이클 ③: Node Terminate | 정상 | ✅ AWS, Azure, Alibaba, KT · ❌ GCP · ⬜ Tencent, NHN Cloud, NCP, IBM | [IV4_S09](Test-Specs-IV4#iv4_s09) |
+| [IV4_S10](#iv4_s10) | [TC-INFRA-054](Test-Cases-INFRA#tc-infra-054) | Infra Node 라이프사이클 ④: Terminated Node Delete | 정상 | ✅ 5건 · ⬜ Tencent, NHN Cloud, NCP, IBM | [IV4_S10](Test-Specs-IV4#iv4_s10) |
+| [IV4_S11](#iv4_s11) | [TC-INFRA-055](Test-Cases-INFRA#tc-infra-055) | NodeGroup 삭제 (nodegroup 내 node 전체 삭제) | 정상 | ✅ AWS, Alibaba, GCP, KT · ⬜ 5건 | [IV4_S11](Test-Specs-IV4#iv4_s11) |
 | [IV4_S12](#iv4_s12) | [TC-INFRA-029](Test-Cases-INFRA#tc-infra-029) | Terminal 파일 전송 (Public IP Terminal) | 정상 | ✅ 8건 · ❌ KT | [IV4_S12](Test-Specs-IV4#iv4_s12) |
 | [IV4_S13](#iv4_s13) | [TC-INFRA-057](Test-Cases-INFRA#tc-infra-057) | K8s NodeGroup 삭제 요청 → Deleting 확인 | 정상 | ✅ AWS, Azure, Alibaba, GCP · ⏭️ KT · ⬜ Tencent, NHN Cloud, NCP, IBM | [IV4_S13](Test-Specs-IV4#iv4_s13) |
 | [IV4_S14](#iv4_s14) | [TC-INFRA-058](Test-Cases-INFRA#tc-infra-058) | K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) | 정상 | ✅ AWS, GCP · ❌ Alibaba · ⏭️ Azure, KT · ⬜ Tencent, NHN Cloud, NCP, IBM | [IV4_S14](Test-Specs-IV4#iv4_s14) |
-| [IV4_S15](#iv4_s15) | [TC-INFRA-051](Test-Cases-INFRA#tc-infra-051) | [Infra] Infra Node 라이프사이클 ②-2: Resume → Running 확인  (IV4_S04 Suspend 의 후속) | 정상 | ✅ 8건 · 🚧 Azure | [IV4_S15](Test-Specs-IV4#iv4_s15) |
+| [IV4_S15](#iv4_s15) | [TC-INFRA-051](Test-Cases-INFRA#tc-infra-051) | [Infra] Infra Node 라이프사이클 ②-2: Resume → Running 확인  (IV4_S04 Suspend 의 후속) | 정상 | ✅ 9건 | [IV4_S15](Test-Specs-IV4#iv4_s15) |
 | [IV4_S16](#iv4_s16) | [TC-INFRA-036](Test-Cases-INFRA#tc-infra-036) | [K8s] K8s NodeGroup(K8s node) Scale in (2→1)  (IV4_S02 Scale out 의 후속) | 정상 | ✅ AWS, GCP · ⏭️ KT · ⬜ 6건 | [IV4_S16](Test-Specs-IV4#iv4_s16) |
 | [IV4_S17](#iv4_s17) | [TC-INFRA-026](Test-Cases-INFRA#tc-infra-026) | SSH 접속 정보 확인 (Node Info · SSH Keys Private Key Copy) | 정상 | ✅ AWS | [IV4_S17](Test-Specs-IV4#iv4_s17) |
 | [IV4_S18](#iv4_s18) | [TC-INFRA-027](Test-Cases-INFRA#tc-infra-027) | SSH 클라이언트로 노드 접속 | 정상 | ✅ AWS | [IV4_S18](Test-Specs-IV4#iv4_s18) |
@@ -53,7 +53,7 @@ Infra·nodegroup·node 상세 정보 표시, Reboot 요청 Completed 후 Running
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) — [Infra node] v07 PASS(78s): [list-before] Running mc1mc1 44000 / [infra-info] Infra Info [ mc1 ] Status: Running:4 (R:4/4) / [nodegroups] g1(1), g1b(1), g1c(2) / [nodes] g1-1, g1b-1, g1c-1, g1c-2 / [node-info g1-1] csp=aws, region=aws:ap-northeast-2, zone=ap-northeast-2d, spec=t… · 녹화 `v07_IV4_S01_AWS.webm`
-- **Azure** 🚧 BLOCKED (2026-10-16) — [2026-10-16] BLOCKED: mc2/g2-1 Resume 이 Azure 409 OperationNotAllowed "Operation 'Start VM' is not allowed on VM … since the VM is generalized." — 같은 날 IV3_S06(TC-INFRA-047)에서 g2-1 로 Custom Image 를 만들 때 Azure 가 원본 VM 을 generalize 함. 일반화된 VM 은 시작 불가 → Azure 전원 TC 진행 불가(새 Azure no… · 녹화 `v07_IV4_S01_Azure.webm`
+- **Azure** ✅ PASS (2026-10-19) — [2026-10-19] 10-16 BLOCKED(g2-1 일반화) 재실행: MyImage img2 로 만든 g2b-2 대상(IV4_POWER_NG=g2b). v07 PASS(183s): [list-before] Running mc2mc2 11000 / [infra-info] Infra Info [ mc2 ] Status: Running:1 (R:1/1) / [nodegroups] g2b(1) / [nodes] g2b-2 / [node-info g2b-2] csp=azure, region=azur… · 녹화 `v07_IV4_S01_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-16) — [2026-10-16] Infra Info·nodegroup·node 상세 확인 → Node Reboot → Requests 완료, Running 복귀 · 녹화 `v07_IV4_S01_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-16) — [2026-10-16] Infra Info·nodegroup·node 상세 확인 → Node Reboot → Requests 완료, Running 복귀 · 녹화 `v07_IV4_S01_GCP.webm`
 - **Tencent** ✅ PASS (2026-10-16) — [2026-10-16] Infra Info·nodegroup·node 상세 확인 → Node Reboot → Requests 완료, Running 복귀 · 녹화 `v07_IV4_S01_Tencent.webm`
@@ -137,7 +137,7 @@ Suspend 후 node 가 Suspended 로 전이하고 목록 Suspended 열이 +1 된�
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) — [Infra node g1-1/g1-2] v07 PASS(61s): [target] Infra node (K8s 아님): infra=mc1, nodegroup=g1 / [list-before] Running mc1mc1 33000 / \| Running \| mc1 \| mc1 \| \| 3 \| 3 \| 0 \| 0 \| 0 / [node-info g1-1] csp=aws, region=aws:ap-northeast-2, zone=ap-northeast-2d, spec=t3.micro, status=Runni… · 녹화 `v07_IV4_S04_AWS.webm`
-- **Azure** 🚧 BLOCKED (2026-10-16) — [2026-10-16] BLOCKED: mc2/g2-1 Resume 이 Azure 409 OperationNotAllowed "Operation 'Start VM' is not allowed on VM … since the VM is generalized." — 같은 날 IV3_S06(TC-INFRA-047)에서 g2-1 로 Custom Image 를 만들 때 Azure 가 원본 VM 을 generalize 함. 일반화된 VM 은 시작 불가 → Azure 전원 TC 진행 불가(새 Azure no… · 녹화 `v07_IV4_S04_Azure.webm`
+- **Azure** ✅ PASS (2026-10-19) — [2026-10-19] 10-16 BLOCKED(g2-1 일반화) 재실행: g2b-2 대상(IV4_POWER_NG=g2b). v07 PASS(140s): [target] Infra node (K8s 아님): infra=mc2, nodegroup=g2b / [list-before] Running mc2mc2 11000 / \| Running \| mc2 \| mc2 \| \| 1 \| 1 \| 0 \| 0 \| 0 / [node-info g2b-2] csp=azure, region=azure:koreacentra… · 녹화 `v07_IV4_S04_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-16) — [2026-10-16] Node Suspend → 확인 → Suspended 확인(테스트 종료 상태로 복귀) · 녹화 `v07_IV4_S04_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-16) — [2026-10-16] Node Suspend → 확인 → Suspended 확인(테스트 종료 상태로 복귀) · 녹화 `v07_IV4_S04_GCP.webm`
 - **Tencent** ✅ PASS (2026-10-16) — [2026-10-16] Node Suspend → 확인 → Suspended 확인(테스트 종료 상태로 복귀) · 녹화 `v07_IV4_S04_Tencent.webm`
@@ -233,7 +233,10 @@ scale out 시 node 1개 추가 후 Running, 목록 Total Nodes 갱신 (Infra 는
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) — [Infra NodeGroup/node] v07 PASS(62s): [list-before] \| ETC \| mc1 \| mc1 \| \| 4 \| 3 \| 1 \| 0 \| 0 / [infra-info-before] Partial-Running:3 (R:3/4) / [nodes-before] g1-1, g1b-1, g1c-1, g1c-2 / [node-info g1-1] csp=aws, region=aws:ap-northeast-2, zone=ap-northeast-2d, spec=t3.micro, stat… · 녹화 `v07_IV4_S07_AWS.webm`
-- **GCP** ✅ PASS (2026-10-05) — [2026-10-05, 사용자 요청] 계획 대상(mc4/g4)이 아니라 Infra mc1 의 GCP nodegroup g1c(e2-small, asia-northeast3-a)에서 실행. 시작 상태: mc1 이 g1·g1b·g1c-1 Suspended, g1c-2 만 Running(목록 ETC, Partial-Suspended:3 (R:1/4)). Group 탭 g1c 만 체크 → Scale Group Size 추가 1 → Apply → 'ScaleOut: g1c +1 · Completed'(m…
+- **Azure** ✅ PASS (2026-10-19) — [2026-10-19] g2 의 node(g2-1)가 삭제돼 g2b 를 Scale out(IV4_SCALE_NG=g2b). v07 PASS(496s): [list-before] \| Running \| mc2 \| mc2 \| \| 1 \| 1 \| 0 \| 0 \| 0 / [infra-info-before] Running:1 (R:1/1) / [nodes-before] g2b-2 / [node-info g2b-2] csp=azure, region=azure:koreacentral, zone=1, spec=St… · 녹화 `results-v07/iv4infra/v07_IV4_S07_Azure_scaleout_g2b.webm`
+- **Alibaba** ✅ PASS (2026-10-19) — v07 PASS(135s): [list-before] \| Running \| mc3 \| mc3 \| \| 1 \| 1 \| 0 \| 0 \| 0 / [infra-info-before] Running:1 (R:1/1) / [nodes-before] g3-1 / [node-info g3-1] csp=alibaba, region=alibaba:ap-northeast-2, zone=ap-northeast-2a, spec=ecs.t6-c1m2.large, status=Running, publicIp=47.80.242… · 녹화 `v07_IV4_S07_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-19) — v07 PASS(342s): [list-before] \| Running \| mc4 \| mc4 \| \| 1 \| 1 \| 0 \| 0 \| 0 / [infra-info-before] Running:1 (R:1/1) / [nodes-before] g4-1 / [node-info g4-1] csp=gcp, region=gcp:asia-northeast3, zone=asia-northeast3-a, spec=n1-standard-1, status=Running, publicIp=<PUBLIC_IP>, priva… · 녹화 `v07_IV4_S07_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-19) — v07 PASS(255s): [list-before] \| Running \| mc5 \| mc5 \| \| 1 \| 1 \| 0 \| 0 \| 0 / [infra-info-before] Running:1 (R:1/1) / [nodes-before] g5-1 / [node-info g5-1] csp=tencent, region=tencent:ap-seoul, zone=ap-seoul-1, spec=S5.MEDIUM2, status=Running, publicIp=<PUBLIC_IP>, privateIp=10… · 녹화 `v07_IV4_S07_Tencent.webm`
 - **KT** ✅ PASS (2026-10-14) — v07 PASS(115s, 2026-10-14): [list-before] \| Running \| mc9 \| mc9 \| \| 1 \| 1 \| 0 \| 0 \| 0 / [infra-info-before] Running:1 (R:1/1) / [nodes-before] g9-1 / [node-info g9-1] csp=kt, region=kt:KR1, zone=DX-M1, spec=1x1.itl, status=Running, publicIp=<PUBLIC_IP>, privateIp=10.155.0.12… · 녹화 `v07_IV4_S07_KT.webm`
 
 ### IV4_S08
@@ -291,6 +294,9 @@ scale out 시 node 1개 추가 후 Running, 목록 Total Nodes 갱신 (Infra 는
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) — [Infra node g1-1/g1-2] v07 PASS(59s): [list-before] \| Running \| mc1 \| mc1 \| \| 4 \| 4 \| 0 \| 0 \| 0 / [nodes] g1-1, g1-2, g1c-1, g1c-2 / [node-info g1-1] csp=aws, region=aws:ap-northeast-2, zone=ap-northeast-2d, spec=t3.micro, status=Running, publicIp=<PUBLIC_IP>, privateIp=10.35.5… · 녹화 `v07_IV4_S09_AWS.webm`
+- **Azure** ✅ PASS (2026-10-19) — [2026-10-19 사용자 결정] 일반화돼 재시작 불가한 g2-1 을 Terminate 대상으로 지정(IV4_TARGET_NODE=g2-1, 시작 상태 Running 조건은 기록만). v07 PASS(155s): [dropdown-empty-retry] 시도 1: 드롭다운 비어 있음 → 새로고침 / [list-before] \| ETC \| mc2 \| mc2 \| \| 2 \| 1 \| 1 \| 0 \| 0 / [nodes] g2-1, g2b-2 / [node-info g2b-2] csp=azure, reg… · 녹화 `v07_IV4_S09_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-19) — v07 PASS(144s): [list-before] \| Running \| mc3 \| mc3 \| \| 2 \| 2 \| 0 \| 0 \| 0 / [nodes] g3-1, g3-2 / [node-info g3-1] csp=alibaba, region=alibaba:ap-northeast-2, zone=ap-northeast-2a, spec=ecs.t6-c1m2.large, status=Running, publicIp=<PUBLIC_IP>, privateIp=10.2.44.131, os=Ubuntu 22.… · 녹화 `v07_IV4_S09_Alibaba.webm`
+- **GCP** ❌ FAIL (2026-10-19) — v07 FAIL(2585s): [list-before] \| Running \| mc4 \| mc4 \| \| 2 \| 2 \| 0 \| 0 \| 0 / [nodes] g4-1, g4-2 / [node-info g4-1] csp=gcp, region=gcp:asia-northeast3, zone=asia-northeast3-a, spec=n1-standard-1, status=Running, publicIp=<PUBLIC_IP>, privateIp=10.104.0.4, os=Ubuntu 22.04 / [node… · 녹화 `v07_IV4_S09_GCP.webm`
 - **KT** ✅ PASS (2026-10-14) — v07 PASS(54s, 2026-10-14): [list-before] \| Running \| mc9 \| mc9 \| \| 2 \| 2 \| 0 \| 0 \| 0 / [nodes] g9-1, g9-2 / [node-info g9-1] csp=kt, region=kt:KR1, zone=DX-M1, spec=1x1.itl, status=Running, publicIp=<PUBLIC_IP>, privateIp=10.155.0.129, os=Ubuntu 24.04 / [node-info g9-2] csp=… · 녹화 `v07_IV4_S09_KT.webm`
 
 ### IV4_S10
@@ -316,6 +322,9 @@ Terminated node 가 Infra 에서 삭제되고 Total Nodes 감소, 나머지 node
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) — [Infra node g1-1/g1-2] v07 PASS(41s): [list-before] \| ETC \| mc1 \| mc1 \| \| 4 \| 3 \| 0 \| 1 \| 0 / [nodes] g1-1, g1-2, g1c-1, g1c-2 / [node-info g1-2] csp=aws, region=aws:ap-northeast-2, zone=ap-northeast-2d, spec=t3.micro, status=Terminated, publicIp=<PUBLIC_IP>, privateIp=10.35.14.7… · 녹화 `v07_IV4_S10_AWS.webm`
+- **Azure** ✅ PASS (2026-10-19) — [2026-10-19 사용자 결정] IV4_S09 로 Terminated 된 g2-1 을 Delete(IV4_TARGET_NODE=g2-1). v07 PASS(130s): [list-before] \| ETC \| mc2 \| mc2 \| \| 2 \| 1 \| 0 \| 1 \| 0 / [nodes] g2-1, g2b-2 / [node-info g2-1] csp=azure, region=azure:koreacentral, zone=1, spec=Standard_B1ms, status=Terminated, pub… · 녹화 `v07_IV4_S10_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-19) — v07 PASS(106s): [list-before] \| ETC \| mc3 \| mc3 \| \| 2 \| 1 \| 0 \| 1 \| 0 / [nodes] g3-1, g3-2 / [node-info g3-2] csp=alibaba, region=alibaba:ap-northeast-2, zone=ap-northeast-2a, spec=ecs.t6-c1m2.large, status=Terminated, publicIp=<PUBLIC_IP>, privateIp=10.2.44.141, os=Ubuntu 22.0… · 녹화 `v07_IV4_S10_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-19) — v07 PASS(173s): [list-before] \| ETC \| mc4 \| mc4 \| \| 2 \| 1 \| 0 \| 1 \| 0 / [nodes] g4-1, g4-2 / [node-info g4-2] csp=gcp, region=gcp:asia-northeast3, zone=asia-northeast3-a, spec=n1-standard-1, status=Terminated, publicIp=<PUBLIC_IP>, privateIp=10.104.0.5, os=Ubuntu 22.04 / [node-… · 녹화 `v07_IV4_S10_GCP.webm`
 - **KT** ✅ PASS (2026-10-14) — v07 PASS(43s, 2026-10-14): [list-before] \| ETC \| mc9 \| mc9 \| \| 2 \| 1 \| 0 \| 1 \| 0 / [nodes] g9-1, g9-2 / [node-info g9-2] csp=kt, region=kt:KR1, zone=DX-M1, spec=1x1.itl, status=Terminated, publicIp=<PUBLIC_IP>, privateIp=10.155.0.110, os=Ubuntu 24.04 / [node-info g9-1] csp=k… · 녹화 `v07_IV4_S10_KT.webm`
 
 ### IV4_S11
@@ -341,6 +350,7 @@ nodegroup 의 node 가 모두 삭제되고 nodegroup 이 Group 탭에서 제거�
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) — [Infra NodeGroup] g1b 삭제 PASS(1385s). 관찰: Running node 에 바로 Delete 를 하면 요청이 완료되지 않아(Requests 패널에 없음, 약 15분 대기) Terminate → Terminated → Delete 순으로 해야 삭제됨. 결과 nodegroup g1, g1c 만 남음. v07 PASS(1385s): [list-before] \| ETC \| mc1 \| mc1 \| \| 4 \| 3 \| 1 \| 0 \| 0 / [infra-info-before] Part… · 녹화 `v07_IV4_S11_AWS.webm`
+- **Alibaba** ✅ PASS (2026-10-19) — v07 PASS(214s): [list-before] \| Running \| mc3 \| mc3 \| \| 2 \| 2 \| 0 \| 0 \| 0 / [infra-info-before] Running:2 (R:2/2) / [node-info g3b-2] csp=alibaba, region=alibaba:ap-northeast-2, zone=ap-northeast-2a, spec=ecs.t6-c1m2.large, status=Running, publicIp=<PUBLIC_IP>, privateIp=10.2.4… · 녹화 `v07_IV4_S11_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-05) — [2026-10-05, 사용자 요청] 계획 대상(mc4/g4b)이 아니라 Infra mc1 의 GCP nodegroup g1c(e2-small, asia-northeast3-a, node g1c-1·2·3 모두 Suspended)에서 실행. (1) 콘솔에 nodegroup 삭제 기능 없음(Group 탭: Terminal / Scale Group Size / Check Scale Policy 뿐) → 개선 사항. (2) 버그: Group 탭 하단 Node List ⌄ Delete 는 선택 node…
 - **KT** ✅ PASS (2026-10-14) — 사전: IV3_S03_KT 로 nodegroup g9b(g9b-2) 추가. Running node Delete 요청은 약 15분 동안 완료 확인 안 됨 → Terminate(Completed) 후 Delete(Completed) → g9b 제거, mc9 g9(1) Running:1. v07 PASS(1378s, 2026-10-14): [list-before] \| Running \| mc9 \| mc9 \| \| 2 \| 2 \| 0 \| 0 \| 0 / [infra-info-before] Running:2 (… · 녹화 `v07_IV4_S11_KT.webm`
 
@@ -455,7 +465,7 @@ Resume 후 node 가 Running 으로 복귀하고 목록 Running/Suspended 열이 
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) — [Infra node g1-1/g1-2] v07 PASS(61s): [target] Infra node (K8s 아님): infra=mc1, nodegroup=g1 / [list-before] \| ETC \| mc1 \| mc1 \| \| 3 \| 2 \| 1 \| 0 \| 0 / [node-info g1-1] csp=aws, region=aws:ap-northeast-2, zone=ap-northeast-2d, spec=t3.micro, status=Suspended, publicIp=Region, priv… · 녹화 `v07_IV4_S15_InfraWorkloads_NodeResume_AWS.webm`
-- **Azure** 🚧 BLOCKED (2026-10-16) — [2026-10-16] BLOCKED: mc2/g2-1 Resume 이 Azure 409 OperationNotAllowed "Operation 'Start VM' is not allowed on VM … since the VM is generalized." — 같은 날 IV3_S06(TC-INFRA-047)에서 g2-1 로 Custom Image 를 만들 때 Azure 가 원본 VM 을 generalize 함. 일반화된 VM 은 시작 불가 → Azure 전원 TC 진행 불가(새 Azure no… · 녹화 `v07_IV4_S15_InfraWorkloads_NodeResume_Azure.webm`
+- **Azure** ✅ PASS (2026-10-19) — [2026-10-19] 10-16 BLOCKED(g2-1 일반화) 재실행: g2b-2 대상(IV4_POWER_NG=g2b). v07 PASS(129s): [target] Infra node (K8s 아님): infra=mc2, nodegroup=g2b / [list-before] \| Stopped \| mc2 \| mc2 \| \| 1 \| 0 \| 1 \| 0 \| 0 / [node-info g2b-2] csp=azure, region=azure:koreacentral, zone=1, spec=Standar… · 녹화 `v07_IV4_S15_InfraWorkloads_NodeResume_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-16) — [2026-10-16] Suspended node → Node List ⌄ Resume → 확인 → Requests 패널 완료, Running 확인 · 녹화 `v07_IV4_S15_InfraWorkloads_NodeResume_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-16) — [2026-10-16] Suspended node → Node List ⌄ Resume → 확인 → Requests 패널 완료, Running 확인 · 녹화 `v07_IV4_S15_InfraWorkloads_NodeResume_GCP.webm`
 - **Tencent** ✅ PASS (2026-10-16) — [2026-10-16] Suspended node → Node List ⌄ Resume → 확인 → Requests 패널 완료, Running 확인 · 녹화 `v07_IV4_S15_InfraWorkloads_NodeResume_Tencent.webm`
