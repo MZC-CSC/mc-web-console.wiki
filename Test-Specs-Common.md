@@ -20,12 +20,12 @@
 | [lib/fixtures.ts](#libfixturests) | 86 | 7dc87fb6 |
 | [lib/forms.ts](#libformsts) | 184 | 097a9dfb |
 | [lib/groups.ts](#libgroupsts) | 206 | 22dfda0e |
-| [lib/infra.ts](#libinfrats) | 505 | e5c38d1b |
-| [lib/iv3-k8s.ts](#libiv3-k8sts) | 304 | 863e3d37 |
+| [lib/infra.ts](#libinfrats) | 516 | 27f7eed5 |
+| [lib/iv3-k8s.ts](#libiv3-k8sts) | 314 | cc5611f6 |
 | [lib/iv3-mc10.ts](#libiv3-mc10ts) | 149 | edd949fa |
 | [lib/iv3-wf.ts](#libiv3-wfts) | 314 | 475b2fb4 |
-| [lib/iv4-infra.ts](#libiv4-infrats) | 448 | 450851f7 |
-| [lib/iv4-k8s.ts](#libiv4-k8sts) | 70 | aac3d6e6 |
+| [lib/iv4-infra.ts](#libiv4-infrats) | 465 | c551eb39 |
+| [lib/iv4-k8s.ts](#libiv4-k8sts) | 84 | ed2e2ca6 |
 | [lib/iv4-kubectl.ts](#libiv4-kubectlts) | 54 | 9ff3568f |
 | [lib/iv4-ssh.ts](#libiv4-sshts) | 40 | 53ca0beb |
 | [lib/iv5-app.ts](#libiv5-appts) | 166 | 8046b305 |
@@ -961,7 +961,7 @@ export const groupToasts = async (page: Page) =>
 
 ## lib/infra.ts
 
-해시 `e5c38d1b` · 505줄
+해시 `27f7eed5` · 516줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -1175,7 +1175,9 @@ async function applyExpertNet(page: Page, inp: InfraInput) {
   if (!x) return;
   const pick = async (id: string, prefix: string) => {
     const opt = page.locator(`${id} option`).filter({ hasText: prefix }).first();
-    await expect(opt, `${id} 에 ${prefix}`).toHaveCount(1, { timeout: 60_000 });
+    const found = await expect(opt).toHaveCount(1, { timeout: 60_000 }).then(() => true, () => false);
+    if (!found) test.info().annotations.push({ type: 'expert-options', description: `${id}: ${(await page.locator(`${id} option`).allInnerTexts()).join(' | ').slice(0, 800) || '(옵션 없음)'}` });
+    await expect(opt, `${id} 에 ${prefix}`).toHaveCount(1, { timeout: 1000 });
     const v = await opt.getAttribute('value');
     await page.locator(id).selectOption(v!);
     return v;
@@ -1201,6 +1203,12 @@ export async function addNodeGroupToInfra(page: Page, c: Csp, infra: string, ngN
   await openInfraDetail(page, infra);
   await page.getByText('Add server').first().click();
   await expect(page.locator('#extend_mci_name')).toHaveValue(infra, { timeout: 20_000 });
+  // Expert 입력이 있는 CSP(NHN·NCP: 신규 VPC 생성 불가)는 Add server 화면의 배포 방식도 Expert 로 — 콘솔은 #vm_deploy_algorithm 이 expert 일 때만
+  // Spec 선택 시 vNet/SG/SSH Key 후보를 채운다(infracreate.js currentDeployMode, 2026-10-20 NCP IV3_S03 'Select Spec/Image first' 원인)
+  if (INFRA_INPUT[c.code]?.expert && (await page.locator('#vm_deploy_algorithm').count())) {
+    await page.locator('#vm_deploy_algorithm').selectOption('expert');
+    test.info().annotations.push({ type: 'deploy-algorithm', description: 'Add server: expert(기존 vNet 사용)' });
+  }
   const r = await addNodeGroup(page, c, ngName, size, page.locator('#vm_plusVmIcon'), opts);
   await page.getByRole('button', { name: 'Deploy', exact: true }).click();
   await confirmModal(page, 'Add server Deploy', 10_000);
@@ -1413,7 +1421,10 @@ export async function detachDisk(page: Page, disk: string) {
   await expect(m).toBeVisible();
   const text = (await m.innerText()).replace(/\s+/g, ' ').slice(0, 200);
   await m.getByRole('button', { name: 'Confirm' }).click();
-  await page.waitForTimeout(3000);
+  // detach 응답 전에 다른 화면으로 이동하면 요청이 취소돼 'Network Error'(2026-10-20 Azure IV3_S04: detach 약 17초, 3초 뒤 Disks 로 이동)
+  // → 성공이면 Block Device 가 다시 그려져 해당 disk 의 Detach 버튼이 사라지고(성공 토스트 없음), 실패면 'Failed to detach' 토스트 — 둘 중 하나까지 최대 120초 대기
+  await expect.poll(async () => (await det.count()) === 0 || (await page.getByText(/Failed to detach/i).count()) > 0,
+    { timeout: 120_000, intervals: [2000] }).toBe(true).catch(() => {});
   const t = (await toasts(page)).map((s) => s.replace(/\s+/g, ' ')).filter(Boolean);
   test.info().annotations.push({ type: 'detach', description: `${text} / ${t.join(' | ').slice(0, 200) || '(토스트 없음)'}` });
 }
@@ -1472,13 +1483,14 @@ export const diskTargetBlocker = (c: Csp) => (DISK_TARGET[c.code] ? undefined : 
 
 ## lib/iv3-k8s.ts
 
-해시 `863e3d37` · 304줄
+해시 `cc5611f6` · 314줄
 
 ````ts
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { WORKSPACE } from './data';
 import { selectWorkspaceProject } from './ui';
+import { ngCardId } from './iv4-k8s';
 
 // IV3 세션 K8s Workloads 헬퍼(IV3_S17~S22, IV4_S02). 2026-10-05 프로브 확인.
 // (lib/k8s.ts 는 다른 세션이 별도 용도로 사용 — 2026-10-05 23:06 덮어씀 → IV3 는 이 파일을 쓴다)
@@ -1608,7 +1620,11 @@ export async function addNodeGroupForm(page: Page, ng: NodeGroupInput, opts: { e
     await im.locator('button[onclick*="applyImageInfoPmk"]').click();
     await expect(page.locator('#node_imageid')).toHaveValue(new RegExp(ng.image), { timeout: 15_000 });
   } else {
-    await page.locator('a[onclick*="useDefaultImage"]:visible').first().click();
+    // 2026-10-19 IBM Expert: Spec 팝업이 닫히기 전이라 'Use Default' 가 20초 안에 안 보여 실패 → 팝업 닫힘 대기 후 60초, 이미 값이 있으면 생략
+    await sm.waitFor({ state: 'hidden', timeout: 30_000 }).catch(() => {});
+    if (!(await page.locator('#node_imageid').inputValue().catch(() => ''))) {
+      await page.locator('a[onclick*="useDefaultImage"]:visible').first().click({ timeout: 60_000 });
+    }
     await expect(page.locator('#node_imageid')).not.toHaveValue('', { timeout: 30_000 });
   }
   const keys = await page.locator('#node_sshkey option').evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value).filter(Boolean));
@@ -1702,9 +1718,14 @@ export async function deployNodeGroup(page: Page) {
 /** NodeGroup 카드(#nodeGroup_status_icon_{ng}) 선택 → NodeGroup Info / Node List(node 카드 #node_status_icon_{id}) */
 export async function selectNodeGroup(page: Page, cluster: string, ng: string) {
   await openCluster(page, cluster);
-  const card = page.locator(`#nodeGroup_status_icon_${ng}`);
+  // 카드 id 는 CSP SystemId(Alibaba·Tencent 는 이름과 다름) → 표시 이름으로 id 를 찾는다(2026-10-19)
+  // Updating 중에는 카드 목록이 잠시 비거나 늦게 그려진다(2026-10-20 Alibaba IV4_S02) → 이름이 맞는 카드가 나올 때까지 최대 60초 재시도
+  let cid = ng;
+  await expect.poll(async () => { cid = await ngCardId(page, ng); return page.locator(`[id="nodeGroup_status_icon_${cid}"]`).count(); },
+    { timeout: 60_000, intervals: [3000] }).toBeGreaterThan(0).catch(() => {});
+  const card = page.locator(`[id="nodeGroup_status_icon_${cid}"]`);
   await expect(card, `NodeGroup ${ng} 카드`).toBeVisible({ timeout: 60_000 });
-  if (!(await page.locator(`#node_checkbox_${ng}`).isChecked().catch(() => false))) await card.click();
+  if (!(await page.locator(`[id="node_checkbox_${cid}"]`).isChecked().catch(() => false))) await card.click();
   await page.getByText('NodeGroup Info').first().waitFor({ timeout: 60_000 });
   await page.waitForTimeout(3000);
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
@@ -2257,7 +2278,7 @@ export { gotoWorkflows, workflowRow, expect };
 
 ## lib/iv4-infra.ts
 
-해시 `450851f7` · 448줄
+해시 `c551eb39` · 465줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -2524,6 +2545,23 @@ export async function waitAsyncRequest(page: Page, reqId: string, timeoutMs = 5 
       }
     }
     await page.keyboard.press('Escape');
+    if (i < 0) {
+      // 패널에 없음: 같은 계정으로 여러 실행이 동시에 요청을 쌓으면 패널 목록에서 밀려난다(2026-10-20 NHN IV4_S07, 10-19 GCP IV4_S09 — 실제로는 완료)
+      // → 요청 ID 로 GetRequest 를 직접 조회해 판정(첫 조회 404 는 알려진 레이스)
+      const api = await page.evaluate(async (reqId) => {
+        try { const res: any = await (window as any).webconsolejs['common/api/http'].commonAPIPost('/api/mc-infra-manager/GetRequest', { pathParams: { reqId } }); const d = res?.data?.responseData; return `${d?.status ?? ''} ${JSON.stringify(d ?? {}).slice(0, 200)}`; }
+        catch (e: any) { return `오류 ${e?.response?.status ?? ''}`; }
+      }, reqId);
+      if (/^(Success|Completed|Handled)/i.test(api)) {
+        test.info().annotations.push({ type: 'async-request', description: `(패널에 없어 GetRequest 로 확인) ${api}` });
+        return api;
+      }
+      if (/^(Fail|Error)/i.test(api)) {
+        test.info().annotations.push({ type: 'async-request', description: `(GetRequest) ${api}` });
+        throw new Error(`비동기 요청 실패(GetRequest): ${api}`);
+      }
+      last = last || `GetRequest: ${api}`;
+    }
     await page.waitForTimeout(3000);
   }
   throw new Error(`비동기 요청 ${reqId} 완료 확인 못 함(마지막: ${last || '패널에 없음'})`);
@@ -2711,7 +2749,7 @@ export async function ensureInfra(page: Page, c: Csp) {
 
 ## lib/iv4-k8s.ts
 
-해시 `aac3d6e6` · 70줄
+해시 `ed2e2ca6` · 84줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -2763,14 +2801,28 @@ export async function clusterInfoField(page: Page, label: string) {
   return (t.slice(i).match(new RegExp(`\\b${label} (\\S+)`))?.[1] ?? '').trim();
 }
 
-/** 상세 NodeGroup 카드 이름 목록 */
+/**
+ * NodeGroup 카드 id 접미어(= CSP SystemId) 찾기. 콘솔은 카드 id 를 nodeGroup_status_icon_{IId.SystemId} 로 만든다(k8sworkloads.js displayNodeGroupStatusList).
+ * AWS·GCP 는 SystemId = 이름이라 이름으로 찾아졌지만 Alibaba·Tencent 는 CSP 발급 id(2026-10-19 IV3_S20 FAIL 원인) → 카드에 표시된 이름(10자 초과는 …)으로 찾는다.
+ * 못 찾으면 이름 그대로 반환(카드 없음 판정은 호출자)
+ */
+export async function ngCardId(page: Page, ng: string) {
+  const cards = await page.locator('li[id^="nodeGroup_status_icon_"]').evaluateAll((els) => els.map((e) => ({ id: e.id.replace('nodeGroup_status_icon_', ''), text: (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim() })));
+  const disp = ng.length > 10 ? ng.slice(0, 10) : ng;
+  const hit = cards.find((c) => c.id === ng) ?? cards.find((c) => c.text.split(' ').some((w) => w === ng || w.replace(/\.\.\.$/, '') === disp));
+  return hit?.id ?? ng;
+}
+
+/** 상세 NodeGroup 카드 이름 목록(카드에 표시된 이름 — id 는 CSP SystemId 일 수 있음) */
 export async function nodeGroupNames(page: Page) {
-  return page.locator('li[id^="nodeGroup_status_icon_"]').evaluateAll((els) => els.map((e) => e.id.replace('nodeGroup_status_icon_', '')));
+  return page.locator('li[id^="nodeGroup_status_icon_"]').evaluateAll((els) => els.map((e) => ((e as HTMLElement).innerText.replace(/\s+/g, ' ').trim().split(' ')[0] || e.id.replace('nodeGroup_status_icon_', ''))));
 }
 
 /** NodeGroup 카드 텍스트/상태 클래스 + NodeGroup Info Status. 카드가 없으면 exists=false */
 export async function nodeGroupState(page: Page, ng: string) {
-  const card = page.locator(`#nodeGroup_status_icon_${ng}`);
+  // 카드 목록이 늦게 그려지면 '카드 없음'으로 오판한다(2026-10-20 NCP IV4_S14 거짓 PASS) → 카드가 하나라도 보일 때까지 최대 30초 기다린 뒤 판단
+  await page.locator('li[id^="nodeGroup_status_icon_"]').first().waitFor({ state: 'visible', timeout: 30_000 }).catch(() => {});
+  const card = page.locator(`[id="nodeGroup_status_icon_${await ngCardId(page, ng)}"]`);
   if (!(await card.count())) return { exists: false, status: '', text: '(카드 없음)' };
   const cls = ((await card.getAttribute('class')) ?? '').split(/\s+/).filter((c) => c.startsWith('bg-')).join(',');
   // NodeGroup Info(Status 포함)는 카드를 선택해야 표시된다. 2026-10-05: 삭제 요청 후 카드 bg-info → bg-secondary, Status 'Deleting'

@@ -9,9 +9,9 @@
 |---|---|---|---|---|---|
 | [IV3_S01](#iv3_s01) | [TC-WF-007](Test-Cases-WF#tc-wf-007) | Workflow로 단일 CSP Infra 생성 | 정상 | ✅ 6건 · 🚧 NHN Cloud, NCP, KT | [IV3_S01](Test-Specs-IV3#iv3_s01) |
 | [IV3_S02](#iv3_s02) | [TC-INFRA-018](Test-Cases-INFRA#tc-infra-018) | 직접 Infra 생성 (Add Infra) | 정상 | ✅ 9건 | [IV3_S02](Test-Specs-IV3#iv3_s02) |
-| [IV3_S03](#iv3_s03) | [TC-INFRA-030](Test-Cases-INFRA#tc-infra-030) | 생성한 Infra에 nodegroup 추가 | 정상 | ✅ 5건 · ⬜ 5건 | [IV3_S03](Test-Specs-IV3#iv3_s03) |
-| [IV3_S04](#iv3_s04) | [TC-INFRA-039](Test-Cases-INFRA#tc-infra-039) | Disk attach/detach: Infra 상세에서 | 정상 | ✅ 5건 · ❌ Azure · ⬜ NHN Cloud, NCP, IBM | [IV3_S04](Test-Specs-IV3#iv3_s04) |
-| [IV3_S05](#iv3_s05) | [TC-INFRA-040](Test-Cases-INFRA#tc-infra-040) | Disk attach/detach: Disks 화면 action item에서 | 정상 | ✅ 5건 · ❌ Azure · ⬜ NHN Cloud, NCP, IBM | [IV3_S05](Test-Specs-IV3#iv3_s05) |
+| [IV3_S03](#iv3_s03) | [TC-INFRA-030](Test-Cases-INFRA#tc-infra-030) | 생성한 Infra에 nodegroup 추가 | 정상 | ✅ 10건 | [IV3_S03](Test-Specs-IV3#iv3_s03) |
+| [IV3_S04](#iv3_s04) | [TC-INFRA-039](Test-Cases-INFRA#tc-infra-039) | Disk attach/detach: Infra 상세에서 | 정상 | ✅ 9건 | [IV3_S04](Test-Specs-IV3#iv3_s04) |
+| [IV3_S05](#iv3_s05) | [TC-INFRA-040](Test-Cases-INFRA#tc-infra-040) | Disk attach/detach: Disks 화면 action item에서 | 정상 | ✅ 9건 | [IV3_S05](Test-Specs-IV3#iv3_s05) |
 | [IV3_S06](#iv3_s06) | [TC-INFRA-047](Test-Cases-INFRA#tc-infra-047) | Infra에서 Custom Image 생성 → MyImages 목록 표시 | 정상 | ✅ 9건 | [IV3_S06](Test-Specs-IV3#iv3_s06) |
 | [IV3_S07](#iv3_s07) | [TC-INFRA-045](Test-Cases-INFRA#tc-infra-045) | NLB 생성 → 같은 Infra 의 NodeGroup node 할당 | 정상 | ✅ AWS · ❌ KT · ⬜ 7건 | [IV3_S07](Test-Specs-IV3#iv3_s07) |
 | [IV3_S08](#iv3_s08) | [TC-WF-009](Test-Cases-WF#tc-wf-009) | Workflow 필수 파라미터 누락 RUN | 예상실패 | ✅ 공통 | [IV3_S08](Test-Specs-IV3#iv3_s08) |
@@ -21,17 +21,17 @@
 | [IV3_S12](#iv3_s12) | [TC-IAM-052](Test-Cases-IAM#tc-iam-052) | Project 생성 → Workspace(ws01) 할당 | 정상 | ✅ 공통 | [IV3_S12](Test-Specs-IV3#iv3_s12) |
 | [IV3_S13](#iv3_s13) | [TC-WF-011](Test-Cases-WF#tc-wf-011) | Workflow로 K8s 클러스터 생성 (nodegroup 1개) | 정상 | ❌ AWS · ⬜ 8건 | [IV3_S13](Test-Specs-IV3#iv3_s13) |
 | [IV3_S14](#iv3_s14) | [TC-INFRA-011](Test-Cases-INFRA#tc-infra-011) | Data Disk 생성 (CreateDisk) | 정상 | ✅ 9건 | [IV3_S14](Test-Specs-IV3#iv3_s14) |
-| [IV3_S15](#iv3_s15) | [TC-INFRA-041](Test-Cases-INFRA#tc-infra-041) | Data Disk attach (AttachDisk) | 정상 | ✅ 5건 · ❌ Azure · ⬜ NHN Cloud, NCP, IBM | [IV3_S15](Test-Specs-IV3#iv3_s15) |
-| [IV3_S16](#iv3_s16) | [TC-INFRA-043](Test-Cases-INFRA#tc-infra-043) | Data Disk detach (DetachDisk) | 정상 | ✅ 5건 · 🚧 Azure · ⬜ NHN Cloud, NCP, IBM | [IV3_S16](Test-Specs-IV3#iv3_s16) |
-| [IV3_S17](#iv3_s17) | [TC-INFRA-022](Test-Cases-INFRA#tc-infra-022) | K8s 직접 생성 타입 A: Cluster 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ AWS, Alibaba, Tencent · ⏭️ KT · ⬜ 5건 | [IV3_S17](Test-Specs-IV3#iv3_s17) |
+| [IV3_S15](#iv3_s15) | [TC-INFRA-041](Test-Cases-INFRA#tc-infra-041) | Data Disk attach (AttachDisk) | 정상 | ✅ 9건 | [IV3_S15](Test-Specs-IV3#iv3_s15) |
+| [IV3_S16](#iv3_s16) | [TC-INFRA-043](Test-Cases-INFRA#tc-infra-043) | Data Disk detach (DetachDisk) | 정상 | ✅ 9건 | [IV3_S16](Test-Specs-IV3#iv3_s16) |
+| [IV3_S17](#iv3_s17) | [TC-INFRA-022](Test-Cases-INFRA#tc-infra-022) | K8s 직접 생성 타입 A: Cluster 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ AWS, Alibaba, Tencent · ⏭️ 6건 | [IV3_S17](Test-Specs-IV3#iv3_s17) |
 | [IV3_S18](#iv3_s18) | [TC-INFRA-023](Test-Cases-INFRA#tc-infra-023) | K8s 직접 생성 타입 B: Cluster 와 NodeGroup 한 번에 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ 5건 · ⏭️ AWS, Alibaba, Tencent, KT | [IV3_S18](Test-Specs-IV3#iv3_s18) |
-| [IV3_S19](#iv3_s19) | [TC-INFRA-024](Test-Cases-INFRA#tc-infra-024) | K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ AWS, Azure, GCP · ❌ IBM · ⏭️ KT · ⬜ Alibaba, Tencent, NHN Cloud, NCP | [IV3_S19](Test-Specs-IV3#iv3_s19) |
-| [IV3_S20](#iv3_s20) | [TC-INFRA-034](Test-Cases-INFRA#tc-infra-034) | K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) | 정상 | ✅ AWS, GCP · ❌ Alibaba, Tencent · ⏭️ KT · ⬜ Azure, NHN Cloud, NCP, IBM | [IV3_S20](Test-Specs-IV3#iv3_s20) |
-| [IV3_S21](#iv3_s21) | [TC-INFRA-033](Test-Cases-INFRA#tc-infra-033) | K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인 | 정상 | ✅ AWS, GCP · ⏭️ KT · ⬜ 6건 | [IV3_S21](Test-Specs-IV3#iv3_s21) |
+| [IV3_S19](#iv3_s19) | [TC-INFRA-024](Test-Cases-INFRA#tc-infra-024) | K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ 8건 · ⏭️ KT | [IV3_S19](Test-Specs-IV3#iv3_s19) |
+| [IV3_S20](#iv3_s20) | [TC-INFRA-034](Test-Cases-INFRA#tc-infra-034) | K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) | 정상 | ✅ 7건 · ⏭️ KT · ⬜ IBM | [IV3_S20](Test-Specs-IV3#iv3_s20) |
+| [IV3_S21](#iv3_s21) | [TC-INFRA-033](Test-Cases-INFRA#tc-infra-033) | K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인 | 정상 | ✅ 7건 · ⏭️ KT · ⬜ IBM | [IV3_S21](Test-Specs-IV3#iv3_s21) |
 | [IV3_S22](#iv3_s22) | [TC-INFRA-025](Test-Cases-INFRA#tc-infra-025) | K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패) | 예상실패 | ✅ AWS | [IV3_S22](Test-Specs-IV3#iv3_s22) |
 | [IV3_S23](#iv3_s23) | [TC-INFRA-016](Test-Cases-INFRA#tc-infra-016) | Infra Node Recommendation 확인 (Provider 별) | 정상 | ✅ 9건 | [IV3_S23](Test-Specs-IV3#iv3_s23) |
 | [IV3_S24](#iv3_s24) | [TC-INFRA-017](Test-Cases-INFRA#tc-infra-017) | Infra Image Recommendation 확인 (Spec 조회 선행) | 정상 | ✅ 9건 | [IV3_S24](Test-Specs-IV3#iv3_s24) |
-| [IV3_S25](#iv3_s25) | [TC-INFRA-042](Test-Cases-INFRA#tc-infra-042) | Data Disk attach — Create New (node 와 같은 AZ 에 새 disk 생성 후 attach) | 정상 | ✅ 6건 · ⬜ NHN Cloud, NCP, IBM | [IV3_S25](Test-Specs-IV3#iv3_s25) |
+| [IV3_S25](#iv3_s25) | [TC-INFRA-042](Test-Cases-INFRA#tc-infra-042) | Data Disk attach — Create New (node 와 같은 AZ 에 새 disk 생성 후 attach) | 정상 | ✅ 9건 | [IV3_S25](Test-Specs-IV3#iv3_s25) |
 | [IV3_S26](#iv3_s26) | [TC-IAM-055](Test-Cases-IAM#tc-iam-055) | Project 삭제 거부: Workspace 에 할당된 Project 는 삭제할 수 없다 (예상실패) | 예상실패 | ✅ 공통 | [IV3_S26](Test-Specs-IV3#iv3_s26) |
 | [IV3_S27](#iv3_s27) | [TC-IAM-054](Test-Cases-IAM#tc-iam-054) | Project 할당 해제: Workspace 에서 Project 를 Unassign | 정상 | ✅ 공통 | [IV3_S27](Test-Specs-IV3#iv3_s27) |
 | [IV3_S28](#iv3_s28) | [TC-IAM-056](Test-Cases-IAM#tc-iam-056) | Project 삭제: 할당 해제된 Project 삭제 | 정상 | ✅ 공통 | [IV3_S28](Test-Specs-IV3#iv3_s28) |
@@ -149,6 +149,11 @@ mc1 에 nodegroup 2개(g1, g1b) 표시, 신규 node g1b-1 Running, Node Info [ g
 - **AWS** ✅ PASS (2026-10-07) — v07 PASS(207s): [before] {"status":"Running","id":"mc1","systemLabel":"","name":"mc1","providerImg":"aws","provider":"aws","statusCount.countTotal":"2","statusCount.countRunning":"2","statusCount.countSuspended":"0","statusCount.countTerminated":"0","statusCount.countFailed":"0"… · 녹화 `v07_IV3_S03_InfraWorkloads_AddNodeGroup-ViewNodeInfo_AWS-GCP.webm`
 - **Azure** ✅ PASS (2026-10-19) — [2026-10-19 사용자 지시] mc2/g2-1 이 IV3_S06 MyImage 로 일반화돼 재시작 불가 → 새 NodeGroup g2b 를 MyImage img2 로 추가(MYIMAGE=img2, Image Source=MyImage). 1차 시도는 'NodeGroup add — in progress' 토스트만 뜨고 PostInfraNodeGroupDynamic 이 서버에 도달하지 않음(재현 안 됨), 2차 PASS. v07 PASS(165s): [before] {"status":"Stop… · 녹화 `v07_IV3_S03_InfraWorkloads_AddNodeGroup-ViewNodeInfo_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-19) — v07 PASS(244s): [before] {"status":"Running","id":"mc3","systemLabel":"","name":"mc3","providerImg":"alibaba","provider":"alibaba","statusCount.countTotal":"1","statusCount.countRunning":"1","statusCount.countSuspended":"0","statusCount.countTerminated":"0","statusCount.countFai… · 녹화 `v07_IV3_S03_InfraWorkloads_AddNodeGroup-ViewNodeInfo_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup g4b 추가 → node Running, Node Info 확인 · 녹화 `v07_IV3_S03_InfraWorkloads_AddNodeGroup-ViewNodeInfo_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup g5b 추가 → Running · 녹화 `v07_IV3_S03_InfraWorkloads_AddNodeGroup-ViewNodeInfo_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 추가 (Expert, 기존 vNet) · 녹화 `v07_IV3_S03_InfraWorkloads_AddNodeGroup-ViewNodeInfo_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 추가 (Expert, 기존 vNet) · 녹화 `v07_IV3_S03_InfraWorkloads_AddNodeGroup-ViewNodeInfo_NCP.webm`
+- **IBM** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 추가 · 녹화 `v07_IV3_S03_InfraWorkloads_AddNodeGroup-ViewNodeInfo_IBM.webm`
 - **KT** ✅ PASS (2026-10-14) — v07 PASS(111s, 2026-10-14): [before] {"status":"Running","id":"mc9","systemLabel":"","name":"mc9","providerImg":"kt","provider":"kt","statusCount.countTotal":"1","statusCount.countRunning":"1","statusCount.countSuspended":"0","statusCount.countTerm / [confirm-modal] NodeGroup Do… · 녹화 `v07_IV3_S03_InfraWorkloads_AddNodeGroup-ViewNodeInfo_KT.webm`
 
 ### IV3_S04
@@ -174,10 +179,13 @@ disk1c 가 생성되고 mc1 의 node g1b-2 에 attach 된 뒤, detach 후 해제
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-12) — PASS(재실행 2026-10-12 11:13, stage, ws01/default, Infra mt1 / node g1-1(Running, t3.micro, Zone ap-northeast-2d), Playwright 녹화). disk 준비: Disks 화면 Create Data Disk 팝업에 Zone 선택이 없어 기존 disk1b/1c/1d 는 ap-northeast-2a(API GetDataDisk 의 zone 값, 화면 미표시) → g1-1 Node Info '+ Attach Disk … · 녹화 `v07_IV3_S04_InfraWorkloads_CreateDisk-AttachDisk-DetachDisk_AWS.webm`
-- **Azure** ❌ FAIL (2026-10-19) — v07 FAIL(437s): / ERROR: Error: expect(locator).toBeHidden() failed / [판정 메모] attach 모달 미닫힘 — Zone 불일치 추정(IV3_S15_Azure 와 같음) · 녹화 `v07_IV3_S04_InfraWorkloads_CreateDisk-AttachDisk-DetachDisk_Azure.webm`
+- **Azure** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): [2026-10-20] Disks 화면 Create Data Disk 에 Zone 입력이 없어(콘솔 개선 WEB-TECH-109) disk2b·2c·2d 를 zone "1" 로 API 사전 생성 후 UI 로 실행(node g2b-2 = Zone 1). 10-19 FAIL 원인은 Zone 불일치(Azure: not in zone '1') — 콘솔은 오류 토스트를 정상 표시함(10-19 비고의 '오류 미표시' 정정) / disk2c attach→detach. … · 녹화 `v07_IV3_S04_InfraWorkloads_CreateDisk-AttachDisk-DetachDisk_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-19) — v07 PASS(142s): [disk-create] Data Disk "disk3c" created successfully \| Data Disk "disk3c" created successfully \| Data Disk "disk3c" created successfully / [disk-available] {"name":"disk3c","_provider":"alibaba","_region":"ap-northeast-2","diskType":"cloud_essd","diskSize":"20",… · 녹화 `v07_IV3_S04_InfraWorkloads_CreateDisk-AttachDisk-DetachDisk_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-19) — v07 PASS(278s): [disk-create] Data Disk "disk4c" created successfully \| Data Disk "disk4c" created successfully \| Data Disk "disk4c" created successfully / [disk-available] {"name":"disk4c","_provider":"gcp","_region":"asia-northeast3","diskType":"pd-standard","diskSize":"20","s… · 녹화 `v07_IV3_S04_InfraWorkloads_CreateDisk-AttachDisk-DetachDisk_GCP.webm`
 - **Tencent** ✅ PASS (2026-10-19) — v07 PASS(892s): [disk-create] (토스트 없음) / [disk-available] {"name":"disk5c","_provider":"tencent","_region":"ap-seoul","diskType":"CLOUD_PREMIUM","diskSize":"20","status":"Available","_attachedTo":"-","cspResourceId":"disk-8f4twgrf"} / [attach] target=mc5 / g5-1 disk=disk5c / (토스… · 녹화 `v07_IV3_S04_InfraWorkloads_CreateDisk-AttachDisk-DetachDisk_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Infra 상세에서 Disk attach/detach · 녹화 `v07_IV3_S04_InfraWorkloads_CreateDisk-AttachDisk-DetachDisk_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Infra 상세에서 Disk attach/detach · 녹화 `v07_IV3_S04_InfraWorkloads_CreateDisk-AttachDisk-DetachDisk_NCP.webm`
+- **IBM** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Infra 상세에서 Disk attach/detach · 녹화 `v07_IV3_S04_InfraWorkloads_CreateDisk-AttachDisk-DetachDisk_IBM.webm`
 - **KT** ✅ PASS (2026-10-12) — v07 PASS(105s): [disk-type] SSD → (옵션 없음, 기본 타입) / [disk-create] Data Disk "disk9c" created successfully \| Data Disk "disk9c" created successfully \| Data Disk "disk9c" created successfully / [disk-available] {"name":"disk9c","_provider":"kt","_region":"kr1","diskType":"HDD","dis… · 녹화 `v07_IV3_S04_InfraWorkloads_CreateDisk-AttachDisk-DetachDisk_KT.webm`
 
 ### IV3_S05
@@ -203,10 +211,13 @@ disk1b 가 mc1 에 attach/detach
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-12) — PASS(재실행 2026-10-12 11:14, stage, ws01/default, Infra mt1 / node g1-1(Zone ap-northeast-2d), Playwright 녹화). disk 는 같은 AZ(2d)에 준비한 disk1g(IV3_S04 비고 참고). 절차: Disks 목록 disk1g 행 체크 → Attach selected Data Disk → Infra mt1 / NodeGroup g1 / Node 'g1-1 (Running)' → Attach(토스트 없음) → Di… · 녹화 `v07_IV3_S05_Disks_Create-AttachDisk-DetachDisk_AWS.webm`
-- **Azure** ❌ FAIL (2026-10-19) — v07 FAIL(561s): [disk-create] (토스트 없음) / [node-fallback] g2-1 Running 아님 → g2b-2 사용 / [node-zone] g2b-2: Zone 1 / [attach-modal-open] Attach 후 90초 넘게 모달이 닫히지 않음: Attach Data Disk Disk Infra Select mc2 mw2 NodeGroup Select g2b Node Select g2b-2 (Running) Cancel Attach / [disk-aft… · 녹화 `v07_IV3_S05_Disks_Create-AttachDisk-DetachDisk_Azure.webm`
+- **Azure** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): [2026-10-20] Disks 화면 Create Data Disk 에 Zone 입력이 없어(콘솔 개선 WEB-TECH-109) disk2b·2c·2d 를 zone "1" 로 API 사전 생성 후 UI 로 실행(node g2b-2 = Zone 1). 10-19 FAIL 원인은 Zone 불일치(Azure: not in zone '1') — 콘솔은 오류 토스트를 정상 표시함(10-19 비고의 '오류 미표시' 정정) / Disks 화면에서 disk2b atta… · 녹화 `v07_IV3_S05_Disks_Create-AttachDisk-DetachDisk_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-19) — v07 PASS(231s): [disk-create] Data Disk "disk3b" created successfully \| Data Disk "disk3b" created successfully \| Data Disk "disk3b" created successfully / [node-zone] g3-1: Zone ap-northeast-2a / [attach] target=mc3 / g3-1 disk=disk3b / (토스트 없음) / [disk-attached] {"name":"disk3… · 녹화 `v07_IV3_S05_Disks_Create-AttachDisk-DetachDisk_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-19) — v07 PASS(250s): [disk-create] Data Disk "disk4b" created successfully \| Data Disk "disk4b" created successfully \| Data Disk "disk4b" created successfully / [node-zone] g4-1: Zone asia-northeast3-a / [attach] target=mc4 / g4-1 disk=disk4b / (토스트 없음) / [disk-attached] {"name":"dis… · 녹화 `v07_IV3_S05_Disks_Create-AttachDisk-DetachDisk_GCP.webm`
 - **Tencent** ✅ PASS (2026-10-19) — v07 PASS(472s): [disk-create] (토스트 없음) / [node-zone] g5-1: Zone ap-seoul-1 / [attach] target=mc5 / g5-1 disk=disk5b / (토스트 없음) / [disk-attached] {"name":"disk5b","_provider":"tencent","_region":"ap-seoul","diskType":"CLOUD_PREMIUM","diskSize":"20","status":"Attached","_attachedT… · 녹화 `v07_IV3_S05_Disks_Create-AttachDisk-DetachDisk_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Disks 화면 action 으로 attach/detach · 녹화 `v07_IV3_S05_Disks_Create-AttachDisk-DetachDisk_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Disks 화면 action 으로 attach/detach · 녹화 `v07_IV3_S05_Disks_Create-AttachDisk-DetachDisk_NCP.webm`
+- **IBM** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Disks 화면 action 으로 attach/detach · 녹화 `v07_IV3_S05_Disks_Create-AttachDisk-DetachDisk_IBM.webm`
 - **KT** ✅ PASS (2026-10-12) — v07 PASS(98s): [disk-type] SSD → (옵션 없음, 기본 타입) / [disk-create] Data Disk "disk9b" created successfully \| Data Disk "disk9b" created successfully \| Data Disk "disk9b" created successfully / [node-zone] g9-1: Zone DX-M1 / [attach] target=mc9 / g9-1 disk=disk9b / (토스트 없음) / [disk-… · 녹화 `v07_IV3_S05_Disks_Create-AttachDisk-DetachDisk_KT.webm`
 
 ### IV3_S06
@@ -465,10 +476,13 @@ disk1d 가 node 에 attach 되어 Block Device·Disks 목록에 표시
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-12) — PASS(재실행 2026-10-12 11:15, stage, ws01/default, Infra mt1 / node g1-1(Zone ap-northeast-2d), Playwright 녹화). disk 는 같은 AZ(2d)에 준비한 disk1h(IV3_S04 비고 참고). 절차: disk1h(Available) → mt1 > g1-1 > Node Info > + Attach Disk > Existing Disk disk1h > Attach(토스트 없음) → Disks 목록 Attached / … · 녹화 `v07_IV3_S15_InfraWorkloads_AttachDisk_AWS.webm`
-- **Azure** ❌ FAIL (2026-10-19) — v07 FAIL(333s): [disk-before] {"name":"disk2d","_provider":"azure","_region":"koreacentral","diskType":"PremiumSSD","diskSize":"20","status":"Available","_attachedTo":"-","cspResourceId":"/subscriptions/<SUBSCRIPTION>/resourceGroups/koreacentral/providers/M… · 녹화 `v07_IV3_S15_InfraWorkloads_AttachDisk_Azure.webm`
+- **Azure** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): [2026-10-20] Disks 화면 Create Data Disk 에 Zone 입력이 없어(콘솔 개선 WEB-TECH-109) disk2b·2c·2d 를 zone "1" 로 API 사전 생성 후 UI 로 실행(node g2b-2 = Zone 1). 10-19 FAIL 원인은 Zone 불일치(Azure: not in zone '1') — 콘솔은 오류 토스트를 정상 표시함(10-19 비고의 '오류 미표시' 정정) / disk2d attach → Attach… · 녹화 `v07_IV3_S15_InfraWorkloads_AttachDisk_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-19) — v07 PASS(103s): [disk-before] {"name":"disk3d","_provider":"alibaba","_region":"ap-northeast-2","diskType":"cloud_essd","diskSize":"20","status":"Available","_attachedTo":"-","cspResourceId":"d-mj76kzjpotlmxbj6mle9"} / [attach] target=mc3 / g3-1 disk=disk3d / (토스트 없음) / [disk-at… · 녹화 `v07_IV3_S15_InfraWorkloads_AttachDisk_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-19) — v07 PASS(187s): [disk-before] {"name":"disk4d","_provider":"gcp","_region":"asia-northeast3","diskType":"pd-standard","diskSize":"20","status":"Available","_attachedTo":"-","cspResourceId":"tbl6jbpk5qhng996so6a"} / [attach] target=mc4 / g4-1 disk=disk4d / (토스트 없음) / [disk-attach… · 녹화 `v07_IV3_S15_InfraWorkloads_AttachDisk_GCP.webm`
 - **Tencent** ✅ PASS (2026-10-19) — v07 PASS(372s): [disk-before] {"name":"disk5d","_provider":"tencent","_region":"ap-seoul","diskType":"CLOUD_PREMIUM","diskSize":"20","status":"Available","_attachedTo":"-","cspResourceId":"disk-9im2mabb"} / [attach] target=mc5 / g5-1 disk=disk5d / (토스트 없음) / [disk-attached] {"na… · 녹화 `v07_IV3_S15_InfraWorkloads_AttachDisk_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Disk Attach(기존 disk) → Attached · 녹화 `v07_IV3_S15_InfraWorkloads_AttachDisk_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Disk Attach(기존 disk) → Attached · 녹화 `v07_IV3_S15_InfraWorkloads_AttachDisk_NCP.webm`
+- **IBM** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Disk Attach(기존 disk) → Attached · 녹화 `v07_IV3_S15_InfraWorkloads_AttachDisk_IBM.webm`
 - **KT** ✅ PASS (2026-10-12) — v07 PASS(64s): [disk-before] {"name":"disk9d","_provider":"kt","_region":"kr1","diskType":"HDD","diskSize":"50","status":"Available","_attachedTo":"-","cspResourceId":"6fde3602-2ad3-4dcb-9a3f-6a7ffca3101c"} / [attach] target=mc9 / g9-1 disk=disk9d / (토스트 없음) / [disk-attached] {"… · 녹화 `v07_IV3_S15_InfraWorkloads_AttachDisk_KT.webm`
 
 ### IV3_S16
@@ -494,10 +508,13 @@ disk1d 가 node 에서 해제되어 Available
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-08) — v07 PASS(55s): [disk-before] disk1e: {"name":"disk1e","_provider":"aws","_region":"ap-northeast-2","diskType":"standard","diskSize":"10","status":"Attached","_attachedTo":"mc1 / g1-1","cspResourceId":"vol-0b52f16b33f9d1647"} / [detach] Detach Disk Detach disk "disk1e"? Cancel Co… · 녹화 `v07_IV3_S16_InfraWorkloads_DetachDisk_AWS.webm`
-- **Azure** 🚧 BLOCKED (2026-10-19) — [2026-10-19] BLOCKED: 선행 IV3_S15_Azure attach 실패(Zone 불일치 추정)로 detach 대상 disk 없음 / v07 SKIP(203s): [disk-before] disk2e: {} / [skip] 선행 IV3_S15/S25: attach 된 disk 없음 · 녹화 `v07_IV3_S16_InfraWorkloads_DetachDisk_Azure.webm`
+- **Azure** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): [2026-10-20] disk detach → Available (10-19 BLOCKED 해소) · 녹화 `v07_IV3_S16_InfraWorkloads_DetachDisk_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-19) — v07 PASS(67s): [disk-before] disk3d: {"name":"disk3d","_provider":"alibaba","_region":"ap-northeast-2","diskType":"cloud_essd","diskSize":"20","status":"Attached","_attachedTo":"mc3 / g3-1","cspResourceId":"d-mj76kzjpotlmxbj6mle9"} / [detach] Detach Disk Detach disk "disk3d"? Ca… · 녹화 `v07_IV3_S16_InfraWorkloads_DetachDisk_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-19) — v07 PASS(137s): [disk-before] disk4d: {"name":"disk4d","_provider":"gcp","_region":"asia-northeast3","diskType":"pd-standard","diskSize":"20","status":"Attached","_attachedTo":"mc4 / g4-1","cspResourceId":"tbl6jbpk5qhng996so6a"} / [detach] Detach Disk Detach disk "disk4d"? Cance… · 녹화 `v07_IV3_S16_InfraWorkloads_DetachDisk_GCP.webm`
 - **Tencent** ✅ PASS (2026-10-19) — v07 PASS(305s): [disk-before] disk5d: {"name":"disk5d","_provider":"tencent","_region":"ap-seoul","diskType":"CLOUD_PREMIUM","diskSize":"20","status":"Attached","_attachedTo":"mc5 / g5-1","cspResourceId":"disk-9im2mabb"} / [detach] Detach Disk Detach disk "disk5d"? Cancel Confir… · 녹화 `v07_IV3_S16_InfraWorkloads_DetachDisk_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Disk Detach → Available · 녹화 `v07_IV3_S16_InfraWorkloads_DetachDisk_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Disk Detach → Available · 녹화 `v07_IV3_S16_InfraWorkloads_DetachDisk_NCP.webm`
+- **IBM** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Disk Detach → Available · 녹화 `v07_IV3_S16_InfraWorkloads_DetachDisk_IBM.webm`
 - **KT** ✅ PASS (2026-10-12) — v07 PASS(48s): [disk-before] disk9d: {"name":"disk9d","_provider":"kt","_region":"kr1","diskType":"HDD","diskSize":"50","status":"Attached","_attachedTo":"mc9 / g9-1","cspResourceId":"6fde3602-2ad3-4dcb-9a3f-6a7ffca3101c"} / [detach] Detach Disk Detach disk "disk9d"? Cancel Conf… · 녹화 `v07_IV3_S16_InfraWorkloads_DetachDisk_KT.webm`
 
 ### IV3_S17
@@ -523,8 +540,13 @@ disk1d 가 node 에서 해제되어 Available
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-15) — [2026-10-15 재실행 p1] 기본 폼(NodeGroup 입력란 없음, 타입 A)으로 k1d 생성 요청 → 목록 Creating. 확인 후 삭제 / 이전: 2026-10-07 PASS · 녹화 `v07_IV3_S17_K8sWorkloads_AddCluster-Creating_AWS.webm`
-- **Alibaba** ✅ PASS (2026-10-19) — [2026-10-19] 타입 A k3d(1.35.7-aliyun.1) → Active 확인(약 3분). 같은 날 삭제. v07 PASS(126s): [form] cluster_name_dynamic=k3d, cluster_provider_dynamic=ALIBABA, cluster_region_dynamic=[ALIBABA] alibaba-ap-northeast-2, cluster_cloudconnection_dynamic=alibaba-ap-northeast-2, cluster_version_… · 녹화 `v07_IV3_S17_K8sWorkloads_AddCluster-Creating_Alibaba.webm`
-- **Tencent** ✅ PASS (2026-10-19) — [2026-10-19] 타입 A k5d(1.34.1) → Active 확인(약 3분). 같은 날 삭제. v07 PASS(100s): [form] cluster_name_dynamic=k5d, cluster_provider_dynamic=TENCENT, cluster_region_dynamic=[TENCENT] tencent-ap-seoul, cluster_cloudconnection_dynamic=tencent-ap-seoul, cluster_version_dynamic=1.34.1 / [nod… · 녹화 `v07_IV3_S17_K8sWorkloads_AddCluster-Creating_Tencent.webm`
+- **Azure** ⏭️ SKIP (2026-10-20) — v07 SKIP(2026-10-20): 타입 B: 기본 폼이 NodeGroup 필수("Please select NodeGroup spec") → 타입 A 시나리오 비대상 · 녹화 `v07_IV3_S17_K8sWorkloads_AddCluster-Creating_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): 타입 A 기본 폼 생성 → Creating → Active · 녹화 `v07_IV3_S17_K8sWorkloads_AddCluster-Creating_Alibaba.webm`
+- **GCP** ⏭️ SKIP (2026-10-20) — v07 SKIP(2026-10-20): 타입 B(기본 폼에 NodeGroup 입력 필수) → 타입 A 시나리오 비대상(미실행)
+- **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): 타입 A 기본 폼 생성 → Creating → Active · 녹화 `v07_IV3_S17_K8sWorkloads_AddCluster-Creating_Tencent.webm`
+- **NHN Cloud** ⏭️ SKIP (2026-10-20) — v07 SKIP(2026-10-20): 타입 B(기본 폼에 NodeGroup 입력 필수) → 타입 A 시나리오 비대상(미실행)
+- **NCP** ⏭️ SKIP (2026-10-20) — v07 SKIP(2026-10-20): 타입 B(기본 폼에 NodeGroup 입력 필수) → 타입 A 시나리오 비대상(미실행)
+- **IBM** ⏭️ SKIP (2026-10-20) — v07 SKIP(2026-10-20): 타입 B(기본 폼에 NodeGroup 입력 필수) → 타입 A 시나리오 비대상(미실행)
 - **KT** ⏭️ SKIP (2026-10-19) — SKIP(2026-10-19): KT 는 K8s 미지원(lib/data KT k8s.note, 사용자 지시 "KT 는 skip") — 미실행
 
 ### IV3_S18
@@ -554,8 +576,8 @@ Cluster k1e(+NodeGroup g1e) 생성 요청이 접수되고 목록에 Creating 으
 - **Alibaba** ⏭️ SKIP (2026-10-16) — SKIP(2026-10-16): 기본 폼에 NodeGroup 입력란 없음(타입 A) — 타입 B TC 비대상(Deploy 안 함) / 비고: 타입 A 는 TC-INFRA-022(IV3_S17) 대상
 - **GCP** ✅ PASS (2026-10-16) — v07 PASS(134s, 2026-10-16 12:11 사용자 지시 재테스트, 사본 rf-k8sd): p4 에 k4e + NodeGroup g4e(e2-highmem-4, node 1) 타입 B 생성 → 목록 첫 조회 Status N/A, 재조회 Creating·NodeGroup g4e 표시(GKE 1.35.6-gke.1250001) / 비고: Creating 중 Delete 요청은 확인 창 후 무시되고 Active 로 전환(결함 후보 — 이슈 2번 표) — Active 후 재삭제. 2026-… · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_GCP.webm`
 - **Tencent** ⏭️ SKIP (2026-10-16) — SKIP(2026-10-16): 기본 폼에 NodeGroup 입력란 없음(타입 A) — 타입 B TC 비대상(Deploy 안 함) / 비고: 타입 A 는 TC-INFRA-022(IV3_S17) 대상
-- **NHN Cloud** ✅ PASS (2026-10-19) — [2026-10-19] 10-16 BLOCKED(계정 VPC 한도) 해소 후 재실행: nhn-kr1/kr2 의 미사용 VPC 4개 삭제(사용 중 2개 유지) → p6-shared vNet 생성·클러스터 요청 성공. 클러스터 k6e 는 같은 날 삭제. v07 PASS(447s): [form] cluster_name_dynamic=k6e, cluster_provider_dynamic=NHN, cluster_region_dynamic=[NHN] nhn-kr1, cluster_cloudconnectio… · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_NHNCloud.webm`
-- **NCP** ✅ PASS (2026-10-19) — [2026-10-19] 10-16 BLOCKED(계정 VPC 한도) 해소 후 재실행: ncp-kr 미사용 VPC 1개 삭제(사용 중 2개 유지) → p7-shared vNet 생성·클러스터 요청 성공. 클러스터 k7e 는 같은 날 삭제. v07 PASS(449s): [form] cluster_name_dynamic=k7e, cluster_provider_dynamic=NCP, cluster_region_dynamic=[NCP] ncp-kr, cluster_cloudconnection_dynami… · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_NCP.webm`
+- **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): 10-20 재확인: 타입 B 생성 → Creating · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): 10-20 재확인: 타입 B 생성 → Creating · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_NCP.webm`
 - **IBM** ✅ PASS (2026-10-16) — v07 PASS(250s, 사본 rf-run1): p8 k8e + g8e(bx2-4x16, node 1) Deploy → 목록 N/A → 재조회 상세 Status Creating, NodeGroup g8e 표시(v1.36.5_1535) / 비고: 기본 폼(Simple)도 이번엔 요청 성공. Creating 확인 후 삭제(목록 제거). 생성 중 'N/A' 표시. IBM 콘솔 정리 확인 요청됨 · 녹화 `v07_IV3_S18_K8sWorkloads_AddClusterWithNodeGroup-Creating_IBM.webm`
 - **KT** ⏭️ SKIP (2026-10-16) — SKIP(2026-10-16): K8s 진행 대상 아님(lib/data KT k8s.note), ws01 에 Project p9 없음(GetAllK8sCluster nsId=p9 → 404)
 
@@ -582,9 +604,13 @@ Cluster k1e(+NodeGroup g1e) 생성 요청이 접수되고 목록에 Creating 으
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1] Expert: p1 공용 vNet(subnet 2a·2b)·SG …-sg-k8s·1.35 → k1f Creating. (10-07 SKIP 사유였던 v1k 대신 공용 vNet 사용) 확인 후 삭제 / 이전: SKIP SKIP(2026-10-07): Expert 모드 VPC 선택지가 p1-shared-aws-ap-northeast-2 하나뿐(현재 Project 의 vNet 만 표시)이라 지정한 vNet(v1 등)이 없음 → 선택할 것이 없어 스킵(사용자 기준) · 녹화 `v07_IV3_S19_K8sWorkloads_AddClusterExpert-Creating_AWS.webm`
-- **Azure** ✅ PASS (2026-10-06) — PASS(50s, 2026-10-06 13:57, IV3 세션 실행·사용자 지시로 2026-10-14 반영): Workspaces=ws01 / Project=p2 → K8s 직접 생성 Expert 모드 — cluster k2f, AZURE azure-koreacentral, VPC v2k / subnet s2k-1 → Create → 목록에 k2f Creating 확인. Security Group 은 지정한 sg2k 가 아니라 AKS 가 자동 생성한 NSG 가 적용됨(참고). 이전 기록의 쿼터 … · 녹화 `results-v07/iv3/IV3_S19_K8sWorkloads_AddClusterExpert-Creating_Azure.webm`
+- **Azure** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Expert k2f + g2f(Standard_E4as_v6) → Active · 녹화 `v07_IV3_S19_K8sWorkloads_AddClusterExpert-Creating_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Expert(p{n} 공용 vNet) 생성 → Creating → Active · 녹화 `v07_IV3_S19_K8sWorkloads_AddClusterExpert-Creating_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4] Expert: p4 공용 vNet·subnet 단일·1.35 + NodeGroup g4f(e2-highmem-4) → Active(1.35.6-gke). 결함 후보: 생성 중 Status N/A. 확인 후 삭제 · 녹화 `v07_IV3_S19_K8sWorkloads_AddClusterExpert-Creating_GCP.webm`
-- **IBM** ❌ FAIL (2026-10-19) — v07 FAIL(142s): [vpc-options] p8-shared-ibm-jp-tok / [subnet-options] p8-shared-ibm-jp-tok (multiple=false) / [version-options] 1.36.5, 1.35.9 / [expert-form] cluster_name=k8f, cluster_provider=IBM, cluster_region=[IBM] ibm-jp-tok, cluster_cloudconnection=ibm-jp-tok, cluster_vpc… · 녹화 `v07_IV3_S19_K8sWorkloads_AddClusterExpert-Creating_IBM.webm`
+- **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Expert(p{n} 공용 vNet) 생성 → Creating → Active · 녹화 `v07_IV3_S19_K8sWorkloads_AddClusterExpert-Creating_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Expert(p{n} 공용 vNet) 생성 → Active · 녹화 `v07_IV3_S19_K8sWorkloads_AddClusterExpert-Creating_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Expert(p{n} 공용 vNet) 생성 → Active · 녹화 `v07_IV3_S19_K8sWorkloads_AddClusterExpert-Creating_NCP.webm`
+- **IBM** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Expert k8f + g8f(bx2-4x16) → Active. 10-19 FAIL 은 테스트 클릭 타이밍(Use Default) 문제 · 녹화 `v07_IV3_S19_K8sWorkloads_AddClusterExpert-Creating_IBM.webm`
 - **KT** ⏭️ SKIP (2026-10-19) — SKIP(2026-10-19): KT 는 K8s 미지원(lib/data KT k8s.note, 사용자 지시 "KT 는 skip") — 미실행
 
 ### IV3_S20
@@ -610,9 +636,12 @@ NodeGroup 추가 요청이 접수되고 상세 NodeGroup List 에 g1d 가 표시
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1/k1s] NodeGroup 추가: g1t(spider 0.13.17) → Active, g1u·g1v·g1w(spider 0.13.17-mzc-eks-lt/lt2, Launch Template) → Active. spec 보완: 상세 NodeGroup List 카드는 이름만 표시해 이전 PASS 는 토스트 'K8s NG create' 문자열에 우연히 걸린 것 → NodeGroup Info Status 로 판정(최대 15분). 결함 후보: NodeGroup 생성 요청 중… · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_AWS.webm`
-- **Alibaba** ❌ FAIL (2026-10-19) — v07 FAIL(1826s): [cluster] {"providerImg":"","status":"Active","name":"k3d","nodegroup":"0","vpc":"vpc-mj75uw9ivn3ix6cjudclr","id":"k3d","resourceType":"k8s","systemLabel":"N/A","systemMessage":"N/A","provider":"","subnet":"vsw-mj7ro2jn79ltm8aehzytj","securitygroup":"sg-mj71za6q… · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_Alibaba.webm`
+- **Azure** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): g2t 추가 → Active · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 추가 → Creating/Active. 10-19 FAIL 은 테스트 선택자 문제(카드 id 가 CSP SystemId) · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s] NodeGroup g4t(e2-highmem-4) 추가 → 'NodeGroup creation completed', NodeGroup Info Active. 시험 NodeGroup 은 IV4_S13/S14 로 삭제 · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_GCP.webm`
-- **Tencent** ❌ FAIL (2026-10-19) — v07 FAIL(1741s): [cluster] {"providerImg":"","status":"Active","name":"k5d","nodegroup":"0","vpc":"vpc-03l0oz2k","id":"k5d","resourceType":"k8s","systemLabel":"N/A","systemMessage":"N/A","provider":"","subnet":"subnet-fu943lzp","securitygroup":"sg-3bkwzyib","version":"1.34.1"} /… · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_Tencent.webm`
+- **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 추가 → Creating/Active. 10-19 FAIL 은 테스트 선택자 문제(카드 id 가 CSP SystemId) · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 추가 → Active · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 추가 → Active · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_NCP.webm`
 - **KT** ⏭️ SKIP (2026-10-19) — SKIP(2026-10-19): KT 는 K8s 미지원(lib/data KT k8s.note, 사용자 지시 "KT 는 skip") — 미실행
 
 ### IV3_S21
@@ -638,7 +667,12 @@ NodeGroup g1d 의 node 가 1개 Ready 로 표시되고 Spec/Connection 정보가
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-07) — v07 PASS(36s): [cluster-info] Cluster Info Name k1d CspName tb96jf27cqfu6kaj292e CspId tb96jf27cqfu6kaj292e Version 1.35 Status Active VPC vpc-09e43546e8298271a Subnet subnet-01d31d88ec2a4b0a9 Security Group sg-0c1db9cb302f4630d Cloud Connection aws-ap-northeast-2 End Point http… · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_AWS.webm`
+- **Azure** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): k2f → g2f → node 확인 · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Cluster → NodeGroup → node 확인 · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s] Cluster 선택 → NodeGroup g4t 선택 → NodeGroup Info(Status Active, Image COS_CONTAINERD, Spec e2-highmem-4, Root Disk pd-balanced 100) · node 1개 확인 · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Cluster → NodeGroup → node 확인 · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Cluster → NodeGroup → node 확인 · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Cluster → NodeGroup → node 확인 · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_NCP.webm`
 - **KT** ⏭️ SKIP (2026-10-19) — SKIP(2026-10-19): KT 는 K8s 미지원(lib/data KT k8s.note, 사용자 지시 "KT 는 skip") — 미실행
 
 ### IV3_S22
@@ -756,6 +790,9 @@ disk1e 가 node 와 같은 AZ 에 생성되어 attach 된다(Existing Disk 의 A
 - **Alibaba** ✅ PASS (2026-10-19) — v07 PASS(93s): [node-zone] g3-1: Zone ap-northeast-2a / [attach-new] target=mc3 / g3-1 disk=disk3e(20GB) / (토스트 없음) / [disk-attached] {"name":"disk3e","_provider":"alibaba","_region":"ap-northeast-2","diskType":"cloud_essd","diskSize":"20","status":"Attached","_attachedTo":"mc3 … · 녹화 `v07_IV3_S25_InfraWorkloads_AttachDiskCreateNew_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-19) — v07 PASS(384s): [dropdown-empty-retry] 시도 1: 드롭다운 비어 있음 → 새로고침 / [node-zone] g4-1: Zone asia-northeast3-a / [attach-new] target=mc4 / g4-1 disk=disk4e(20GB) / (토스트 없음) / [disk-attached] {"name":"disk4e","_provider":"gcp","_region":"asia-northeast3","diskType":"pd-standard","disk… · 녹화 `v07_IV3_S25_InfraWorkloads_AttachDiskCreateNew_GCP.webm`
 - **Tencent** ✅ PASS (2026-10-19) — v07 PASS(263s): [node-zone] g5-1: Zone ap-seoul-1 / [attach-new] target=mc5 / g5-1 disk=disk5e(20GB) / (토스트 없음) / [disk-attached] {"name":"disk5e","_provider":"tencent","_region":"ap-seoul","diskType":"CLOUD_PREMIUM","diskSize":"20","status":"Attached","_attachedTo":"mc5 / g5-1"… · 녹화 `v07_IV3_S25_InfraWorkloads_AttachDiskCreateNew_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Attach — Create New(node 와 같은 AZ) · 녹화 `v07_IV3_S25_InfraWorkloads_AttachDiskCreateNew_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Attach — Create New(node 와 같은 AZ) · 녹화 `v07_IV3_S25_InfraWorkloads_AttachDiskCreateNew_NCP.webm`
+- **IBM** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Attach — Create New(node 와 같은 AZ) · 녹화 `v07_IV3_S25_InfraWorkloads_AttachDiskCreateNew_IBM.webm`
 - **KT** ✅ PASS (2026-10-12) — v07 PASS(75s): [node-zone] g9-1: Zone DX-M1 / [disk-type] SSD → (옵션 없음, 기본 타입) / [attach-new] target=mc9 / g9-1 disk=disk9e(50GB) / (토스트 없음) / [disk-attached] {"name":"disk9e","_provider":"kt","_region":"kr1","diskType":"HDD","diskSize":"50","status":"Attached","_attachedTo":"mc… · 녹화 `v07_IV3_S25_InfraWorkloads_AttachDiskCreateNew_KT.webm`
 
 ### IV3_S26

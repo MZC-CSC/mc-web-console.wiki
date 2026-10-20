@@ -8,21 +8,21 @@
 | 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
 |---|---|---|---|---|---|
 | [IV4_S01](#iv4_s01) | [TC-INFRA-048](Test-Cases-INFRA#tc-infra-048) | Infra Node 라이프사이클 ①: 상세(nodegroup·node) 확인 → Node Reboot | 정상 | ✅ 9건 | [IV4_S01](Test-Specs-IV4#iv4_s01) |
-| [IV4_S02](#iv4_s02) | [TC-INFRA-035](Test-Cases-INFRA#tc-infra-035) | [K8s] K8s NodeGroup(K8s node) Scale out (1→2)  ※ Scale in 은 IV4_S16, Infra NodeGroup scale 은 IV4_S07 | 정상 | ✅ AWS, Alibaba, GCP · 🚧 Azure · ⏭️ KT · ⬜ Tencent, NHN Cloud, NCP, IBM | [IV4_S02](Test-Specs-IV4#iv4_s02) |
+| [IV4_S02](#iv4_s02) | [TC-INFRA-035](Test-Cases-INFRA#tc-infra-035) | [K8s] K8s NodeGroup(K8s node) Scale out (1→2)  ※ Scale in 은 IV4_S16, Infra NodeGroup scale 은 IV4_S07 | 정상 | ✅ AWS, Alibaba, GCP, Tencent · ❌ NHN Cloud, IBM · 🚧 Azure · ⏭️ KT · ⬜ NCP | [IV4_S02](Test-Specs-IV4#iv4_s02) |
 | [IV4_S03](#iv4_s03) | [TC-INFRA-049](Test-Cases-INFRA#tc-infra-049) | 멀티 CSP Infra 제어: nodegroup별 CSP 확인 → Node reboot | 정상 | ✅ 공통 | [IV4_S03](Test-Specs-IV4#iv4_s03) |
 | [IV4_S04](#iv4_s04) | [TC-INFRA-050](Test-Cases-INFRA#tc-infra-050) | [Infra] Infra Node 라이프사이클 ②-1: Suspend → Suspended 확인  (Resume 은 IV4_S15) | 정상 | ✅ 9건 | [IV4_S04](Test-Specs-IV4#iv4_s04) |
 | [IV4_S05](#iv4_s05) | [TC-INFRA-052](Test-Cases-INFRA#tc-infra-052) | CSP 테스트 종료: Infra 전체 중지 (비용 방지, 녹화 선택) | 정상 | ✅ 9건 | [IV4_S05](Test-Specs-IV4#iv4_s05) |
 | [IV4_S06](#iv4_s06) | [TC-INFRA-028](Test-Cases-INFRA#tc-infra-028) | Infra Terminal 접속 (Infra/Node) | 정상 | ✅ 8건 · ❌ KT | [IV4_S06](Test-Specs-IV4#iv4_s06) |
-| [IV4_S07](#iv4_s07) | [TC-INFRA-031](Test-Cases-INFRA#tc-infra-031) | Infra NodeGroup Scale (Scale Group Size) out | 정상 | ✅ 6건 · ⬜ NHN Cloud, NCP, IBM | [IV4_S07](Test-Specs-IV4#iv4_s07) |
+| [IV4_S07](#iv4_s07) | [TC-INFRA-031](Test-Cases-INFRA#tc-infra-031) | Infra NodeGroup Scale (Scale Group Size) out | 정상 | ✅ 9건 | [IV4_S07](Test-Specs-IV4#iv4_s07) |
 | [IV4_S08](#iv4_s08) | [TC-INFRA-032](Test-Cases-INFRA#tc-infra-032) | Scale Policy 등록 → 확인 | 정상 | ❌ 9건 | [IV4_S08](Test-Specs-IV4#iv4_s08) |
-| [IV4_S09](#iv4_s09) | [TC-INFRA-053](Test-Cases-INFRA#tc-infra-053) | Infra Node 라이프사이클 ③: Node Terminate | 정상 | ✅ AWS, Azure, Alibaba, KT · ❌ GCP · ⬜ Tencent, NHN Cloud, NCP, IBM | [IV4_S09](Test-Specs-IV4#iv4_s09) |
-| [IV4_S10](#iv4_s10) | [TC-INFRA-054](Test-Cases-INFRA#tc-infra-054) | Infra Node 라이프사이클 ④: Terminated Node Delete | 정상 | ✅ 5건 · ⬜ Tencent, NHN Cloud, NCP, IBM | [IV4_S10](Test-Specs-IV4#iv4_s10) |
-| [IV4_S11](#iv4_s11) | [TC-INFRA-055](Test-Cases-INFRA#tc-infra-055) | NodeGroup 삭제 (nodegroup 내 node 전체 삭제) | 정상 | ✅ AWS, Alibaba, GCP, KT · ⬜ 5건 | [IV4_S11](Test-Specs-IV4#iv4_s11) |
+| [IV4_S09](#iv4_s09) | [TC-INFRA-053](Test-Cases-INFRA#tc-infra-053) | Infra Node 라이프사이클 ③: Node Terminate | 정상 | ✅ 9건 | [IV4_S09](Test-Specs-IV4#iv4_s09) |
+| [IV4_S10](#iv4_s10) | [TC-INFRA-054](Test-Cases-INFRA#tc-infra-054) | Infra Node 라이프사이클 ④: Terminated Node Delete | 정상 | ✅ 9건 | [IV4_S10](Test-Specs-IV4#iv4_s10) |
+| [IV4_S11](#iv4_s11) | [TC-INFRA-055](Test-Cases-INFRA#tc-infra-055) | NodeGroup 삭제 (nodegroup 내 node 전체 삭제) | 정상 | ✅ 8건 · ⬜ Azure | [IV4_S11](Test-Specs-IV4#iv4_s11) |
 | [IV4_S12](#iv4_s12) | [TC-INFRA-029](Test-Cases-INFRA#tc-infra-029) | Terminal 파일 전송 (Public IP Terminal) | 정상 | ✅ 8건 · ❌ KT | [IV4_S12](Test-Specs-IV4#iv4_s12) |
-| [IV4_S13](#iv4_s13) | [TC-INFRA-057](Test-Cases-INFRA#tc-infra-057) | K8s NodeGroup 삭제 요청 → Deleting 확인 | 정상 | ✅ AWS, Azure, Alibaba, GCP · ⏭️ KT · ⬜ Tencent, NHN Cloud, NCP, IBM | [IV4_S13](Test-Specs-IV4#iv4_s13) |
-| [IV4_S14](#iv4_s14) | [TC-INFRA-058](Test-Cases-INFRA#tc-infra-058) | K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) | 정상 | ✅ AWS, GCP · ❌ Alibaba · ⏭️ Azure, KT · ⬜ Tencent, NHN Cloud, NCP, IBM | [IV4_S14](Test-Specs-IV4#iv4_s14) |
+| [IV4_S13](#iv4_s13) | [TC-INFRA-057](Test-Cases-INFRA#tc-infra-057) | K8s NodeGroup 삭제 요청 → Deleting 확인 | 정상 | ✅ 6건 · ⏭️ KT · ⬜ NCP, IBM | [IV4_S13](Test-Specs-IV4#iv4_s13) |
+| [IV4_S14](#iv4_s14) | [TC-INFRA-058](Test-Cases-INFRA#tc-infra-058) | K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) | 정상 | ✅ 6건 · ❌ Alibaba · ⏭️ KT · ⬜ IBM | [IV4_S14](Test-Specs-IV4#iv4_s14) |
 | [IV4_S15](#iv4_s15) | [TC-INFRA-051](Test-Cases-INFRA#tc-infra-051) | [Infra] Infra Node 라이프사이클 ②-2: Resume → Running 확인  (IV4_S04 Suspend 의 후속) | 정상 | ✅ 9건 | [IV4_S15](Test-Specs-IV4#iv4_s15) |
-| [IV4_S16](#iv4_s16) | [TC-INFRA-036](Test-Cases-INFRA#tc-infra-036) | [K8s] K8s NodeGroup(K8s node) Scale in (2→1)  (IV4_S02 Scale out 의 후속) | 정상 | ✅ AWS, GCP · ⏭️ KT · ⬜ 6건 | [IV4_S16](Test-Specs-IV4#iv4_s16) |
+| [IV4_S16](#iv4_s16) | [TC-INFRA-036](Test-Cases-INFRA#tc-infra-036) | [K8s] K8s NodeGroup(K8s node) Scale in (2→1)  (IV4_S02 Scale out 의 후속) | 정상 | ✅ 5건 · 🚧 Azure, NHN Cloud, IBM · ⏭️ KT | [IV4_S16](Test-Specs-IV4#iv4_s16) |
 | [IV4_S17](#iv4_s17) | [TC-INFRA-026](Test-Cases-INFRA#tc-infra-026) | SSH 접속 정보 확인 (Node Info · SSH Keys Private Key Copy) | 정상 | ✅ AWS | [IV4_S17](Test-Specs-IV4#iv4_s17) |
 | [IV4_S18](#iv4_s18) | [TC-INFRA-027](Test-Cases-INFRA#tc-infra-027) | SSH 클라이언트로 노드 접속 | 정상 | ✅ AWS | [IV4_S18](Test-Specs-IV4#iv4_s18) |
 | [IV4_S19](#iv4_s19) | [TC-INFRA-037](Test-Cases-INFRA#tc-infra-037) | [K8s] kubectl 접속 정보 획득 (kubeconfig / token) | 정상 | ✅ AWS, GCP | [IV4_S19](Test-Specs-IV4#iv4_s19) |
@@ -85,9 +85,12 @@ K8s node 수가 1→2 로 늘고 NodeGroup 은 Active 로 복귀한다. 판단�
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1/k1s(K8s CSP 사이클 클러스터), mc-infra-connector = cb-spider 0.13.17-mzc-eks-lt2] PASS: NodeGroup Edit Scaling 으로 scale out. 결함 후보: Desired Node Size 표시가 늦게 갱신됨 / 이전(2026-10-07): [K8s NodeGroup / K8s node] v07 PASS(2026-10-07): k1d 의 NodeGroup 에서 Edit Scaling Desired 1→2… · 녹화 `results-v07/iv4k8s/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_AWS.webm / 이전: results/v07/recordings/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_AWS.webm`
-- **Azure** 🚧 BLOCKED (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] ws01/p2 k2e / g2e(Standard_B4ms) Scale out 1→2: Edit Scaling Apply(desired 2, min 1, max 2) 요청 PutChangeK8sNodeGroupAutoscaleSize 가 3회 모두 약 12초 후 Error — Azure 400 ErrCode_InsufficientVCPUQuota "requested 4, remaining 2 for family standardBSFamily … · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S02_K8sWorkloads_EditScaling-ScaleOut_Azure.webm`
-- **Alibaba** ✅ PASS (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] ws01/p3 k3(1.35.7-aliyun.1) / NodeGroup g3(ecs.e-c1m4.xlarge, cloud_essd 40GB) Edit Scaling. Scale out 1→2: node 2개·Active(표시 이상: Desired Node Size 0, Min/Max 2/2). Scale in 2→1: node 1개·Active(Desired 1, Min/Max 1/1). Edit Scaling 모달에서 desired 를 1… · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S02_K8sWorkloads_EditScaling-ScaleOut_Alibaba.webm, IV4_S02_K8sWorkloads_EditScaling-ScaleIn_Alibaba.webm`
+- **Azure** 🚧 BLOCKED (2026-10-20) — v07 BLOCKED(2026-10-20): Azure 400 ErrCode_InsufficientVCPUQuota(구독 vCPU 할당량 부족) — 10-06 과 같은 환경 제약 · 녹화 `results-v07/iv4c/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Edit Scaling desired 1→2 → node 2개 · 녹화 `results-v07/iv4k8s/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s(K8s CSP 사이클 클러스터)] PASS: NodeGroup Edit Scaling 으로 scale out. GKE 는 노드 수가 바뀐 뒤에도 Updating 상태가 수 분 이어져 Active 복귀까지 대기하도록 spec 보완. 결함 후보: Desired Node Size 표시가 늦게 갱신됨 · 녹화 `results-v07/iv4infra/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Edit Scaling desired 1→2 → node 2개 · 녹화 `results-v07/iv4c/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_Tencent.webm`
+- **NHN Cloud** ❌ FAIL (2026-10-20) — v07 FAIL(2026-10-20): 콘솔 요청 Apply size(desired 2, min 2, max 2) → spider 거부 "MinNodeSize(2) must not exceed the current node count(1)". SPIDER-TECH-001: spider NHN/IBM 드라이버가 노드 수 직접 변경(resize) 미지원. 실측: autoscaling on(1~2)+Pending 파드 → off 순서로만 2개 확정 가능 · 녹화 `results-v07/iv5b/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_NHNCloud.webm`
+- **IBM** ❌ FAIL (2026-10-20) — v07 FAIL(2026-10-20): spider 거부 "IBM ChangeNodeGroupScaling cannot change DesiredNodeSize; use the IBM worker-pool resize API". SPIDER-TECH-001: spider NHN/IBM 드라이버가 노드 수 직접 변경(resize) 미지원 · 녹화 `results-v07/iv5c/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_IBM.webm`
 - **KT** ⏭️ SKIP (2026-10-12) — SKIP(사용자 결정 2026-10-12): KT credential 은 있음(Credentials holder admin 에 kt, KT connection 220 중 verified 31, kt-kr1 선택 가능). 그러나 KT K8s 는 미구현 — cb-tumblebug assets/k8sclusterinfo.yaml 에 kt 없음, cb-spider KTDriver.go 의 ClusterHandler = false(사용자 확인). 화면에서도 Add cluster 에서 KT/kt-kr1 선…
 
 ### IV4_S03
@@ -235,8 +238,11 @@ scale out 시 node 1개 추가 후 Running, 목록 Total Nodes 갱신 (Infra 는
 - **AWS** ✅ PASS (2026-10-07) — [Infra NodeGroup/node] v07 PASS(62s): [list-before] \| ETC \| mc1 \| mc1 \| \| 4 \| 3 \| 1 \| 0 \| 0 / [infra-info-before] Partial-Running:3 (R:3/4) / [nodes-before] g1-1, g1b-1, g1c-1, g1c-2 / [node-info g1-1] csp=aws, region=aws:ap-northeast-2, zone=ap-northeast-2d, spec=t3.micro, stat… · 녹화 `v07_IV4_S07_AWS.webm`
 - **Azure** ✅ PASS (2026-10-19) — [2026-10-19] g2 의 node(g2-1)가 삭제돼 g2b 를 Scale out(IV4_SCALE_NG=g2b). v07 PASS(496s): [list-before] \| Running \| mc2 \| mc2 \| \| 1 \| 1 \| 0 \| 0 \| 0 / [infra-info-before] Running:1 (R:1/1) / [nodes-before] g2b-2 / [node-info g2b-2] csp=azure, region=azure:koreacentral, zone=1, spec=St… · 녹화 `results-v07/iv4infra/v07_IV4_S07_Azure_scaleout_g2b.webm`
 - **Alibaba** ✅ PASS (2026-10-19) — v07 PASS(135s): [list-before] \| Running \| mc3 \| mc3 \| \| 1 \| 1 \| 0 \| 0 \| 0 / [infra-info-before] Running:1 (R:1/1) / [nodes-before] g3-1 / [node-info g3-1] csp=alibaba, region=alibaba:ap-northeast-2, zone=ap-northeast-2a, spec=ecs.t6-c1m2.large, status=Running, publicIp=47.80.242… · 녹화 `v07_IV4_S07_Alibaba.webm`
-- **GCP** ✅ PASS (2026-10-19) — v07 PASS(342s): [list-before] \| Running \| mc4 \| mc4 \| \| 1 \| 1 \| 0 \| 0 \| 0 / [infra-info-before] Running:1 (R:1/1) / [nodes-before] g4-1 / [node-info g4-1] csp=gcp, region=gcp:asia-northeast3, zone=asia-northeast3-a, spec=n1-standard-1, status=Running, publicIp=<PUBLIC_IP>, priva… · 녹화 `v07_IV4_S07_GCP.webm`
+- **GCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): 10-20 재확인: g4 Scale out 1→2 (Requests 패널에 없어 GetRequest Success 로 확인) · 녹화 `v07_IV4_S07_GCP.webm`
 - **Tencent** ✅ PASS (2026-10-19) — v07 PASS(255s): [list-before] \| Running \| mc5 \| mc5 \| \| 1 \| 1 \| 0 \| 0 \| 0 / [infra-info-before] Running:1 (R:1/1) / [nodes-before] g5-1 / [node-info g5-1] csp=tencent, region=tencent:ap-seoul, zone=ap-seoul-1, spec=S5.MEDIUM2, status=Running, publicIp=<PUBLIC_IP>, privateIp=10… · 녹화 `v07_IV4_S07_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup Scale out 1→2 · 녹화 `v07_IV4_S07_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup Scale out 1→2 · 녹화 `v07_IV4_S07_NCP.webm`
+- **IBM** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup Scale out 1→2 · 녹화 `v07_IV4_S07_IBM.webm`
 - **KT** ✅ PASS (2026-10-14) — v07 PASS(115s, 2026-10-14): [list-before] \| Running \| mc9 \| mc9 \| \| 1 \| 1 \| 0 \| 0 \| 0 / [infra-info-before] Running:1 (R:1/1) / [nodes-before] g9-1 / [node-info g9-1] csp=kt, region=kt:KR1, zone=DX-M1, spec=1x1.itl, status=Running, publicIp=<PUBLIC_IP>, privateIp=10.155.0.12… · 녹화 `v07_IV4_S07_KT.webm`
 
 ### IV4_S08
@@ -296,7 +302,11 @@ scale out 시 node 1개 추가 후 Running, 목록 Total Nodes 갱신 (Infra 는
 - **AWS** ✅ PASS (2026-10-07) — [Infra node g1-1/g1-2] v07 PASS(59s): [list-before] \| Running \| mc1 \| mc1 \| \| 4 \| 4 \| 0 \| 0 \| 0 / [nodes] g1-1, g1-2, g1c-1, g1c-2 / [node-info g1-1] csp=aws, region=aws:ap-northeast-2, zone=ap-northeast-2d, spec=t3.micro, status=Running, publicIp=<PUBLIC_IP>, privateIp=10.35.5… · 녹화 `v07_IV4_S09_AWS.webm`
 - **Azure** ✅ PASS (2026-10-19) — [2026-10-19 사용자 결정] 일반화돼 재시작 불가한 g2-1 을 Terminate 대상으로 지정(IV4_TARGET_NODE=g2-1, 시작 상태 Running 조건은 기록만). v07 PASS(155s): [dropdown-empty-retry] 시도 1: 드롭다운 비어 있음 → 새로고침 / [list-before] \| ETC \| mc2 \| mc2 \| \| 2 \| 1 \| 1 \| 0 \| 0 / [nodes] g2-1, g2b-2 / [node-info g2b-2] csp=azure, reg… · 녹화 `v07_IV4_S09_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-19) — v07 PASS(144s): [list-before] \| Running \| mc3 \| mc3 \| \| 2 \| 2 \| 0 \| 0 \| 0 / [nodes] g3-1, g3-2 / [node-info g3-1] csp=alibaba, region=alibaba:ap-northeast-2, zone=ap-northeast-2a, spec=ecs.t6-c1m2.large, status=Running, publicIp=<PUBLIC_IP>, privateIp=10.2.44.131, os=Ubuntu 22.… · 녹화 `v07_IV4_S09_Alibaba.webm`
-- **GCP** ❌ FAIL (2026-10-19) — v07 FAIL(2585s): [list-before] \| Running \| mc4 \| mc4 \| \| 2 \| 2 \| 0 \| 0 \| 0 / [nodes] g4-1, g4-2 / [node-info g4-1] csp=gcp, region=gcp:asia-northeast3, zone=asia-northeast3-a, spec=n1-standard-1, status=Running, publicIp=<PUBLIC_IP>, privateIp=10.104.0.4, os=Ubuntu 22.04 / [node… · 녹화 `v07_IV4_S09_GCP.webm`
+- **GCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): 10-20 재실행: Scale out 으로 추가된 g4-2 Terminate → Terminated. 10-19 FAIL 은 테스트가 Requests 패널에서 요청을 못 찾은 것(여러 실행이 같은 계정으로 요청을 쌓으면 밀려남) → GetRequest 직접 조회로 Success 확인 · 녹화 `v07_IV4_S09_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): 10-20: Scale out 으로 추가된 g5-2 Terminate → Terminated(10-19 18시 stop 으로 중단분 재실행) · 녹화 `v07_IV4_S09_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): 추가 node Terminate · 녹화 `v07_IV4_S09_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): 추가 node Terminate · 녹화 `v07_IV4_S09_NCP.webm`
+- **IBM** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): 추가 node Terminate · 녹화 `v07_IV4_S09_IBM.webm`
 - **KT** ✅ PASS (2026-10-14) — v07 PASS(54s, 2026-10-14): [list-before] \| Running \| mc9 \| mc9 \| \| 2 \| 2 \| 0 \| 0 \| 0 / [nodes] g9-1, g9-2 / [node-info g9-1] csp=kt, region=kt:KR1, zone=DX-M1, spec=1x1.itl, status=Running, publicIp=<PUBLIC_IP>, privateIp=10.155.0.129, os=Ubuntu 24.04 / [node-info g9-2] csp=… · 녹화 `v07_IV4_S09_KT.webm`
 
 ### IV4_S10
@@ -324,7 +334,11 @@ Terminated node 가 Infra 에서 삭제되고 Total Nodes 감소, 나머지 node
 - **AWS** ✅ PASS (2026-10-07) — [Infra node g1-1/g1-2] v07 PASS(41s): [list-before] \| ETC \| mc1 \| mc1 \| \| 4 \| 3 \| 0 \| 1 \| 0 / [nodes] g1-1, g1-2, g1c-1, g1c-2 / [node-info g1-2] csp=aws, region=aws:ap-northeast-2, zone=ap-northeast-2d, spec=t3.micro, status=Terminated, publicIp=<PUBLIC_IP>, privateIp=10.35.14.7… · 녹화 `v07_IV4_S10_AWS.webm`
 - **Azure** ✅ PASS (2026-10-19) — [2026-10-19 사용자 결정] IV4_S09 로 Terminated 된 g2-1 을 Delete(IV4_TARGET_NODE=g2-1). v07 PASS(130s): [list-before] \| ETC \| mc2 \| mc2 \| \| 2 \| 1 \| 0 \| 1 \| 0 / [nodes] g2-1, g2b-2 / [node-info g2-1] csp=azure, region=azure:koreacentral, zone=1, spec=Standard_B1ms, status=Terminated, pub… · 녹화 `v07_IV4_S10_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-19) — v07 PASS(106s): [list-before] \| ETC \| mc3 \| mc3 \| \| 2 \| 1 \| 0 \| 1 \| 0 / [nodes] g3-1, g3-2 / [node-info g3-2] csp=alibaba, region=alibaba:ap-northeast-2, zone=ap-northeast-2a, spec=ecs.t6-c1m2.large, status=Terminated, publicIp=<PUBLIC_IP>, privateIp=10.2.44.141, os=Ubuntu 22.0… · 녹화 `v07_IV4_S10_Alibaba.webm`
-- **GCP** ✅ PASS (2026-10-19) — v07 PASS(173s): [list-before] \| ETC \| mc4 \| mc4 \| \| 2 \| 1 \| 0 \| 1 \| 0 / [nodes] g4-1, g4-2 / [node-info g4-2] csp=gcp, region=gcp:asia-northeast3, zone=asia-northeast3-a, spec=n1-standard-1, status=Terminated, publicIp=<PUBLIC_IP>, privateIp=10.104.0.5, os=Ubuntu 22.04 / [node-… · 녹화 `v07_IV4_S10_GCP.webm`
+- **GCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): 10-20 재확인: Terminated g4-2 Delete → 목록에서 제거 · 녹화 `v07_IV4_S10_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Terminated g5-2 Delete → 제거 · 녹화 `v07_IV4_S10_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Terminated node Delete · 녹화 `v07_IV4_S10_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Terminated node Delete · 녹화 `v07_IV4_S10_NCP.webm`
+- **IBM** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Terminated node Delete · 녹화 `v07_IV4_S10_IBM.webm`
 - **KT** ✅ PASS (2026-10-14) — v07 PASS(43s, 2026-10-14): [list-before] \| ETC \| mc9 \| mc9 \| \| 2 \| 1 \| 0 \| 1 \| 0 / [nodes] g9-1, g9-2 / [node-info g9-2] csp=kt, region=kt:KR1, zone=DX-M1, spec=1x1.itl, status=Terminated, publicIp=<PUBLIC_IP>, privateIp=10.155.0.110, os=Ubuntu 24.04 / [node-info g9-1] csp=k… · 녹화 `v07_IV4_S10_KT.webm`
 
 ### IV4_S11
@@ -351,7 +365,11 @@ nodegroup 의 node 가 모두 삭제되고 nodegroup 이 Group 탭에서 제거�
 
 - **AWS** ✅ PASS (2026-10-07) — [Infra NodeGroup] g1b 삭제 PASS(1385s). 관찰: Running node 에 바로 Delete 를 하면 요청이 완료되지 않아(Requests 패널에 없음, 약 15분 대기) Terminate → Terminated → Delete 순으로 해야 삭제됨. 결과 nodegroup g1, g1c 만 남음. v07 PASS(1385s): [list-before] \| ETC \| mc1 \| mc1 \| \| 4 \| 3 \| 1 \| 0 \| 0 / [infra-info-before] Part… · 녹화 `v07_IV4_S11_AWS.webm`
 - **Alibaba** ✅ PASS (2026-10-19) — v07 PASS(214s): [list-before] \| Running \| mc3 \| mc3 \| \| 2 \| 2 \| 0 \| 0 \| 0 / [infra-info-before] Running:2 (R:2/2) / [node-info g3b-2] csp=alibaba, region=alibaba:ap-northeast-2, zone=ap-northeast-2a, spec=ecs.t6-c1m2.large, status=Running, publicIp=<PUBLIC_IP>, privateIp=10.2.4… · 녹화 `v07_IV4_S11_Alibaba.webm`
-- **GCP** ✅ PASS (2026-10-05) — [2026-10-05, 사용자 요청] 계획 대상(mc4/g4b)이 아니라 Infra mc1 의 GCP nodegroup g1c(e2-small, asia-northeast3-a, node g1c-1·2·3 모두 Suspended)에서 실행. (1) 콘솔에 nodegroup 삭제 기능 없음(Group 탭: Terminal / Scale Group Size / Check Scale Policy 뿐) → 개선 사항. (2) 버그: Group 탭 하단 Node List ⌄ Delete 는 선택 node…
+- **GCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup g4b 삭제 → 목록에서 제거 · 녹화 `v07_IV4_S11_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup g5b 삭제 · 녹화 `v07_IV4_S11_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 삭제 · 녹화 `v07_IV4_S11_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 삭제 · 녹화 `v07_IV4_S11_NCP.webm`
+- **IBM** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 삭제 · 녹화 `v07_IV4_S11_IBM.webm`
 - **KT** ✅ PASS (2026-10-14) — 사전: IV3_S03_KT 로 nodegroup g9b(g9b-2) 추가. Running node Delete 요청은 약 15분 동안 완료 확인 안 됨 → Terminate(Completed) 후 Delete(Completed) → g9b 제거, mc9 g9(1) Running:1. v07 PASS(1378s, 2026-10-14): [list-before] \| Running \| mc9 \| mc9 \| \| 2 \| 2 \| 0 \| 0 \| 0 / [infra-info-before] Running:2 (… · 녹화 `v07_IV4_S11_KT.webm`
 
 ### IV4_S12
@@ -409,9 +427,11 @@ Public IP 옆 Terminal 로 대상 node 에 접속(Private/Public IP 가 Node Inf
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1/k1s(K8s CSP 사이클 클러스터), mc-infra-connector = cb-spider 0.13.17-mzc-eks-lt2] PASS: IV3_S20 시험 NodeGroup g1w 삭제 요청 → Deleting. 결함 후보: NodeGroup Info 의 Image 가 AL2023_x86_64_STANDARD 로 표시되나 실제 노드는 arm64(AL2023_ARM_64 선택) / 이전(2026-10-07): [K8s NodeGroup g1d] v07 PASS(… · 녹화 `v07_IV4_S13_K8sWorkloads_DeleteNodeGroup-Deleting_AWS.webm`
-- **Azure** ✅ PASS (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] p2 k2e / g2e 삭제 요청 → 거부(마지막 NodeGroup): 오류 토스트 "K8s NG delete: g2e — Failed to Remove NodeGroup … 400 OperationNotAllowed: There has to be at least one agent pool." AKS 는 마지막 노드풀 삭제 불가 → 기대결과의 "거부 메시지 기록"에 해당. g2e Active 유지 · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S13_Azure.webm`
-- **Alibaba** ✅ PASS (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] p3 k3 / g3: NodeGroup List ⌄ Delete → "Would you like to delete NodeGroup ?" Confirm → g3 Deleting, k3 Active 유지. 카드 id 가 CSP ID 라 IV4_K8S_NG=npaddc36c9d06a46b6b965a2a61417e57d 로 실행. 요청 이력 패널에서 요청 ID 는 찾지 못함(화면 상태로 판정) · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S13_Alibaba.webm`
+- **Azure** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): g2t 삭제 요청 → Deleting · 녹화 `v07_IV4_S13_K8sWorkloads_DeleteNodeGroup-Deleting_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 삭제 요청 → Deleting · 녹화 `v07_IV4_S13_K8sWorkloads_DeleteNodeGroup-Deleting_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s(K8s CSP 사이클 클러스터)] PASS: NodeGroup 삭제 요청 → Deleting · 녹화 `v07_IV4_S13_K8sWorkloads_DeleteNodeGroup-Deleting_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 삭제 요청 → Deleting · 녹화 `v07_IV4_S13_K8sWorkloads_DeleteNodeGroup-Deleting_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): g6t 삭제 요청 → Deleting(GetRequest Success) · 녹화 `v07_IV4_S13_K8sWorkloads_DeleteNodeGroup-Deleting_NHNCloud.webm`
 - **KT** ⏭️ SKIP (2026-10-12) — SKIP(사용자 결정 2026-10-12): KT credential 은 있음(Credentials holder admin 에 kt, KT connection 220 중 verified 31, kt-kr1 선택 가능). 그러나 KT K8s 는 미구현 — cb-tumblebug assets/k8sclusterinfo.yaml 에 kt 없음, cb-spider KTDriver.go 의 ClusterHandler = false(사용자 확인). 화면에서도 Add cluster 에서 KT/kt-kr1 선…
 
 ### IV4_S14
@@ -437,9 +457,12 @@ NodeGroup g1d 가 목록에서 제거되고 Cluster k1d 는 Active 유지. 삭�
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1/k1s(K8s CSP 사이클 클러스터), mc-infra-connector = cb-spider 0.13.17-mzc-eks-lt2] PASS: g1w NodeGroup 목록에서 제거, 클러스터 Active 유지 / 이전(2026-10-07): [K8s NodeGroup g1d] v07 PASS(207s): [nodegroup-trail] Deleting@10s → (없음)@186s / [nodegroups-after] (없음) / [list-after] \| \| Act… · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_AWS.webm`
-- **Azure** ⏭️ SKIP (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] IV4_S13_Azure 에서 마지막 NodeGroup 삭제가 AKS 정책으로 거부되어 g2e 가 남음 → 삭제 완료 확인 대상 없음(미실행). 이후 클러스터 k2e 삭제(CL_S01)로 함께 제거
-- **Alibaba** ❌ FAIL (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] g3 는 Deleting 후 약 4분(235s)에 상세 NodeGroup 목록에서 제거, k3 Active 유지(삭제 기능은 정상). 그러나 클러스터 목록의 Node Group 열이 1 로 남음(상세 0) → 목록 값 미갱신으로 FAIL. 클러스터 삭제 직전까지도 1 · 녹화 `WSL ~/mcmp-e2e-iv5/results/recordings/IV4_S14_Alibaba.webm`
+- **Azure** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): g2t 제거, 목록 갱신 · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_Azure.webm`
+- **Alibaba** ❌ FAIL (2026-10-20) — v07 FAIL(2026-10-20): NodeGroup 은 상세에서 제거됐으나 목록 Node Group 열이 갱신되지 않음(10-06 과 같은 표시 결함) · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s(K8s CSP 사이클 클러스터)] PASS: NodeGroup 목록에서 제거, 클러스터 Active 유지 · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 목록에서 제거, 목록 Node Group 열 0 갱신 · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): g6t 제거, 목록 Node Group 열 1 갱신 · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): g7t 제거, 목록 Node Group 열 1 갱신(10-20 재확인). 첫 회 PASS 는 카드 지연 오판이라 제외 · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_NCP.webm`
 - **KT** ⏭️ SKIP (2026-10-12) — SKIP(사용자 결정 2026-10-12): KT credential 은 있음(Credentials holder admin 에 kt, KT connection 220 중 verified 31, kt-kr1 선택 가능). 그러나 KT K8s 는 미구현 — cb-tumblebug assets/k8sclusterinfo.yaml 에 kt 없음, cb-spider KTDriver.go 의 ClusterHandler = false(사용자 확인). 화면에서도 Add cluster 에서 KT/kt-kr1 선…
 
 ### IV4_S15
@@ -497,7 +520,13 @@ K8s node 수가 2→1 로 줄고 NodeGroup 은 Active 로 복귀한다
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1/k1s(K8s CSP 사이클 클러스터), mc-infra-connector = cb-spider 0.13.17-mzc-eks-lt2] PASS: NodeGroup Edit Scaling 으로 scale in / 이전(2026-10-07): [K8s NodeGroup / K8s node] v07 PASS(2026-10-07, 상태 확인): g1s node 2개 → Desired 2→1 Apply → 토스트 'Scaling updated K8s NG autoscale si… · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_AWS.webm`
+- **Azure** 🚧 BLOCKED (2026-10-20) — v07 BLOCKED(2026-10-20): 선행 IV4_S02 BLOCKED · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Edit Scaling 2→1 → node 1개 · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s(K8s CSP 사이클 클러스터)] PASS: NodeGroup Edit Scaling 으로 scale in. GKE Updating → Active 복귀까지 대기 · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Edit Scaling 2→1 → node 1개 · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_Tencent.webm`
+- **NHN Cloud** 🚧 BLOCKED (2026-10-20) — v07 BLOCKED(2026-10-20): 선행 IV4_S02 실패(node 1개) · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Edit Scaling 2→1 → node 1개(10-20 1회차) · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_NCP.webm`
+- **IBM** 🚧 BLOCKED (2026-10-20) — v07 BLOCKED(2026-10-20): 선행 IV4_S02 실패 · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_IBM.webm`
 - **KT** ⏭️ SKIP (2026-10-12) — SKIP(사용자 결정 2026-10-12): KT credential 은 있음(Credentials holder admin 에 kt, KT connection 220 중 verified 31, kt-kr1 선택 가능). 그러나 KT K8s 는 미구현 — cb-tumblebug assets/k8sclusterinfo.yaml 에 kt 없음, cb-spider KTDriver.go 의 ClusterHandler = false(사용자 확인). 화면에서도 Add cluster 에서 KT/kt-kr1 선…
 
 ### IV4_S17

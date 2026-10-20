@@ -19,8 +19,8 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV4_S10](#iv4_s10) | `tests/iv4/IV4_S10.spec.ts` | 72 | 6403b327 |
 | [IV4_S11](#iv4_s11) | `tests/iv4/IV4_S11.spec.ts` | 154 | 843bc4e6 |
 | [IV4_S12](#iv4_s12) | `tests/iv4/IV4_S12.spec.ts` | 85 | e7a5e620 |
-| [IV4_S13](#iv4_s13) | `tests/iv4/IV4_S13.spec.ts` | 91 | e725873d |
-| [IV4_S14](#iv4_s14) | `tests/iv4/IV4_S14.spec.ts` | 54 | afbc3978 |
+| [IV4_S13](#iv4_s13) | `tests/iv4/IV4_S13.spec.ts` | 95 | 4e7b2b71 |
+| [IV4_S14](#iv4_s14) | `tests/iv4/IV4_S14.spec.ts` | 55 | 5fe58d4f |
 | [IV4_S15](#iv4_s15) | `tests/iv4/IV4_S15.spec.ts` | 48 | c5ec5286 |
 | [IV4_S16](#iv4_s16) | `tests/iv4/IV4_S16.spec.ts` | 56 | 6508d95a |
 | [IV4_S17](#iv4_s17) | `tests/iv4/IV4_S17.spec.ts` | 33 | 70952fab |
@@ -1235,7 +1235,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV4_S13
 
-`tests/iv4/IV4_S13.spec.ts` · 91줄 · 해시 `e725873d` · [시나리오 보기](Test-Scenarios-IV4#iv4_s13)
+`tests/iv4/IV4_S13.spec.ts` · 95줄 · 해시 `4e7b2b71` · [시나리오 보기](Test-Scenarios-IV4#iv4_s13)
 
 ````ts
 // IV4_S13: K8s NodeGroup 삭제 요청 → Deleting 확인 [정상, CSP별]
@@ -1252,7 +1252,7 @@ import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid, ADMIN } from '../../lib/data';
 import { loginAndSettle } from '../../lib/ui';
 import { withAsyncRequest, waitAsyncRequest } from '../../lib/iv4-infra';
-import { gotoK8sList, clusterCells, openCluster, nodeGroupState } from '../../lib/iv4-k8s';
+import { gotoK8sList, clusterCells, openCluster, nodeGroupState, ngCardId } from '../../lib/iv4-k8s';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) { // 엑셀에 있는 CSP: AWS, Azure, Alibaba, GCP, Tencent, NHN Cloud, NCP, IBM, KT
   test(`${tid("IV4_S13", c)} ` + "K8s NodeGroup 삭제 요청 → Deleting 확인", async ({ page }) => {
@@ -1274,16 +1274,20 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
     // 2. NodeGroup 카드: 대상만 체크
     const box = page.locator('#cluster_info');
-    const card = page.locator(`#nodeGroup_status_icon_${ng}`);
+    // 카드·체크박스 id 는 CSP SystemId(Alibaba·Tencent 는 이름과 다름, 2026-10-19) → 표시 이름으로 id 를 찾는다
+    await page.locator('li[id^="nodeGroup_status_icon_"]').first().waitFor({ state: 'visible', timeout: 20_000 }).catch(() => {});
+    const cid = await ngCardId(page, ng);
+    const card = page.locator(`[id="nodeGroup_status_icon_${cid}"]`);
+    const cbox = `node_checkbox_${cid}`;
     await expect(card, `선행: nodegroup ${ng} 존재`).toBeVisible({ timeout: 20_000 });
     // 상태 읽기(카드 클릭으로 체크가 토글될 수 있음)는 체크 정리 전에 한다
     test.info().annotations.push({ type: 'nodegroup-before', description: (await nodeGroupState(page, ng)).text });
     for (const id of await box.locator('input.vm-checkbox:checked').evaluateAll((els) => els.map((e) => e.id))) {
-      if (id !== `node_checkbox_${ng}`) await box.locator(`#${id}`).uncheck();
+      if (id !== cbox) await box.locator(`[id="${id}"]`).uncheck();
     }
-    if (!(await page.locator(`#node_checkbox_${ng}`).isChecked())) await card.click();
-    await expect(page.locator(`#node_checkbox_${ng}`)).toBeChecked();
-    expect(await box.locator('input.vm-checkbox:checked').evaluateAll((els) => els.map((e) => e.id)), `체크된 nodegroup 은 ${ng} 하나`).toEqual([`node_checkbox_${ng}`]);
+    if (!(await page.locator(`[id="${cbox}"]`).isChecked())) await card.click();
+    await expect(page.locator(`[id="${cbox}"]`)).toBeChecked();
+    expect(await box.locator('input.vm-checkbox:checked').evaluateAll((els) => els.map((e) => e.id)), `체크된 nodegroup 은 ${ng} 하나`).toEqual([cbox]);
     await page.waitForTimeout(2000);
 
     // 3. NodeGroup 카드 ⌄ 메뉴 Delete → 확인 팝업 Confirm (클러스터 목록의 Delete 와 구분: Edit Scaling 이 있는 메뉴)
@@ -1332,7 +1336,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV4_S14
 
-`tests/iv4/IV4_S14.spec.ts` · 54줄 · 해시 `afbc3978` · [시나리오 보기](Test-Scenarios-IV4#iv4_s14)
+`tests/iv4/IV4_S14.spec.ts` · 55줄 · 해시 `5fe58d4f` · [시나리오 보기](Test-Scenarios-IV4#iv4_s14)
 
 ````ts
 // IV4_S14: K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) [정상, CSP별]
@@ -1380,6 +1384,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     const cells = await clusterCells(page, cluster);
     const infoStatus = await clusterInfoField(page, 'Status');
     test.info().annotations.push({ type: 'nodegroups-after', description: groups.join(', ') || '(없음)' });
+    expect(groups, `최종 NodeGroup 목록에 ${ng} 없음(카드 표시 이름 기준, 2026-10-20 보완)`).not.toContain(ng);
     test.info().annotations.push({ type: 'list-after', description: cells.join(' | ') });
     test.info().annotations.push({ type: 'cluster-status', description: `목록 ${cells[2]} / Cluster Info ${infoStatus}` });
     expect(cells[2], `${cluster} 목록 Status Active`).toMatch(/^Active/i);

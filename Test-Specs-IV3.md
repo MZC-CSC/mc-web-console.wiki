@@ -26,7 +26,7 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV3_S17](#iv3_s17) | `tests/iv3/IV3_S17.spec.ts` | 41 | d753f0f2 |
 | [IV3_S18](#iv3_s18) | `tests/iv3/IV3_S18.spec.ts` | 89 | 868a6f71 |
 | [IV3_S19](#iv3_s19) | `tests/iv3/IV3_S19.spec.ts` | 74 | f7e2fcb2 |
-| [IV3_S20](#iv3_s20) | `tests/iv3/IV3_S20.spec.ts` | 72 | 301a2095 |
+| [IV3_S20](#iv3_s20) | `tests/iv3/IV3_S20.spec.ts` | 75 | bec5b8dc |
 | [IV3_S21](#iv3_s21) | `tests/iv3/IV3_S21.spec.ts` | 60 | 9701e009 |
 | [IV3_S22](#iv3_s22) | `tests/iv3/IV3_S22.spec.ts` | 49 | 98db18d2 |
 | [IV3_S23](#iv3_s23) | `tests/iv3/IV3_S23.spec.ts` | 26 | a78a0309 |
@@ -1417,7 +1417,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV3_S20
 
-`tests/iv3/IV3_S20.spec.ts` · 72줄 · 해시 `301a2095` · [시나리오 보기](Test-Scenarios-IV3#iv3_s20)
+`tests/iv3/IV3_S20.spec.ts` · 75줄 · 해시 `bec5b8dc` · [시나리오 보기](Test-Scenarios-IV3#iv3_s20)
 
 ````ts
 // IV3_S20: K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) [정상, CSP별]
@@ -1454,7 +1454,10 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     const prj = k8sProject(c);
     await loginAsAdmin(page);
     await gotoK8s(page, prj);
-    const cells = await clusterCells(page, inp!.cluster);
+    // 목록 행이 늦게 그려지면 {} 로 읽혀 TypeError(2026-10-20 IBM·NHN) → 행이 나올 때까지 최대 3분 재조회
+    let cells: Record<string, string> = {};
+    await expect.poll(async () => { await gotoK8s(page, prj); cells = await clusterCells(page, inp!.cluster); return cells.status ?? ''; },
+      { timeout: 180_000, intervals: [15_000] }).not.toBe('');
     test.info().annotations.push({ type: 'cluster', description: JSON.stringify(cells) });
     expect(cells.status, `${inp!.cluster} Active`).toMatch(/active/i);
     const before = await openCluster(page, inp!.cluster);
