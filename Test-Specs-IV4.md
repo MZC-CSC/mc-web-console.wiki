@@ -8,7 +8,7 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | 시나리오 | 파일 | 줄 | 해시 |
 |---|---|---|---|
 | [IV4_S01](#iv4_s01) | `tests/iv4/IV4_S01.spec.ts` | 81 | 4419b04d |
-| [IV4_S02](#iv4_s02) | `tests/iv4/IV4_S02.spec.ts` | 58 | 4b739234 |
+| [IV4_S02](#iv4_s02) | `tests/iv4/IV4_S02.spec.ts` | 95 | 4fb5a570 |
 | [IV4_S03](#iv4_s03) | `tests/iv4/IV4_S03.spec.ts` | 74 | c2dd181d |
 | [IV4_S04](#iv4_s04) | `tests/iv4/IV4_S04.spec.ts` | 52 | 182566fa |
 | [IV4_S05](#iv4_s05) | `tests/iv4/IV4_S05.spec.ts` | 52 | 5c97b822 |
@@ -22,7 +22,7 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV4_S13](#iv4_s13) | `tests/iv4/IV4_S13.spec.ts` | 95 | 4e7b2b71 |
 | [IV4_S14](#iv4_s14) | `tests/iv4/IV4_S14.spec.ts` | 67 | 9a960fad |
 | [IV4_S15](#iv4_s15) | `tests/iv4/IV4_S15.spec.ts` | 48 | c5ec5286 |
-| [IV4_S16](#iv4_s16) | `tests/iv4/IV4_S16.spec.ts` | 56 | 6508d95a |
+| [IV4_S16](#iv4_s16) | `tests/iv4/IV4_S16.spec.ts` | 100 | 7bcfd3d8 |
 | [IV4_S17](#iv4_s17) | `tests/iv4/IV4_S17.spec.ts` | 33 | 70952fab |
 | [IV4_S18](#iv4_s18) | `tests/iv4/IV4_S18.spec.ts` | 45 | 07d046aa |
 | [IV4_S19](#iv4_s19) | `tests/iv4/IV4_S19.spec.ts` | 40 | 99e3f989 |
@@ -117,7 +117,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV4_S02
 
-`tests/iv4/IV4_S02.spec.ts` · 58줄 · 해시 `4b739234` · [시나리오 보기](Test-Scenarios-IV4#iv4_s02)
+`tests/iv4/IV4_S02.spec.ts` · 95줄 · 해시 `4fb5a570` · [시나리오 보기](Test-Scenarios-IV4#iv4_s02)
 
 ````ts
 // IV4_S02: [K8s] K8s NodeGroup(K8s node) Scale out (1→2) [정상, CSP별]  (Scale in 은 IV4_S16 으로 분리, 사용자 지시 2026-10-07)
@@ -131,6 +131,7 @@ import { test, expect } from '../../lib/fixtures';
 import { activeCsps, k8sProject } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
 import { editScaling, gotoK8s, selectNodeGroup } from '../../lib/iv3-k8s';
+import { scaleWorkload } from '../../lib/iv4-scale-workload';
 
 const INPUT: Record<string, { cluster: string; ng: string } | undefined> = {
   AWS: { cluster: process.env.K8S_CLUSTER ?? 'k1d', ng: process.env.K8S_NG ?? 'g1d' },
@@ -143,6 +144,27 @@ const INPUT: Record<string, { cluster: string; ng: string } | undefined> = {
   NHNCloud: { cluster: process.env.K8S_CLUSTER ?? 'k6e', ng: process.env.K8S_NG ?? 'g6e' }, // IV3_S18 클러스터(2026-10-19)
   NCP: { cluster: process.env.K8S_CLUSTER ?? 'k7e', ng: process.env.K8S_NG ?? 'g7e' }, // K8s CSP 사이클(p4, 2026-10-15)
 };
+
+
+// K8S_SCALE_MODE=autoscaler (2026-10-20 사용자 지시, NHN·IBM): 노드 수를 직접 바꾸는 경로가 없어(SPIDER-TECH-001) UI Edit Scaling 으로
+//   autoscaling on + 범위를 지정하고, 노드당 1개만 뜨는 워크로드(lib/iv4-scale-workload)로 필요한 노드 수를 만든 뒤 UI Node List 의 node 수로 판정
+// 같은 클러스터 행을 다시 클릭하면 선택이 풀려 상세(NodeGroup Info)가 닫힌다(2026-10-20 NHN) → 항상 목록 재진입 후 선택
+async function freshNodeGroup(page: import('@playwright/test').Page, prj: string, cluster: string, ng: string) {
+  await gotoK8s(page, prj);
+  return selectNodeGroup(page, cluster, ng);
+}
+async function waitNodes(page: import('@playwright/test').Page, prj: string, cluster: string, ng: string, n: number, min: number, label: string) {
+  let st = await freshNodeGroup(page, prj, cluster, ng);
+  const t0 = Date.now();
+  await expect.poll(async () => { await gotoK8s(page, prj); st = await selectNodeGroup(page, cluster, ng); return st.nodes.length; },
+    { message: `${ng} node 수 ${n}`, timeout: min * 60_000, intervals: [30_000] }).toBe(n);
+  test.info().annotations.push({ type: label, description: `node ${st.nodes.length}개(${Math.round((Date.now() - t0) / 1000)}s) / ${st.info.slice(0, 300)}` });
+  return st;
+}
+async function waitActive(page: import('@playwright/test').Page, prj: string, cluster: string, ng: string) {
+  await expect.poll(async () => { await gotoK8s(page, prj); return (await selectNodeGroup(page, cluster, ng)).info.match(/Status (\S+)/)?.[1] ?? '?'; },
+    { message: 'NodeGroup Active', timeout: 20 * 60_000, intervals: [30_000] }).toBe('Active');
+}
 
 async function scaleTo(page: import('@playwright/test').Page, prj: string, cluster: string, ng: string, target: number) {
   await loginAsAdmin(page);
@@ -174,6 +196,21 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
   test(`IV4_S02_K8sWorkloads_EditScaling-ScaleOut_${c.code} [K8s] K8s NodeGroup scale out 1→2 (K8s node)`, async ({ page }) => {
     test.skip(!inp, `${c.name}: 대상 미지정`);
     test.info().annotations.push({ type: 'target', description: `K8s NodeGroup (Infra 아님): cluster=${inp!.cluster}, nodegroup=${inp!.ng}` });
+    if (process.env.K8S_SCALE_MODE === 'autoscaler') {
+      test.setTimeout(60 * 60_000);
+      await loginAsAdmin(page);
+      await gotoK8s(page, prj);
+      await waitActive(page, prj, inp!.cluster, inp!.ng);
+      const st0 = await freshNodeGroup(page, prj, inp!.cluster, inp!.ng);
+      const n0 = st0.nodes.length;
+      const target = Number(process.env.K8S_SCALE_TARGET ?? n0 + 1);
+      const max = Number(process.env.K8S_SCALE_MAX ?? target);
+      test.info().annotations.push({ type: 'mode', description: `autoscaler 경유: node ${n0} → ${target}, Edit Scaling autoscaling on / min 1 / max ${max} + 워크로드 ${target}개(노드당 1개) / ${st0.info.slice(0, 250)}` });
+      await editScaling(page, Number.isFinite(st0.desired) ? st0.desired : n0, { autoscaling: true, min: 1, max });
+      await scaleWorkload(page, prj, inp!.cluster, target);
+      await waitNodes(page, prj, inp!.cluster, inp!.ng, target, 25, 'after');
+      return;
+    }
     await scaleTo(page, prj, inp!.cluster, inp!.ng, 2);
   });
 }
@@ -1463,7 +1500,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV4_S16
 
-`tests/iv4/IV4_S16.spec.ts` · 56줄 · 해시 `6508d95a` · [시나리오 보기](Test-Scenarios-IV4#iv4_s16)
+`tests/iv4/IV4_S16.spec.ts` · 100줄 · 해시 `7bcfd3d8` · [시나리오 보기](Test-Scenarios-IV4#iv4_s16)
 
 ````ts
 // IV4_S16: [K8s] K8s NodeGroup(K8s node) Scale in (2→1) [정상, CSP별]  (IV4_S02 Scale out 의 후속, 사용자 지시 2026-10-07)
@@ -1477,6 +1514,7 @@ import { test, expect } from '../../lib/fixtures';
 import { activeCsps, k8sProject } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
 import { editScaling, gotoK8s, selectNodeGroup } from '../../lib/iv3-k8s';
+import { scaleWorkload } from '../../lib/iv4-scale-workload';
 
 const INPUT: Record<string, { cluster: string; ng: string } | undefined> = {
   AWS: { cluster: process.env.K8S_CLUSTER ?? 'k1d', ng: process.env.K8S_NG ?? 'g1d' },
@@ -1490,6 +1528,26 @@ const INPUT: Record<string, { cluster: string; ng: string } | undefined> = {
   NCP: { cluster: process.env.K8S_CLUSTER ?? 'k7e', ng: process.env.K8S_NG ?? 'g7e' }, // K8s CSP 사이클(p4, 2026-10-15)
 };
 
+// K8S_SCALE_MODE=autoscaler (2026-10-20 사용자 지시, NHN·IBM): 노드 수를 직접 바꾸는 경로가 없어(SPIDER-TECH-001) UI Edit Scaling 으로
+//   autoscaling on + 범위를 지정하고, 노드당 1개만 뜨는 워크로드(lib/iv4-scale-workload)로 필요한 노드 수를 만든 뒤 UI Node List 의 node 수로 판정
+// 같은 클러스터 행을 다시 클릭하면 선택이 풀려 상세(NodeGroup Info)가 닫힌다(2026-10-20 NHN) → 항상 목록 재진입 후 선택
+async function freshNodeGroup(page: import('@playwright/test').Page, prj: string, cluster: string, ng: string) {
+  await gotoK8s(page, prj);
+  return selectNodeGroup(page, cluster, ng);
+}
+async function waitNodes(page: import('@playwright/test').Page, prj: string, cluster: string, ng: string, n: number, min: number, label: string) {
+  let st = await freshNodeGroup(page, prj, cluster, ng);
+  const t0 = Date.now();
+  await expect.poll(async () => { await gotoK8s(page, prj); st = await selectNodeGroup(page, cluster, ng); return st.nodes.length; },
+    { message: `${ng} node 수 ${n}`, timeout: min * 60_000, intervals: [30_000] }).toBe(n);
+  test.info().annotations.push({ type: label, description: `node ${st.nodes.length}개(${Math.round((Date.now() - t0) / 1000)}s) / ${st.info.slice(0, 300)}` });
+  return st;
+}
+async function waitActive(page: import('@playwright/test').Page, prj: string, cluster: string, ng: string) {
+  await expect.poll(async () => { await gotoK8s(page, prj); return (await selectNodeGroup(page, cluster, ng)).info.match(/Status (\S+)/)?.[1] ?? '?'; },
+    { message: 'NodeGroup Active', timeout: 20 * 60_000, intervals: [30_000] }).toBe('Active');
+}
+
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
   const inp = INPUT[c.code];
   const prj = k8sProject(c);
@@ -1497,6 +1555,29 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     test.setTimeout(60 * 60_000);
     test.skip(!inp, `${c.name}: 대상 미지정`);
     test.info().annotations.push({ type: 'target', description: `K8s NodeGroup (Infra 아님): cluster=${inp!.cluster}, nodegroup=${inp!.ng}` });
+    if (process.env.K8S_SCALE_MODE === 'autoscaler') {
+      // NHN·IBM 은 2→1 이 구조상 불가(시스템 파드·ALB, SPIDER-TECH-001 실측) → 사용자 지시로 3→2 측정(2026-10-20)
+      const from = Number(process.env.K8S_SCALE_FROM ?? 3), to = Number(process.env.K8S_SCALE_TO ?? 2);
+      await loginAsAdmin(page);
+      await gotoK8s(page, prj);
+      let st = await selectNodeGroup(page, inp!.cluster, inp!.ng);
+      test.info().annotations.push({ type: 'mode', description: `autoscaler 경유: node ${from} → ${to}(시작 node ${st.nodes.length}개) / ${st.info.slice(0, 250)}` });
+      if (st.nodes.length !== from) { // 준비: node 를 from 개로(워크로드 from 개)
+        await waitActive(page, prj, inp!.cluster, inp!.ng);
+        st = await freshNodeGroup(page, prj, inp!.cluster, inp!.ng);
+        await editScaling(page, Number.isFinite(st.desired) ? st.desired : st.nodes.length, { autoscaling: true, min: 1, max: from });
+        await scaleWorkload(page, prj, inp!.cluster, from);
+        await waitNodes(page, prj, inp!.cluster, inp!.ng, from, 25, 'prep');
+      }
+      await waitActive(page, prj, inp!.cluster, inp!.ng);
+      st = await freshNodeGroup(page, prj, inp!.cluster, inp!.ng);
+      // Scale in: Edit Scaling 으로 autoscaling on·범위(min 1/max from) 확인 후 워크로드를 to 개로 줄여 autoscaler 회수 대기(최대 30분)
+      await editScaling(page, Number.isFinite(st.desired) ? st.desired : st.nodes.length, { autoscaling: true, min: 1, max: from });
+      await scaleWorkload(page, prj, inp!.cluster, to);
+      try { await waitNodes(page, prj, inp!.cluster, inp!.ng, to, 30, 'after'); }
+      finally { await scaleWorkload(page, prj, inp!.cluster, 'delete'); }
+      return;
+    }
     await loginAsAdmin(page);
     await gotoK8s(page, prj);
     let before = await selectNodeGroup(page, inp!.cluster, inp!.ng);

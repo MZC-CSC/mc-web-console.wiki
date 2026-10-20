@@ -61,7 +61,7 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | VM | [TC-APP-013 ~ 015](Test-Cases-APP) | 3/3 | ❌ 3 | 19/19 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | K8s | [TC-APP-016](Test-Cases-APP) | 1/1 | ❌ 1 | 8/9 |
 | C5 | 운용 중 서비스 관리1 | 서비스 확인 및 확장 | Infra | [TC-INFRA-026 ~ 032](Test-Cases-INFRA) | 7/7 | ✅ 4 ❌ 3 | 48/48 |
-| C5 | 운용 중 서비스 관리1 | 서비스 확인 및 확장 | K8s | [TC-INFRA-033 ~ 038](Test-Cases-INFRA) | 6/6 | ✅ 5 ❌ 1 | 29/40 |
+| C5 | 운용 중 서비스 관리1 | 서비스 확인 및 확장 | K8s | [TC-INFRA-033 ~ 038](Test-Cases-INFRA) | 6/6 | ✅ 5 ❌ 1 | 30/40 |
 | C5 | 운용 중 서비스 관리1 | 인프라 자원 운용 | Data Disk | [TC-INFRA-039 ~ 044<br>TC-INFRA-060<br>TC-INFRA-062](Test-Cases-INFRA) | 8/8 | ✅ 8 | 48/48 |
 | C5 | 운용 중 서비스 관리1 | 인프라 자원 운용 | NLB | [TC-INFRA-045 ~ 046<br>TC-INFRA-061](Test-Cases-INFRA) | 3/3 | ✅ 2 ❌ 1 | 4/11 |
 | C5 | 운용 중 서비스 관리1 | 인프라 자원 운용 | Custom Image | [TC-INFRA-047](Test-Cases-INFRA) | 1/1 | ✅ 1 | 9/9 |
@@ -79,7 +79,7 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C6 | 인프라 모니터링/트레이싱/로깅 | 트레이싱/로깅 | 로깅 | [TC-OBS-026 ~ 027<br>TC-OBS-031 ~ 034](Test-Cases-OBS) | 6/6 | ✅ 5 ❌ 1 | 6/6 |
 | C6 | 인프라 모니터링/트레이싱/로깅 | 트레이싱/로깅 | 트레이싱 | [TC-OBS-028 ~ 030](Test-Cases-OBS) | 3/3 | ✅ 3 | 3/3 |
 | C7 | 운용 중 서비스 관리2 | VM/K8s 인프라 라이프 사이클 | Infra | [TC-INFRA-048 ~ 056](Test-Cases-INFRA) | 9/9 | ✅ 9 | 64/65 |
-| C7 | 운용 중 서비스 관리2 | VM/K8s 인프라 라이프 사이클 | K8s | [TC-INFRA-057 ~ 059](Test-Cases-INFRA) | 3/3 | ✅ 3 | 17/27 |
+| C7 | 운용 중 서비스 관리2 | VM/K8s 인프라 라이프 사이클 | K8s | [TC-INFRA-057 ~ 059](Test-Cases-INFRA) | 3/3 | ✅ 3 | 20/27 |
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | 사전 작업 | [TC-DATA-001](Test-Cases-DATA) | 0/1 | 📝 1 | 0/0 |
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | 콘솔 연동 | [TC-DATA-002 ~ 003](Test-Cases-DATA) | 2/2 | ✅ 2 | 2/2 |
 | C8 | 데이터 백업/복구/마이그레이션 | Data Manager Service | Object Storage | [TC-DATA-004 ~ 007<br>TC-DATA-016 ~ 017](Test-Cases-DATA) | 6/6 | ✅ 6 | 48/54 |

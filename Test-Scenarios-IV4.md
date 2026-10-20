@@ -8,7 +8,7 @@
 | 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
 |---|---|---|---|---|---|
 | [IV4_S01](#iv4_s01) | [TC-INFRA-048](Test-Cases-INFRA#tc-infra-048) | Infra Node 라이프사이클 ①: 상세(nodegroup·node) 확인 → Node Reboot | 정상 | ✅ 9건 | [IV4_S01](Test-Specs-IV4#iv4_s01) |
-| [IV4_S02](#iv4_s02) | [TC-INFRA-035](Test-Cases-INFRA#tc-infra-035) | [K8s] K8s NodeGroup(K8s node) Scale out (1→2)  ※ Scale in 은 IV4_S16, Infra NodeGroup scale 은 IV4_S07 | 정상 | ✅ AWS, Alibaba, GCP, Tencent · ❌ NHN Cloud, IBM · 🚧 Azure · ⏭️ KT · ⬜ NCP | [IV4_S02](Test-Specs-IV4#iv4_s02) |
+| [IV4_S02](#iv4_s02) | [TC-INFRA-035](Test-Cases-INFRA#tc-infra-035) | [K8s] K8s NodeGroup(K8s node) Scale out (1→2)  ※ Scale in 은 IV4_S16, Infra NodeGroup scale 은 IV4_S07 | 정상 | ✅ 5건 · ❌ IBM · 🚧 Azure · ⏭️ KT · ⬜ NCP | [IV4_S02](Test-Specs-IV4#iv4_s02) |
 | [IV4_S03](#iv4_s03) | [TC-INFRA-049](Test-Cases-INFRA#tc-infra-049) | 멀티 CSP Infra 제어: nodegroup별 CSP 확인 → Node reboot | 정상 | ✅ 공통 | [IV4_S03](Test-Specs-IV4#iv4_s03) |
 | [IV4_S04](#iv4_s04) | [TC-INFRA-050](Test-Cases-INFRA#tc-infra-050) | [Infra] Infra Node 라이프사이클 ②-1: Suspend → Suspended 확인  (Resume 은 IV4_S15) | 정상 | ✅ 9건 | [IV4_S04](Test-Specs-IV4#iv4_s04) |
 | [IV4_S05](#iv4_s05) | [TC-INFRA-052](Test-Cases-INFRA#tc-infra-052) | CSP 테스트 종료: Infra 전체 중지 (비용 방지, 녹화 선택) | 정상 | ✅ 9건 | [IV4_S05](Test-Specs-IV4#iv4_s05) |
@@ -19,10 +19,10 @@
 | [IV4_S10](#iv4_s10) | [TC-INFRA-054](Test-Cases-INFRA#tc-infra-054) | Infra Node 라이프사이클 ④: Terminated Node Delete | 정상 | ✅ 9건 | [IV4_S10](Test-Specs-IV4#iv4_s10) |
 | [IV4_S11](#iv4_s11) | [TC-INFRA-055](Test-Cases-INFRA#tc-infra-055) | NodeGroup 삭제 (nodegroup 내 node 전체 삭제) | 정상 | ✅ 8건 · ⬜ Azure | [IV4_S11](Test-Specs-IV4#iv4_s11) |
 | [IV4_S12](#iv4_s12) | [TC-INFRA-029](Test-Cases-INFRA#tc-infra-029) | Terminal 파일 전송 (Public IP Terminal) | 정상 | ✅ 8건 · ❌ KT | [IV4_S12](Test-Specs-IV4#iv4_s12) |
-| [IV4_S13](#iv4_s13) | [TC-INFRA-057](Test-Cases-INFRA#tc-infra-057) | K8s NodeGroup 삭제 요청 → Deleting 확인 | 정상 | ✅ 6건 · ⏭️ KT · ⬜ NCP, IBM | [IV4_S13](Test-Specs-IV4#iv4_s13) |
-| [IV4_S14](#iv4_s14) | [TC-INFRA-058](Test-Cases-INFRA#tc-infra-058) | K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) | 정상 | ✅ 7건 · ⏭️ KT · ⬜ IBM | [IV4_S14](Test-Specs-IV4#iv4_s14) |
+| [IV4_S13](#iv4_s13) | [TC-INFRA-057](Test-Cases-INFRA#tc-infra-057) | K8s NodeGroup 삭제 요청 → Deleting 확인 | 정상 | ✅ 7건 · ⏭️ KT · ⬜ NCP | [IV4_S13](Test-Specs-IV4#iv4_s13) |
+| [IV4_S14](#iv4_s14) | [TC-INFRA-058](Test-Cases-INFRA#tc-infra-058) | K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) | 정상 | ✅ 8건 · ⏭️ KT | [IV4_S14](Test-Specs-IV4#iv4_s14) |
 | [IV4_S15](#iv4_s15) | [TC-INFRA-051](Test-Cases-INFRA#tc-infra-051) | [Infra] Infra Node 라이프사이클 ②-2: Resume → Running 확인  (IV4_S04 Suspend 의 후속) | 정상 | ✅ 9건 | [IV4_S15](Test-Specs-IV4#iv4_s15) |
-| [IV4_S16](#iv4_s16) | [TC-INFRA-036](Test-Cases-INFRA#tc-infra-036) | [K8s] K8s NodeGroup(K8s node) Scale in (2→1)  (IV4_S02 Scale out 의 후속) | 정상 | ✅ 5건 · 🚧 Azure, NHN Cloud, IBM · ⏭️ KT | [IV4_S16](Test-Specs-IV4#iv4_s16) |
+| [IV4_S16](#iv4_s16) | [TC-INFRA-036](Test-Cases-INFRA#tc-infra-036) | [K8s] K8s NodeGroup(K8s node) Scale in (2→1)  (IV4_S02 Scale out 의 후속) | 정상 | ✅ 5건 · 🚧 Azure, IBM · ⏭️ KT | [IV4_S16](Test-Specs-IV4#iv4_s16) |
 | [IV4_S17](#iv4_s17) | [TC-INFRA-026](Test-Cases-INFRA#tc-infra-026) | SSH 접속 정보 확인 (Node Info · SSH Keys Private Key Copy) | 정상 | ✅ AWS | [IV4_S17](Test-Specs-IV4#iv4_s17) |
 | [IV4_S18](#iv4_s18) | [TC-INFRA-027](Test-Cases-INFRA#tc-infra-027) | SSH 클라이언트로 노드 접속 | 정상 | ✅ AWS | [IV4_S18](Test-Specs-IV4#iv4_s18) |
 | [IV4_S19](#iv4_s19) | [TC-INFRA-037](Test-Cases-INFRA#tc-infra-037) | [K8s] kubectl 접속 정보 획득 (kubeconfig / token) | 정상 | ✅ AWS, GCP | [IV4_S19](Test-Specs-IV4#iv4_s19) |
@@ -89,8 +89,8 @@ K8s node 수가 1→2 로 늘고 NodeGroup 은 Active 로 복귀한다. 판단�
 - **Alibaba** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Edit Scaling desired 1→2 → node 2개 · 녹화 `results-v07/iv4k8s/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s(K8s CSP 사이클 클러스터)] PASS: NodeGroup Edit Scaling 으로 scale out. GKE 는 노드 수가 바뀐 뒤에도 Updating 상태가 수 분 이어져 Active 복귀까지 대기하도록 spec 보완. 결함 후보: Desired Node Size 표시가 늦게 갱신됨 · 녹화 `results-v07/iv4infra/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_GCP.webm`
 - **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Edit Scaling desired 1→2 → node 2개 · 녹화 `results-v07/iv4c/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_Tencent.webm`
-- **NHN Cloud** ❌ FAIL (2026-10-20) — v07 FAIL(2026-10-20): 콘솔 요청 Apply size(desired 2, min 2, max 2) → spider 거부 "MinNodeSize(2) must not exceed the current node count(1)". SPIDER-TECH-001: spider NHN/IBM 드라이버가 노드 수 직접 변경(resize) 미지원. 실측: autoscaling on(1~2)+Pending 파드 → off 순서로만 2개 확정 가능 · 녹화 `results-v07/iv5b/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_NHNCloud.webm`
-- **IBM** ❌ FAIL (2026-10-20) — v07 FAIL(2026-10-20): spider 거부 "IBM ChangeNodeGroupScaling cannot change DesiredNodeSize; use the IBM worker-pool resize API". SPIDER-TECH-001: spider NHN/IBM 드라이버가 노드 수 직접 변경(resize) 미지원 · 녹화 `results-v07/iv5c/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_IBM.webm`
+- **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20 16:21, UI·autoscaler 경유): NHN 은 노드 수 직접 변경 불가(SPIDER-TECH-001 — spider 가 desired 무시, min≤현재 노드 검사) → 콘솔 Edit Scaling 으로 autoscaling on·min 1·max 3 적용 + 노드당 1개 워크로드 2개(kubectl) → UI Node List node 1→2(약 9분, Desired 2, NodeGroup Active). 같은 날 오전 FAIL(desired 2·… · 녹화 `results-v07/iv5b/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_NHNCloud.webm`
+- **IBM** ❌ FAIL (2026-10-20) — v07 FAIL(2026-10-20 16:49, UI·autoscaler 경유, k8g): IBM 은 노드 수 직접 변경 불가(SPIDER-TECH-001) → Edit Scaling(autoscaling on·1~3) 적용 시 콘솔이 ①크기 변경(desired 1, min 1, max 3) → ②autoscaling on 두 단계를 보내는데, ①이 실제로는 반영(Min/Max 1/3)되지만 spider 응답이 500(KeyPair Not visible in IBM)이라 콘솔이 ②를 실행하지 않… · 녹화 `results-v07/iv5d/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_IBM.webm`
 - **KT** ⏭️ SKIP (2026-10-12) — SKIP(사용자 결정 2026-10-12): KT credential 은 있음(Credentials holder admin 에 kt, KT connection 220 중 verified 31, kt-kr1 선택 가능). 그러나 KT K8s 는 미구현 — cb-tumblebug assets/k8sclusterinfo.yaml 에 kt 없음, cb-spider KTDriver.go 의 ClusterHandler = false(사용자 확인). 화면에서도 Add cluster 에서 KT/kt-kr1 선…
 
 ### IV4_S03
@@ -432,6 +432,7 @@ Public IP 옆 Terminal 로 대상 node 에 접속(Private/Public IP 가 Node Inf
 - **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s(K8s CSP 사이클 클러스터)] PASS: NodeGroup 삭제 요청 → Deleting · 녹화 `v07_IV4_S13_K8sWorkloads_DeleteNodeGroup-Deleting_GCP.webm`
 - **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 삭제 요청 → Deleting · 녹화 `v07_IV4_S13_K8sWorkloads_DeleteNodeGroup-Deleting_Tencent.webm`
 - **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): g6t 삭제 요청 → Deleting(GetRequest Success) · 녹화 `v07_IV4_S13_K8sWorkloads_DeleteNodeGroup-Deleting_NHNCloud.webm`
+- **IBM** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20 16:44, k8g): 두 번째 worker pool g8t 삭제 요청 → Deleting. 참고: 같은 날 k8f 에서 **유일한 worker pool g8f 삭제는 IBM 이 Bad Request 로 거부**(마지막 worker pool 삭제 불가) · 녹화 `v07_IV4_S13_K8sWorkloads_DeleteNodeGroup-Deleting_IBM.webm`
 - **KT** ⏭️ SKIP (2026-10-12) — SKIP(사용자 결정 2026-10-12): KT credential 은 있음(Credentials holder admin 에 kt, KT connection 220 중 verified 31, kt-kr1 선택 가능). 그러나 KT K8s 는 미구현 — cb-tumblebug assets/k8sclusterinfo.yaml 에 kt 없음, cb-spider KTDriver.go 의 ClusterHandler = false(사용자 확인). 화면에서도 Add cluster 에서 KT/kt-kr1 선…
 
 ### IV4_S14
@@ -463,6 +464,7 @@ NodeGroup g1d 가 목록에서 제거되고 Cluster k1d 는 Active 유지. 삭�
 - **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 목록에서 제거, 목록 Node Group 열 0 갱신 · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_Tencent.webm`
 - **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): g6t 제거, 목록 Node Group 열 1 갱신 · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_NHNCloud.webm`
 - **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): g7t 제거, 목록 Node Group 열 1 갱신(10-20 재확인). 첫 회 PASS 는 카드 지연 오판이라 제외 · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_NCP.webm`
+- **IBM** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20 16:48, k8g): g8t 가 상세·목록에서 제거, 클러스터 Active 유지 · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_IBM.webm`
 - **KT** ⏭️ SKIP (2026-10-12) — SKIP(사용자 결정 2026-10-12): KT credential 은 있음(Credentials holder admin 에 kt, KT connection 220 중 verified 31, kt-kr1 선택 가능). 그러나 KT K8s 는 미구현 — cb-tumblebug assets/k8sclusterinfo.yaml 에 kt 없음, cb-spider KTDriver.go 의 ClusterHandler = false(사용자 확인). 화면에서도 Add cluster 에서 KT/kt-kr1 선…
 
 ### IV4_S15
@@ -524,9 +526,9 @@ K8s node 수가 2→1 로 줄고 NodeGroup 은 Active 로 복귀한다
 - **Alibaba** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Edit Scaling 2→1 → node 1개 · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s(K8s CSP 사이클 클러스터)] PASS: NodeGroup Edit Scaling 으로 scale in. GKE Updating → Active 복귀까지 대기 · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_GCP.webm`
 - **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Edit Scaling 2→1 → node 1개 · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_Tencent.webm`
-- **NHN Cloud** 🚧 BLOCKED (2026-10-20) — v07 BLOCKED(2026-10-20): 선행 IV4_S02 실패(node 1개) · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_NHNCloud.webm`
+- **NHN Cloud**   — 미실행(재측정 예정, 2026-10-21): 사용자 지시로 3→2 측정(NHN 2→1 은 시스템 파드로 구조상 불가, SPIDER-TECH-001 실측). 10-20 16:43 시도는 테스트 코드 문제(이미 같은 설정이라 비활성인 Apply 를 누르려다 실패)로 축소 단계에 못 감 — 수정 완료, 18:00 stage stop 전 재측정 불가. 재측정 실패 시 SKIP 으로 기록(사용자 지시) · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_NHNCloud.webm`
 - **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Edit Scaling 2→1 → node 1개(10-20 1회차) · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_NCP.webm`
-- **IBM** 🚧 BLOCKED (2026-10-20) — v07 BLOCKED(2026-10-20): 선행 IV4_S02 실패 · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_IBM.webm`
+- **IBM** 🚧 BLOCKED (2026-10-20) — BLOCKED(2026-10-20): 선행 IV4_S02 실패 — UI 로 autoscaling 을 켜지 못해 3→2 준비(노드 3개) 불가. 2→1 은 IBM 기본 ALB(노드 2개 필요)로 구조상 불가(SPIDER-TECH-001 실측) · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_IBM.webm`
 - **KT** ⏭️ SKIP (2026-10-12) — SKIP(사용자 결정 2026-10-12): KT credential 은 있음(Credentials holder admin 에 kt, KT connection 220 중 verified 31, kt-kr1 선택 가능). 그러나 KT K8s 는 미구현 — cb-tumblebug assets/k8sclusterinfo.yaml 에 kt 없음, cb-spider KTDriver.go 의 ClusterHandler = false(사용자 확인). 화면에서도 Add cluster 에서 KT/kt-kr1 선…
 
 ### IV4_S17

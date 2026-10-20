@@ -21,12 +21,13 @@
 | [lib/forms.ts](#libformsts) | 184 | 097a9dfb |
 | [lib/groups.ts](#libgroupsts) | 206 | 22dfda0e |
 | [lib/infra.ts](#libinfrats) | 516 | 27f7eed5 |
-| [lib/iv3-k8s.ts](#libiv3-k8sts) | 314 | cc5611f6 |
+| [lib/iv3-k8s.ts](#libiv3-k8sts) | 329 | aa749f1c |
 | [lib/iv3-mc10.ts](#libiv3-mc10ts) | 149 | edd949fa |
 | [lib/iv3-wf.ts](#libiv3-wfts) | 314 | 475b2fb4 |
 | [lib/iv4-infra.ts](#libiv4-infrats) | 465 | c551eb39 |
 | [lib/iv4-k8s.ts](#libiv4-k8sts) | 84 | ed2e2ca6 |
 | [lib/iv4-kubectl.ts](#libiv4-kubectlts) | 54 | 9ff3568f |
+| [lib/iv4-scale-workload.ts](#libiv4-scale-workloadts) | 36 | 64bfcca8 |
 | [lib/iv4-ssh.ts](#libiv4-sshts) | 40 | 53ca0beb |
 | [lib/iv5-app.ts](#libiv5-appts) | 166 | 8046b305 |
 | [lib/iv5-objstore.ts](#libiv5-objstorets) | 238 | 04dddc19 |
@@ -1483,7 +1484,7 @@ export const diskTargetBlocker = (c: Csp) => (DISK_TARGET[c.code] ? undefined : 
 
 ## lib/iv3-k8s.ts
 
-해시 `cc5611f6` · 314줄
+해시 `aa749f1c` · 329줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -1737,7 +1738,7 @@ export async function selectNodeGroup(page: Page, cluster: string, ng: string) {
 }
 
 /** NodeGroup List ⌄ 'Edit Scaling' → #nodegroup-scaling-modal 에서 Desired 를 -/+ 로 맞춰 Apply */
-export async function editScaling(page: Page, desired: number) {
+export async function editScaling(page: Page, desired: number, opts: { autoscaling?: boolean; min?: number; max?: number } = {}) {
   const ngCard = page.locator('.card').filter({ hasText: 'NodeGroup List' }).last();
   await ngCard.locator('[data-bs-toggle="dropdown"]').first().click();
   await page.locator('#nodegroup-edit-scaling-item').click();
@@ -1748,9 +1749,24 @@ export async function editScaling(page: Page, desired: number) {
   for (let k = cur; k < desired; k++) await m.locator('#ng-scaling-desired-inc').click();
   for (let k = cur; k > desired; k--) await m.locator('#ng-scaling-desired-dec').click();
   await expect(m.locator('#ng-scaling-desired')).toHaveValue(String(desired));
+  // autoscaler 경유 확장/축소(2026-10-20 NHN·IBM: 노드 수 직접 변경 불가 → autoscaling on + 범위 지정)
+  if (opts.autoscaling !== undefined) {
+    const cb = m.locator('#ng-scaling-enabled');
+    if ((await cb.isChecked()) !== opts.autoscaling) await cb.click();
+  }
+  if (opts.min !== undefined) await m.locator('#ng-scaling-min').fill(String(opts.min));
+  if (opts.max !== undefined) await m.locator('#ng-scaling-max').fill(String(opts.max));
   const vals = `desired=${await m.locator('#ng-scaling-desired').inputValue()} min=${await m.locator('#ng-scaling-min').inputValue()} max=${await m.locator('#ng-scaling-max').inputValue()} autoscaling=${await m.locator('#ng-scaling-enabled').isChecked()}`;
   test.info().annotations.push({ type: 'scaling', description: `${current} → ${vals}` });
-  await expect(m.locator('#ng-scaling-submit-btn')).toBeEnabled();
+  // 현재 설정과 같으면 콘솔이 Apply 를 비활성으로 둔다(정상) → 클릭하지 않고 닫는다(2026-10-20 NHN IV4_S16: S02 가 이미 on·1~3 으로 맞춰 둠)
+  await page.waitForTimeout(1000);
+  if (await m.locator('#ng-scaling-submit-btn').isDisabled()) {
+    const plan = (await m.locator('#ng-scaling-plan').innerText().catch(() => '')).replace(/\s+/g, ' ').trim();
+    test.info().annotations.push({ type: 'apply-skipped', description: `Apply 비활성(변경 없음 또는 검증) — ${plan || '(안내 없음)'}` });
+    if (opts.autoscaling === undefined) await expect(m.locator('#ng-scaling-submit-btn'), 'Edit Scaling Apply 활성').toBeEnabled({ timeout: 1000 });
+    await m.locator('.btn-close, [data-bs-dismiss="modal"]').first().click().catch(() => {});
+    return { current, toasts: [] as string[] };
+  }
   await m.locator('#ng-scaling-submit-btn').click();
   await page.waitForTimeout(4000);
   const t = (await page.locator('[class*="toast"], [role="alert"]').allInnerTexts()).map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
@@ -2895,6 +2911,48 @@ export function writeTokenKubeconfig(kubeconfig: string, token?: string) {
 }
 export const kubectl = (f: string, args: string[], timeout = 120_000) =>
   execFileSync('kubectl', ['--kubeconfig', f, ...args], { encoding: 'utf-8', timeout, stdio: ['pipe', 'pipe', 'pipe'] });
+````
+
+## lib/iv4-scale-workload.ts
+
+해시 `64bfcca8` · 36줄
+
+````ts
+import { test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+// autoscaler 경유 Scale 테스트용 워크로드(2026-10-20, NHN·IBM IV4_S02/S16)
+// NHN·IBM 은 노드 수를 직접 바꾸는 경로가 없고(SPIDER-TECH-001) cluster autoscaler 만 노드를 늘리고 줄인다.
+// 노드당 1개만 뜨는 Deployment(podAntiAffinity hostname, cpu 10m) 의 replicas 로 필요한 노드 수를 만든다.
+// kubeconfig 는 GetK8sClusterKubeconfig(콘솔 API)로 받아 임시 파일에만 쓴다(값은 기록하지 않음).
+const NAME = 'scale-probe';
+
+export async function scaleWorkload(page: Page, nsId: string, cluster: string, replicas: number | 'delete') {
+  const kc = await page.evaluate(async ([nsId, id]) => {
+    const r: any = await (window as any).webconsolejs['common/api/http'].commonAPIPost('/api/mc-infra-manager/GetK8sClusterKubeconfig', { pathParams: { nsId, k8sClusterId: id } });
+    const d = r?.data?.responseData; return d?.kubeconfig ?? d?.KubeConfig ?? (typeof d === 'string' ? d : '');
+  }, [nsId, cluster] as const);
+  if (!kc) throw new Error(`${cluster} kubeconfig 없음`);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'scale-'));
+  const kf = path.join(dir, 'kc'); fs.writeFileSync(kf, kc, { mode: 0o600 });
+  const k = (...a: string[]) => { try { return execFileSync('kubectl', ['--kubeconfig', kf, '--request-timeout=60s', ...a], { encoding: 'utf8' }).trim(); } catch (e: any) { return `ERR ${String(e.stderr ?? e).slice(0, 300)}`; } };
+  let out: string;
+  if (replicas === 'delete') out = k('delete', 'deployment', NAME, '-n', 'default', '--ignore-not-found');
+  else {
+    const yf = path.join(dir, 'd.yaml');
+    fs.writeFileSync(yf, `apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: ${NAME}, namespace: default}\nspec:\n  replicas: ${replicas}\n  selector: {matchLabels: {app: ${NAME}}}\n  template:\n    metadata: {labels: {app: ${NAME}}}\n    spec:\n      affinity:\n        podAntiAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n          - labelSelector: {matchLabels: {app: ${NAME}}}\n            topologyKey: kubernetes.io/hostname\n      containers:\n      - name: p\n        image: registry.k8s.io/pause:3.9\n        resources: {requests: {cpu: 10m, memory: 16Mi}}\n`);
+    out = k('apply', '-f', yf);
+  }
+  const nodes = k('get', 'nodes', '--no-headers').split('\n').filter((l) => l && !l.startsWith('ERR')).length;
+  const pods = k('get', 'pods', '-l', `app=${NAME}`, '--no-headers').replace(/\s+/g, ' ').slice(0, 300);
+  fs.rmSync(dir, { recursive: true, force: true });
+  test.info().annotations.push({ type: `workload ${replicas}`, description: `${out.slice(0, 120)} / kubectl nodes=${nodes} / pods: ${pods || '(없음)'}` });
+  return nodes;
+}
 ````
 
 ## lib/iv4-ssh.ts

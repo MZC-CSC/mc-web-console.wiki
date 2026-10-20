@@ -26,7 +26,7 @@
 | [IV3_S17](#iv3_s17) | [TC-INFRA-022](Test-Cases-INFRA#tc-infra-022) | K8s 직접 생성 타입 A: Cluster 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ AWS, Alibaba, Tencent · ⏭️ 6건 | [IV3_S17](Test-Specs-IV3#iv3_s17) |
 | [IV3_S18](#iv3_s18) | [TC-INFRA-023](Test-Cases-INFRA#tc-infra-023) | K8s 직접 생성 타입 B: Cluster 와 NodeGroup 한 번에 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ 5건 · ⏭️ AWS, Alibaba, Tencent, KT | [IV3_S18](Test-Specs-IV3#iv3_s18) |
 | [IV3_S19](#iv3_s19) | [TC-INFRA-024](Test-Cases-INFRA#tc-infra-024) | K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ 8건 · ⏭️ KT | [IV3_S19](Test-Specs-IV3#iv3_s19) |
-| [IV3_S20](#iv3_s20) | [TC-INFRA-034](Test-Cases-INFRA#tc-infra-034) | K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) | 정상 | ✅ 7건 · ⏭️ KT · ⬜ IBM | [IV3_S20](Test-Specs-IV3#iv3_s20) |
+| [IV3_S20](#iv3_s20) | [TC-INFRA-034](Test-Cases-INFRA#tc-infra-034) | K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) | 정상 | ✅ 8건 · ⏭️ KT | [IV3_S20](Test-Specs-IV3#iv3_s20) |
 | [IV3_S21](#iv3_s21) | [TC-INFRA-033](Test-Cases-INFRA#tc-infra-033) | K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인 | 정상 | ✅ 7건 · ⏭️ KT · ⬜ IBM | [IV3_S21](Test-Specs-IV3#iv3_s21) |
 | [IV3_S22](#iv3_s22) | [TC-INFRA-025](Test-Cases-INFRA#tc-infra-025) | K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패) | 예상실패 | ✅ AWS | [IV3_S22](Test-Specs-IV3#iv3_s22) |
 | [IV3_S23](#iv3_s23) | [TC-INFRA-016](Test-Cases-INFRA#tc-infra-016) | Infra Node Recommendation 확인 (Provider 별) | 정상 | ✅ 9건 | [IV3_S23](Test-Specs-IV3#iv3_s23) |
@@ -642,6 +642,7 @@ NodeGroup 추가 요청이 접수되고 상세 NodeGroup List 에 g1d 가 표시
 - **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 추가 → Creating/Active. 10-19 FAIL 은 테스트 선택자 문제(카드 id 가 CSP SystemId) · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_Tencent.webm`
 - **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 추가 → Active · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_NHNCloud.webm`
 - **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 추가 → Active · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_NCP.webm`
+- **IBM** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20 16:39, 클러스터 k8g): NodeGroup g8t(bx2-4x16) 추가 → Active. 오전 FAIL(추가 요청이 서버에 도달하지 않음)은 재현 안 됨 · 녹화 `v07_IV3_S20_K8sWorkloads_AddNodeGroup-Creating_IBM.webm`
 - **KT** ⏭️ SKIP (2026-10-19) — SKIP(2026-10-19): KT 는 K8s 미지원(lib/data KT k8s.note, 사용자 지시 "KT 는 skip") — 미실행
 
 ### IV3_S21
