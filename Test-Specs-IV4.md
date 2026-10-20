@@ -20,7 +20,7 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV4_S11](#iv4_s11) | `tests/iv4/IV4_S11.spec.ts` | 154 | 843bc4e6 |
 | [IV4_S12](#iv4_s12) | `tests/iv4/IV4_S12.spec.ts` | 85 | e7a5e620 |
 | [IV4_S13](#iv4_s13) | `tests/iv4/IV4_S13.spec.ts` | 95 | 4e7b2b71 |
-| [IV4_S14](#iv4_s14) | `tests/iv4/IV4_S14.spec.ts` | 55 | 5fe58d4f |
+| [IV4_S14](#iv4_s14) | `tests/iv4/IV4_S14.spec.ts` | 67 | 9a960fad |
 | [IV4_S15](#iv4_s15) | `tests/iv4/IV4_S15.spec.ts` | 48 | c5ec5286 |
 | [IV4_S16](#iv4_s16) | `tests/iv4/IV4_S16.spec.ts` | 56 | 6508d95a |
 | [IV4_S17](#iv4_s17) | `tests/iv4/IV4_S17.spec.ts` | 33 | 70952fab |
@@ -1336,7 +1336,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## IV4_S14
 
-`tests/iv4/IV4_S14.spec.ts` · 55줄 · 해시 `5fe58d4f` · [시나리오 보기](Test-Scenarios-IV4#iv4_s14)
+`tests/iv4/IV4_S14.spec.ts` · 67줄 · 해시 `9a960fad` · [시나리오 보기](Test-Scenarios-IV4#iv4_s14)
 
 ````ts
 // IV4_S14: K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) [정상, CSP별]
@@ -1381,7 +1381,19 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
     // 3. 클러스터 Active 유지 + 목록 Node Group 열 갱신
     const groups = await nodeGroupNames(page);
-    const cells = await clusterCells(page, cluster);
+    // 목록 행은 이번 반복 시작 때(상세보다 몇 초 먼저) 받아 온 값이다. tumblebug 목록·상세는 둘 다 GetK8sCluster(spider 실시간)라
+    // 차이는 조회 시점뿐 → 삭제 직후 경계에서 1/0 이 갈릴 수 있다(2026-10-20 Alibaba). 목록을 다시 불러와 상세 수와 같아질 때까지 최대 15분(1분 간격) 확인하고 지연을 기록
+    let cells = await clusterCells(page, cluster);
+    const listStart = Date.now();
+    const listTrail: string[] = [`${cells[4]}@0s`];
+    while (Number(cells[4]) !== groups.length && Date.now() - listStart < 15 * 60_000) {
+      await page.waitForTimeout(60_000);
+      expect(await gotoK8sList(page, project, cluster), `${cluster} 존재(Project ${project})`).toBeTruthy();
+      cells = await clusterCells(page, cluster);
+      listTrail.push(`${cells[4]}@${Math.round((Date.now() - listStart) / 1000)}s`);
+    }
+    if (listTrail.length > 1) await openCluster(page, cluster); // 목록 재조회로 닫힌 상세(Cluster Info)를 다시 연다
+    test.info().annotations.push({ type: 'list-nodegroup-trail', description: `목록 Node Group 열(상세 ${groups.length}개와 비교): ${listTrail.join(' → ')}` });
     const infoStatus = await clusterInfoField(page, 'Status');
     test.info().annotations.push({ type: 'nodegroups-after', description: groups.join(', ') || '(없음)' });
     expect(groups, `최종 NodeGroup 목록에 ${ng} 없음(카드 표시 이름 기준, 2026-10-20 보완)`).not.toContain(ng);

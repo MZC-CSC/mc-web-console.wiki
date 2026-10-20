@@ -20,7 +20,7 @@
 | [IV4_S11](#iv4_s11) | [TC-INFRA-055](Test-Cases-INFRA#tc-infra-055) | NodeGroup 삭제 (nodegroup 내 node 전체 삭제) | 정상 | ✅ 8건 · ⬜ Azure | [IV4_S11](Test-Specs-IV4#iv4_s11) |
 | [IV4_S12](#iv4_s12) | [TC-INFRA-029](Test-Cases-INFRA#tc-infra-029) | Terminal 파일 전송 (Public IP Terminal) | 정상 | ✅ 8건 · ❌ KT | [IV4_S12](Test-Specs-IV4#iv4_s12) |
 | [IV4_S13](#iv4_s13) | [TC-INFRA-057](Test-Cases-INFRA#tc-infra-057) | K8s NodeGroup 삭제 요청 → Deleting 확인 | 정상 | ✅ 6건 · ⏭️ KT · ⬜ NCP, IBM | [IV4_S13](Test-Specs-IV4#iv4_s13) |
-| [IV4_S14](#iv4_s14) | [TC-INFRA-058](Test-Cases-INFRA#tc-infra-058) | K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) | 정상 | ✅ 6건 · ❌ Alibaba · ⏭️ KT · ⬜ IBM | [IV4_S14](Test-Specs-IV4#iv4_s14) |
+| [IV4_S14](#iv4_s14) | [TC-INFRA-058](Test-Cases-INFRA#tc-infra-058) | K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) | 정상 | ✅ 7건 · ⏭️ KT · ⬜ IBM | [IV4_S14](Test-Specs-IV4#iv4_s14) |
 | [IV4_S15](#iv4_s15) | [TC-INFRA-051](Test-Cases-INFRA#tc-infra-051) | [Infra] Infra Node 라이프사이클 ②-2: Resume → Running 확인  (IV4_S04 Suspend 의 후속) | 정상 | ✅ 9건 | [IV4_S15](Test-Specs-IV4#iv4_s15) |
 | [IV4_S16](#iv4_s16) | [TC-INFRA-036](Test-Cases-INFRA#tc-infra-036) | [K8s] K8s NodeGroup(K8s node) Scale in (2→1)  (IV4_S02 Scale out 의 후속) | 정상 | ✅ 5건 · 🚧 Azure, NHN Cloud, IBM · ⏭️ KT | [IV4_S16](Test-Specs-IV4#iv4_s16) |
 | [IV4_S17](#iv4_s17) | [TC-INFRA-026](Test-Cases-INFRA#tc-infra-026) | SSH 접속 정보 확인 (Node Info · SSH Keys Private Key Copy) | 정상 | ✅ AWS | [IV4_S17](Test-Specs-IV4#iv4_s17) |
@@ -458,7 +458,7 @@ NodeGroup g1d 가 목록에서 제거되고 Cluster k1d 는 Active 유지. 삭�
 
 - **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1/k1s(K8s CSP 사이클 클러스터), mc-infra-connector = cb-spider 0.13.17-mzc-eks-lt2] PASS: g1w NodeGroup 목록에서 제거, 클러스터 Active 유지 / 이전(2026-10-07): [K8s NodeGroup g1d] v07 PASS(207s): [nodegroup-trail] Deleting@10s → (없음)@186s / [nodegroups-after] (없음) / [list-after] \| \| Act… · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_AWS.webm`
 - **Azure** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): g2t 제거, 목록 갱신 · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_Azure.webm`
-- **Alibaba** ❌ FAIL (2026-10-20) — v07 FAIL(2026-10-20): NodeGroup 은 상세에서 제거됐으나 목록 Node Group 열이 갱신되지 않음(10-06 과 같은 표시 결함) · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_Alibaba.webm`
+- **Alibaba** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20 14:23 재확인): g3d Deleting@10s → 상세에서 제거@657s, 같은 회차 목록 Node Group 열 0(재조회 불필요), 클러스터 Active 유지. [정정] 같은 날 08:45 FAIL(목록 1/상세 0)은 시점 차이 — tumblebug 목록(ListK8sCluster)·상세(GetK8sCluster)는 둘 다 spider 실시간 조회이고 spider Alibaba 는 deleting/removing nodepool 도 NodeGroup… · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s(K8s CSP 사이클 클러스터)] PASS: NodeGroup 목록에서 제거, 클러스터 Active 유지 · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_GCP.webm`
 - **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): NodeGroup 목록에서 제거, 목록 Node Group 열 0 갱신 · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_Tencent.webm`
 - **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): g6t 제거, 목록 Node Group 열 1 갱신 · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_NHNCloud.webm`

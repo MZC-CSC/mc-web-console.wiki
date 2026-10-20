@@ -3,7 +3,7 @@
 > 생성: 2026-10-16 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 54 · ❌ FAIL 6 · ⏭️ SKIP 1 (판정 집계는 기능목록 제외 1개 제외)
+TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭️ SKIP 1 (판정 집계는 기능목록 제외 1개 제외)
 
 ## 목록
 
@@ -66,7 +66,7 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 54 · ❌ FAIL 6 · ⏭
 | [TC-INFRA-055](#tc-infra-055) | NodeGroup 삭제 (nodegroup 내 node 전체 삭제) | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [IV4_S11](Test-Scenarios-IV4#iv4_s11) | ✅ PASS | 8/9 | ✅ 8건 · ⬜ Azure |
 | [TC-INFRA-056](#tc-infra-056) | 멀티 CSP Infra 삭제 (자원 잔존 없음 확인) | 정상 | C7 VM/K8s 인프라 라이프 사이클 / Infra | [CL_S02](Test-Scenarios-CL#cl_s02) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-INFRA-057](#tc-infra-057) | K8s NodeGroup 삭제 요청 → Deleting 확인 | 정상 | C7 VM/K8s 인프라 라이프 사이클 / K8s | [IV4_S13](Test-Scenarios-IV4#iv4_s13) | ✅ PASS | 6/9 | ✅ 6건 · ⏭️ KT · ⬜ NCP, IBM |
-| [TC-INFRA-058](#tc-infra-058) | K8s NodeGroup 삭제 완료 확인 (목록/상세에서 제거) | 정상 | C7 VM/K8s 인프라 라이프 사이클 / K8s | [IV4_S14](Test-Scenarios-IV4#iv4_s14) | ❌ FAIL | 7/9 | ✅ 6건 · ❌ Alibaba · ⏭️ KT · ⬜ IBM |
+| [TC-INFRA-058](#tc-infra-058) | K8s NodeGroup 삭제 완료 확인 (목록/상세에서 제거) | 정상 | C7 VM/K8s 인프라 라이프 사이클 / K8s | [IV4_S14](Test-Scenarios-IV4#iv4_s14) | ✅ PASS | 7/9 | ✅ 7건 · ⏭️ KT · ⬜ IBM |
 | [TC-INFRA-059](#tc-infra-059) | K8s 클러스터 삭제 (테스트 자원 정리) | 정상 | C7 VM/K8s 인프라 라이프 사이클 / K8s | [CL_S01](Test-Scenarios-CL#cl_s01) | ✅ PASS | 4/9 | ✅ AWS, Azure, Alibaba, GCP · ⬜ 5건 |
 | [TC-INFRA-060](#tc-infra-060) | Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 | 예외 | C5 인프라 자원 운용 / Data Disk | [IV3_S31](Test-Scenarios-IV3#iv3_s31) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-INFRA-061](#tc-infra-061) | NLB 삭제 | 정상 | C5 인프라 자원 운용 / NLB | [IV3_S32](Test-Scenarios-IV3#iv3_s32) | ✅ PASS | 1/1 | ✅ AWS |
@@ -1345,13 +1345,13 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 54 · ❌ FAIL 6 · ⏭
 | 테스트 시나리오 | [IV4_S14](Test-Scenarios-IV4#iv4_s14) K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) |
 | spec | [IV4_S14](Test-Specs-IV4#iv4_s14) |
 | v0.6 TC-ID | TC-INFRA-K8S-07 |
-| 판정 · 커버리지 | ❌ FAIL · 7/9 |
+| 판정 · 커버리지 | ✅ PASS · 7/9 |
 
 **Provider 결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_AWS.webm`
 - **Azure** ✅ PASS (2026-10-20) · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_Azure.webm`
-- **Alibaba** ❌ FAIL (2026-10-20) · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_Alibaba.webm`
+- **Alibaba** ✅ PASS (2026-10-20) · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_GCP.webm`
 - **Tencent** ✅ PASS (2026-10-20) · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_Tencent.webm`
 - **NHN Cloud** ✅ PASS (2026-10-20) · 녹화 `v07_IV4_S14_K8sWorkloads_CheckNodeGroupDeleted_NHNCloud.webm`
