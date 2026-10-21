@@ -44,7 +44,7 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭
 | [TC-INFRA-033](#tc-infra-033) | K8s Cluster → NodeGroup → node 조회 | 정상 | C5 서비스 확인 및 확장 / K8s | [IV3_S21](Test-Scenarios-IV3#iv3_s21) | ✅ PASS | 7/9 | ✅ 7건 · ⏭️ KT · ⬜ IBM |
 | [TC-INFRA-034](#tc-infra-034) | K8s NodeGroup 추가 (Cluster Active 상태) | 정상 | C5 서비스 확인 및 확장 / K8s | [IV3_S20](Test-Scenarios-IV3#iv3_s20) | ✅ PASS | 8/9 | ✅ 8건 · ⏭️ KT |
 | [TC-INFRA-035](#tc-infra-035) | K8s NodeGroup Scale out (1→2) | 정상 | C5 서비스 확인 및 확장 / K8s | [IV4_S02](Test-Scenarios-IV4#iv4_s02) | ❌ FAIL | 6/9 | ✅ 5건 · ❌ IBM · 🚧 Azure · ⏭️ KT · ⬜ NCP |
-| [TC-INFRA-036](#tc-infra-036) | K8s NodeGroup Scale in (2→1) | 정상 | C5 서비스 확인 및 확장 / K8s | [IV4_S16](Test-Scenarios-IV4#iv4_s16) | ✅ PASS | 5/9 | ✅ 5건 · 🚧 Azure, IBM · ⏭️ KT |
+| [TC-INFRA-036](#tc-infra-036) | K8s NodeGroup Scale in (2→1) | 정상 | C5 서비스 확인 및 확장 / K8s | [IV4_S16](Test-Scenarios-IV4#iv4_s16) | ✅ PASS | 6/9 | ✅ 6건 · 🚧 Azure, IBM · ⏭️ KT |
 | [TC-INFRA-037](#tc-infra-037) | kubectl 접속 정보 획득 (kubeconfig / token) | 정상 | C5 서비스 확인 및 확장 / K8s | [IV4_S19](Test-Scenarios-IV4#iv4_s19) | ✅ PASS | 2/2 | ✅ AWS, GCP |
 | [TC-INFRA-038](#tc-infra-038) | kubectl 로 앱 배포 | 정상 | C5 서비스 확인 및 확장 / K8s | [IV4_S20](Test-Scenarios-IV4#iv4_s20) | ✅ PASS | 2/2 | ✅ AWS, GCP |
 | [TC-INFRA-039](#tc-infra-039) | Infra 상세에서 Data Disk attach / detach | 정상 | C5 인프라 자원 운용 / Data Disk | [IV3_S04](Test-Scenarios-IV3#iv3_s04) | ✅ PASS | 9/9 | ✅ 9건 |
@@ -825,7 +825,7 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭
 - **Alibaba** ✅ PASS (2026-10-20) · 녹화 `results-v07/iv4k8s/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-15) · 녹화 `results-v07/iv4infra/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_GCP.webm`
 - **Tencent** ✅ PASS (2026-10-20) · 녹화 `results-v07/iv4c/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_Tencent.webm`
-- **NHN Cloud** ✅ PASS (2026-10-20) · 녹화 `results-v07/iv5b/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_NHNCloud.webm`
+- **NHN Cloud** ✅ PASS (2026-10-21) · 녹화 `results-v07/iv5b/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_NHNCloud.webm`
 - **NCP** ⬜ 미실행
 - **IBM** ❌ FAIL (2026-10-20) · 녹화 `results-v07/iv5d/v07_IV4_S02_K8sWorkloads_EditScaling-ScaleOut_IBM.webm`
 - **KT** ⏭️ SKIP (2026-10-12)
@@ -841,7 +841,7 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭
 | 테스트 시나리오 | [IV4_S16](Test-Scenarios-IV4#iv4_s16) [K8s] K8s NodeGroup(K8s node) Scale in (2→1)  (IV4_S02 Scale out 의 후속) |
 | spec | [IV4_S16](Test-Specs-IV4#iv4_s16) |
 | v0.6 TC-ID | — |
-| 판정 · 커버리지 | ✅ PASS · 5/9 |
+| 판정 · 커버리지 | ✅ PASS · 6/9 |
 
 **Provider 결과 (v07)**
 
@@ -850,7 +850,7 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭
 - **Alibaba** ✅ PASS (2026-10-20) · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-15) · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_GCP.webm`
 - **Tencent** ✅ PASS (2026-10-20) · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_Tencent.webm`
-- **NHN Cloud**   · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_NHNCloud.webm`
+- **NHN Cloud** ✅ PASS (2026-10-21) · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_NHNCloud.webm`
 - **NCP** ✅ PASS (2026-10-20) · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_NCP.webm`
 - **IBM** 🚧 BLOCKED (2026-10-20) · 녹화 `v07_IV4_S16_K8sWorkloads_EditScaling-ScaleIn_IBM.webm`
 - **KT** ⏭️ SKIP (2026-10-12)
