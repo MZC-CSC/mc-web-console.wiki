@@ -38,12 +38,12 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV1_S29](#iv1_s29) | `tests/iv1/IV1_S29.spec.ts` | 19 | 1f0b6d13 |
 | [IV1_S30](#iv1_s30) | `tests/iv1/IV1_S30.spec.ts` | 23 | 4eb9c563 |
 | [IV1_S31](#iv1_s31) | `tests/iv1/IV1_S31.spec.ts` | 18 | f3191ed5 |
-| [IV1_S32](#iv1_s32) | `tests/iv1/IV1_S32.spec.ts` | 28 | fa00655a |
-| [IV1_S33](#iv1_s33) | `tests/iv1/IV1_S33.spec.ts` | 34 | ae180d2e |
-| [IV1_S34](#iv1_s34) | `tests/iv1/IV1_S34.spec.ts` | 38 | 36df68db |
-| [IV1_S35](#iv1_s35) | `tests/iv1/IV1_S35.spec.ts` | 6 | c20df840 |
-| [IV1_S36](#iv1_s36) | `tests/iv1/IV1_S36.spec.ts` | 7 | fbed94ad |
-| [IV1_S37](#iv1_s37) | `tests/iv1/IV1_S37.spec.ts` | 26 | f486d866 |
+| [IV1_S32](#iv1_s32) | → [TC-INFRA-001](Test-Specs-INFRA#tc-infra-001) | | |
+| [IV1_S33](#iv1_s33) | → [TC-INFRA-002](Test-Specs-INFRA#tc-infra-002) | | |
+| [IV1_S34](#iv1_s34) | → [TC-INFRA-003](Test-Specs-INFRA#tc-infra-003) | | |
+| [IV1_S35](#iv1_s35) | → [TC-INFRA-004](Test-Specs-INFRA#tc-infra-004) | | |
+| [IV1_S36](#iv1_s36) | → [TC-INFRA-005](Test-Specs-INFRA#tc-infra-005) | | |
+| [IV1_S37](#iv1_s37) | → [TC-INFRA-006](Test-Specs-INFRA#tc-infra-006) | | |
 
 ## IV1_S01
 
@@ -844,175 +844,24 @@ test('IV1_S31 승인된 사용자 로그인', async ({ page, dialogs }) => {
 
 ## IV1_S32
 
-`tests/iv1/IV1_S32.spec.ts` · 28줄 · 해시 `fa00655a` · [시나리오 보기](Test-Scenarios-IV1#iv1_s32)
-
-````ts
-import { test, expect } from '../../lib/fixtures';
-import { loginAsAdmin } from '../../lib/ui';
-import { gotoCredentials, holderRow, rowCells, consoleApi } from '../../lib/credentials';
-
-// IV1_S32 : TC-INFRA-001 Credential 목록 조회 (Settings > Cloud SPs > Credentials)
-// 출처: 위키 Test-Specs-IV10 의 IV10_S01(다른 세션 작성, 2026-10-14). 같은 날 IV1(플랫폼 온보딩)로 편입하며 번호만 바꿈
-test('IV1_S32 TC-INFRA-001 Credential 목록 조회', async ({ page }) => {
-  await test.step('1. admin 로그인', () => loginAsAdmin(page));
-
-  await test.step('2. Settings > Cloud SPs > Credentials 이동 → 목록 표시', () => gotoCredentials(page));
-
-  await test.step('3. 기본 holder(admin) 행의 Providers·Connections·Verified·Default 표시 확인', async () => {
-    const row = holderRow(page, 'admin');
-    await expect(row).toHaveCount(1);
-    const cells = await rowCells(row);
-    test.info().annotations.push({ type: 'admin-row', description: JSON.stringify(cells) });
-    expect(Object.values(cells).join(' ')).toMatch(/\d+/);
-  });
-
-  await test.step('4. 화면 목록 = GetCredentialHolderList 응답 (holder 이름·수)', async () => {
-    const api = await consoleApi(page, 'GetCredentialHolderList');
-    const list: any[] = api.data?.responseData?.credentialHolderList ?? [];
-    const shown = await page.locator('#credential-table [tabulator-field="credentialHolder"]').filter({ hasNotText: 'Credential Holder' }).allInnerTexts();
-    test.info().annotations.push({ type: 'holders', description: `API ${list.map((h) => `${h.credentialHolder}(${h.connectionCount}/${h.verifiedConnectionCount})`).join(', ')} / 화면 ${shown.map((s) => s.trim()).join(', ')}` });
-    expect(shown.map((s) => s.trim()).sort()).toEqual(list.map((h) => h.credentialHolder).sort());
-  });
-});
-````
+→ [Test-Specs-INFRA#tc-infra-001](Test-Specs-INFRA#tc-infra-001) — spec 이 `tests/infra/TC-INFRA-001.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
 
 ## IV1_S33
 
-`tests/iv1/IV1_S33.spec.ts` · 34줄 · 해시 `ae180d2e` · [시나리오 보기](Test-Scenarios-IV1#iv1_s33)
-
-````ts
-import { test, expect } from '../../lib/fixtures';
-import { loginAsAdmin } from '../../lib/ui';
-import { gotoCredentials, holderRow, consoleApi } from '../../lib/credentials';
-
-// IV1_S33 : TC-INFRA-002 Credential 단건 조회 — 목록에서 holder 클릭 → 상세 패널, GetCredentialHolder 응답과 비교
-// 출처: 위키 Test-Specs-IV10 의 IV10_S02(다른 세션 작성, 2026-10-14). 같은 날 IV1(플랫폼 온보딩)로 편입하며 번호만 바꿈
-const HOLDER = 'admin';
-test('IV1_S33 TC-INFRA-002 Credential 단건 조회', async ({ page }) => {
-  await test.step('1. admin 로그인 후 Credentials 이동', async () => { await loginAsAdmin(page); await gotoCredentials(page); });
-
-  await test.step(`2. 목록에서 ${HOLDER} 행 클릭 → 상세 패널 표시`, async () => {
-    await holderRow(page, HOLDER).click();
-    await expect(page.locator('#credential-detail-panel')).toBeVisible();
-    await expect(page.locator('#detail-holder-id')).toHaveText(HOLDER);
-  });
-
-  await test.step('3. 상세(Providers·Connections·Verified·Default) = GetCredentialHolder 응답', async () => {
-    const ui = {
-      providers: (await page.locator('#detail-holder-provider').innerText()).replace(/\s+/g, ' ').trim(),
-      connections: (await page.locator('#detail-holder-connections').innerText()).trim(),
-      verified: (await page.locator('#detail-holder-verified').innerText()).trim(),
-      isDefault: (await page.locator('#detail-holder-default').innerText()).trim(),
-    };
-    const api = await consoleApi(page, 'GetCredentialHolder', { pathParams: { holderId: HOLDER } });
-    const h = api.data?.responseData ?? {};
-    test.info().annotations.push({ type: 'detail', description: `화면 ${JSON.stringify(ui)} / API(${api.status}) ${JSON.stringify(h).slice(0, 300)}` });
-    expect(api.status, 'GetCredentialHolder 호출 실패').toBe(200);
-    expect(h.credentialHolder).toBe(HOLDER);
-    expect(Number(ui.connections)).toBe(h.connectionCount);
-    expect(Number(ui.verified)).toBe(h.verifiedConnectionCount);
-    for (const p of h.providers ?? []) expect(ui.providers.toLowerCase(), `Providers 에 ${p}`).toContain(String(p).toLowerCase());
-  });
-});
-````
+→ [Test-Specs-INFRA#tc-infra-002](Test-Specs-INFRA#tc-infra-002) — spec 이 `tests/infra/TC-INFRA-002.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
 
 ## IV1_S34
 
-`tests/iv1/IV1_S34.spec.ts` · 38줄 · 해시 `36df68db` · [시나리오 보기](Test-Scenarios-IV1#iv1_s34)
-
-````ts
-import { test, expect } from '../../lib/fixtures';
-import { loginAsAdmin } from '../../lib/ui';
-import { gotoCredentials, consoleApi, credValues, getHolder, scrub, TEST_HOLDER } from '../../lib/credentials';
-
-// IV1_S34 : TC-INFRA-003 Credential 등록 — API (웹 콘솔 API POST /api/mc-infra-manager/RegisterCredential, 평문 → API 서버가 암호화)
-// 출처: 위키 Test-Specs-IV10 의 IV10_S03(다른 세션 작성, 2026-10-14). 같은 날 IV1(플랫폼 온보딩)로 편입하며 번호만 바꿈
-// mc-infra-manager 가 허용하는 CSP 형식 키(metainfo CredentialCSP: aws_access_key_id / aws_secret_access_key)로 holder 'test' 에 AWS 를 등록한다.
-// 주의: mc-infra-manager 에 credential 삭제 API 가 없어 등록 결과는 남는다(2026-10-14 사용자 승인).
-const CSP = 'aws';
-test('IV1_S34 TC-INFRA-003 Credential 등록 (API)', async ({ page }) => {
-  const v = credValues(CSP);
-  const kv = ['aws_access_key_id', 'aws_secret_access_key'].map((key) => ({ key, value: v[key] }));
-  expect(kv.every((x) => x.value), 'aws 자격증명 값 없음').toBe(true);
-
-  await test.step('1. admin 로그인 후 Credentials 이동', async () => { await loginAsAdmin(page); await gotoCredentials(page); });
-
-  await test.step(`2. RegisterCredential API 호출 — holder ${TEST_HOLDER}, provider ${CSP}, CSP 형식 키`, async () => {
-    const r = await consoleApi(page, 'RegisterCredential', { request: { credentialHolder: TEST_HOLDER, providerName: CSP, credentialKeyValueList: kv } });
-    const text = scrub(JSON.stringify(r.data ?? {}), v);
-    test.info().annotations.push({ type: 'register', description: `HTTP ${r.status}: ${text.slice(0, 300)}` });
-    expect(r.status, text.slice(0, 200)).toBe(200);
-  });
-
-  await test.step(`3. GetCredentialHolder(${TEST_HOLDER}) → ${CSP} 포함, 연결·verified 생성`, async () => {
-    const h = await getHolder(page, TEST_HOLDER);
-    test.info().annotations.push({ type: 'holder', description: JSON.stringify(h.info) });
-    expect(h.status).toBe(200);
-    expect(h.info.providers ?? []).toContain(CSP);
-    expect(h.info.connectionCount ?? 0).toBeGreaterThan(0);
-    expect(h.info.verifiedConnectionCount ?? 0).toBeGreaterThan(0);
-  });
-
-  await test.step(`4. 목록 새로고침 → ${TEST_HOLDER} 행 표시`, async () => {
-    await gotoCredentials(page);
-    await expect(page.locator('#credential-table [tabulator-field="credentialHolder"]', { hasText: TEST_HOLDER })).toBeVisible();
-  });
-});
-````
+→ [Test-Specs-INFRA#tc-infra-003](Test-Specs-INFRA#tc-infra-003) — spec 이 `tests/infra/TC-INFRA-003.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
 
 ## IV1_S35
 
-`tests/iv1/IV1_S35.spec.ts` · 6줄 · 해시 `c20df840` · [시나리오 보기](Test-Scenarios-IV1#iv1_s35)
-
-````ts
-import { activeCsps, tid } from '../../lib/data';
-import { uiRegisterTest, PROVIDER } from '../../lib/credentials';
-// IV1_S35 : TC-INFRA-004 Credential 등록 — AWS UI (화면 자동 Key — WEB-TECH-108 수정 후 aws_access_key_id, aws_secret_access_key)
-// 출처: 위키 Test-Specs-IV10 의 IV10_S04(다른 세션 작성, 2026-10-14). 같은 날 IV1(플랫폼 온보딩)로 편입하며 번호만 바꿈
-for (const c of activeCsps(['AWS'])) uiRegisterTest(tid('IV1_S35', c), 'TC-INFRA-004', PROVIDER[c.code]);
-````
+→ [Test-Specs-INFRA#tc-infra-004](Test-Specs-INFRA#tc-infra-004) — spec 이 `tests/infra/TC-INFRA-004.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
 
 ## IV1_S36
 
-`tests/iv1/IV1_S36.spec.ts` · 7줄 · 해시 `fbed94ad` · [시나리오 보기](Test-Scenarios-IV1#iv1_s36)
-
-````ts
-import { activeCsps, tid } from '../../lib/data';
-import { uiRegisterTest, PROVIDER } from '../../lib/credentials';
-// IV1_S36 : TC-INFRA-005 Credential 등록 — CSP별 UI (Provider 마다 자동 생성 Key 가 다름). 테스트 1건 = CSP 1개
-// 출처: 위키 Test-Specs-IV10 의 IV10_S05(다른 세션 작성, 2026-10-14). 같은 날 IV1(플랫폼 온보딩)로 편입하며 번호만 바꿈
-// AWS 는 IV1_S35. openstack 은 stage 에 연결 정보가 없어 제외. 대상 CSP 는 TC_VARIANT 로 고른다.
-for (const c of activeCsps(['Azure', 'Alibaba', 'GCP', 'Tencent', 'NHN Cloud', 'NCP', 'IBM', 'KT'])) uiRegisterTest(tid('IV1_S36', c), 'TC-INFRA-005', PROVIDER[c.code]);
-````
+→ [Test-Specs-INFRA#tc-infra-005](Test-Specs-INFRA#tc-infra-005) — spec 이 `tests/infra/TC-INFRA-005.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
 
 ## IV1_S37
 
-`tests/iv1/IV1_S37.spec.ts` · 26줄 · 해시 `f486d866` · [시나리오 보기](Test-Scenarios-IV1#iv1_s37)
-
-````ts
-import { test, expect } from '../../lib/fixtures';
-import { loginAsAdmin } from '../../lib/ui';
-import { gotoCredentials, holderRow, TEST_HOLDER } from '../../lib/credentials';
-
-// IV1_S37 : TC-INFRA-006 Credential 삭제
-// 출처: 위키 Test-Specs-IV10 의 IV10_S06(다른 세션 작성, 2026-10-14). 같은 날 IV1(플랫폼 온보딩)로 편입하며 번호만 바꿈
-// 2026-10-14 확인: mc-infra-manager(edge) Swagger 에 credential·credentialHolder·connConfig 삭제 API 가 없고, Credentials 화면에도 삭제 기능이 없다.
-// 화면에서 삭제 수단을 찾고, 없으면 기능 미제공으로 SKIP 한다(삭제 기능이 생기면 이 spec 을 삭제 절차로 바꾼다).
-test('IV1_S37 TC-INFRA-006 Credential 삭제', async ({ page }) => {
-  await test.step('1. admin 로그인 후 Credentials 이동', async () => { await loginAsAdmin(page); await gotoCredentials(page); });
-
-  const found = await test.step(`2. ${TEST_HOLDER} 행 선택 → 상세·목록·Actions 에서 Delete 기능 찾기`, async () => {
-    const row = holderRow(page, TEST_HOLDER);
-    if (await row.count()) await row.click();
-    const del = page.locator('#credential-detail-panel, .page-header, #page-header-btn-list, .card').getByRole('button', { name: /delete|remove/i });
-    const n = await del.count();
-    await page.screenshot({ path: test.info().outputPath('credentials-no-delete.png'), fullPage: true });
-    await test.info().attach('credentials-no-delete.png', { path: test.info().outputPath('credentials-no-delete.png'), contentType: 'image/png' });
-    test.info().annotations.push({ type: 'delete-ui', description: `Delete 버튼 ${n}개` });
-    return n > 0;
-  });
-
-  test.skip(!found, 'Credential 삭제 기능 미제공 — 화면에 삭제 버튼 없음, mc-infra-manager 에 삭제 API 없음');
-  expect(found).toBe(true);
-});
-````
+→ [Test-Specs-INFRA#tc-infra-006](Test-Specs-INFRA#tc-infra-006) — spec 이 `tests/infra/TC-INFRA-006.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
