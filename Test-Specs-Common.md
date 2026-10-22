@@ -14,6 +14,7 @@
 
 | 파일 | 줄 | 해시 |
 |---|---|---|
+| [lib/cleanup.ts](#libcleanupts) | 108 | 82dfc46e |
 | [lib/cost.ts](#libcostts) | 139 | d69da166 |
 | [lib/credentials.ts](#libcredentialsts) | 119 | 0acb8c5e |
 | [lib/data.ts](#libdatats) | 138 | 2f346d65 |
@@ -44,11 +45,125 @@
 | [lib/resources.ts](#libresourcests) | 229 | c011a892 |
 | [lib/roles.ts](#librolests) | 94 | 9c919115 |
 | [lib/runtag.ts](#libruntagts) | 7 | d6bac09c |
-| [lib/sync.ts](#libsyncts) | 118 | f0046219 |
+| [lib/sync.ts](#libsyncts) | 128 | f9da44d1 |
 | [lib/ui.ts](#libuits) | 137 | bab45566 |
 | [lib/workflow.ts](#libworkflowts) | 164 | 426003f4 |
 | [tests/iv7/monitoring.ts](#testsiv7monitoringts) | 168 | 5f35b1cd |
 | [playwright.config.ts](#playwrightconfigts) | 33 | 4d3a401d |
+
+## lib/cleanup.ts
+
+해시 `82dfc46e` · 108줄
+
+````ts
+import { test, expect } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { WORKSPACE } from './data';
+import { loginAsAdmin, selectWorkspaceProject, toasts } from './ui';
+import { gotoInfraList, refreshInfraList, waitInfraListed, infraRow, infraRowText, waitInfraStatus } from './iv4-infra';
+import { infraListAction } from './iv3-mc10';
+
+// v07 정리(CL_S03) 공용 — Cloud Resources 화면(행 체크 → 'Delete selected' → 확인)으로 자원을 지운다. 2026-10-21 작성
+// 안전장치: KT 연결 자원 제외(아직 테스트 중, 사용자 지시), 기존 CSP VPC(Resource Sync 로 등록된 NHN·NCP VPC — 사용 중/타 상품 연결) 제외,
+//           대상 Project 는 default·p1~p8 만(ns01·deltest 등 다른 테스트 자원 제외)
+export const CR = '/webconsole/settings/environment/cloudresources';
+export const CR_URL = { nlb: `${CR}/nlbs`, disk: `${CR}/disks`, myimage: `${CR}/myimages`, vnet: `${CR}/networks`, sg: `${CR}/securitygroups`, key: `${CR}/sshkeys` } as const;
+export type CrKind = keyof typeof CR_URL;
+export const CLEAN_PROJECTS = ['default', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8'];
+export const PROTECT = new Set([
+  'nhn-kr1-22c68100-6909-4091-8736-21d467389a63', 'nhn-kr2-657b77ca-3412-45ce-bbf0-0f6377dadfed', // NHN 기존 VPC(사용 중)
+  'ncp-kr-142413', 'ncp-kr-149274', // NCP 기존 VPC(VM·LB/NAT 사용 중)
+]);
+const isKt = (conn: string) => /^kt/i.test(conn ?? '');
+
+/** 콘솔 API 로 삭제 대상 이름 목록(KT·보호 대상 제외) */
+export async function listTargets(page: Page, kind: CrKind, nsId: string) {
+  const op = { nlb: ['GetAllNLBInNs', 'nlb'], disk: ['GetAllDataDisk', 'dataDisk'], myimage: ['GetAllCustomImage', 'customImage'], vnet: ['GetAllVNet', 'vNet'], sg: ['GetAllSecurityGroup', 'securityGroup'], key: ['GetAllSshKey', 'sshKey'] }[kind];
+  const items: any[] = await page.evaluate(async ([o, k, nsId]) => {
+    const r: any = await (window as any).webconsolejs['common/api/http'].commonAPIPost(`/api/mc-infra-manager/${o}`, { pathParams: { nsId } });
+    return r?.data?.responseData?.[k] ?? [];
+  }, [op[0], op[1], nsId] as const);
+  const keep = items.filter((x) => isKt(x.connectionName) || PROTECT.has(x.id)).map((x) => `${x.id}(${x.connectionName})`);
+  const targets = items.filter((x) => !isKt(x.connectionName) && !PROTECT.has(x.id)).map((x) => x.id as string);
+  test.info().annotations.push({ type: `targets ${kind} ${nsId}`, description: `${targets.length}개: ${targets.join(', ') || '(없음)'} / 제외(KT·보호): ${keep.join(', ') || '(없음)'}` });
+  return targets;
+}
+
+const rowOf = (page: Page, name: string) => page.getByRole('row').filter({ has: page.getByRole('gridcell', { name, exact: true }) });
+
+async function openList(page: Page, kind: CrKind, project: string) {
+  await page.goto(CR_URL[kind]);
+  await selectWorkspaceProject(page, WORKSPACE, project, true);
+  await page.getByText(/Showing \d+-\d+ of \d+ rows|No registered|No Data/).first().waitFor({ timeout: 30_000 }).catch(() => {});
+  await page.waitForTimeout(1500);
+  const size = page.locator('select').filter({ has: page.locator('option', { hasText: /^50$/ }) }).last();
+  if (await size.count()) { await size.selectOption({ label: '50' }).catch(() => {}); await page.waitForTimeout(1500); }
+}
+
+/**
+ * 목록에서 대상 행을 체크해 'Delete selected' 로 지운다(한 번에 최대 50행, 남은 것이 없거나 진전이 없을 때까지 반복).
+ * 사용 중이라 거부된 자원은 남은 목록으로 기록하고 FAIL 로 드러낸다.
+ */
+export async function bulkDelete(page: Page, kind: CrKind, project: string, names: string[]) {
+  const left = new Set(names);
+  for (let round = 1; round <= 8 && left.size; round++) {
+    await openList(page, kind, project);
+    const picked: string[] = [];
+    for (const n of left) { if (picked.length >= 50) break; const r = rowOf(page, n).first(); if (await rowOf(page, n).count()) { await r.getByRole('checkbox').check(); picked.push(n); } }
+    for (const n of [...left]) if (!picked.includes(n) && !(await rowOf(page, n).count())) left.delete(n); // 이미 없음
+    if (!picked.length) break;
+    await page.locator('[title="Delete selected"], [data-bs-original-title="Delete selected"]').first().click();
+    const m = page.locator('.modal.show').last();
+    await expect(m).toBeVisible();
+    test.info().annotations.push({ type: `delete-confirm ${kind} r${round}`, description: `${(await m.innerText()).replace(/\s+/g, ' ').slice(0, 200)} / 선택: ${picked.join(', ')}` });
+    await m.getByRole('button', { name: /Confirm|Delete|OK|Yes/i }).last().click();
+    await page.waitForTimeout(5000);
+    test.info().annotations.push({ type: `toast ${kind} r${round}`, description: (await toasts(page)).map((s) => s.replace(/\s+/g, ' ')).join(' | ').slice(0, 600) || '(없음)' });
+    const before = left.size;
+    const end = Date.now() + 5 * 60_000;
+    while (Date.now() < end) {
+      await openList(page, kind, project);
+      for (const n of picked) if (left.has(n) && !(await rowOf(page, n).count())) left.delete(n);
+      if (picked.every((n) => !left.has(n))) break;
+      await page.waitForTimeout(20_000);
+    }
+    if (left.size === before) break; // 진전 없음(사용 중 등) → 중단
+  }
+  test.info().annotations.push({ type: `remaining ${kind} ${project}`, description: [...left].join(', ') || '(없음)' });
+  expect([...left], `${project} ${kind} 남은 자원 없음`).toEqual([]);
+}
+
+/** Infra 목록 ⌄ Terminate(이미 Terminated 면 생략) → Delete → 목록에서 사라질 때까지 대기. DelInfra 응답을 기록하고 CSP 잔존 경고가 없어야 한다 */
+export async function deleteInfraUi(page: Page, name: string) {
+  await gotoInfraList(page);
+  test.skip(!(await waitInfraListed(page, name)), `${name} 목록에 없음(이미 삭제)`);
+  const before = await infraRowText(page, name);
+  test.info().annotations.push({ type: 'list-before', description: before });
+  if (!/^Terminated/i.test(before)) {
+    await infraListAction(page, name, 'Terminate');
+    await gotoInfraList(page);
+    test.info().annotations.push({ type: 'terminated', description: await waitInfraStatus(page, name, /^Terminated/i, 30 * 60_000) });
+  }
+  const del: string[] = [];
+  const onResp = async (r: import('@playwright/test').Response) => { if (/DelInfra|DeleteInfra|DelMci/i.test(r.url())) del.push(`${r.status()} ${(await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 800)}`); };
+  page.on('response', onResp);
+  await infraListAction(page, name, 'Delete');
+  let row = 'x';
+  for (let i = 0; i < 20 && row; i++) {
+    await page.waitForTimeout(30_000);
+    await refreshInfraList(page);
+    await page.waitForTimeout(3000);
+    row = (await infraRow(page, name).count()) ? await infraRowText(page, name) : '';
+  }
+  page.off('response', onResp);
+  test.info().annotations.push({ type: 'delete-response', description: del.join(' || ') || '(응답 미수집)' });
+  test.info().annotations.push({ type: 'list-after', description: row || `${name} 목록에서 제거` });
+  expect(row, `${name} 목록에서 제거`).toBe('');
+  expect(del.join(' '), '삭제 응답에 CSP 잔존 경고 없음').not.toMatch(/may remain|WARNING/i);
+}
+
+export async function cleanupLogin(page: Page) { await loginAsAdmin(page); }
+````
 
 ## lib/cost.ts
 
@@ -5372,7 +5487,7 @@ export const REC_PREFIX = RUN_TAG ? `${RUN_TAG}_` : '';
 
 ## lib/sync.ts
 
-해시 `f0046219` · 118줄
+해시 `f9da44d1` · 128줄
 
 ````ts
 import { test, expect } from './fixtures';
@@ -5426,17 +5541,27 @@ export async function runResourceSync(page: Page, o: { provider: string; conns: 
     await row.getByRole('checkbox').first().check();
   }
   const t1 = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
-  test.info().annotations.push({ type: 'target-connection', description: t1.slice(t1.indexOf('Target Connection'), t1.indexOf('Target Connection') + 120) });
+  const ti = t1.search(/Target Connection|Selected rows:/);
+  test.info().annotations.push({ type: 'target-connection', description: ti >= 0 ? t1.slice(ti, ti + 120) : '(Target 문구 없음)' });
 
-  // Run Sync: Namespace, Target Provider(Partial+provider), Resource Type(Partial+types)
+  // Run Sync: Namespace, (구 UI) Target Provider 라디오 — 2026-10-21 UI 는 선택 행이 곧 Target('Selected rows: …')이라 라디오가 없다, Resource Type(Partial+types)
   await page.locator('#sync-ns').selectOption({ label: o.ns ?? 'default' });
-  await page.locator('input[name="provider-radio"][value="partial"]').check();
-  await page.waitForTimeout(800);
-  const runProv = page.locator('input[name="provider-radio"][value="partial"]').locator(`xpath=following::input[@value="${o.provider}"][1]`);
-  if (!(await runProv.isChecked())) await runProv.check();
+  const provRadio = page.locator('input[name="provider-radio"][value="partial"]');
+  if (await provRadio.count()) {
+    await provRadio.check();
+    await page.waitForTimeout(800);
+    const runProv = provRadio.locator(`xpath=following::input[@value="${o.provider}"][1]`);
+    if (!(await runProv.isChecked())) await runProv.check();
+  }
   await page.locator('input[name="restype-radio"][value="partial"]').check();
   await page.waitForTimeout(800);
-  for (const t of o.types) await page.locator('input[name="restype-radio"][value="partial"]').locator(`xpath=following::input[@value="${t}"][1]`).check();
+  for (const t of o.types) {
+    const box = page.locator('input[name="restype-radio"][value="partial"]').locator(`xpath=following::input[@value="${t}"][1]`);
+    if (!(await box.isChecked())) await box.check();
+  }
+  const rs = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
+  const ri = rs.lastIndexOf('Run Sync Namespace');
+  test.info().annotations.push({ type: 'run-sync-form', description: ri >= 0 ? rs.slice(ri, ri + 260) : '(Run Sync 영역 문구 없음)' });
   await page.getByRole('button', { name: 'Run Sync', exact: true }).click(); // 브라우저 확인창은 fixture 가 수락하고 문구는 'dialogs' 로 기록됨
   const msgs = new Set<string>();
   for (let i = 0; i < 24; i++) {
