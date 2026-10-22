@@ -1,80 +1,80 @@
 # Test Specs — INFRA (mc-infra-manager)
 
-> 생성: 2026-10-22 · 기준: v07 설치 후 통합 검증(IV) · spec 이름 TC-ID 통일(2026-10-22)
-> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases) · [기능 TC — INFRA](Test-Cases-INFRA)
+> 생성: 2026-10-22 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
-mc-infra-manager 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절마다 앵커는 `#<TC-ID 소문자>`(예: `#tc-infra-045`)이고, 제목 끝 `(구 …)` 는 이전 시나리오 번호입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
+mc-infra-manager 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절마다 앵커는 `#<TC-ID 소문자>`(예: `#tc-infra-001`)이고, 제목 끝 `(구 …)` 는 이전 시나리오 번호입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
 
 | TC | 구 번호 | 파일 | 줄 | 해시 |
 |---|---|---|---|---|
-| [TC-INFRA-001](#tc-infra-001) | IV1_S32 | `tests/infra/TC-INFRA-001.spec.ts` | 43 | 570b7724 |
-| [TC-INFRA-002](#tc-infra-002) | IV1_S33 | `tests/infra/TC-INFRA-002.spec.ts` | 37 | 943b86f7 |
-| [TC-INFRA-003](#tc-infra-003) | IV1_S34 | `tests/infra/TC-INFRA-003.spec.ts` | 38 | 4df18b08 |
-| [TC-INFRA-004](#tc-infra-004) | IV1_S35 | `tests/infra/TC-INFRA-004.spec.ts` | 6 | 453bb238 |
-| [TC-INFRA-005](#tc-infra-005) | IV1_S36 | `tests/infra/TC-INFRA-005.spec.ts` | 7 | b81b7662 |
-| [TC-INFRA-006](#tc-infra-006) | IV1_S37 | `tests/infra/TC-INFRA-006.spec.ts` | 26 | 6359a5b8 |
-| [TC-INFRA-007](#tc-infra-007) | IV2_S01 | `tests/infra/TC-INFRA-007.spec.ts` | 15 | a9a2d234 |
-| [TC-INFRA-008](#tc-infra-008) | IV2_S02 | `tests/infra/TC-INFRA-008.spec.ts` | 15 | 7f343e71 |
-| [TC-INFRA-009](#tc-infra-009) | IV2_S03 | `tests/infra/TC-INFRA-009.spec.ts` | 15 | b0d7c96c |
-| [TC-INFRA-010](#tc-infra-010) | IV2_S04 | `tests/infra/TC-INFRA-010.spec.ts` | 15 | 0fdd971f |
-| [TC-INFRA-011](#tc-infra-011) | IV3_S14 | `tests/infra/TC-INFRA-011.spec.ts` | 22 | 397e54cb |
-| [TC-INFRA-012](#tc-infra-012) | IV2_S05 | `tests/infra/TC-INFRA-012.spec.ts` | 53 | 86ce2448 |
-| [TC-INFRA-013](#tc-infra-013) | IV2_S06 | `tests/infra/TC-INFRA-013.spec.ts` | 88 | cd199bab |
-| [TC-INFRA-014](#tc-infra-014) | IV2_S07 | `tests/infra/TC-INFRA-014.spec.ts` | 31 | c29d28a2 |
-| [TC-INFRA-015](#tc-infra-015) | IV2_S08 | `tests/infra/TC-INFRA-015.spec.ts` | 41 | aad427f0 |
-| [TC-INFRA-016](#tc-infra-016) | IV3_S23 | `tests/infra/TC-INFRA-016.spec.ts` | 42 | c0d3fd8a |
-| [TC-INFRA-017](#tc-infra-017) | IV3_S24 | `tests/infra/TC-INFRA-017.spec.ts` | 39 | 042280fb |
-| [TC-INFRA-018](#tc-infra-018) | IV3_S02 | `tests/infra/TC-INFRA-018.spec.ts` | 47 | d5cff954 |
-| [TC-INFRA-019](#tc-infra-019) | IV3_S10 | `tests/infra/TC-INFRA-019.spec.ts` | 59 | 3fa7747d |
-| [TC-INFRA-020](#tc-infra-020) | IV3_S48 | `tests/infra/TC-INFRA-020.spec.ts` | 52 | 18ee2632 |
-| [TC-INFRA-021](#tc-infra-021) | IV3_S49 | `tests/infra/TC-INFRA-021.spec.ts` | 60 | 9d12e7a1 |
-| [TC-INFRA-022](#tc-infra-022) | IV3_S17 | `tests/infra/TC-INFRA-022.spec.ts` | 41 | b959578d |
-| [TC-INFRA-023](#tc-infra-023) | IV3_S18 | `tests/infra/TC-INFRA-023.spec.ts` | 89 | 61fac58a |
-| [TC-INFRA-024](#tc-infra-024) | IV3_S19 | `tests/infra/TC-INFRA-024.spec.ts` | 74 | fb63c883 |
-| [TC-INFRA-025](#tc-infra-025) | IV3_S22 | `tests/infra/TC-INFRA-025.spec.ts` | 49 | 2fb58861 |
-| [TC-INFRA-026](#tc-infra-026) | IV4_S17 | `tests/infra/TC-INFRA-026.spec.ts` | 34 | 23d0a6f5 |
-| [TC-INFRA-027](#tc-infra-027) | IV4_S18 | `tests/infra/TC-INFRA-027.spec.ts` | 46 | 7e9300c4 |
-| [TC-INFRA-028](#tc-infra-028) | IV4_S06 | `tests/infra/TC-INFRA-028.spec.ts` | 116 | 5cbbdbd0 |
-| [TC-INFRA-029](#tc-infra-029) | IV4_S12 | `tests/infra/TC-INFRA-029.spec.ts` | 85 | d4d1812e |
-| [TC-INFRA-030](#tc-infra-030) | IV3_S03 | `tests/infra/TC-INFRA-030.spec.ts` | 120 | 585a380c |
-| [TC-INFRA-031](#tc-infra-031) | IV4_S07 | `tests/infra/TC-INFRA-031.spec.ts` | 133 | eb17a0ad |
-| [TC-INFRA-032](#tc-infra-032) | IV4_S08 | `tests/infra/TC-INFRA-032.spec.ts` | 181 | 04b6da29 |
-| [TC-INFRA-033](#tc-infra-033) | IV3_S21 | `tests/infra/TC-INFRA-033.spec.ts` | 60 | ba5b0df1 |
-| [TC-INFRA-034](#tc-infra-034) | IV3_S20 | `tests/infra/TC-INFRA-034.spec.ts` | 75 | 33060571 |
-| [TC-INFRA-035](#tc-infra-035) | IV4_S02 | `tests/infra/TC-INFRA-035.spec.ts` | 95 | fb1c2a06 |
-| [TC-INFRA-036](#tc-infra-036) | IV4_S16 | `tests/infra/TC-INFRA-036.spec.ts` | 100 | 6fb3eedd |
-| [TC-INFRA-037](#tc-infra-037) | IV4_S19 | `tests/infra/TC-INFRA-037.spec.ts` | 40 | 14d82df3 |
-| [TC-INFRA-038](#tc-infra-038) | IV4_S20 | `tests/infra/TC-INFRA-038.spec.ts` | 51 | db0341b7 |
-| [TC-INFRA-039](#tc-infra-039) | IV3_S04 | `tests/infra/TC-INFRA-039.spec.ts` | 39 | 8248bd85 |
-| [TC-INFRA-040](#tc-infra-040) | IV3_S05 | `tests/infra/TC-INFRA-040.spec.ts` | 69 | d901b41a |
-| [TC-INFRA-041](#tc-infra-041) | IV3_S15 | `tests/infra/TC-INFRA-041.spec.ts` | 36 | 1b8c88f7 |
-| [TC-INFRA-042](#tc-infra-042) | IV3_S25 | `tests/infra/TC-INFRA-042.spec.ts` | 40 | 8613766f |
-| [TC-INFRA-043](#tc-infra-043) | IV3_S16 | `tests/infra/TC-INFRA-043.spec.ts` | 37 | d05c2a38 |
-| [TC-INFRA-044](#tc-infra-044) | IV3_S30 | `tests/infra/TC-INFRA-044.spec.ts` | 54 | 925bbe7a |
-| [TC-INFRA-045](#tc-infra-045) | IV3_S07 | `tests/infra/TC-INFRA-045.spec.ts` | 106 | beac3479 |
-| [TC-INFRA-046](#tc-infra-046) | IV3_S29 | `tests/infra/TC-INFRA-046.spec.ts` | 75 | 58991e43 |
-| [TC-INFRA-047](#tc-infra-047) | IV3_S06 | `tests/infra/TC-INFRA-047.spec.ts` | 61 | fd4a89ec |
-| [TC-INFRA-048](#tc-infra-048) | IV4_S01 | `tests/infra/TC-INFRA-048.spec.ts` | 81 | d6a97563 |
-| [TC-INFRA-049](#tc-infra-049) | IV4_S03 | `tests/infra/TC-INFRA-049.spec.ts` | 74 | 224ff171 |
-| [TC-INFRA-050](#tc-infra-050) | IV4_S04 | `tests/infra/TC-INFRA-050.spec.ts` | 52 | 3db39bca |
-| [TC-INFRA-051](#tc-infra-051) | IV4_S15 | `tests/infra/TC-INFRA-051.spec.ts` | 48 | 9d164aef |
-| [TC-INFRA-052](#tc-infra-052) | IV4_S05 | `tests/infra/TC-INFRA-052.spec.ts` | 52 | 6bf6570a |
-| [TC-INFRA-053](#tc-infra-053) | IV4_S09 | `tests/infra/TC-INFRA-053.spec.ts` | 75 | a9be5aa1 |
-| [TC-INFRA-054](#tc-infra-054) | IV4_S10 | `tests/infra/TC-INFRA-054.spec.ts` | 72 | 9e10892d |
-| [TC-INFRA-055](#tc-infra-055) | IV4_S11 | `tests/infra/TC-INFRA-055.spec.ts` | 154 | 7ad92c1a |
-| [TC-INFRA-056](#tc-infra-056) | CL_S02 | `tests/infra/TC-INFRA-056.spec.ts` | 60 | d88d6de6 |
-| [TC-INFRA-057](#tc-infra-057) | IV4_S13 | `tests/infra/TC-INFRA-057.spec.ts` | 95 | 8db74c20 |
-| [TC-INFRA-058](#tc-infra-058) | IV4_S14 | `tests/infra/TC-INFRA-058.spec.ts` | 67 | 2c770bbb |
-| [TC-INFRA-059](#tc-infra-059) | CL_S01 | `tests/infra/TC-INFRA-059.spec.ts` | 49 | 43ea139b |
-| [TC-INFRA-060](#tc-infra-060) | IV3_S31 | `tests/infra/TC-INFRA-060.spec.ts` | 70 | a3271353 |
-| [TC-INFRA-061](#tc-infra-061) | IV3_S32 | `tests/infra/TC-INFRA-061.spec.ts` | 48 | 57484512 |
-| [TC-INFRA-062](#tc-infra-062) | IV3_S47 | `tests/infra/TC-INFRA-062.spec.ts` | 95 | dfcd896e |
+| [TC-INFRA-001](#tc-infra-001) | IV1_S32 | `tests/infra/TC-INFRA-001.spec.ts` | 43 | 234e7da5 |
+| [TC-INFRA-002](#tc-infra-002) | IV1_S33 | `tests/infra/TC-INFRA-002.spec.ts` | 37 | d0e960d4 |
+| [TC-INFRA-003](#tc-infra-003) | IV1_S34 | `tests/infra/TC-INFRA-003.spec.ts` | 38 | 0136433f |
+| [TC-INFRA-004](#tc-infra-004) | IV1_S35 | `tests/infra/TC-INFRA-004.spec.ts` | 6 | 77867b11 |
+| [TC-INFRA-005](#tc-infra-005) | IV1_S36 | `tests/infra/TC-INFRA-005.spec.ts` | 7 | ccb3495d |
+| [TC-INFRA-006](#tc-infra-006) | IV1_S37 | `tests/infra/TC-INFRA-006.spec.ts` | 26 | b845a82c |
+| [TC-INFRA-007](#tc-infra-007) | IV2_S01 | `tests/infra/TC-INFRA-007.spec.ts` | 15 | 4f27d30b |
+| [TC-INFRA-008](#tc-infra-008) | IV2_S02 | `tests/infra/TC-INFRA-008.spec.ts` | 15 | 46c3bada |
+| [TC-INFRA-009](#tc-infra-009) | IV2_S03 | `tests/infra/TC-INFRA-009.spec.ts` | 15 | 298328ae |
+| [TC-INFRA-010](#tc-infra-010) | IV2_S04 | `tests/infra/TC-INFRA-010.spec.ts` | 15 | 31d65e2a |
+| [TC-INFRA-011](#tc-infra-011) | IV3_S14 | `tests/infra/TC-INFRA-011.spec.ts` | 22 | 38c451fa |
+| [TC-INFRA-012](#tc-infra-012) | IV2_S05 | `tests/infra/TC-INFRA-012.spec.ts` | 53 | 4b06d481 |
+| [TC-INFRA-013](#tc-infra-013) | IV2_S06 | `tests/infra/TC-INFRA-013.spec.ts` | 88 | f240d0bb |
+| [TC-INFRA-014](#tc-infra-014) | IV2_S07 | `tests/infra/TC-INFRA-014.spec.ts` | 31 | 0c7c5fc8 |
+| [TC-INFRA-015](#tc-infra-015) | IV2_S08 | `tests/infra/TC-INFRA-015.spec.ts` | 41 | 4eef14f2 |
+| [TC-INFRA-016](#tc-infra-016) | IV3_S23 | `tests/infra/TC-INFRA-016.spec.ts` | 42 | 82984fa2 |
+| [TC-INFRA-017](#tc-infra-017) | IV3_S24 | `tests/infra/TC-INFRA-017.spec.ts` | 39 | 815221fe |
+| [TC-INFRA-018](#tc-infra-018) | IV3_S02 | `tests/infra/TC-INFRA-018.spec.ts` | 47 | 407e8dad |
+| [TC-INFRA-019](#tc-infra-019) | IV3_S10 | `tests/infra/TC-INFRA-019.spec.ts` | 59 | b51a11be |
+| [TC-INFRA-020](#tc-infra-020) | IV3_S48 | `tests/infra/TC-INFRA-020.spec.ts` | 52 | 9399dc5c |
+| [TC-INFRA-021](#tc-infra-021) | IV3_S49 | `tests/infra/TC-INFRA-021.spec.ts` | 60 | 7b818b5c |
+| [TC-INFRA-022](#tc-infra-022) | IV3_S17 | `tests/infra/TC-INFRA-022.spec.ts` | 41 | 30a5aa4b |
+| [TC-INFRA-023](#tc-infra-023) | IV3_S18 | `tests/infra/TC-INFRA-023.spec.ts` | 89 | dae0cc4b |
+| [TC-INFRA-024](#tc-infra-024) | IV3_S19 | `tests/infra/TC-INFRA-024.spec.ts` | 74 | 6c69e2d5 |
+| [TC-INFRA-025](#tc-infra-025) | IV3_S22 | `tests/infra/TC-INFRA-025.spec.ts` | 49 | 5903d95b |
+| [TC-INFRA-026](#tc-infra-026) | IV4_S17 | `tests/infra/TC-INFRA-026.spec.ts` | 34 | d04e3c97 |
+| [TC-INFRA-027](#tc-infra-027) | IV4_S18 | `tests/infra/TC-INFRA-027.spec.ts` | 46 | e015c85f |
+| [TC-INFRA-028](#tc-infra-028) | IV4_S06 | `tests/infra/TC-INFRA-028.spec.ts` | 116 | 4ff4042c |
+| [TC-INFRA-029](#tc-infra-029) | IV4_S12 | `tests/infra/TC-INFRA-029.spec.ts` | 85 | fdf31b3d |
+| [TC-INFRA-030](#tc-infra-030) | IV3_S03 | `tests/infra/TC-INFRA-030.spec.ts` | 120 | de2b9892 |
+| [TC-INFRA-031](#tc-infra-031) | IV4_S07 | `tests/infra/TC-INFRA-031.spec.ts` | 133 | c24289cf |
+| [TC-INFRA-032](#tc-infra-032) | IV4_S08 | `tests/infra/TC-INFRA-032.spec.ts` | 181 | be0a743c |
+| [TC-INFRA-033](#tc-infra-033) | IV3_S21 | `tests/infra/TC-INFRA-033.spec.ts` | 60 | 5d238d08 |
+| [TC-INFRA-034](#tc-infra-034) | IV3_S20 | `tests/infra/TC-INFRA-034.spec.ts` | 75 | 8e863c1e |
+| [TC-INFRA-035](#tc-infra-035) | IV4_S02 | `tests/infra/TC-INFRA-035.spec.ts` | 95 | 876599b1 |
+| [TC-INFRA-036](#tc-infra-036) | IV4_S16 | `tests/infra/TC-INFRA-036.spec.ts` | 100 | 24cfb3c6 |
+| [TC-INFRA-037](#tc-infra-037) | IV4_S19 | `tests/infra/TC-INFRA-037.spec.ts` | 40 | 93deea9d |
+| [TC-INFRA-038](#tc-infra-038) | IV4_S20 | `tests/infra/TC-INFRA-038.spec.ts` | 51 | 5b27d35a |
+| [TC-INFRA-039](#tc-infra-039) | IV3_S04 | `tests/infra/TC-INFRA-039.spec.ts` | 39 | 54fb560e |
+| [TC-INFRA-040](#tc-infra-040) | IV3_S05 | `tests/infra/TC-INFRA-040.spec.ts` | 69 | 9c6811a4 |
+| [TC-INFRA-041](#tc-infra-041) | IV3_S15 | `tests/infra/TC-INFRA-041.spec.ts` | 36 | ce1c96e6 |
+| [TC-INFRA-042](#tc-infra-042) | IV3_S25 | `tests/infra/TC-INFRA-042.spec.ts` | 40 | 3ee3783a |
+| [TC-INFRA-043](#tc-infra-043) | IV3_S16 | `tests/infra/TC-INFRA-043.spec.ts` | 37 | 6b312d78 |
+| [TC-INFRA-044](#tc-infra-044) | IV3_S30 | `tests/infra/TC-INFRA-044.spec.ts` | 54 | 6e89942a |
+| [TC-INFRA-045](#tc-infra-045) | IV3_S07 | `tests/infra/TC-INFRA-045.spec.ts` | 106 | 205ea527 |
+| [TC-INFRA-046](#tc-infra-046) | IV3_S29 | `tests/infra/TC-INFRA-046.spec.ts` | 75 | 59020982 |
+| [TC-INFRA-047](#tc-infra-047) | IV3_S06 | `tests/infra/TC-INFRA-047.spec.ts` | 61 | b8385420 |
+| [TC-INFRA-048](#tc-infra-048) | IV4_S01 | `tests/infra/TC-INFRA-048.spec.ts` | 81 | 6f7a5106 |
+| [TC-INFRA-049](#tc-infra-049) | IV4_S03 | `tests/infra/TC-INFRA-049.spec.ts` | 74 | 1267b6e1 |
+| [TC-INFRA-050](#tc-infra-050) | IV4_S04 | `tests/infra/TC-INFRA-050.spec.ts` | 52 | 52d8b72a |
+| [TC-INFRA-051](#tc-infra-051) | IV4_S15 | `tests/infra/TC-INFRA-051.spec.ts` | 48 | 0fa435c5 |
+| [TC-INFRA-052](#tc-infra-052) | IV4_S05 | `tests/infra/TC-INFRA-052.spec.ts` | 52 | 62576e12 |
+| [TC-INFRA-053](#tc-infra-053) | IV4_S09 | `tests/infra/TC-INFRA-053.spec.ts` | 75 | 17d4affe |
+| [TC-INFRA-054](#tc-infra-054) | IV4_S10 | `tests/infra/TC-INFRA-054.spec.ts` | 72 | cae83f0f |
+| [TC-INFRA-055](#tc-infra-055) | IV4_S11 | `tests/infra/TC-INFRA-055.spec.ts` | 154 | cf4a1dad |
+| [TC-INFRA-056](#tc-infra-056) | CL_S02 | `tests/infra/TC-INFRA-056.spec.ts` | 60 | 14f207cd |
+| [TC-INFRA-057](#tc-infra-057) | IV4_S13 | `tests/infra/TC-INFRA-057.spec.ts` | 95 | d6df5bca |
+| [TC-INFRA-058](#tc-infra-058) | IV4_S14 | `tests/infra/TC-INFRA-058.spec.ts` | 67 | 52e320f1 |
+| [TC-INFRA-059](#tc-infra-059) | CL_S01 | `tests/infra/TC-INFRA-059.spec.ts` | 49 | 62aec192 |
+| [TC-INFRA-060](#tc-infra-060) | IV3_S31 | `tests/infra/TC-INFRA-060.spec.ts` | 70 | b819ce5c |
+| [TC-INFRA-061](#tc-infra-061) | IV3_S32 | `tests/infra/TC-INFRA-061.spec.ts` | 48 | 6873797a |
+| [TC-INFRA-062](#tc-infra-062) | IV3_S47 | `tests/infra/TC-INFRA-062.spec.ts` | 95 | d267a7f0 |
 
 <a id="tc-infra-001"></a>
 
 ## TC-INFRA-001 (구 IV1_S32)
 
-`tests/infra/TC-INFRA-001.spec.ts` · 43줄 · 해시 `570b7724` · [시나리오 보기](Test-Scenarios-IV1#iv1_s32)
+`tests/infra/TC-INFRA-001.spec.ts` · 43줄 · 해시 `234e7da5` · [시나리오 보기](Test-Scenarios-IV1#iv1_s32)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -83,7 +83,7 @@ import { gotoCredentials, holderRow, rowCells, consoleApi } from '../../lib/cred
 
 // TC-INFRA-001 Credential 목록 조회 (Settings > Cloud SPs > Credentials)
 // 출처: 위키 Test-Specs-IV10 의 IV10_S01(다른 세션 작성, 2026-10-14). 같은 날 IV1(플랫폼 온보딩)로 편입하며 번호만 바꿈
-test('TC-INFRA-001 Credential 목록 조회 (구 IV1_S32)', async ({ page }) => {
+test('TC-INFRA-001 Credential 목록 조회 (구 TC-INFRA-001)', async ({ page }) => {
   await test.step('1. admin 로그인', () => loginAsAdmin(page));
 
   await test.step('2. Settings > Cloud SPs > Credentials 이동 → 목록 표시', () => gotoCredentials(page));
@@ -125,7 +125,7 @@ test('TC-INFRA-001 Credential 목록 조회 (구 IV1_S32)', async ({ page }) => 
 
 ## TC-INFRA-002 (구 IV1_S33)
 
-`tests/infra/TC-INFRA-002.spec.ts` · 37줄 · 해시 `943b86f7` · [시나리오 보기](Test-Scenarios-IV1#iv1_s33)
+`tests/infra/TC-INFRA-002.spec.ts` · 37줄 · 해시 `d0e960d4` · [시나리오 보기](Test-Scenarios-IV1#iv1_s33)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -135,7 +135,7 @@ import { gotoCredentials, holderRow, consoleApi } from '../../lib/credentials';
 // TC-INFRA-002 Credential 단건 조회 — 목록에서 holder 클릭 → 상세 패널, GetCredentialHolder 응답과 비교
 // 출처: 위키 Test-Specs-IV10 의 IV10_S02(다른 세션 작성, 2026-10-14). 같은 날 IV1(플랫폼 온보딩)로 편입하며 번호만 바꿈
 const HOLDER = 'admin';
-test('TC-INFRA-002 Credential 단건 조회 (구 IV1_S33)', async ({ page }) => {
+test('TC-INFRA-002 Credential 단건 조회 (구 TC-INFRA-002)', async ({ page }) => {
   await test.step('1. admin 로그인 후 Credentials 이동', async () => { await loginAsAdmin(page); await gotoCredentials(page); });
 
   await test.step(`2. 목록에서 ${HOLDER} 행 클릭 → 상세 패널 표시`, async () => {
@@ -170,7 +170,7 @@ test('TC-INFRA-002 Credential 단건 조회 (구 IV1_S33)', async ({ page }) => 
 
 ## TC-INFRA-003 (구 IV1_S34)
 
-`tests/infra/TC-INFRA-003.spec.ts` · 38줄 · 해시 `4df18b08` · [시나리오 보기](Test-Scenarios-IV1#iv1_s34)
+`tests/infra/TC-INFRA-003.spec.ts` · 38줄 · 해시 `0136433f` · [시나리오 보기](Test-Scenarios-IV1#iv1_s34)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -182,7 +182,7 @@ import { gotoCredentials, consoleApi, credValues, getHolder, scrub, TEST_HOLDER 
 // mc-infra-manager 가 허용하는 CSP 형식 키(metainfo CredentialCSP: aws_access_key_id / aws_secret_access_key)로 holder 'test' 에 AWS 를 등록한다.
 // 주의: mc-infra-manager 에 credential 삭제 API 가 없어 등록 결과는 남는다(2026-10-14 사용자 승인).
 const CSP = 'aws';
-test('TC-INFRA-003 Credential 등록 (API) (구 IV1_S34)', async ({ page }) => {
+test('TC-INFRA-003 Credential 등록 (API) (구 TC-INFRA-003)', async ({ page }) => {
   const v = credValues(CSP);
   const kv = ['aws_access_key_id', 'aws_secret_access_key'].map((key) => ({ key, value: v[key] }));
   expect(kv.every((x) => x.value), 'aws 자격증명 값 없음').toBe(true);
@@ -216,21 +216,21 @@ test('TC-INFRA-003 Credential 등록 (API) (구 IV1_S34)', async ({ page }) => {
 
 ## TC-INFRA-004 (구 IV1_S35)
 
-`tests/infra/TC-INFRA-004.spec.ts` · 6줄 · 해시 `453bb238` · [시나리오 보기](Test-Scenarios-IV1#iv1_s35)
+`tests/infra/TC-INFRA-004.spec.ts` · 6줄 · 해시 `77867b11` · [시나리오 보기](Test-Scenarios-IV1#iv1_s35)
 
 ````ts
 import { activeCsps, tid } from '../../lib/data';
 import { uiRegisterTest, PROVIDER } from '../../lib/credentials';
 // TC-INFRA-004 Credential 등록 — AWS UI (화면 자동 Key — WEB-TECH-108 수정 후 aws_access_key_id, aws_secret_access_key)
 // 출처: 위키 Test-Specs-IV10 의 IV10_S04(다른 세션 작성, 2026-10-14). 같은 날 IV1(플랫폼 온보딩)로 편입하며 번호만 바꿈
-for (const c of activeCsps(['AWS'])) uiRegisterTest(tid('TC-INFRA-004', c), 'IV1_S35', PROVIDER[c.code]);
+for (const c of activeCsps(['AWS'])) uiRegisterTest(tid('TC-INFRA-004', c), 'TC-INFRA-004', PROVIDER[c.code]);
 ````
 
 <a id="tc-infra-005"></a>
 
 ## TC-INFRA-005 (구 IV1_S36)
 
-`tests/infra/TC-INFRA-005.spec.ts` · 7줄 · 해시 `b81b7662` · [시나리오 보기](Test-Scenarios-IV1#iv1_s36)
+`tests/infra/TC-INFRA-005.spec.ts` · 7줄 · 해시 `ccb3495d` · [시나리오 보기](Test-Scenarios-IV1#iv1_s36)
 
 ````ts
 import { activeCsps, tid } from '../../lib/data';
@@ -238,14 +238,14 @@ import { uiRegisterTest, PROVIDER } from '../../lib/credentials';
 // TC-INFRA-005 Credential 등록 — CSP별 UI (Provider 마다 자동 생성 Key 가 다름). 테스트 1건 = CSP 1개
 // 출처: 위키 Test-Specs-IV10 의 IV10_S05(다른 세션 작성, 2026-10-14). 같은 날 IV1(플랫폼 온보딩)로 편입하며 번호만 바꿈
 // AWS 는 TC-INFRA-004. openstack 은 stage 에 연결 정보가 없어 제외. 대상 CSP 는 TC_VARIANT 로 고른다.
-for (const c of activeCsps(['Azure', 'Alibaba', 'GCP', 'Tencent', 'NHN Cloud', 'NCP', 'IBM', 'KT'])) uiRegisterTest(tid('TC-INFRA-005', c), 'IV1_S36', PROVIDER[c.code]);
+for (const c of activeCsps(['Azure', 'Alibaba', 'GCP', 'Tencent', 'NHN Cloud', 'NCP', 'IBM', 'KT'])) uiRegisterTest(tid('TC-INFRA-005', c), 'TC-INFRA-005', PROVIDER[c.code]);
 ````
 
 <a id="tc-infra-006"></a>
 
 ## TC-INFRA-006 (구 IV1_S37)
 
-`tests/infra/TC-INFRA-006.spec.ts` · 26줄 · 해시 `6359a5b8` · [시나리오 보기](Test-Scenarios-IV1#iv1_s37)
+`tests/infra/TC-INFRA-006.spec.ts` · 26줄 · 해시 `b845a82c` · [시나리오 보기](Test-Scenarios-IV1#iv1_s37)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -256,7 +256,7 @@ import { gotoCredentials, holderRow, TEST_HOLDER } from '../../lib/credentials';
 // 출처: 위키 Test-Specs-IV10 의 IV10_S06(다른 세션 작성, 2026-10-14). 같은 날 IV1(플랫폼 온보딩)로 편입하며 번호만 바꿈
 // 2026-10-14 확인: mc-infra-manager(edge) Swagger 에 credential·credentialHolder·connConfig 삭제 API 가 없고, Credentials 화면에도 삭제 기능이 없다.
 // 화면에서 삭제 수단을 찾고, 없으면 기능 미제공으로 SKIP 한다(삭제 기능이 생기면 이 spec 을 삭제 절차로 바꾼다).
-test('TC-INFRA-006 Credential 삭제 (구 IV1_S37)', async ({ page }) => {
+test('TC-INFRA-006 Credential 삭제 (구 TC-INFRA-006)', async ({ page }) => {
   await test.step('1. admin 로그인 후 Credentials 이동', async () => { await loginAsAdmin(page); await gotoCredentials(page); });
 
   const found = await test.step(`2. ${TEST_HOLDER} 행 선택 → 상세·목록·Actions 에서 Delete 기능 찾기`, async () => {
@@ -279,7 +279,7 @@ test('TC-INFRA-006 Credential 삭제 (구 IV1_S37)', async ({ page }) => {
 
 ## TC-INFRA-007 (구 IV2_S01)
 
-`tests/infra/TC-INFRA-007.spec.ts` · 15줄 · 해시 `a9a2d234` · [시나리오 보기](Test-Scenarios-IV2#iv2_s01)
+`tests/infra/TC-INFRA-007.spec.ts` · 15줄 · 해시 `4f27d30b` · [시나리오 보기](Test-Scenarios-IV2#iv2_s01)
 
 ````ts
 import { test } from '../../lib/fixtures';
@@ -290,7 +290,7 @@ import { createListFilter, resourceBlocker } from '../../lib/resources';
 // Cloud Resources > Networks (Create VPC) → 목록 → Provider
 // 재실행 가능: 같은 이름이 이미 있으면 생성은 건너뛰고 목록/필터만 검증한다. 엑셀의 CSP 행과 1:1 (TC_VARIANT 로 CSP 선택).
 for (const c of activeCsps()) {
-  test(`${tid('TC-INFRA-007', c)} vNet 생성 → 목록 표시 → CSP 필터 (구 IV2_S01)`, async ({ page }) => {
+  test(`${tid('TC-INFRA-007', c)} vNet 생성 → 목록 표시 → CSP 필터 (구 TC-INFRA-007)`, async ({ page }) => {
     const why = resourceBlocker(c, 'vnet');
     test.skip(!!why, why);
     await createListFilter(page, c, 'vnet');
@@ -302,7 +302,7 @@ for (const c of activeCsps()) {
 
 ## TC-INFRA-008 (구 IV2_S02)
 
-`tests/infra/TC-INFRA-008.spec.ts` · 15줄 · 해시 `7f343e71` · [시나리오 보기](Test-Scenarios-IV2#iv2_s02)
+`tests/infra/TC-INFRA-008.spec.ts` · 15줄 · 해시 `46c3bada` · [시나리오 보기](Test-Scenarios-IV2#iv2_s02)
 
 ````ts
 import { test } from '../../lib/fixtures';
@@ -313,7 +313,7 @@ import { createListFilter, resourceBlocker } from '../../lib/resources';
 // Cloud Resources > Security Groups (Create SG) → 목록 → Provider. 선행: 같은 CSP 의 vNet(TC-INFRA-007)
 // 재실행 가능: 같은 이름이 이미 있으면 생성은 건너뛰고 목록/필터만 검증한다.
 for (const c of activeCsps()) {
-  test(`${tid('TC-INFRA-008', c)} Security Group 생성 → 목록 표시 → CSP 필터 (구 IV2_S02)`, async ({ page }) => {
+  test(`${tid('TC-INFRA-008', c)} Security Group 생성 → 목록 표시 → CSP 필터 (구 TC-INFRA-008)`, async ({ page }) => {
     const why = resourceBlocker(c, 'sg');
     test.skip(!!why, why);
     await createListFilter(page, c, 'sg');
@@ -325,7 +325,7 @@ for (const c of activeCsps()) {
 
 ## TC-INFRA-009 (구 IV2_S03)
 
-`tests/infra/TC-INFRA-009.spec.ts` · 15줄 · 해시 `b0d7c96c` · [시나리오 보기](Test-Scenarios-IV2#iv2_s03)
+`tests/infra/TC-INFRA-009.spec.ts` · 15줄 · 해시 `298328ae` · [시나리오 보기](Test-Scenarios-IV2#iv2_s03)
 
 ````ts
 import { test } from '../../lib/fixtures';
@@ -336,7 +336,7 @@ import { createListFilter, resourceBlocker } from '../../lib/resources';
 // Cloud Resources > SSH Keys (Create SSH Key) → 목록 → Provider
 // 재실행 가능: 같은 이름이 이미 있으면 생성은 건너뛰고 목록/필터만 검증한다.
 for (const c of activeCsps()) {
-  test(`${tid('TC-INFRA-009', c)} SSH Key 생성 → 목록 표시 → CSP 필터 (구 IV2_S03)`, async ({ page }) => {
+  test(`${tid('TC-INFRA-009', c)} SSH Key 생성 → 목록 표시 → CSP 필터 (구 TC-INFRA-009)`, async ({ page }) => {
     const why = resourceBlocker(c, 'key');
     test.skip(!!why, why);
     await createListFilter(page, c, 'key');
@@ -348,7 +348,7 @@ for (const c of activeCsps()) {
 
 ## TC-INFRA-010 (구 IV2_S04)
 
-`tests/infra/TC-INFRA-010.spec.ts` · 15줄 · 해시 `0fdd971f` · [시나리오 보기](Test-Scenarios-IV2#iv2_s04)
+`tests/infra/TC-INFRA-010.spec.ts` · 15줄 · 해시 `31d65e2a` · [시나리오 보기](Test-Scenarios-IV2#iv2_s04)
 
 ````ts
 import { test } from '../../lib/fixtures';
@@ -359,7 +359,7 @@ import { createListFilter, resourceBlocker } from '../../lib/resources';
 // Cloud Resources > Disks (Create Data Disk) → 목록 → Provider
 // 재실행 가능: 같은 이름이 이미 있으면 생성은 건너뛰고 목록/필터만 검증한다.
 for (const c of activeCsps()) {
-  test(`${tid('TC-INFRA-010', c)} Data Disk 생성 → 목록 표시 → CSP 필터 (구 IV2_S04)`, async ({ page }) => {
+  test(`${tid('TC-INFRA-010', c)} Data Disk 생성 → 목록 표시 → CSP 필터 (구 TC-INFRA-010)`, async ({ page }) => {
     const why = resourceBlocker(c, 'disk');
     test.skip(!!why, why);
     await createListFilter(page, c, 'disk');
@@ -371,7 +371,7 @@ for (const c of activeCsps()) {
 
 ## TC-INFRA-011 (구 IV3_S14)
 
-`tests/infra/TC-INFRA-011.spec.ts` · 22줄 · 해시 `397e54cb` · [시나리오 보기](Test-Scenarios-IV3#iv3_s14)
+`tests/infra/TC-INFRA-011.spec.ts` · 22줄 · 해시 `38c451fa` · [시나리오 보기](Test-Scenarios-IV3#iv3_s14)
 
 ````ts
 // TC-INFRA-011: Data Disk 생성 [정상, CSP별] — Disk 테스트 3분리(CreateDisk / AttachDisk / DetachDisk) 중 1 (사용자 지시 2026-10-05)
@@ -385,7 +385,7 @@ import { loginAsAdmin } from '../../lib/ui';
 import { DISK_TARGET, createDisk, diskTargetBlocker, waitDiskState } from '../../lib/infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-011", c)} ` + "Data Disk 생성 (CreateDisk) (구 IV3_S14)", async ({ page }) => {
+  test(`${tid("TC-INFRA-011", c)} ` + "Data Disk 생성 (CreateDisk) (구 TC-INFRA-011)", async ({ page }) => {
     const why = diskTargetBlocker(c);
     test.skip(!!why, why);
     const tg = DISK_TARGET[c.code]!;
@@ -401,7 +401,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-012 (구 IV2_S05)
 
-`tests/infra/TC-INFRA-012.spec.ts` · 53줄 · 해시 `86ce2448` · [시나리오 보기](Test-Scenarios-IV2#iv2_s05)
+`tests/infra/TC-INFRA-012.spec.ts` · 53줄 · 해시 `4b06d481` · [시나리오 보기](Test-Scenarios-IV2#iv2_s05)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -417,7 +417,7 @@ const CLOUD_RESOURCES = ['Networks', 'Security Groups', 'SSH Keys', 'Disks', 'Sp
 const MULTI = ['Networks', 'Security Groups', 'SSH Keys', 'Disks'];
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, '');
 
-test('TC-INFRA-012 8종 목록 통합 조회 (멀티클라우드) → CSP 필터 (구 IV2_S05)', async ({ page }) => {
+test('TC-INFRA-012 8종 목록 통합 조회 (멀티클라우드) → CSP 필터 (구 TC-INFRA-012)', async ({ page }) => {
   test.setTimeout(20 * 60_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -462,7 +462,7 @@ test('TC-INFRA-012 8종 목록 통합 조회 (멀티클라우드) → CSP 필터
 
 ## TC-INFRA-013 (구 IV2_S06)
 
-`tests/infra/TC-INFRA-013.spec.ts` · 88줄 · 해시 `cd199bab` · [시나리오 보기](Test-Scenarios-IV2#iv2_s06)
+`tests/infra/TC-INFRA-013.spec.ts` · 88줄 · 해시 `f240d0bb` · [시나리오 보기](Test-Scenarios-IV2#iv2_s06)
 
 ````ts
 // TC-INFRA-013: Resource Sync: NHN vNet 동기화 → Networks 목록에 NHN vNet 표시 [정상, NHN Cloud]  (사용자 지시 2026-10-08)
@@ -481,7 +481,7 @@ const NETWORKS_URL = '/webconsole/settings/environment/cloudresources/networks';
 const CONNS = ['nhn-kr1', 'nhn-kr2'];
 
 for (const c of activeCsps(['NHN Cloud'])) {
-  test(`${tid('TC-INFRA-013', c)} Resource Sync: NHN vNet 동기화 → Networks 목록에 NHN vNet 표시 (구 IV2_S06)`, async ({ page }) => {
+  test(`${tid('TC-INFRA-013', c)} Resource Sync: NHN vNet 동기화 → Networks 목록에 NHN vNet 표시 (구 TC-INFRA-013)`, async ({ page }) => {
     test.setTimeout(15 * 60_000);
     await loginAsAdmin(page);
     await page.goto(SYNC_URL);
@@ -558,7 +558,7 @@ for (const c of activeCsps(['NHN Cloud'])) {
 
 ## TC-INFRA-014 (구 IV2_S07)
 
-`tests/infra/TC-INFRA-014.spec.ts` · 31줄 · 해시 `c29d28a2` · [시나리오 보기](Test-Scenarios-IV2#iv2_s07)
+`tests/infra/TC-INFRA-014.spec.ts` · 31줄 · 해시 `0c7c5fc8` · [시나리오 보기](Test-Scenarios-IV2#iv2_s07)
 
 ````ts
 // TC-INFRA-014: Resource Sync: NCP vNet·Security Group 동기화 → Networks / Security Groups 목록에 NCP 표시 [정상, NCP]  (사용자 지시 2026-10-08)
@@ -578,7 +578,7 @@ const NETWORKS_URL = '/webconsole/settings/environment/cloudresources/networks';
 const SG_URL = '/webconsole/settings/environment/cloudresources/securitygroups';
 
 for (const c of activeCsps(['NCP'])) {
-  test(`${tid('TC-INFRA-014', c)} Resource Sync: NCP vNet·Security Group 동기화 → 목록에 NCP 표시 (구 IV2_S07)`, async ({ page }) => {
+  test(`${tid('TC-INFRA-014', c)} Resource Sync: NCP vNet·Security Group 동기화 → 목록에 NCP 표시 (구 TC-INFRA-014)`, async ({ page }) => {
     test.setTimeout(15 * 60_000);
     const conns = (process.env.SYNC_CONNS || 'ncp-kr').split(',').map((s) => s.trim()).filter(Boolean);
     await loginAsAdmin(page);
@@ -597,7 +597,7 @@ for (const c of activeCsps(['NCP'])) {
 
 ## TC-INFRA-015 (구 IV2_S08)
 
-`tests/infra/TC-INFRA-015.spec.ts` · 41줄 · 해시 `aad427f0` · [시나리오 보기](Test-Scenarios-IV2#iv2_s08)
+`tests/infra/TC-INFRA-015.spec.ts` · 41줄 · 해시 `4eef14f2` · [시나리오 보기](Test-Scenarios-IV2#iv2_s08)
 
 ````ts
 // TC-INFRA-015: Resource Sync 후 CSP Resource Sync Status 등록수 확인 (목록과 일치) [정상, NHN Cloud·NCP]  (사용자 지시 2026-10-08)
@@ -618,7 +618,7 @@ const CFG: Record<string, { provider: string; conns: string[]; types: Array<{ va
 };
 
 for (const c of activeCsps(['NHN Cloud', 'NCP'])) {
-  test(`${tid('TC-INFRA-015', c)} Resource Sync 후 CSP Resource Sync Status 등록수 확인 (목록과 일치) (구 IV2_S08)`, async ({ page }) => {
+  test(`${tid('TC-INFRA-015', c)} Resource Sync 후 CSP Resource Sync Status 등록수 확인 (목록과 일치) (구 TC-INFRA-015)`, async ({ page }) => {
     test.setTimeout(10 * 60_000);
     const cfg = CFG[c.code];
     await loginAsAdmin(page);
@@ -646,7 +646,7 @@ for (const c of activeCsps(['NHN Cloud', 'NCP'])) {
 
 ## TC-INFRA-016 (구 IV3_S23)
 
-`tests/infra/TC-INFRA-016.spec.ts` · 42줄 · 해시 `c0d3fd8a` · [시나리오 보기](Test-Scenarios-IV3#iv3_s23)
+`tests/infra/TC-INFRA-016.spec.ts` · 42줄 · 해시 `82984fa2` · [시나리오 보기](Test-Scenarios-IV3#iv3_s23)
 
 ````ts
 // TC-INFRA-016: Infra Node Recommendation 확인 (Provider 별) [정상, CSP별]
@@ -661,7 +661,7 @@ import { INFRA_INPUT } from '../../lib/infra';
 import { openNodeForm, searchSpec, specTargetRow } from '../../lib/reco';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-016", c)} ` + "Infra Node Recommendation 확인 (Provider 별) (구 IV3_S23)", async ({ page }) => {
+  test(`${tid("TC-INFRA-016", c)} ` + "Infra Node Recommendation 확인 (Provider 별) (구 TC-INFRA-016)", async ({ page }) => {
     await loginAsAdmin(page);
     await openNodeForm(page);
     const { sm, count, conns, pv } = await searchSpec(page, c);
@@ -696,7 +696,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-017 (구 IV3_S24)
 
-`tests/infra/TC-INFRA-017.spec.ts` · 39줄 · 해시 `042280fb` · [시나리오 보기](Test-Scenarios-IV3#iv3_s24)
+`tests/infra/TC-INFRA-017.spec.ts` · 39줄 · 해시 `815221fe` · [시나리오 보기](Test-Scenarios-IV3#iv3_s24)
 
 ````ts
 // TC-INFRA-017: Infra Image Recommendation 확인 (Spec 조회 선행) [정상, CSP별]
@@ -711,7 +711,7 @@ import { INFRA_INPUT } from '../../lib/infra';
 import { openNodeForm, searchSpec, searchImage, specTargetRow } from '../../lib/reco';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-017", c)} ` + "Infra Image Recommendation 확인 (Spec 조회 선행) (구 IV3_S24)", async ({ page }) => {
+  test(`${tid("TC-INFRA-017", c)} ` + "Infra Image Recommendation 확인 (Spec 조회 선행) (구 TC-INFRA-017)", async ({ page }) => {
     await loginAsAdmin(page);
     await openNodeForm(page);
     // 1. 선행: Spec 조회 → 선택 → Apply
@@ -743,7 +743,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-018 (구 IV3_S02)
 
-`tests/infra/TC-INFRA-018.spec.ts` · 47줄 · 해시 `d5cff954` · [시나리오 보기](Test-Scenarios-IV3#iv3_s02)
+`tests/infra/TC-INFRA-018.spec.ts` · 47줄 · 해시 `407e8dad` · [시나리오 보기](Test-Scenarios-IV3#iv3_s02)
 
 ````ts
 // TC-INFRA-018: 직접 Infra 생성 (Add Infra) [정상, CSP별]
@@ -760,7 +760,7 @@ import { loginAsAdmin } from '../../lib/ui';
 import { INFRA_INPUT, createInfra, gotoInfraList, infraInputBlocker, infraRow, nodeField, openInfraDetail, openNodeInfo, rowCells, waitInfraRunning } from '../../lib/infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-018", c)} ` + "직접 Infra 생성 (Add Infra) (구 IV3_S02)", async ({ page }) => {
+  test(`${tid("TC-INFRA-018", c)} ` + "직접 Infra 생성 (Add Infra) (구 TC-INFRA-018)", async ({ page }) => {
     const why = infraInputBlocker(c);
     test.skip(!!why, why);
     const name = infraName(c);
@@ -798,7 +798,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-019 (구 IV3_S10)
 
-`tests/infra/TC-INFRA-019.spec.ts` · 59줄 · 해시 `3fa7747d` · [시나리오 보기](Test-Scenarios-IV3#iv3_s10)
+`tests/infra/TC-INFRA-019.spec.ts` · 59줄 · 해시 `b51a11be` · [시나리오 보기](Test-Scenarios-IV3#iv3_s10)
 
 ````ts
 // TC-INFRA-019: 직접 Infra 생성 이름 중복 (예상실패) [예상실패, CSP별]
@@ -813,7 +813,7 @@ import { loginAsAdmin, toasts } from '../../lib/ui';
 import { addNodeGroup, gotoInfraList, infraInputBlocker, infraRow, rowCells } from '../../lib/infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-019", c)} ` + "직접 Infra 생성 이름 중복 (예상실패) (구 IV3_S10)", async ({ page }) => {
+  test(`${tid("TC-INFRA-019", c)} ` + "직접 Infra 생성 이름 중복 (예상실패) (구 TC-INFRA-019)", async ({ page }) => {
     const why = infraInputBlocker(c);
     test.skip(!!why, why);
     const name = infraName(c);
@@ -865,7 +865,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-020 (구 IV3_S48)
 
-`tests/infra/TC-INFRA-020.spec.ts` · 52줄 · 해시 `18ee2632` · [시나리오 보기](Test-Scenarios-IV3#iv3_s48)
+`tests/infra/TC-INFRA-020.spec.ts` · 52줄 · 해시 `9399dc5c` · [시나리오 보기](Test-Scenarios-IV3#iv3_s48)
 
 ````ts
 // TC-INFRA-020 CSP별 K8s 지원 현황 확인 [정상, 공통] (기능목록 제외 TC)
@@ -883,7 +883,7 @@ import { gotoK8s } from '../../lib/iv3-k8s';
 
 const CONN: Record<string, string> = { AWS: 'aws-ap-northeast-2', AZURE: 'azure-koreacentral', GCP: 'gcp-asia-northeast3', ALIBABA: 'alibaba-ap-northeast-2', TENCENT: 'tencent-ap-seoul', NHN: 'nhn-kr1', NCP: 'ncp-kr', IBM: 'ibm-jp-tok', KT: 'kt-kr1' };
 
-test('TC-INFRA-020 CSP별 K8s 지원 현황 확인 (구 IV3_S48)', async ({ page }) => {
+test('TC-INFRA-020 CSP별 K8s 지원 현황 확인 (구 TC-INFRA-020)', async ({ page }) => {
   test.setTimeout(15 * 60_000);
   const calls: { url: string; req: string; status: number; body: string }[] = [];
   page.on('response', async (r) => {
@@ -925,7 +925,7 @@ test('TC-INFRA-020 CSP별 K8s 지원 현황 확인 (구 IV3_S48)', async ({ page
 
 ## TC-INFRA-021 (구 IV3_S49)
 
-`tests/infra/TC-INFRA-021.spec.ts` · 60줄 · 해시 `9d12e7a1` · [시나리오 보기](Test-Scenarios-IV3#iv3_s49)
+`tests/infra/TC-INFRA-021.spec.ts` · 60줄 · 해시 `7b818b5c` · [시나리오 보기](Test-Scenarios-IV3#iv3_s49)
 
 ````ts
 // TC-INFRA-021 K8s 이미지 선택 (이미지 지정 필요 CSP) [정상, NHN Cloud]
@@ -941,7 +941,7 @@ import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
 import { gotoK8s, pickSpecInModal } from '../../lib/iv3-k8s';
 
-test('TC-INFRA-021_NHNCloud TC-INFRA-021 K8s 이미지 선택 (이미지 지정 필요 CSP) (구 IV3_S49)', async ({ page }) => {
+test('TC-INFRA-021_NHNCloud TC-INFRA-021 K8s 이미지 선택 (이미지 지정 필요 CSP) (구 TC-INFRA-021)', async ({ page }) => {
   test.setTimeout(15 * 60_000);
   const img: { status: number; url: string; n: number }[] = [];
   page.on('response', async (r) => {
@@ -993,7 +993,7 @@ test('TC-INFRA-021_NHNCloud TC-INFRA-021 K8s 이미지 선택 (이미지 지정 
 
 ## TC-INFRA-022 (구 IV3_S17)
 
-`tests/infra/TC-INFRA-022.spec.ts` · 41줄 · 해시 `b959578d` · [시나리오 보기](Test-Scenarios-IV3#iv3_s17)
+`tests/infra/TC-INFRA-022.spec.ts` · 41줄 · 해시 `30a5aa4b` · [시나리오 보기](Test-Scenarios-IV3#iv3_s17)
 
 ````ts
 // TC-INFRA-022: K8s 직접 생성 타입 A: Cluster 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) [정상, CSP별]
@@ -1017,7 +1017,7 @@ const INPUT: Record<string, { name: string; provider: string; conn: string; vers
 };
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-022", c)} ` + "K8s 직접 생성 타입 A: Cluster 생성 요청 → Creating 확인 (구 IV3_S17)", async ({ page }) => {
+  test(`${tid("TC-INFRA-022", c)} ` + "K8s 직접 생성 타입 A: Cluster 생성 요청 → Creating 확인 (구 TC-INFRA-022)", async ({ page }) => {
     const inp = INPUT[c.code];
     test.skip(!inp, `${c.name}: 입력값 미지정(AWS 완료 후 별도 지시)`);
     test.skip(process.env.K8S_DEPLOY_OK !== '1', 'Deploy 전 사용자 확인 필요(K8S_DEPLOY_OK=1)');
@@ -1042,7 +1042,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-023 (구 IV3_S18)
 
-`tests/infra/TC-INFRA-023.spec.ts` · 89줄 · 해시 `61fac58a` · [시나리오 보기](Test-Scenarios-IV3#iv3_s18)
+`tests/infra/TC-INFRA-023.spec.ts` · 89줄 · 해시 `dae0cc4b` · [시나리오 보기](Test-Scenarios-IV3#iv3_s18)
 
 ````ts
 // TC-INFRA-023: K8s 직접 생성 타입 B: Cluster 와 NodeGroup 한 번에 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) [정상, CSP별]
@@ -1087,7 +1087,7 @@ const INPUT: Record<string, { name: string; provider: string; conn: string; ng: 
 const SKIP_REASON: Record<string, string> = { KT: 'KT: K8s 진행 대상 아님(lib/data KT k8s.note "K8s 는 AWS 에 한해 진행"), ws01 에 Project p9 없음(GetAllK8sCluster nsId=p9 → 404, 2026-10-16)' };
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-023", c)} ` + "K8s 직접 생성 타입 B: Cluster 와 NodeGroup 한 번에 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) (구 IV3_S18)", async ({ page }) => {
+  test(`${tid("TC-INFRA-023", c)} ` + "K8s 직접 생성 타입 B: Cluster 와 NodeGroup 한 번에 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) (구 TC-INFRA-023)", async ({ page }) => {
     test.setTimeout(45 * 60_000);
     test.skip(!!SKIP_REASON[c.code], SKIP_REASON[c.code]);
     const inp = INPUT[c.code];
@@ -1139,7 +1139,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-024 (구 IV3_S19)
 
-`tests/infra/TC-INFRA-024.spec.ts` · 74줄 · 해시 `fb63c883` · [시나리오 보기](Test-Scenarios-IV3#iv3_s19)
+`tests/infra/TC-INFRA-024.spec.ts` · 74줄 · 해시 `6c69e2d5` · [시나리오 보기](Test-Scenarios-IV3#iv3_s19)
 
 ````ts
 // TC-INFRA-024: K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) [정상, CSP별]
@@ -1180,7 +1180,7 @@ const INPUT: Record<string, { name: string; provider: string; conn: string; vpc:
 };
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-024", c)} ` + "K8s 직접 생성 Expert 모드 → Creating 확인 (구 IV3_S19)", async ({ page }) => {
+  test(`${tid("TC-INFRA-024", c)} ` + "K8s 직접 생성 Expert 모드 → Creating 확인 (구 TC-INFRA-024)", async ({ page }) => {
     const inp = INPUT[c.code];
     test.skip(!inp, `${c.name}: 입력값 미지정(AWS 완료 후 별도 지시)`);
     const dry = process.env.K8S_DRY === '1';
@@ -1221,7 +1221,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-025 (구 IV3_S22)
 
-`tests/infra/TC-INFRA-025.spec.ts` · 49줄 · 해시 `2fb58861` · [시나리오 보기](Test-Scenarios-IV3#iv3_s22)
+`tests/infra/TC-INFRA-025.spec.ts` · 49줄 · 해시 `5903d95b` · [시나리오 보기](Test-Scenarios-IV3#iv3_s22)
 
 ````ts
 // TC-INFRA-025: K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패) [예상실패, CSP별]
@@ -1242,7 +1242,7 @@ const INPUT: Record<string, { name: string; provider: string; conn: string; vpc:
 };
 
 for (const c of activeCsps(['AWS'])) { // 엑셀에 있는 CSP: AWS
-  test(`${tid('TC-INFRA-025', c)} K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패) (구 IV3_S22)`, async ({ page }) => {
+  test(`${tid('TC-INFRA-025', c)} K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패) (구 TC-INFRA-025)`, async ({ page }) => {
     test.setTimeout(15 * 60_000);
     const inp = INPUT[c.code]!;
     const prj = k8sProject(c);
@@ -1278,7 +1278,7 @@ for (const c of activeCsps(['AWS'])) { // 엑셀에 있는 CSP: AWS
 
 ## TC-INFRA-026 (구 IV4_S17)
 
-`tests/infra/TC-INFRA-026.spec.ts` · 34줄 · 해시 `23d0a6f5` · [시나리오 보기](Test-Scenarios-IV4#iv4_s17)
+`tests/infra/TC-INFRA-026.spec.ts` · 34줄 · 해시 `d04e3c97` · [시나리오 보기](Test-Scenarios-IV4#iv4_s17)
 
 ````ts
 // TC-INFRA-026 SSH 접속 정보 확인 [정상, AWS]
@@ -1294,7 +1294,7 @@ import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
 import { nodeSshInfo, copyPrivateKey, SSH_INFRA, SSH_NODE } from '../../lib/iv4-ssh';
 
-test('TC-INFRA-026_AWS TC-INFRA-026 SSH 접속 정보 확인 (구 IV4_S17)', async ({ page }) => {
+test('TC-INFRA-026_AWS TC-INFRA-026 SSH 접속 정보 확인 (구 TC-INFRA-026)', async ({ page }) => {
   const key = { assoc: [] as string[] };
   page.on('response', async (r) => {
     if (/GetSshKey$/.test(r.url())) { try { key.assoc = (await r.json())?.responseData?.associatedObjectList ?? []; } catch { /* */ } }
@@ -1320,7 +1320,7 @@ test('TC-INFRA-026_AWS TC-INFRA-026 SSH 접속 정보 확인 (구 IV4_S17)', asy
 
 ## TC-INFRA-027 (구 IV4_S18)
 
-`tests/infra/TC-INFRA-027.spec.ts` · 46줄 · 해시 `7e9300c4` · [시나리오 보기](Test-Scenarios-IV4#iv4_s18)
+`tests/infra/TC-INFRA-027.spec.ts` · 46줄 · 해시 `e015c85f` · [시나리오 보기](Test-Scenarios-IV4#iv4_s18)
 
 ````ts
 // TC-INFRA-027 SSH 클라이언트로 노드 접속 [정상, AWS]
@@ -1341,7 +1341,7 @@ import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
 import { nodeSshInfo, copyPrivateKey, SSH_INFRA, SSH_NODE } from '../../lib/iv4-ssh';
 
-test('TC-INFRA-027_AWS TC-INFRA-027 SSH 클라이언트로 노드 접속 (구 IV4_S18)', async ({ page }) => {
+test('TC-INFRA-027_AWS TC-INFRA-027 SSH 클라이언트로 노드 접속 (구 TC-INFRA-027)', async ({ page }) => {
   await loginAsAdmin(page);
   const info = await test.step(`1. ${SSH_INFRA}/${SSH_NODE} 공인 IP · 사용자`, () => nodeSshInfo(page));
   const pem = await test.step('2. SSH Keys Copy 로 개인키', () => copyPrivateKey(page, info.keypair));
@@ -1374,7 +1374,7 @@ test('TC-INFRA-027_AWS TC-INFRA-027 SSH 클라이언트로 노드 접속 (구 IV
 
 ## TC-INFRA-028 (구 IV4_S06)
 
-`tests/infra/TC-INFRA-028.spec.ts` · 116줄 · 해시 `5cbbdbd0` · [시나리오 보기](Test-Scenarios-IV4#iv4_s06)
+`tests/infra/TC-INFRA-028.spec.ts` · 116줄 · 해시 `4ff4042c` · [시나리오 보기](Test-Scenarios-IV4#iv4_s06)
 
 ````ts
 // TC-INFRA-028: Infra Terminal 접속 (Infra/Node) [정상, CSP별] — TC-INFRA-028
@@ -1382,7 +1382,7 @@ test('TC-INFRA-027_AWS TC-INFRA-027 SSH 클라이언트로 노드 접속 (구 IV
 //   / Group 탭 NodeGroup 선택 → 'Terminal'(NodeGroup 전체 Execute Commands)
 // 시작 상태: admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 대상 CSP node Running
 // 대상 Infra(2026-10-16 사용자 지시: 다른 세션이 만든 mc1~mc9 는 쓰지 않음, lib/iv3-mc10.ts pickNodeTarget):
-//   1) IV3_S01 Workflow 결과 mw{n}(해당 CSP node Running) 2) 이 세션 IV3_S11 결과 mc10(g10-<csp>-1 Running)
+//   1) TC-WF-007 Workflow 결과 mw{n}(해당 CSP node Running) 2) 이 세션 TC-WF-008 결과 mc10(g10-<csp>-1 Running)
 //   3) Running 이 없으면 Suspended 인 mw{n} → mc{n} 을 화면에서 Resume 후 테스트하고 끝나면(실패해도) 다시 Suspend(사용자 지시 2026-10-16, lib withResumed)
 //   4) 없으면 SKIP(사전 조건 없음)
 //   Drive 입력값 Infra=mc1 / Node=g1-1 은 다른 세션 Infra 라 위 대상으로 대체(결과 문서 비고)
@@ -1444,7 +1444,7 @@ async function batchCommand(page: Page, kind: 'mci' | 'nodegroup', link: string,
 }
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) { // 엑셀에 있는 CSP: AWS, Azure, Alibaba, GCP, Tencent, NHN Cloud, NCP, IBM, KT
-  test(`${tid("TC-INFRA-028", c)} ` + "Infra Terminal 접속 (Infra/Node) (구 IV4_S06)", async ({ page }) => {
+  test(`${tid("TC-INFRA-028", c)} ` + "Infra Terminal 접속 (Infra/Node) (구 TC-INFRA-028)", async ({ page }) => {
     test.setTimeout(20 * 60_000);
     await loginAsAdmin(page);
     await gotoInfraList(page);
@@ -1498,7 +1498,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-029 (구 IV4_S12)
 
-`tests/infra/TC-INFRA-029.spec.ts` · 85줄 · 해시 `d4d1812e` · [시나리오 보기](Test-Scenarios-IV4#iv4_s12)
+`tests/infra/TC-INFRA-029.spec.ts` · 85줄 · 해시 `fdf31b3d` · [시나리오 보기](Test-Scenarios-IV4#iv4_s12)
 
 ````ts
 // TC-INFRA-029: Terminal 파일 전송 (Public IP Terminal) [정상, CSP별]
@@ -1521,7 +1521,7 @@ import { gotoInfraList, waitInfraListed, openInfraDetail, nodeNames, readNodeInf
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) { // 엑셀에 있는 CSP: AWS, Azure, Alibaba, GCP, Tencent, NHN Cloud, NCP, IBM, KT
   const recId = process.env.IV4_TERM_NODE ? `${tid("TC-INFRA-029", c)}_filetransfer_${process.env.IV4_TERM_NODE}` : tid("TC-INFRA-029", c);
-  test(`${recId} ` + "Terminal 파일 전송 (Public IP Terminal) (구 IV4_S12)", async ({ page }) => {
+  test(`${recId} ` + "Terminal 파일 전송 (Public IP Terminal) (구 TC-INFRA-029)", async ({ page }) => {
     test.setTimeout(20 * 60_000);
     const name = process.env.IV4_TERM_INFRA || infraName(c);
     const node = process.env.IV4_TERM_NODE || `${infraNodegroups(c)[0]}-1`;
@@ -1591,7 +1591,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-030 (구 IV3_S03)
 
-`tests/infra/TC-INFRA-030.spec.ts` · 120줄 · 해시 `585a380c` · [시나리오 보기](Test-Scenarios-IV3#iv3_s03)
+`tests/infra/TC-INFRA-030.spec.ts` · 120줄 · 해시 `de2b9892` · [시나리오 보기](Test-Scenarios-IV3#iv3_s03)
 
 ````ts
 // TC-INFRA-030: 생성한 Infra에 nodegroup 추가 [정상, CSP별]
@@ -1609,7 +1609,7 @@ import { loginAsAdmin } from '../../lib/ui';
 import { INFRA_INPUT, addNodeGroupToInfra, gotoInfraList, infraInputBlocker, infraRow, nodeField, openInfraDetail, openNodeInfo, rowCells, waitInfraNodes } from '../../lib/infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-030", c)} ` + "생성한 Infra에 nodegroup 추가 (구 IV3_S03)", async ({ page }) => {
+  test(`${tid("TC-INFRA-030", c)} ` + "생성한 Infra에 nodegroup 추가 (구 TC-INFRA-030)", async ({ page }) => {
     const why = infraInputBlocker(c);
     test.skip(!!why, why);
     const inp = INFRA_INPUT[c.code]!;
@@ -1668,7 +1668,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 // 절차: mc1 선택 → Add server → + Node: g1c(GCP e2-small, Ubuntu 22.04, size 2) → Done → Deploy → mc1 노드 +2 Running 대기
 //   → Group 탭 g1, g1b, g1c 표시 → g1c-1, g1c-2 Node Info(CSP gcp, Running, Spec, Image ID, Connection, IP)
 if (activeCsps(['AWS']).length) {
-  test('TC-INFRA-030_AWS-GCP 생성한 Infra에 다른 CSP(GCP) nodegroup 추가 (구 IV3_S03)', async ({ page }) => {
+  test('TC-INFRA-030_AWS-GCP 생성한 Infra에 다른 CSP(GCP) nodegroup 추가 (구 TC-INFRA-030)', async ({ page }) => {
     const aws = CSPS.find((x) => x.code === 'AWS')!;
     const gcp = CSPS.find((x) => x.code === 'GCP')!;
     const inp = INFRA_INPUT.GCP!;
@@ -1719,7 +1719,7 @@ if (activeCsps(['AWS']).length) {
 
 ## TC-INFRA-031 (구 IV4_S07)
 
-`tests/infra/TC-INFRA-031.spec.ts` · 133줄 · 해시 `eb17a0ad` · [시나리오 보기](Test-Scenarios-IV4#iv4_s07)
+`tests/infra/TC-INFRA-031.spec.ts` · 133줄 · 해시 `c24289cf` · [시나리오 보기](Test-Scenarios-IV4#iv4_s07)
 
 ````ts
 // TC-INFRA-031: Infra NodeGroup Scale (Scale Group Size) out [정상, CSP별]
@@ -1748,7 +1748,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
   // 녹화 파일명 = 제목 첫 단어. 대상 nodegroup 을 지정한 실행은 액션을 붙여 기본 녹화와 구분한다(사용자 지시 2026-10-05)
   //   예) IV4_SCALE_NG=g1c → results/recordings/TC-INFRA-031_AWS_scaleout_g1c.webm
   const recId = process.env.IV4_SCALE_NG ? `${tid("TC-INFRA-031", c)}_scaleout_${process.env.IV4_SCALE_NG}` : tid("TC-INFRA-031", c);
-  test(`${recId} ` + "Infra NodeGroup Scale (Scale Group Size) out (구 IV4_S07)", async ({ page }) => {
+  test(`${recId} ` + "Infra NodeGroup Scale (Scale Group Size) out (구 TC-INFRA-031)", async ({ page }) => {
     test.setTimeout(40 * 60_000);
     const name = process.env.IV4_SCALE_INFRA || infraName(c);
     const ng = process.env.IV4_SCALE_NG || infraNodegroups(c)[0];
@@ -1860,14 +1860,14 @@ async function closeAnyConfirm(page: import('@playwright/test').Page) {
 
 ## TC-INFRA-032 (구 IV4_S08)
 
-`tests/infra/TC-INFRA-032.spec.ts` · 181줄 · 해시 `04b6da29` · [시나리오 보기](Test-Scenarios-IV4#iv4_s08)
+`tests/infra/TC-INFRA-032.spec.ts` · 181줄 · 해시 `be0a743c` · [시나리오 보기](Test-Scenarios-IV4#iv4_s08)
 
 ````ts
 // TC-INFRA-032: Scale Policy 등록 → 확인 [정상, CSP별] — TC-INFRA-032
 // 화면: Infra Workloads > Infra 선택 > 상세 Policy 탭(Scale Policy List · Add Policy → Create Policy 폼 · ⌄ Delete) / Group 탭(Check Scale Policy)
 // 시작 상태: admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 대상 CSP node 가 Running 인 Infra
 // 대상 Infra(2026-10-16 사용자 지시: 다른 세션이 만든 mc1~mc9 는 쓰지 않음, lib/iv3-mc10.ts pickNodeTarget):
-//   1) IV3_S01 Workflow 결과 mw{n}(해당 CSP node Running) 2) 이 세션 IV3_S11 결과 mc10(g10-<csp>-1 Running)
+//   1) TC-WF-007 Workflow 결과 mw{n}(해당 CSP node Running) 2) 이 세션 TC-WF-008 결과 mc10(g10-<csp>-1 Running)
 //   3) Running 이 없으면 Suspended 인 mw{n} → mc{n} 을 화면에서 Resume 후 테스트하고 끝나면(실패해도) 다시 Suspend(사용자 지시 2026-10-16, lib withResumed)
 //   4) 없으면 SKIP(사전 조건 없음)
 //   Drive 입력값 Infra=mc1 / NG=g1 은 다른 세션 Infra 라 위 대상으로 대체(결과 문서 비고)
@@ -1910,7 +1910,7 @@ async function showPolicyTab(page: Page) {
 }
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) { // 엑셀에 있는 CSP: AWS, Azure, Alibaba, GCP, Tencent, NHN Cloud, NCP, IBM, KT
-  test(`${tid("TC-INFRA-032", c)} ` + "Scale Policy 등록 → 확인 (구 IV4_S08)", async ({ page, dialogs }) => {
+  test(`${tid("TC-INFRA-032", c)} ` + "Scale Policy 등록 → 확인 (구 TC-INFRA-032)", async ({ page, dialogs }) => {
     test.setTimeout(20 * 60_000);
     const inp = INFRA_INPUT[c.code];
     test.skip(!inp, `${c.name}: Spec/Image 검색 입력값 미확정`);
@@ -2049,7 +2049,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-033 (구 IV3_S21)
 
-`tests/infra/TC-INFRA-033.spec.ts` · 60줄 · 해시 `ba5b0df1` · [시나리오 보기](Test-Scenarios-IV3#iv3_s21)
+`tests/infra/TC-INFRA-033.spec.ts` · 60줄 · 해시 `5d238d08` · [시나리오 보기](Test-Scenarios-IV3#iv3_s21)
 
 ````ts
 // TC-INFRA-033: K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인 [정상, CSP별]
@@ -2076,7 +2076,7 @@ const INPUT: Record<string, { cluster: string; ng: string; spec: string } | unde
 };
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-033", c)} ` + "K8s Cluster 선택 → NodeGroup 선택 → node 확인 (구 IV3_S21)", async ({ page }) => {
+  test(`${tid("TC-INFRA-033", c)} ` + "K8s Cluster 선택 → NodeGroup 선택 → node 확인 (구 TC-INFRA-033)", async ({ page }) => {
     const inp = INPUT[c.code];
     test.skip(!inp, `${c.name}: 입력값 미지정`);
     const prj = k8sProject(c);
@@ -2117,7 +2117,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-034 (구 IV3_S20)
 
-`tests/infra/TC-INFRA-034.spec.ts` · 75줄 · 해시 `33060571` · [시나리오 보기](Test-Scenarios-IV3#iv3_s20)
+`tests/infra/TC-INFRA-034.spec.ts` · 75줄 · 해시 `8e863c1e` · [시나리오 보기](Test-Scenarios-IV3#iv3_s20)
 
 ````ts
 // TC-INFRA-034: K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) [정상, CSP별]
@@ -2147,7 +2147,7 @@ const INPUT: Record<string, { cluster: string; ng: { name: string; spec: string;
 };
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-034", c)} ` + "K8s NodeGroup 추가 요청 → Creating 확인 (구 IV3_S20)", async ({ page }) => {
+  test(`${tid("TC-INFRA-034", c)} ` + "K8s NodeGroup 추가 요청 → Creating 확인 (구 TC-INFRA-034)", async ({ page }) => {
     const inp = INPUT[c.code];
     test.skip(!inp, `${c.name}: 입력값 미지정`);
     test.skip(process.env.K8S_DEPLOY_OK !== '1', 'Deploy 전 사용자 확인 필요(K8S_DEPLOY_OK=1)');
@@ -2200,7 +2200,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-035 (구 IV4_S02)
 
-`tests/infra/TC-INFRA-035.spec.ts` · 95줄 · 해시 `fb1c2a06` · [시나리오 보기](Test-Scenarios-IV4#iv4_s02)
+`tests/infra/TC-INFRA-035.spec.ts` · 95줄 · 해시 `876599b1` · [시나리오 보기](Test-Scenarios-IV4#iv4_s02)
 
 ````ts
 // TC-INFRA-035: [K8s] K8s NodeGroup(K8s node) Scale out (1→2) [정상, CSP별]  (Scale in 은 TC-INFRA-036 으로 분리, 사용자 지시 2026-10-07)
@@ -2276,7 +2276,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
   const inp = INPUT[c.code];
   const prj = k8sProject(c);
   // 제목 첫 단어 = 녹화 파일명 (대상 구분: [K8s] K8s NodeGroup(K8s node) — Infra NodeGroup scale 은 TC-INFRA-031)
-  test(`TC-INFRA-035_K8sWorkloads_EditScaling-ScaleOut_${c.code} [K8s] K8s NodeGroup scale out 1→2 (K8s node) (구 IV4_S02)`, async ({ page }) => {
+  test(`TC-INFRA-035_K8sWorkloads_EditScaling-ScaleOut_${c.code} [K8s] K8s NodeGroup scale out 1→2 (K8s node) (구 TC-INFRA-035)`, async ({ page }) => {
     test.skip(!inp, `${c.name}: 대상 미지정`);
     test.info().annotations.push({ type: 'target', description: `K8s NodeGroup (Infra 아님): cluster=${inp!.cluster}, nodegroup=${inp!.ng}` });
     if (process.env.K8S_SCALE_MODE === 'autoscaler') {
@@ -2303,7 +2303,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-036 (구 IV4_S16)
 
-`tests/infra/TC-INFRA-036.spec.ts` · 100줄 · 해시 `6fb3eedd` · [시나리오 보기](Test-Scenarios-IV4#iv4_s16)
+`tests/infra/TC-INFRA-036.spec.ts` · 100줄 · 해시 `24cfb3c6` · [시나리오 보기](Test-Scenarios-IV4#iv4_s16)
 
 ````ts
 // TC-INFRA-036: [K8s] K8s NodeGroup(K8s node) Scale in (2→1) [정상, CSP별]  (TC-INFRA-035 Scale out 의 후속, 사용자 지시 2026-10-07)
@@ -2354,7 +2354,7 @@ async function waitActive(page: import('@playwright/test').Page, prj: string, cl
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
   const inp = INPUT[c.code];
   const prj = k8sProject(c);
-  test(`TC-INFRA-036_K8sWorkloads_EditScaling-ScaleIn_${c.code} [K8s] K8s NodeGroup scale in 2→1 (K8s node) (구 IV4_S16)`, async ({ page }) => {
+  test(`TC-INFRA-036_K8sWorkloads_EditScaling-ScaleIn_${c.code} [K8s] K8s NodeGroup scale in 2→1 (K8s node) (구 TC-INFRA-036)`, async ({ page }) => {
     test.setTimeout(60 * 60_000);
     test.skip(!inp, `${c.name}: 대상 미지정`);
     test.info().annotations.push({ type: 'target', description: `K8s NodeGroup (Infra 아님): cluster=${inp!.cluster}, nodegroup=${inp!.ng}` });
@@ -2411,7 +2411,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-037 (구 IV4_S19)
 
-`tests/infra/TC-INFRA-037.spec.ts` · 40줄 · 해시 `14d82df3` · [시나리오 보기](Test-Scenarios-IV4#iv4_s19)
+`tests/infra/TC-INFRA-037.spec.ts` · 40줄 · 해시 `93deea9d` · [시나리오 보기](Test-Scenarios-IV4#iv4_s19)
 
 ````ts
 // TC-INFRA-037 kubectl 접속 정보 획득 (kubeconfig / token) [정상, CSP별]
@@ -2429,7 +2429,7 @@ import { copyKubeconfig, consoleOp, K8S_CYCLE_CLUSTER } from '../../lib/iv4-kube
 
 const EXEC = ['AWS', 'GCP'];
 for (const c of activeCsps(['AWS', 'Azure', 'Alibaba', 'GCP', 'Tencent', 'NHN Cloud', 'NCP', 'IBM'])) {
-  test(`${tid('TC-INFRA-037', c)} TC-INFRA-037 kubectl 접속 정보 획득 (kubeconfig / token) (구 IV4_S19)`, async ({ page }) => {
+  test(`${tid('TC-INFRA-037', c)} TC-INFRA-037 kubectl 접속 정보 획득 (kubeconfig / token) (구 TC-INFRA-037)`, async ({ page }) => {
     const prj = k8sProject(c);
     const cluster = K8S_CYCLE_CLUSTER(c.n);
     await loginAsAdmin(page);
@@ -2459,7 +2459,7 @@ for (const c of activeCsps(['AWS', 'Azure', 'Alibaba', 'GCP', 'Tencent', 'NHN Cl
 
 ## TC-INFRA-038 (구 IV4_S20)
 
-`tests/infra/TC-INFRA-038.spec.ts` · 51줄 · 해시 `db0341b7` · [시나리오 보기](Test-Scenarios-IV4#iv4_s20)
+`tests/infra/TC-INFRA-038.spec.ts` · 51줄 · 해시 `5b27d35a` · [시나리오 보기](Test-Scenarios-IV4#iv4_s20)
 
 ````ts
 // TC-INFRA-038 kubectl 로 앱 배포 [정상, CSP별]
@@ -2479,7 +2479,7 @@ import { copyKubeconfig, consoleOp, writeTokenKubeconfig, kubectl, K8S_CYCLE_CLU
 const NAME = 'iv4-s20-nginx';
 const MANIFEST = `apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: ${NAME}\n  namespace: default\nspec:\n  replicas: 1\n  selector:\n    matchLabels: {app: ${NAME}}\n  template:\n    metadata:\n      labels: {app: ${NAME}}\n    spec:\n      containers:\n      - name: nginx\n        image: nginx:stable\n        ports: [{containerPort: 80}]\n`;
 for (const c of activeCsps(['AWS', 'Azure', 'Alibaba', 'GCP', 'Tencent', 'NHN Cloud', 'NCP', 'IBM'])) {
-  test(`${tid('TC-INFRA-038', c)} TC-INFRA-038 kubectl 로 앱 배포 (구 IV4_S20)`, async ({ page }) => {
+  test(`${tid('TC-INFRA-038', c)} TC-INFRA-038 kubectl 로 앱 배포 (구 TC-INFRA-038)`, async ({ page }) => {
     test.setTimeout(20 * 60_000);
     const prj = k8sProject(c);
     const cluster = K8S_CYCLE_CLUSTER(c.n);
@@ -2518,7 +2518,7 @@ for (const c of activeCsps(['AWS', 'Azure', 'Alibaba', 'GCP', 'Tencent', 'NHN Cl
 
 ## TC-INFRA-039 (구 IV3_S04)
 
-`tests/infra/TC-INFRA-039.spec.ts` · 39줄 · 해시 `8248bd85` · [시나리오 보기](Test-Scenarios-IV3#iv3_s04)
+`tests/infra/TC-INFRA-039.spec.ts` · 39줄 · 해시 `54fb560e` · [시나리오 보기](Test-Scenarios-IV3#iv3_s04)
 
 ````ts
 // TC-INFRA-039: Disk attach/detach — Infra 상세(Node Info)에서 [정상, CSP별] (생성→attach→detach 통합. 개별 동작은 TC-INFRA-011~S16)
@@ -2533,7 +2533,7 @@ import { loginAsAdmin } from '../../lib/ui';
 import { DISK_TARGET, attachExistingDisk, blockDevice, createDisk, detachDisk, diskTargetBlocker, openInfraDetail, openNodeInfo, pickRunningNode, waitDiskState } from '../../lib/infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-039", c)} ` + "Disk attach/detach: Infra 상세에서 (구 IV3_S04)", async ({ page }) => {
+  test(`${tid("TC-INFRA-039", c)} ` + "Disk attach/detach: Infra 상세에서 (구 TC-INFRA-039)", async ({ page }) => {
     const why = diskTargetBlocker(c);
     test.skip(!!why, why);
     const tg = DISK_TARGET[c.code]!;
@@ -2565,7 +2565,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-040 (구 IV3_S05)
 
-`tests/infra/TC-INFRA-040.spec.ts` · 69줄 · 해시 `d901b41a` · [시나리오 보기](Test-Scenarios-IV3#iv3_s05)
+`tests/infra/TC-INFRA-040.spec.ts` · 69줄 · 해시 `9c6811a4` · [시나리오 보기](Test-Scenarios-IV3#iv3_s05)
 
 ````ts
 // TC-INFRA-040: Disk attach/detach: Disks 화면 action item에서 [정상, CSP별] — Disk 테스트 (Infra 상세에서 하는 S04 와 구분)
@@ -2583,7 +2583,7 @@ import { DISK_TARGET, createDisk, diskCells, diskRow, diskTargetBlocker, gotoDis
 
 // disk 이름: CSP 별 disk{n}b (2026-10-19: 'disk1b' 고정이라 Alibaba 에서 AWS 의 disk1b 를 집어 attach 모달 선택 실패). node 와 같은 AZ 의 disk 로 바꿀 때 TARGET_DISK_B 지정(2026-10-12)
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-040", c)} ` + "Disk attach/detach: Disks 화면 action item에서 (구 IV3_S05)", async ({ page }) => {
+  test(`${tid("TC-INFRA-040", c)} ` + "Disk attach/detach: Disks 화면 action item에서 (구 TC-INFRA-040)", async ({ page }) => {
     const why = diskTargetBlocker(c);
     test.skip(!!why, why);
     const tg = DISK_TARGET[c.code]!;
@@ -2642,7 +2642,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-041 (구 IV3_S15)
 
-`tests/infra/TC-INFRA-041.spec.ts` · 36줄 · 해시 `1b8c88f7` · [시나리오 보기](Test-Scenarios-IV3#iv3_s15)
+`tests/infra/TC-INFRA-041.spec.ts` · 36줄 · 해시 `ce1c96e6` · [시나리오 보기](Test-Scenarios-IV3#iv3_s15)
 
 ````ts
 // TC-INFRA-041: Data Disk attach — Infra 상세(Node Info)에서 [정상, CSP별] — Disk 테스트 3분리 중 2 (선행 TC-INFRA-011)
@@ -2656,7 +2656,7 @@ import { loginAsAdmin } from '../../lib/ui';
 import { DISK_TARGET, attachExistingDisk, blockDevice, diskCells, diskTargetBlocker, openInfraDetail, openNodeInfo, pickRunningNode, waitDiskState } from '../../lib/infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-041", c)} ` + "Data Disk attach (AttachDisk) (구 IV3_S15)", async ({ page }) => {
+  test(`${tid("TC-INFRA-041", c)} ` + "Data Disk attach (AttachDisk) (구 TC-INFRA-041)", async ({ page }) => {
     const why = diskTargetBlocker(c);
     test.skip(!!why, why);
     const tg = DISK_TARGET[c.code]!;
@@ -2686,7 +2686,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-042 (구 IV3_S25)
 
-`tests/infra/TC-INFRA-042.spec.ts` · 40줄 · 해시 `8613766f` · [시나리오 보기](Test-Scenarios-IV3#iv3_s25)
+`tests/infra/TC-INFRA-042.spec.ts` · 40줄 · 해시 `3ee3783a` · [시나리오 보기](Test-Scenarios-IV3#iv3_s25)
 
 ````ts
 // TC-INFRA-042: Data Disk attach — Create New (node 와 같은 AZ 에 새 disk 를 만들어 attach) [정상, CSP별]
@@ -2701,7 +2701,7 @@ import { loginAsAdmin } from '../../lib/ui';
 import { DISK_TARGET, attachNewDisk, blockDevice, diskCells, diskTargetBlocker, nodeField, openInfraDetail, openNodeInfo, pickRunningNode, waitDiskState } from '../../lib/infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-042", c)} ` + "Data Disk attach — Create New (node 와 같은 AZ) (구 IV3_S25)", async ({ page }) => {
+  test(`${tid("TC-INFRA-042", c)} ` + "Data Disk attach — Create New (node 와 같은 AZ) (구 TC-INFRA-042)", async ({ page }) => {
     const why = diskTargetBlocker(c);
     test.skip(!!why, why);
     const tg = DISK_TARGET[c.code]!;
@@ -2734,7 +2734,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-043 (구 IV3_S16)
 
-`tests/infra/TC-INFRA-043.spec.ts` · 37줄 · 해시 `d05c2a38` · [시나리오 보기](Test-Scenarios-IV3#iv3_s16)
+`tests/infra/TC-INFRA-043.spec.ts` · 37줄 · 해시 `6b312d78` · [시나리오 보기](Test-Scenarios-IV3#iv3_s16)
 
 ````ts
 // TC-INFRA-043: Data Disk detach — Infra 상세(Node Info)에서 [정상, CSP별] — Disk 테스트 3분리 중 3 (선행 TC-INFRA-041)
@@ -2748,7 +2748,7 @@ import { loginAsAdmin } from '../../lib/ui';
 import { DISK_TARGET, blockDevice, detachDisk, diskCells, diskTargetBlocker, openInfraDetail, openNodeInfo, waitDiskState } from '../../lib/infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-043", c)} ` + "Data Disk detach (DetachDisk) (구 IV3_S16)", async ({ page }) => {
+  test(`${tid("TC-INFRA-043", c)} ` + "Data Disk detach (DetachDisk) (구 TC-INFRA-043)", async ({ page }) => {
     const why = diskTargetBlocker(c);
     test.skip(!!why, why);
     const tg = DISK_TARGET[c.code]!;
@@ -2779,7 +2779,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-044 (구 IV3_S30)
 
-`tests/infra/TC-INFRA-044.spec.ts` · 54줄 · 해시 `925bbe7a` · [시나리오 보기](Test-Scenarios-IV3#iv3_s30)
+`tests/infra/TC-INFRA-044.spec.ts` · 54줄 · 해시 `6e89942a` · [시나리오 보기](Test-Scenarios-IV3#iv3_s30)
 
 ````ts
 // TC-INFRA-044: Disks 화면에서 Data Disk Detach (Data Disk Detail 의 Detach) [정상, AWS]  (사용자 지시 2026-10-08)
@@ -2793,7 +2793,7 @@ import { loginAsAdmin, toasts } from '../../lib/ui';
 import { DISK_TARGET, attachExistingDisk, attachNewDisk, diskCells, diskRow, diskTargetBlocker, gotoDisks, openNodeInfo, pickRunningNode, waitDiskState } from '../../lib/infra';
 
 for (const c of activeCsps(['AWS'])) {
-  test(`${tid('TC-INFRA-044', c)} Disks 화면에서 Data Disk Detach (Data Disk Detail 의 Detach) (구 IV3_S30)`, async ({ page }) => {
+  test(`${tid('TC-INFRA-044', c)} Disks 화면에서 Data Disk Detach (Data Disk Detail 의 Detach) (구 TC-INFRA-044)`, async ({ page }) => {
     test.setTimeout(20 * 60_000);
     const why = diskTargetBlocker(c);
     test.skip(!!why, why);
@@ -2841,7 +2841,7 @@ for (const c of activeCsps(['AWS'])) {
 
 ## TC-INFRA-045 (구 IV3_S07)
 
-`tests/infra/TC-INFRA-045.spec.ts` · 106줄 · 해시 `beac3479` · [시나리오 보기](Test-Scenarios-IV3#iv3_s07)
+`tests/infra/TC-INFRA-045.spec.ts` · 106줄 · 해시 `205ea527` · [시나리오 보기](Test-Scenarios-IV3#iv3_s07)
 
 ````ts
 // TC-INFRA-045: NLB 생성 → 같은 Infra 의 NodeGroup node 할당 [정상, CSP별]
@@ -2868,7 +2868,7 @@ async function openNlb(page: import('@playwright/test').Page) {
 }
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-045", c)} ` + "NLB 생성 → 실행 중인 여러 Infra 할당 (구 IV3_S07)", async ({ page }) => {
+  test(`${tid("TC-INFRA-045", c)} ` + "NLB 생성 → 실행 중인 여러 Infra 할당 (구 TC-INFRA-045)", async ({ page }) => {
     test.setTimeout(20 * 60_000);
     const why = infraInputBlocker(c);
     test.skip(!!why, why);
@@ -2955,7 +2955,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-046 (구 IV3_S29)
 
-`tests/infra/TC-INFRA-046.spec.ts` · 75줄 · 해시 `58991e43` · [시나리오 보기](Test-Scenarios-IV3#iv3_s29)
+`tests/infra/TC-INFRA-046.spec.ts` · 75줄 · 해시 `59020982` · [시나리오 보기](Test-Scenarios-IV3#iv3_s29)
 
 ````ts
 // TC-INFRA-046: NLB Edit: NLB 대상 node 할당 해제 / 재할당 [정상, AWS]  (사용자 지시 2026-10-08)
@@ -2971,7 +2971,7 @@ const NLB_URL = '/webconsole/settings/environment/cloudresources/nlbs';
 const EDIT = '[title="Edit selected (assign / unassign nodes)"], [data-bs-original-title="Edit selected (assign / unassign nodes)"]';
 
 for (const c of activeCsps(['AWS'])) {
-  test(`${tid('TC-INFRA-046', c)} NLB Edit: NLB 대상 node 할당 해제 / 재할당 (구 IV3_S29)`, async ({ page }) => {
+  test(`${tid('TC-INFRA-046', c)} NLB Edit: NLB 대상 node 할당 해제 / 재할당 (구 TC-INFRA-046)`, async ({ page }) => {
     test.setTimeout(15 * 60_000);
     const infra = infraName(c);
     const ng = infraNodegroups(c)[0];
@@ -3038,7 +3038,7 @@ for (const c of activeCsps(['AWS'])) {
 
 ## TC-INFRA-047 (구 IV3_S06)
 
-`tests/infra/TC-INFRA-047.spec.ts` · 61줄 · 해시 `fd4a89ec` · [시나리오 보기](Test-Scenarios-IV3#iv3_s06)
+`tests/infra/TC-INFRA-047.spec.ts` · 61줄 · 해시 `b8385420` · [시나리오 보기](Test-Scenarios-IV3#iv3_s06)
 
 ````ts
 // TC-INFRA-047: Infra에서 Custom Image 생성 → MyImages 목록 표시 [정상, CSP별]
@@ -3065,7 +3065,7 @@ async function openMyImages(page: import('@playwright/test').Page) {
 const imgRowOf = (page: import('@playwright/test').Page, name: string) => page.getByRole('row').filter({ has: page.getByRole('gridcell', { name, exact: true }) });
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-047", c)} ` + "Infra에서 Custom Image 생성 → MyImages 목록 표시 (구 IV3_S06)", async ({ page }) => {
+  test(`${tid("TC-INFRA-047", c)} ` + "Infra에서 Custom Image 생성 → MyImages 목록 표시 (구 TC-INFRA-047)", async ({ page }) => {
     const IMG = imgOf(c);
     const imgRow = (page: import('@playwright/test').Page) => imgRowOf(page, IMG);
     const tg = DISK_TARGET[c.code];
@@ -3107,7 +3107,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-048 (구 IV4_S01)
 
-`tests/infra/TC-INFRA-048.spec.ts` · 81줄 · 해시 `d6a97563` · [시나리오 보기](Test-Scenarios-IV4#iv4_s01)
+`tests/infra/TC-INFRA-048.spec.ts` · 81줄 · 해시 `6f7a5106` · [시나리오 보기](Test-Scenarios-IV4#iv4_s01)
 
 ````ts
 // TC-INFRA-048: Infra Node 라이프사이클 ①: 상세(nodegroup·node) 확인 → Node Reboot [정상, CSP별]
@@ -3130,7 +3130,7 @@ import { loginAndSettle } from '../../lib/ui';
 import { gotoInfraList, infraRow, infraRowText, waitInfraListed, openInfraDetail, infraInfoStatus, nodeNames, readNodeInfo, nodeMenuAction, waitAsyncRequest, watchInfraStatus } from '../../lib/iv4-infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) { // 엑셀에 있는 CSP: AWS, Azure, Alibaba, GCP, Tencent, NHN Cloud, NCP, IBM, KT
-  test(`${tid("TC-INFRA-048", c)} ` + "Infra Node 라이프사이클 ①: 상세(nodegroup·node) 확인 → Node Reboot (구 IV4_S01)", async ({ page }) => {
+  test(`${tid("TC-INFRA-048", c)} ` + "Infra Node 라이프사이클 ①: 상세(nodegroup·node) 확인 → Node Reboot (구 TC-INFRA-048)", async ({ page }) => {
     test.setTimeout(20 * 60_000);
     const name = infraName(c);
     const [ng0, ngB] = infraNodegroups(c);
@@ -3196,17 +3196,17 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-049 (구 IV4_S03)
 
-`tests/infra/TC-INFRA-049.spec.ts` · 74줄 · 해시 `224ff171` · [시나리오 보기](Test-Scenarios-IV4#iv4_s03)
+`tests/infra/TC-INFRA-049.spec.ts` · 74줄 · 해시 `1267b6e1` · [시나리오 보기](Test-Scenarios-IV4#iv4_s03)
 
 ````ts
 // TC-INFRA-049: 멀티 CSP Infra 제어: nodegroup별 CSP 확인 → Node reboot [정상, 공통] — TC-INFRA-049
 // 화면: Infra 목록 → mc10 선택 → Infra Info / Group 탭(NodeGroup 카드) / Default 탭 Node List → node 선택(Node Info CSP) → Node List ⌄ 'Reboot' → 확인 팝업 → 종 아이콘 Requests 패널
-// 시작 상태: admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3_S11(TC-WF-008) 완료 — mc10 Running
+// 시작 상태: admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. TC-WF-008) 완료 — mc10 Running
 // 절차: 1.Infra 목록에서 mc10 선택(Running) 2.Group 탭에서 NodeGroup 8개(g10-<csp>) 확인 3.Default 탭에서 CSP별 node g10-<csp>-1 을 하나씩 선택해 Node Info CSP 가 NodeGroup 이름의 CSP 와 같은지 확인
 //   4.NodeGroup 1개(기본 g10-aws, 환경변수 IV4_S03_NG)의 node 를 체크 → Node List ⌄ Reboot → Confirm('reboot the node') 5.Requests 패널 'Node reboot' Completed 6.node·Infra Running 복귀 확인
 // 입력값: Infra=mc10 / Workspace=ws01 / Project=default
 // 기대결과: nodegroup별 CSP 표시, 상태 전이 후 Running 복귀
-// 비고: 2026-10-16 구현(stub 대체). Drive 절차의 nodegroup 이름 g10a~g10h 는 직접 생성 계획 이름 — Workflow(IV3_S11) 생성 결과는 g10-<csp>(예 g10-aws)
+// 비고: 2026-10-16 구현(stub 대체). Drive 절차의 nodegroup 이름 g10a~g10h 는 직접 생성 계획 이름 — Workflow(TC-WF-008) 생성 결과는 g10-<csp>(예 g10-aws)
 //   reboot 대상은 Node List ⌄ 메뉴(node 대상 VmReboot). 목록 툴바 ⌄ Reboot 은 Infra 전체 대상이라 쓰지 않음(TC-INFRA-048 과 같음)
 
 import { test, expect } from '../../lib/fixtures';
@@ -3215,15 +3215,15 @@ import { loginAndSettle } from '../../lib/ui';
 import { gotoInfraList, infraRowText, waitInfraListed, openInfraDetail, infraInfoStatus, nodeNames, readNodeInfo, nodeMenuAction, waitAsyncRequest, watchInfraStatus } from '../../lib/iv4-infra';
 import { MC10_NAME, MC10_CSPS, mc10Ng, mc10Node } from '../../lib/iv3-mc10';
 
-test(`${tid('TC-INFRA-049')} 멀티 CSP Infra 제어: nodegroup별 CSP 확인 → Node reboot (구 IV4_S03)`, async ({ page }) => {
+test(`${tid('TC-INFRA-049')} 멀티 CSP Infra 제어: nodegroup별 CSP 확인 → Node reboot (구 TC-INFRA-049)`, async ({ page }) => {
   test.setTimeout(30 * 60_000);
   const name = MC10_NAME;
   const rebootCsp = process.env.IV4_S03_NG?.replace(/^g10-/, '') ?? 'aws';
   await loginAndSettle(page, ADMIN.id, ADMIN.pw);
   await gotoInfraList(page);
 
-  // 1. mc10 (선행 IV3_S11)
-  expect(await waitInfraListed(page, name), `선행 IV3_S11 의 ${name} 존재`).toBeTruthy();
+  // 1. mc10 (선행 TC-WF-008)
+  expect(await waitInfraListed(page, name), `선행 TC-WF-008 의 ${name} 존재`).toBeTruthy();
   const before = await infraRowText(page, name);
   test.info().annotations.push({ type: 'list-before', description: before });
   expect(before, `${name} Running`).toMatch(/^Running/);
@@ -3235,10 +3235,10 @@ test(`${tid('TC-INFRA-049')} 멀티 CSP Infra 제어: nodegroup별 CSP 확인 �
   await page.waitForTimeout(1500);
   const groups = (await page.locator('#tabs-mci-group li[id^="serverGroup_status_icon_"]').allInnerTexts()).map((t) => t.trim());
   test.info().annotations.push({ type: 'nodegroups', description: groups.join(', ') || '(없음)' });
-  // IV3_S11 에서 생성되지 않은 NodeGroup(2026-10-16: g10-ncp·g10-nhn — CSP VPC 쿼터)은 TC-WF-008 결과로 기록하고, 이 TC 는 있는 NodeGroup 으로 판정
+  // TC-WF-008 에서 생성되지 않은 NodeGroup(2026-10-16: g10-ncp·g10-nhn — CSP VPC 쿼터)은 TC-WF-008 결과로 기록하고, 이 TC 는 있는 NodeGroup 으로 판정
   const present = MC10_CSPS.filter((c) => groups.some((g) => g.startsWith(`${mc10Ng(c)}(`)));
   const missing = MC10_CSPS.filter((c) => !present.includes(c));
-  test.info().annotations.push({ type: 'nodegroups-missing', description: missing.length ? `${missing.map(mc10Ng).join(', ')} 없음(IV3_S11 미생성)` : '없음(8개 모두 존재)' });
+  test.info().annotations.push({ type: 'nodegroups-missing', description: missing.length ? `${missing.map(mc10Ng).join(', ')} 없음(TC-WF-008 미생성)` : '없음(8개 모두 존재)' });
   expect(present.length, 'NodeGroup 2개 이상(멀티 CSP)').toBeGreaterThanOrEqual(2);
   await page.getByRole('tab', { name: 'Default' }).click();
 
@@ -3278,7 +3278,7 @@ test(`${tid('TC-INFRA-049')} 멀티 CSP Infra 제어: nodegroup별 CSP 확인 �
 
 ## TC-INFRA-050 (구 IV4_S04)
 
-`tests/infra/TC-INFRA-050.spec.ts` · 52줄 · 해시 `3db39bca` · [시나리오 보기](Test-Scenarios-IV4#iv4_s04)
+`tests/infra/TC-INFRA-050.spec.ts` · 52줄 · 해시 `52d8b72a` · [시나리오 보기](Test-Scenarios-IV4#iv4_s04)
 
 ````ts
 // TC-INFRA-050: Infra Node 라이프사이클 ②-1: Suspend → Suspended 확인 [정상, CSP별]  (Resume 은 TC-INFRA-051 로 분리, 사용자 승인 2026-10-07)
@@ -3298,7 +3298,7 @@ import { loginAndSettle } from '../../lib/ui';
 import { gotoInfraList, infraRowText, waitInfraListed, openInfraDetail, nodeNames, readNodeInfo, nodeMenuAction, waitAsyncRequest, waitNodeStatus, infraCounts, refreshInfraList } from '../../lib/iv4-infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) { // 엑셀에 있는 CSP: AWS, Azure, Alibaba, GCP, Tencent, NHN Cloud, NCP, IBM, KT
-  test(`${tid("TC-INFRA-050", c)} ` + "[Infra] Infra Node 라이프사이클 ②-1: Suspend → Suspended 확인 (구 IV4_S04)", async ({ page }) => {
+  test(`${tid("TC-INFRA-050", c)} ` + "[Infra] Infra Node 라이프사이클 ②-1: Suspend → Suspended 확인 (구 TC-INFRA-050)", async ({ page }) => {
     test.setTimeout(40 * 60_000);
     const name = infraName(c);
     // IV4_POWER_NG=<nodegroup>: 대상 nodegroup 지정(TC-INFRA-055 의 IV4_NG=삭제 대상과 구분)(2026-10-19 Azure: g2-1 일반화로 삭제 → MyImage 로 추가한 g2b 로 진행)
@@ -3338,7 +3338,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-051 (구 IV4_S15)
 
-`tests/infra/TC-INFRA-051.spec.ts` · 48줄 · 해시 `9d164aef` · [시나리오 보기](Test-Scenarios-IV4#iv4_s15)
+`tests/infra/TC-INFRA-051.spec.ts` · 48줄 · 해시 `0fa435c5` · [시나리오 보기](Test-Scenarios-IV4#iv4_s15)
 
 ````ts
 // TC-INFRA-051: Infra Node 라이프사이클 ②-2: Resume → Running 확인 [정상, CSP별]  (TC-INFRA-050 Suspend 의 후속, 사용자 승인 2026-10-07)
@@ -3354,7 +3354,7 @@ import { loginAndSettle } from '../../lib/ui';
 import { gotoInfraList, waitInfraListed, openInfraDetail, nodeNames, readNodeInfo, nodeMenuAction, waitAsyncRequest, waitNodeStatus, infraCounts, refreshInfraList } from '../../lib/iv4-infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-051", c)} ` + "[Infra] Infra Node 라이프사이클 ②-2: Resume → Running 확인 (구 IV4_S15)", async ({ page }) => {
+  test(`${tid("TC-INFRA-051", c)} ` + "[Infra] Infra Node 라이프사이클 ②-2: Resume → Running 확인 (구 TC-INFRA-051)", async ({ page }) => {
     test.setTimeout(40 * 60_000);
     const name = infraName(c);
     // IV4_POWER_NG=<nodegroup>: 대상 nodegroup 지정(TC-INFRA-055 의 IV4_NG=삭제 대상과 구분)(2026-10-19 Azure: g2-1 일반화로 삭제 → MyImage 로 추가한 g2b 로 진행)
@@ -3394,7 +3394,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-052 (구 IV4_S05)
 
-`tests/infra/TC-INFRA-052.spec.ts` · 52줄 · 해시 `6bf6570a` · [시나리오 보기](Test-Scenarios-IV4#iv4_s05)
+`tests/infra/TC-INFRA-052.spec.ts` · 52줄 · 해시 `62576e12` · [시나리오 보기](Test-Scenarios-IV4#iv4_s05)
 
 ````ts
 // TC-INFRA-052: CSP 테스트 종료: Infra 전체 중지 (비용 방지, 녹화 선택) [정상, CSP별] — TC-INFRA-052
@@ -3403,7 +3403,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 //
 // ■ '전체 중지' 대상 범위(2026-10-16 확정, 결과 문서 docs/drive-sync/결과_미실행_스텁_20261016.md 와 같음)
 //   - Workspace ws01 / Project default (namespace default) 의 Infra 만. 다른 Project(p1~p8·ns01·system)와 K8s 클러스터는 대상 아님
-//   - CSP n 별 대상 Infra: mc{n}(TC-INFRA-018 직접 생성) 과 mw{n}(IV3_S01 Workflow 생성) — Drive 입력값 'Infra=mc1, mw1'(AWS 기준)의 CSP별 확장
+//   - CSP n 별 대상 Infra: mc{n}(TC-INFRA-018 직접 생성) 과 mw{n}(TC-WF-007 Workflow 생성) — Drive 입력값 'Infra=mc1, mw1'(AWS 기준)의 CSP별 확장
 //     AWS=mc1·mw1, Azure=mc2·mw2, Alibaba=mc3·mw3, GCP=mc4·mw4, Tencent=mc5·mw5, NHN=mc6·mw6, NCP=mc7·mw7, IBM=mc8·mw8, KT=mc9·mw9
 //   - 멀티 CSP Infra mc10 은 대상 아님(TC-INFRA-056 로 삭제). 그 밖의 Infra(mt1 등)도 대상 아님. 환경변수 IV4_S05_INFRAS(쉼표 구분)로 바꿀 수 있음
 //   - 이미 Suspended 인 Infra 는 제어하지 않고 상태만 기록, 목록에 없는 Infra 는 '없음' 기록. 대상이 하나도 없으면 SKIP
@@ -3419,7 +3419,7 @@ import { gotoInfraList, waitInfraListed, infraRowText, waitInfraStatus } from '.
 import { infraListAction } from '../../lib/iv3-mc10';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) { // 엑셀에 있는 CSP: AWS, Azure, Alibaba, GCP, Tencent, NHN Cloud, NCP, IBM, KT
-  test(`${tid("TC-INFRA-052", c)} ` + "CSP 테스트 종료: Infra 전체 중지 (비용 방지, 녹화 선택) (구 IV4_S05)", async ({ page }) => {
+  test(`${tid("TC-INFRA-052", c)} ` + "CSP 테스트 종료: Infra 전체 중지 (비용 방지, 녹화 선택) (구 TC-INFRA-052)", async ({ page }) => {
     test.setTimeout(30 * 60_000);
     const targets = (process.env.IV4_S05_INFRAS ?? `${infraName(c)},${wfInfraName(c)}`).split(',').map((s) => s.trim()).filter(Boolean);
     test.info().annotations.push({ type: 'scope', description: `ws01 / default(namespace default) / Infra=${targets.join(',')} (mc10·K8s·다른 Project 제외)` });
@@ -3454,7 +3454,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-053 (구 IV4_S09)
 
-`tests/infra/TC-INFRA-053.spec.ts` · 75줄 · 해시 `a9be5aa1` · [시나리오 보기](Test-Scenarios-IV4#iv4_s09)
+`tests/infra/TC-INFRA-053.spec.ts` · 75줄 · 해시 `17d4affe` · [시나리오 보기](Test-Scenarios-IV4#iv4_s09)
 
 ````ts
 // TC-INFRA-053: Infra Node 라이프사이클 ③: Node Terminate [정상, CSP별]
@@ -3477,7 +3477,7 @@ import { loginAndSettle } from '../../lib/ui';
 import { gotoInfraList, waitInfraListed, openInfraDetail, nodeNames, readNodeInfo, nodeMenuAction, waitAsyncRequest, waitNodeStatus, infraCounts } from '../../lib/iv4-infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) { // 엑셀에 있는 CSP: AWS, Azure, Alibaba, GCP, Tencent, NHN Cloud, NCP, IBM, KT
-  test(`${tid("TC-INFRA-053", c)} ` + "Infra Node 라이프사이클 ③: Node Terminate (구 IV4_S09)", async ({ page }) => {
+  test(`${tid("TC-INFRA-053", c)} ` + "Infra Node 라이프사이클 ③: Node Terminate (구 TC-INFRA-053)", async ({ page }) => {
     test.setTimeout(30 * 60_000);
     const name = infraName(c);
     const ng = infraNodegroups(c)[0];
@@ -3537,7 +3537,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-054 (구 IV4_S10)
 
-`tests/infra/TC-INFRA-054.spec.ts` · 72줄 · 해시 `9e10892d` · [시나리오 보기](Test-Scenarios-IV4#iv4_s10)
+`tests/infra/TC-INFRA-054.spec.ts` · 72줄 · 해시 `cae83f0f` · [시나리오 보기](Test-Scenarios-IV4#iv4_s10)
 
 ````ts
 // TC-INFRA-054: Infra Node 라이프사이클 ④: Terminated Node Delete [정상, CSP별]
@@ -3559,7 +3559,7 @@ import { loginAndSettle } from '../../lib/ui';
 import { gotoInfraList, waitInfraListed, openInfraDetail, nodeNames, readNodeInfo, nodeMenuAction, waitAsyncRequest, waitNodeStatus, infraCounts } from '../../lib/iv4-infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) { // 엑셀에 있는 CSP: AWS, Azure, Alibaba, GCP, Tencent, NHN Cloud, NCP, IBM, KT
-  test(`${tid("TC-INFRA-054", c)} ` + "Infra Node 라이프사이클 ④: Terminated Node Delete (구 IV4_S10)", async ({ page }) => {
+  test(`${tid("TC-INFRA-054", c)} ` + "Infra Node 라이프사이클 ④: Terminated Node Delete (구 TC-INFRA-054)", async ({ page }) => {
     test.setTimeout(30 * 60_000);
     const name = infraName(c);
     const ng = infraNodegroups(c)[0];
@@ -3617,7 +3617,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-055 (구 IV4_S11)
 
-`tests/infra/TC-INFRA-055.spec.ts` · 154줄 · 해시 `7ad92c1a` · [시나리오 보기](Test-Scenarios-IV4#iv4_s11)
+`tests/infra/TC-INFRA-055.spec.ts` · 154줄 · 해시 `cf4a1dad` · [시나리오 보기](Test-Scenarios-IV4#iv4_s11)
 
 ````ts
 // TC-INFRA-055: NodeGroup 삭제 (nodegroup 내 node 전체 삭제) [정상, CSP별]
@@ -3696,7 +3696,7 @@ async function groupNodesNow(page: Page, infra: string, ng: string) {
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) { // 엑셀에 있는 CSP: AWS, Azure, Alibaba, GCP, Tencent, NHN Cloud, NCP, IBM, KT
   const recId = process.env.IV4_NG ? `${tid("TC-INFRA-055", c)}_ngdelete_${process.env.IV4_NG}` : tid("TC-INFRA-055", c);
-  test(`${recId} ` + "NodeGroup 삭제 (nodegroup 내 node 전체 삭제) (구 IV4_S11)", async ({ page }) => {
+  test(`${recId} ` + "NodeGroup 삭제 (nodegroup 내 node 전체 삭제) (구 TC-INFRA-055)", async ({ page }) => {
     test.setTimeout(50 * 60_000);
     const name = process.env.IV4_NG_INFRA || infraName(c);
     const ng = process.env.IV4_NG || infraNodegroups(c)[1];
@@ -3779,13 +3779,13 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-056 (구 CL_S02)
 
-`tests/infra/TC-INFRA-056.spec.ts` · 60줄 · 해시 `d88d6de6` · [시나리오 보기](Test-Scenarios-CL#cl_s02)
+`tests/infra/TC-INFRA-056.spec.ts` · 60줄 · 해시 `14f207cd` · [시나리오 보기](Test-Scenarios-CL#cl_s02)
 
 ````ts
 // TC-INFRA-056: 멀티 CSP Infra mc10 삭제 (비용 방지, 녹화 선택) [정상, 공통] — TC-INFRA-056
 // 화면: Infra Workloads 목록 → mc10 행 선택 → 목록 카드 'List of Infra' ⌄ Terminate → Confirm → (Terminated) → ⌄ Delete → Confirm → 목록에서 제거
-// 시작 상태: admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV 종료(IV3_S11 로 만든 mc10 을 쓰는 TC-INFRA-049·S06·S08 완료)
-// 대상: Workspace ws01 / Project default(namespace default) 의 Infra mc10 하나(IV3_S11 이 Workflow 로 만든 8개 CSP NodeGroup g10-<csp>, node 각 1개)
+// 시작 상태: admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV 종료(TC-WF-008 로 만든 mc10 을 쓰는 TC-INFRA-049·S06·S08 완료)
+// 대상: Workspace ws01 / Project default(namespace default) 의 Infra mc10 하나(TC-WF-008 이 Workflow 로 만든 8개 CSP NodeGroup g10-<csp>, node 각 1개)
 //   — 다른 Infra(mc1~mc9, mw*, mt1)·공용 vNet/SG/SSH Key(default-shared-*)는 삭제하지 않음
 // 절차: 1.목록에서 mc10 선택 → ⌄ Terminate → Confirm → Status Terminated 대기 2.⌄ Delete → Confirm → 삭제 응답(DelInfra) 기록 3.목록에서 mc10 제거 확인
 //   4.잔여 자원 확인: 삭제 응답에 '[WARNING] … node(s) may remain on the CSP' 가 없어야 함(Running 상태 force Delete 시 잔존 경고 사례 2026-10-02 → Terminate 먼저)
@@ -3800,13 +3800,13 @@ import { loginAsAdmin } from '../../lib/ui';
 import { gotoInfraList, refreshInfraList, waitInfraListed, infraRow, infraRowText, waitInfraStatus } from '../../lib/iv4-infra';
 import { MC10_NAME, infraListAction } from '../../lib/iv3-mc10';
 
-test(`${tid('TC-INFRA-056')} 멀티 CSP Infra mc10 삭제 (비용 방지, 녹화 선택) (구 CL_S02)`, async ({ page }) => {
+test(`${tid('TC-INFRA-056')} 멀티 CSP Infra mc10 삭제 (비용 방지, 녹화 선택) (구 TC-INFRA-056)`, async ({ page }) => {
   test.setTimeout(60 * 60_000);
   const name = process.env.CL_S02_INFRA ?? MC10_NAME;
   test.info().annotations.push({ type: 'scope', description: `ws01 / default(namespace default) / Infra=${name} 만 삭제` });
   await loginAsAdmin(page);
   await gotoInfraList(page);
-  test.skip(!(await waitInfraListed(page, name)), `${name} 목록에 없음(이미 삭제됐거나 IV3_S11 미실행)`);
+  test.skip(!(await waitInfraListed(page, name)), `${name} 목록에 없음(이미 삭제됐거나 TC-WF-008 미실행)`);
   const before = await infraRowText(page, name);
   test.info().annotations.push({ type: 'list-before', description: before });
 
@@ -3847,7 +3847,7 @@ test(`${tid('TC-INFRA-056')} 멀티 CSP Infra mc10 삭제 (비용 방지, 녹화
 
 ## TC-INFRA-057 (구 IV4_S13)
 
-`tests/infra/TC-INFRA-057.spec.ts` · 95줄 · 해시 `8db74c20` · [시나리오 보기](Test-Scenarios-IV4#iv4_s13)
+`tests/infra/TC-INFRA-057.spec.ts` · 95줄 · 해시 `d6df5bca` · [시나리오 보기](Test-Scenarios-IV4#iv4_s13)
 
 ````ts
 // TC-INFRA-057: K8s NodeGroup 삭제 요청 → Deleting 확인 [정상, CSP별]
@@ -3867,7 +3867,7 @@ import { withAsyncRequest, waitAsyncRequest } from '../../lib/iv4-infra';
 import { gotoK8sList, clusterCells, openCluster, nodeGroupState, ngCardId } from '../../lib/iv4-k8s';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) { // 엑셀에 있는 CSP: AWS, Azure, Alibaba, GCP, Tencent, NHN Cloud, NCP, IBM, KT
-  test(`${tid("TC-INFRA-057", c)} ` + "K8s NodeGroup 삭제 요청 → Deleting 확인 (구 IV4_S13)", async ({ page }) => {
+  test(`${tid("TC-INFRA-057", c)} ` + "K8s NodeGroup 삭제 요청 → Deleting 확인 (구 TC-INFRA-057)", async ({ page }) => {
     test.setTimeout(20 * 60_000);
     const project = process.env.IV4_K8S_PROJECT || `p${c.n}`;
     const cluster = process.env.IV4_K8S_CLUSTER || `k${c.n}d`;
@@ -3950,7 +3950,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-058 (구 IV4_S14)
 
-`tests/infra/TC-INFRA-058.spec.ts` · 67줄 · 해시 `2c770bbb` · [시나리오 보기](Test-Scenarios-IV4#iv4_s14)
+`tests/infra/TC-INFRA-058.spec.ts` · 67줄 · 해시 `52e320f1` · [시나리오 보기](Test-Scenarios-IV4#iv4_s14)
 
 ````ts
 // TC-INFRA-058: K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) [정상, CSP별]
@@ -3967,7 +3967,7 @@ import { loginAndSettle } from '../../lib/ui';
 import { gotoK8sList, clusterCells, openCluster, clusterInfoField, nodeGroupNames, nodeGroupState } from '../../lib/iv4-k8s';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) { // 엑셀에 있는 CSP: AWS, Azure, Alibaba, GCP, Tencent, NHN Cloud, NCP, IBM, KT
-  test(`${tid("TC-INFRA-058", c)} ` + "K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) (구 IV4_S14)", async ({ page }) => {
+  test(`${tid("TC-INFRA-058", c)} ` + "K8s NodeGroup 삭제 완료 확인 (목록/상세에서 NodeGroup 제거) (구 TC-INFRA-058)", async ({ page }) => {
     const waitMin = Number(process.env.IV4_S14_WAIT_MIN || 15);
     test.setTimeout((waitMin + 10) * 60_000);
     const project = process.env.IV4_K8S_PROJECT || `p${c.n}`;
@@ -4025,7 +4025,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-059 (구 CL_S01)
 
-`tests/infra/TC-INFRA-059.spec.ts` · 49줄 · 해시 `43ea139b` · [시나리오 보기](Test-Scenarios-CL#cl_s01)
+`tests/infra/TC-INFRA-059.spec.ts` · 49줄 · 해시 `62aec192` · [시나리오 보기](Test-Scenarios-CL#cl_s01)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -4037,7 +4037,7 @@ import { openK8sList, deleteClusterFromList, clusterRow, waitList } from '../../
 // K8s 삭제: K8s Workloads 클러스터 목록 → 행의 action item → Delete (사용자 안내 2026-10-05).
 // 대상 클러스터는 환경변수 CL_K8S(쉼표 구분)로 지정, 없으면 k{n}d. 예) CL_K8S=k1d,k1f
 for (const c of activeCsps()) {
-  test(`${tid('TC-INFRA-059', c)} CSP 테스트 자원 전체 삭제 (K8s 단계만 구현) (구 CL_S01)`, async ({ page }) => {
+  test(`${tid('TC-INFRA-059', c)} CSP 테스트 자원 전체 삭제 (K8s 단계만 구현) (구 TC-INFRA-059)`, async ({ page }) => {
     test.skip(c.code === 'KT', 'KT Credential 없음');
     const project = k8sProject(c);
     const targets = (process.env.CL_K8S ?? `${k8sName(c)}d`).split(',').map((s) => s.trim()).filter(Boolean);
@@ -4082,7 +4082,7 @@ for (const c of activeCsps()) {
 
 ## TC-INFRA-060 (구 IV3_S31)
 
-`tests/infra/TC-INFRA-060.spec.ts` · 70줄 · 해시 `a3271353` · [시나리오 보기](Test-Scenarios-IV3#iv3_s31)
+`tests/infra/TC-INFRA-060.spec.ts` · 70줄 · 해시 `b819ce5c` · [시나리오 보기](Test-Scenarios-IV3#iv3_s31)
 
 ````ts
 // TC-INFRA-060: Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (예상실패) [AWS] — 사용자 지시 2026-10-12
@@ -4101,7 +4101,7 @@ const INPUT: Record<string, { infra: string; ng: string; node: string; disk: str
 };
 
 for (const c of activeCsps(["AWS"])) {
-  test(`${tid("TC-INFRA-060", c)} ` + "Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (구 IV3_S31)", async ({ page }) => {
+  test(`${tid("TC-INFRA-060", c)} ` + "Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (구 TC-INFRA-060)", async ({ page }) => {
     const inp = INPUT[c.code];
     test.skip(!inp, `${c.name}: 대상 미지정`);
     let diskZone = '';
@@ -4160,7 +4160,7 @@ for (const c of activeCsps(["AWS"])) {
 
 ## TC-INFRA-061 (구 IV3_S32)
 
-`tests/infra/TC-INFRA-061.spec.ts` · 48줄 · 해시 `57484512` · [시나리오 보기](Test-Scenarios-IV3#iv3_s32)
+`tests/infra/TC-INFRA-061.spec.ts` · 48줄 · 해시 `6873797a` · [시나리오 보기](Test-Scenarios-IV3#iv3_s32)
 
 ````ts
 // TC-INFRA-061: NLB 삭제 [정상, AWS] — 사용자 지시 2026-10-12(NLB 삭제 테스트 추가 후 TC-INFRA-045 재시도)
@@ -4187,7 +4187,7 @@ const nlbRow = (page: import('@playwright/test').Page, infra: string, ng: string
   .filter({ has: page.getByRole('gridcell', { name: ng, exact: true }) }).filter({ has: page.getByRole('gridcell', { name: infra, exact: true }) });
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
-  test(`${tid("TC-INFRA-061", c)} ` + "NLB 삭제 (구 IV3_S32)", async ({ page }) => {
+  test(`${tid("TC-INFRA-061", c)} ` + "NLB 삭제 (구 TC-INFRA-061)", async ({ page }) => {
     test.setTimeout(20 * 60_000);
     const inp = INPUT(c);
     await loginAsAdmin(page);
@@ -4216,7 +4216,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-062 (구 IV3_S47)
 
-`tests/infra/TC-INFRA-062.spec.ts` · 95줄 · 해시 `dfcd896e` · [시나리오 보기](Test-Scenarios-IV3#iv3_s47)
+`tests/infra/TC-INFRA-062.spec.ts` · 95줄 · 해시 `d267a7f0` · [시나리오 보기](Test-Scenarios-IV3#iv3_s47)
 
 ````ts
 // TC-INFRA-062: Disks 화면 action item 에서 Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (예상실패) [AWS] — 사용자 지시 2026-10-14
@@ -4238,7 +4238,7 @@ const INPUT: Record<string, { infra: string; ng: string; node: string; disk: str
 };
 
 for (const c of activeCsps(["AWS"])) {
-  test(`${tid("TC-INFRA-062", c)} ` + "Disks 화면 Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (구 IV3_S47)", async ({ page }) => {
+  test(`${tid("TC-INFRA-062", c)} ` + "Disks 화면 Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (구 TC-INFRA-062)", async ({ page }) => {
     test.setTimeout(40 * 60_000);
     const inp = INPUT[c.code];
     test.skip(!inp, `${c.name}: 대상 미지정`);

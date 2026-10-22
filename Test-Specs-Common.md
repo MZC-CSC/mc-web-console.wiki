@@ -1,6 +1,6 @@
 # Test Specs — Common (lib · 헬퍼 · 설정)
 
-> 생성: 2026-10-16 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-22 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 여정별 spec 이 공통으로 쓰는 코드입니다. 실행 방법은 아래 요약을 참고하세요.
@@ -15,40 +15,44 @@
 | 파일 | 줄 | 해시 |
 |---|---|---|
 | [lib/cleanup.ts](#libcleanupts) | 108 | 82dfc46e |
-| [lib/cost.ts](#libcostts) | 139 | d69da166 |
-| [lib/credentials.ts](#libcredentialsts) | 119 | 0acb8c5e |
-| [lib/data.ts](#libdatats) | 138 | 2f346d65 |
-| [lib/fixtures.ts](#libfixturests) | 86 | 7dc87fb6 |
-| [lib/forms.ts](#libformsts) | 184 | 097a9dfb |
-| [lib/groups.ts](#libgroupsts) | 206 | 22dfda0e |
-| [lib/infra.ts](#libinfrats) | 516 | 27f7eed5 |
-| [lib/iv3-k8s.ts](#libiv3-k8sts) | 329 | aa749f1c |
-| [lib/iv3-mc10.ts](#libiv3-mc10ts) | 149 | edd949fa |
+| [lib/cost.ts](#libcostts) | 139 | b64642c9 |
+| [lib/credentials.ts](#libcredentialsts) | 119 | f97073b8 |
+| [lib/data.ts](#libdatats) | 138 | 3345b80b |
+| [lib/fixtures.ts](#libfixturests) | 86 | 300cd11b |
+| [lib/forms.ts](#libformsts) | 186 | 8acc8305 |
+| [lib/groups.ts](#libgroupsts) | 207 | 2f131f6e |
+| [lib/iam-api.ts](#libiam-apits) | 40 | 41291db8 |
+| [lib/infra.ts](#libinfrats) | 516 | 1223146e |
+| [lib/iv10.ts](#libiv10ts) | 80 | 70b1e63c |
+| [lib/iv3-k8s.ts](#libiv3-k8sts) | 329 | 98ee6fd2 |
+| [lib/iv3-mc10.ts](#libiv3-mc10ts) | 149 | a3e3fa89 |
 | [lib/iv3-wf.ts](#libiv3-wfts) | 314 | 475b2fb4 |
-| [lib/iv4-infra.ts](#libiv4-infrats) | 465 | c551eb39 |
-| [lib/iv4-k8s.ts](#libiv4-k8sts) | 84 | ed2e2ca6 |
-| [lib/iv4-kubectl.ts](#libiv4-kubectlts) | 54 | 9ff3568f |
-| [lib/iv4-scale-workload.ts](#libiv4-scale-workloadts) | 36 | 64bfcca8 |
-| [lib/iv4-ssh.ts](#libiv4-sshts) | 40 | 53ca0beb |
-| [lib/iv5-app.ts](#libiv5-appts) | 166 | 8046b305 |
-| [lib/iv5-objstore.ts](#libiv5-objstorets) | 238 | 04dddc19 |
+| [lib/iv4-infra.ts](#libiv4-infrats) | 465 | b2dc84f8 |
+| [lib/iv4-k8s.ts](#libiv4-k8sts) | 84 | 79088a81 |
+| [lib/iv4-kubectl.ts](#libiv4-kubectlts) | 54 | 91f5fbf6 |
+| [lib/iv4-scale-workload.ts](#libiv4-scale-workloadts) | 36 | 9cf40692 |
+| [lib/iv4-ssh.ts](#libiv4-sshts) | 44 | 3e96ff5b |
+| [lib/iv5-app.ts](#libiv5-appts) | 166 | bd68488f |
+| [lib/iv5-objstore.ts](#libiv5-objstorets) | 238 | 1628bbee |
 | [lib/iv5.ts](#libiv5ts) | 280 | 7ae5fb5b |
-| [lib/iv7-obs-logs.ts](#libiv7-obs-logsts) | 24 | baf23c89 |
+| [lib/iv7-obs-logs.ts](#libiv7-obs-logsts) | 24 | 88c75bad |
 | [lib/iv7-obs.ts](#libiv7-obsts) | 111 | ad7aa6e1 |
 | [lib/iv8-nrdb.ts](#libiv8-nrdbts) | 225 | d4d2856a |
 | [lib/iv8-os.ts](#libiv8-osts) | 245 | 93c3f995 |
 | [lib/iv8-rdb.ts](#libiv8-rdbts) | 327 | 0da9732e |
+| [lib/iv9.ts](#libiv9ts) | 237 | dc57737b |
 | [lib/k8s.ts](#libk8sts) | 75 | 30879d5b |
-| [lib/menu-access.ts](#libmenu-accessts) | 128 | 1aab1499 |
-| [lib/projects.ts](#libprojectsts) | 52 | 92fbb0b8 |
-| [lib/reco.ts](#librecots) | 76 | fb58a69b |
-| [lib/resources.ts](#libresourcests) | 229 | c011a892 |
-| [lib/roles.ts](#librolests) | 94 | 9c919115 |
+| [lib/projects.ts](#libprojectsts) | 63 | 511e5237 |
+| [lib/reco.ts](#librecots) | 76 | fcb92183 |
+| [lib/resources.ts](#libresourcests) | 229 | 6de70ee9 |
+| [lib/roles.ts](#librolests) | 129 | 715aed48 |
 | [lib/runtag.ts](#libruntagts) | 7 | d6bac09c |
-| [lib/sync.ts](#libsyncts) | 128 | f9da44d1 |
-| [lib/ui.ts](#libuits) | 137 | bab45566 |
-| [lib/workflow.ts](#libworkflowts) | 164 | 426003f4 |
-| [tests/iv7/monitoring.ts](#testsiv7monitoringts) | 168 | 5f35b1cd |
+| [lib/sync.ts](#libsyncts) | 128 | 2fae36b9 |
+| [lib/tc-map.ts](#libtc-mapts) | 1604 | 561ec990 |
+| [lib/ui.ts](#libuits) | 190 | 0d6a702c |
+| [lib/workflow.ts](#libworkflowts) | 164 | c7d75f31 |
+| [tests/obs/monitoring.ts](#testsobsmonitoringts) | 168 | 49f1153a |
+| [tests/admin/_cli.ts](#testsadmin_clits) | 180 | 1754fd79 |
 | [playwright.config.ts](#playwrightconfigts) | 33 | 4d3a401d |
 
 ## lib/cleanup.ts
@@ -167,7 +171,7 @@ export async function cleanupLogin(page: Page) { await loginAsAdmin(page); }
 
 ## lib/cost.ts
 
-해시 `d69da166` · 139줄
+해시 `b64642c9` · 139줄
 
 ````ts
 import { expect } from '@playwright/test';
@@ -255,7 +259,7 @@ export async function readCosts(page: Page) {
 }
 
 /**
- * 비용 수집 결과 화면 반영(IV6_S07~S09 공통) — 시트 기대결과 '대시보드 월비용/Top5/요약에 반영' 기준:
+ * 비용 수집 결과 화면 반영(TC-COST-002~S09 공통) — 시트 기대결과 '대시보드 월비용/Top5/요약에 반영' 기준:
  * Billing Report Base Info 금액 > 0, Dash Board Top 5 에 서비스. Invoices 행은 기록만 한다(2026-10-14: GCP 는 금액이 있어도 Invoices 에 행 없음).
  * 금액이 없으면 수집 사전 설정(인증키·권한) 미비로 보고 SKIP(사용자 지시 2026-10-14).
  */
@@ -313,7 +317,7 @@ export async function closeModal(modal: import('@playwright/test').Locator) {
 
 ## lib/credentials.ts
 
-해시 `0acb8c5e` · 119줄
+해시 `f97073b8` · 119줄
 
 ````ts
 import { expect, type Page, type Locator } from '@playwright/test';
@@ -321,7 +325,7 @@ import { test } from './fixtures';
 import { loginAsAdmin } from './ui';
 
 // Credential(Settings > Cloud SPs > Credentials) 화면 헬퍼 — 2026-10-14 소스(credentials.html/js) 기준
-// 출처: 위키 Test-Specs-IV10 의 lib/iv10.ts(다른 세션 작성). 2026-10-14 IV1_S32~S37(TC-INFRA-001~006)로 편입하면서 이름만 바꿈
+// 출처: 위키 Test-Specs-IV10 의 lib/iv10.ts(다른 세션 작성). 2026-10-14 TC-INFRA-001~S37(TC-INFRA-001~006)로 편입하면서 이름만 바꿈
 //  - 목록: Tabulator #credential-table (Credential Holder, Providers, Connections, Verified, Default)
 //  - 행 클릭 → #credential-detail-panel (#detail-holder-id/provider/connections/verified/default)
 //  - Register: #credential-create-modal → #create-holder-name, #create-holder-provider(선택 시 KV 행 자동 생성), #kv-list-container(.kv-key/.kv-value), Register 버튼
@@ -399,11 +403,11 @@ export async function uiRegister(page: Page, holder: string, provider: string, v
   return { keys, missing, status: resp.status(), body: scrub(body, values).slice(0, 600), toast: scrub(toast, values) };
 }
 
-// ── UI 등록 테스트 본문 (IV1_S35 AWS, IV1_S36 CSP별) ─────────────────────────
+// ── UI 등록 테스트 본문 (TC-INFRA-004 AWS, TC-INFRA-005 CSP별) ─────────────────────────
 // 출처: 위키 Test-Specs-IV10 의 tests/iv10/_register.ts. spec 폴더가 아니라 lib 에 두어 위키 Test-Specs-Common 에 함께 게시한다.
 // 자격증명 값은 CRED_VALUES_FILE(JSON {provider: {key: value}})에서 읽고 리포트·녹화에는 남기지 않는다.
-export function uiRegisterTest(id: string, tc: string, provider: string) {
-  test(`${id} ${tc} Credential 등록 — ${provider} UI`, async ({ page }) => {
+export function uiRegisterTest(id: string, oldId: string, provider: string) {
+  test(`${id} Credential 등록 — ${provider} UI (구 ${oldId})`, async ({ page }) => {
     const v = credValues(provider);
     expect(Object.keys(v).length, `${provider} 자격증명 값 없음`).toBeGreaterThan(0);
     let r: Awaited<ReturnType<typeof uiRegister>>;
@@ -438,7 +442,7 @@ export const PROVIDER: Record<string, string> = { AWS: 'aws', Azure: 'azure', Al
 
 ## lib/data.ts
 
-해시 `2f346d65` · 138줄
+해시 `3345b80b` · 138줄
 
 ````ts
 // 테스트 데이터 정의. MCMP_IV_Test_Plan.xlsx 의 "조직도_사용자", "Infra_구성도", "K8s_구성도" 시트와 동일하게 유지할 것.
@@ -541,7 +545,7 @@ if (wanted && !CSPS.some((c) => norm(c.code) === wanted || norm(c.name) === want
 }
 /**
  * TC_VARIANT 로 선택된 CSP (KT 등 skip 사유가 있는 CSP 는 제외).
- * only: 시나리오가 엑셀에서 특정 CSP 에만 있는 경우(예: IV3_S09 는 AWS) 그 CSP 목록으로 한정한다.
+ * only: 시나리오가 엑셀에서 특정 CSP 에만 있는 경우(예: TC-WF-010 는 AWS) 그 CSP 목록으로 한정한다.
  */
 export const activeCsps = (only?: string[]) => {
   const set = only && only.length ? new Set(only.map(norm)) : null;
@@ -576,13 +580,13 @@ export const MC10 = {
   nodegroups: CSPS.filter((c) => !c.skip).map((c, i) => ({ name: `g10${String.fromCharCode(97 + i)}`, csp: c })),
 };
 
-/** 테스트 ID: IV3_S01_AWS / IV1_S01 */
+/** 테스트 ID: TC-WF-007_AWS / TC-IAM-021 */
 export const tid = (scn: string, csp?: Csp) => (csp ? `${scn}_${csp.code}` : scn);
 ````
 
 ## lib/fixtures.ts
 
-해시 `7dc87fb6` · 86줄
+해시 `300cd11b` · 86줄
 
 ````ts
 import { test as base, expect } from '@playwright/test';
@@ -596,7 +600,7 @@ import { RUN_DIR, REC_PREFIX } from './runtag';
  *    (콘솔이 "Group created successfully." 같은 네이티브 alert 를 사용하므로 자동화에서 반드시 처리해야 한다.
  *     수동 녹화 시에는 사람이 직접 "확인"을 눌러야 한다.)
  * 2) 테스트가 끝나면 비디오를 results/recordings/{녹화파일명}.webm 으로 복사한다.
- *    테스트 ID(=녹화번호) = 테스트 제목의 첫 단어 (예: "IV3_S01_AWS 이름...").
+ *    테스트 ID(=녹화번호) = 테스트 제목의 첫 단어 (예: "TC-WF-007_AWS 이름...").
  *    녹화파일명은 엑셀 '녹화파일명' 열(run-order.json 의 rec)이고, 비어 있으면 테스트 ID 를 쓴다.
  *    규칙(2026-10-02): {시나리오번호}_{화면}_{동작}[_{CSP}][_NG]  예) IV1_S01_Groups_CreateOrg, IV3_S02_InfraWorkloads_Create_AWS, IV1_S10_Login_WrongPassword_NG
  */
@@ -605,7 +609,7 @@ function recordingName(id: string): string {
   if (!recNames) {
     recNames = {};
     try {
-      for (const r of JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'run-order.json'), 'utf-8'))) if (r.rec) recNames[r.id] = r.rec;
+      for (const r of JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'run-order.json'), 'utf-8'))) { if (r.rec) recNames[r.id] = r.rec; if (r.tcid && r.tcrec) recNames[r.tcid] = r.tcrec; } // tcid/tcrec: spec 이름 TC-ID 통일(2026-10-22)
     } catch {
       // run-order.json 이 없거나 읽을 수 없으면 테스트 ID 로 저장
     }
@@ -674,7 +678,7 @@ export const knownIssue = (t: typeof test, reason: string) => t.fail(true, reaso
 
 ## lib/forms.ts
 
-해시 `097a9dfb` · 184줄
+해시 `8acc8305` · 186줄
 
 ````ts
 import type { Locator, Page } from '@playwright/test';
@@ -804,6 +808,8 @@ export async function signUp(page: Page, u: TestUser) {
   await page.getByPlaceholder('Your last name').fill(u.last);
   await page.getByRole('button', { name: 'Sign Up' }).click();
   await expect(page.getByText(/Registration request submitted/)).toBeVisible();
+  // 가입 완료 안내가 녹화에 남도록 3초 유지(사용자 지시 2026-10-21: 가입 장면이 너무 빨리 지나감)
+  await page.waitForTimeout(3000);
 }
 
 /** Users > Reset Password (관리자가 만든 사용자의 비밀번호 설정). 비밀번호는 {id}_password. */
@@ -865,7 +871,7 @@ export async function showDownloadOverlay(page: Page, fileName: string, content:
 
 ## lib/groups.ts
 
-해시 `22dfda0e` · 206줄
+해시 `2f131f6e` · 207줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -885,14 +891,14 @@ export const REC_TEAM = 'recteam';
 export const REC_TEAM_EDITED = 'recteam2';
 
 /**
- * 녹화용 사용자(IV1_S02~S04). stage 는 사용자 삭제가 불가하므로 재녹화 때마다 접미사를 바꾼다(REC_SUFFIX, 기본 1004 = 2026-10-04).
+ * 녹화용 사용자(TC-IAM-013~S04). stage 는 사용자 삭제가 불가하므로 재녹화 때마다 접미사를 바꾼다(REC_SUFFIX, 기본 1004 = 2026-10-04).
  * 권한 최소화: 조직 monitor, 역할 viewer.
  */
 const REC_SUFFIX = process.env.REC_SUFFIX ?? '1004';
 const recUser = (id: string, via: TestUser['via']): TestUser => ({ id, first: 'rec', last: id.slice(3), email: `${id}@mcmp.test`, team: 'monitor', role: 'viewer', via });
-export const REC_ADMIN_USER = recUser(`rec${REC_SUFFIX}a`, 'admin');   // IV1_S02: 관리자가 Add User
-export const REC_SIGNUP_USER = recUser(`rec${REC_SUFFIX}b`, 'signup'); // IV1_S03 가입 → IV1_S04 승인
-/** IV1_S22 삭제 대상: 이름이 'rec' + 숫자로 시작하는 녹화용 사용자(Users 목록에서 동적으로 수집) */
+export const REC_ADMIN_USER = recUser(`rec${REC_SUFFIX}a`, 'admin');   // TC-IAM-013: 관리자가 Add User
+export const REC_SIGNUP_USER = recUser(`rec${REC_SUFFIX}b`, 'signup'); // TC-IAM-005 가입 → TC-IAM-006 승인
+/** TC-IAM-017 삭제 대상: 이름이 'rec' + 숫자로 시작하는 녹화용 사용자(Users 목록에서 동적으로 수집) */
 export const REC_USER_ID = /^rec\d{4}[a-z]{1,2}$/;
 export const recUserFromId = (id: string) => recUser(id, 'admin');
 
@@ -902,7 +908,7 @@ export const recUserFromId = (id: string) => recUser(id, 'admin');
  */
 export async function gotoUsersAll(page: Page) {
   await page.goto(URL_USERS);
-  // 주소 이동 직후 목록이 90초 넘게 비어 있는 경우가 있었음(IV1_S28, 2026-10-05 2회 연속) → 30초씩 기다리며 새로고침 재시도
+  // 주소 이동 직후 목록이 90초 넘게 비어 있는 경우가 있었음(TC-IAM-036, 2026-10-05 2회 연속) → 30초씩 기다리며 새로고침 재시도
   for (let attempt = 1; ; attempt++) {
     if (await page.getByRole('gridcell').first().waitFor({ timeout: 30_000 }).then(() => true, () => false)) break;
     if (attempt >= 3) throw new Error('Users 목록이 90초 동안 표시되지 않음');
@@ -959,6 +965,7 @@ export async function deleteUserByRow(page: Page, u: TestUser) {
   const modal = page.locator('#commonDefaultModal');
   await expect(modal).toBeVisible();
   const text = (await modal.innerText()).replace(/\s+/g, ' ');
+  await page.waitForTimeout(1500); // 확인 모달이 영상에 보이도록(2026-10-19 사용자 지적: 삭제 영상에 확인 과정이 안 보임)
   await modal.getByRole('button', { name: 'Confirm' }).click();
   await page.waitForTimeout(4000);
   page.off('response', onResp);
@@ -980,7 +987,7 @@ export async function inviteToGroup(page: Page, u: TestUser) {
     await page.waitForTimeout(1500);
   }
   // 사용자 한 줄 = div.invite-user-row(이미 멤버면 체크박스 비활성 + 'Already a member'). 넓은 div 로 찾으면 목록 전체가 걸려
-  // 첫 행(다른 사용자)의 비활성 체크박스를 집어 '이미 멤버'로 오판했음(2026-10-05 IV1_S27) → 행 클래스로 한정
+  // 첫 행(다른 사용자)의 비활성 체크박스를 집어 '이미 멤버'로 오판했음(2026-10-05 TC-IAM-032) → 행 클래스로 한정
   const cb = dlg.locator('.invite-user-row').filter({ hasText: u.email }).getByRole('checkbox');
   await cb.waitFor({ timeout: 30_000 });
   if (await cb.isDisabled()) {
@@ -1012,7 +1019,7 @@ export const treeItem = (page: Page, name: string) => groupTree(page).locator('a
 export async function gotoGroups(page: Page) {
   await page.goto(URL_GROUPS);
   // 트리는 비동기로 채워진다 → 최상위 mcmp 가 보일 때까지 대기(stage 지연 시 20초 초과 관찰, 2026-10-05).
-  // 주소 이동 직후 트리가 60초 넘게 비어 있는 경우가 있었음(IV1_S18·S20, 2026-10-02/05) → 30초씩 기다리며 Refresh 버튼 → 새로고침 순으로 재시도
+  // 주소 이동 직후 트리가 60초 넘게 비어 있는 경우가 있었음(TC-IAM-030·S20, 2026-10-02/05) → 30초씩 기다리며 Refresh 버튼 → 새로고침 순으로 재시도
   const root = treeItem(page, 'mcmp').first();
   for (let attempt = 1; ; attempt++) {
     if (await root.waitFor({ timeout: 30_000 }).then(() => true, () => false)) break;
@@ -1075,9 +1082,55 @@ export const groupToasts = async (page: Page) =>
   (await page.locator('[class*="toast"], [role="alert"]').allInnerTexts()).map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
 ````
 
+## lib/iam-api.ts
+
+해시 `41291db8` · 40줄
+
+````ts
+import { expect, request as pwRequest, type APIRequestContext, type TestInfo } from '@playwright/test';
+import { ADMIN } from './data';
+
+// mc-iam-manager REST API 헬퍼 (IV9 API 시나리오용)
+// IAM_URL: 외부에서 접근하는 IAM 주소(iam nginx 443). 기본 stage. 계정은 lib/data.ts ADMIN(mcmp).
+export const IAM_URL = process.env.IAM_URL ?? 'https://<STAGE_HOST>';
+
+export async function iamContext(): Promise<APIRequestContext> {
+  return pwRequest.newContext({ baseURL: IAM_URL, ignoreHTTPSErrors: true });
+}
+
+export type Tokens = { access_token: string; refresh_token: string; expires_in?: number };
+
+export async function iamLogin(api: APIRequestContext, id = ADMIN.id, pw = ADMIN.pw): Promise<Tokens> {
+  const res = await api.post('/api/auth/login', { data: { id, password: pw } });
+  expect(res.status(), `로그인 실패 HTTP ${res.status()}`).toBe(200);
+  const t = await res.json();
+  expect(t.access_token, 'access_token 없음').toBeTruthy();
+  return t;
+}
+
+export const bearer = (t: Tokens | string) => ({ Authorization: `Bearer ${typeof t === 'string' ? t : t.access_token}` });
+
+// 응답을 리포트에 첨부(토큰·비밀값은 가림)
+export async function attachRes(testInfo: TestInfo, name: string, status: number, body: unknown) {
+  const text = JSON.stringify(body, null, 1).replace(/("(access_token|refresh_token|id_token|kc_client_secret|password)"\s*:\s*")[^"]*/g, '$1***');
+  await testInfo.attach(name, { body: `HTTP ${status}\n${text}`, contentType: 'text/plain' });
+}
+
+export async function call(api: APIRequestContext, testInfo: TestInfo, name: string, method: 'get' | 'post' | 'put' | 'delete', path: string, opts: { token?: Tokens | string; data?: unknown } = {}) {
+  const res = await api[method](path, { headers: opts.token ? bearer(opts.token) : {}, data: opts.data });
+  let body: any = null;
+  try { body = await res.json(); } catch { body = await res.text().catch(() => ''); }
+  await attachRes(testInfo, name, res.status(), body);
+  return { status: res.status(), body };
+}
+
+// JWT exp(초)
+export const jwtExp = (token: string) => JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString()).exp as number;
+````
+
 ## lib/infra.ts
 
-해시 `27f7eed5` · 516줄
+해시 `1223146e` · 516줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -1320,7 +1373,7 @@ export async function addNodeGroupToInfra(page: Page, c: Csp, infra: string, ngN
   await page.getByText('Add server').first().click();
   await expect(page.locator('#extend_mci_name')).toHaveValue(infra, { timeout: 20_000 });
   // Expert 입력이 있는 CSP(NHN·NCP: 신규 VPC 생성 불가)는 Add server 화면의 배포 방식도 Expert 로 — 콘솔은 #vm_deploy_algorithm 이 expert 일 때만
-  // Spec 선택 시 vNet/SG/SSH Key 후보를 채운다(infracreate.js currentDeployMode, 2026-10-20 NCP IV3_S03 'Select Spec/Image first' 원인)
+  // Spec 선택 시 vNet/SG/SSH Key 후보를 채운다(infracreate.js currentDeployMode, 2026-10-20 NCP TC-INFRA-030 'Select Spec/Image first' 원인)
   if (INFRA_INPUT[c.code]?.expert && (await page.locator('#vm_deploy_algorithm').count())) {
     await page.locator('#vm_deploy_algorithm').selectOption('expert');
     test.info().annotations.push({ type: 'deploy-algorithm', description: 'Add server: expert(기존 vNet 사용)' });
@@ -1424,7 +1477,7 @@ export async function openInfraDetail(page: Page, name: string) {
   await page.waitForTimeout(3000); // 상세 로딩(처음 클릭 직후 목록이 비어 보일 수 있음)
 }
 
-// ---------- Data Disk (IV3_S04/S05) — 2026-10-05 프로브 확인 ----------
+// ---------- Data Disk (TC-INFRA-039/S05) — 2026-10-05 프로브 확인 ----------
 //   Cloud Resources > Disks: Create Data Disk 팝업 #create-disk-connection, #create-disk-name, #create-disk-type(optional), #create-disk-size, #create-disk-execute-btn
 //   Node Info > Block Device '+ Attach Disk' → #node-attach-disk-modal: #node-attach-disk-target(예 'mc1 / g1b-2'), #node-attach-mode-existing / -new,
 //     #node-attach-disk-select(같은 연결의 Available disk), #node-attach-disk-execute-btn(Attach)
@@ -1537,7 +1590,7 @@ export async function detachDisk(page: Page, disk: string) {
   await expect(m).toBeVisible();
   const text = (await m.innerText()).replace(/\s+/g, ' ').slice(0, 200);
   await m.getByRole('button', { name: 'Confirm' }).click();
-  // detach 응답 전에 다른 화면으로 이동하면 요청이 취소돼 'Network Error'(2026-10-20 Azure IV3_S04: detach 약 17초, 3초 뒤 Disks 로 이동)
+  // detach 응답 전에 다른 화면으로 이동하면 요청이 취소돼 'Network Error'(2026-10-20 Azure TC-INFRA-039: detach 약 17초, 3초 뒤 Disks 로 이동)
   // → 성공이면 Block Device 가 다시 그려져 해당 disk 의 Detach 버튼이 사라지고(성공 토스트 없음), 실패면 'Failed to detach' 토스트 — 둘 중 하나까지 최대 120초 대기
   await expect.poll(async () => (await det.count()) === 0 || (await page.getByText(/Failed to detach/i).count()) > 0,
     { timeout: 120_000, intervals: [2000] }).toBe(true).catch(() => {});
@@ -1573,13 +1626,13 @@ export async function pickRunningNode(page: Page, infra: string, prefer?: string
 }
 
 /**
- * CSP 별 Disk 테스트 대상(IV3_S04, S14~S16). infra = node 가 있는 Infra, node = 선호 node(Running 아니면 첫 Running node),
+ * CSP 별 Disk 테스트 대상(TC-INFRA-039, S14~S16). infra = node 가 있는 Infra, node = 선호 node(Running 아니면 첫 Running node),
  * disk = S04(통합) 디스크, diskSplit = S14~S16(분리) 디스크. 확인된 CSP 만(AWS 2026-10-05).
  */
 export const DISK_TARGET: Record<string, { infra: string; node?: string; disk: string; diskSplit: string; diskNew?: string; size: number; diskType?: string } | undefined> = {
   // KT: 사용자 지시(2026-10-12) Disk 는 SSD 50GB, 대상 node 는 mc9 의 g9-1 (disk 이름은 CSP 번호 9)
   KT: { infra: 'mc9', node: 'g9-1', disk: 'disk9c', diskSplit: 'disk9d', diskNew: 'disk9e', size: 50, diskType: 'SSD' },
-  // diskNew: IV3_S25 에서 Attach 모달 'Create New' 로 node 와 같은 AZ 에 만들어 attach 하는 disk
+  // diskNew: TC-INFRA-042 에서 Attach 모달 'Create New' 로 node 와 같은 AZ 에 만들어 attach 하는 disk
   // 2026-10-12 사용자 지시: S04/S05/S15 재테스트는 TARGET_INFRA=mt1 TARGET_NODE=g1-1, disk 는 node 와 같은 AZ(2d) 것으로 TARGET_DISK / TARGET_DISK_SPLIT 지정
   //   (Disks 화면 Create Data Disk 는 Zone 선택이 없어 2a 에 생성됨 → 2d disk 는 Node Info 'Create New' 로 만든 뒤 detach 해서 준비)
   AWS: { infra: process.env.TARGET_INFRA ?? 'mc1', node: process.env.TARGET_NODE ?? 'g1b-2', disk: process.env.TARGET_DISK ?? 'disk1c',
@@ -1597,9 +1650,95 @@ export const DISK_TARGET: Record<string, { infra: string; node?: string; disk: s
 export const diskTargetBlocker = (c: Csp) => (DISK_TARGET[c.code] ? undefined : `${c.name}: Disk 테스트 대상 Infra/node 미지정(사전점검 필요)`);
 ````
 
+## lib/iv10.ts
+
+해시 `70b1e63c` · 80줄
+
+````ts
+import { expect, type Page, type Locator } from '@playwright/test';
+
+// IV10 Credential(Settings > Cloud SPs > Credentials) 화면 헬퍼 — 2026-10-14 소스(credentials.html/js) 기준
+//  - 목록: Tabulator #credential-table (Credential Holder, Providers, Connections, Verified, Default)
+//  - 행 클릭 → #credential-detail-panel (#detail-holder-id/provider/connections/verified/default)
+//  - Register: #credential-create-modal → #create-holder-name, #create-holder-provider(선택 시 KV 행 자동 생성), #kv-list-container(.kv-key/.kv-value), Register 버튼
+export const CREDENTIALS_URL = '/webconsole/settings/environment/cloudsps/credentials';
+export const TEST_HOLDER = process.env.CRED_HOLDER ?? 'test';
+
+export async function gotoCredentials(page: Page) {
+  await page.goto(CREDENTIALS_URL);
+  await expect(page.locator('#credential-table')).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('#credential-table .tabulator-row').first()).toBeVisible({ timeout: 30_000 });
+}
+
+export const holderRow = (page: Page, holder: string): Locator =>
+  page.locator('#credential-table .tabulator-row').filter({ has: page.locator('[tabulator-field="credentialHolder"]', { hasText: new RegExp(`^\\s*${holder}\\s*$`) }) });
+
+export async function rowCells(row: Locator): Promise<Record<string, string>> {
+  const cells = row.locator('.tabulator-cell');
+  const out: Record<string, string> = {};
+  for (let i = 0; i < await cells.count(); i++) {
+    const c = cells.nth(i);
+    out[(await c.getAttribute('tabulator-field')) ?? `col${i}`] = (await c.innerText()).replace(/\s+/g, ' ').trim();
+  }
+  return out;
+}
+
+// 웹 콘솔 API(공용 proxy)로 mc-infra-manager 호출 — 화면 값과 비교할 때만 사용
+export async function consoleApi(page: Page, operationId: string, data: unknown = {}) {
+  return page.evaluate(async ([op, body]) => {
+    const r = await (window as any).webconsolejs['common/api/http'].commonAPIPost(`/api/mc-infra-manager/${op}`, body);
+    return { status: r?.status, data: r?.data };
+  }, [operationId, data] as const);
+}
+
+// ── 등록 ────────────────────────────────────────────────────────────────
+// 자격증명 값 파일(CRED_VALUES_FILE, JSON {csp: {key: value}})을 읽는다. 값은 리포트·녹화에 남기지 않는다.
+import fs from 'node:fs';
+export function credValues(csp: string): Record<string, string> {
+  const f = process.env.CRED_VALUES_FILE;
+  if (!f || !fs.existsSync(f)) throw new Error('CRED_VALUES_FILE(자격증명 값 JSON) 미지정');
+  return JSON.parse(fs.readFileSync(f, 'utf8'))[csp] ?? {};
+}
+export const scrub = (s: string, values: Record<string, string>) => Object.values(values).reduce((t, v) => (v && v.length > 3 ? t.split(v).join('***') : t), s);
+
+export type HolderInfo = { credentialHolder?: string; providers?: string[]; connectionCount?: number; verifiedConnectionCount?: number };
+export async function getHolder(page: Page, holder: string): Promise<{ status: number; info: HolderInfo }> {
+  const r = await consoleApi(page, 'GetCredentialHolder', { pathParams: { holderId: holder } });
+  return { status: r.status, info: r.data?.responseData ?? {} };
+}
+
+// Register Credential 모달로 등록. 화면이 자동으로 채운 Key 를 그대로 쓰고 Value 만 입력한다.
+// 녹화에 비밀값이 찍히지 않도록 Value 입력란은 글자를 가린다(-webkit-text-security: disc, 화면 동작에는 영향 없음).
+export async function uiRegister(page: Page, holder: string, provider: string, values: Record<string, string>) {
+  await page.getByRole('button', { name: /Register Credential/ }).first().click();
+  const modal = page.locator('#credential-create-modal');
+  await expect(modal).toBeVisible();
+  await page.addStyleTag({ content: '#credential-create-modal .kv-value{-webkit-text-security:disc;}' });
+  await page.locator('#create-holder-name').fill(holder);
+  await page.locator('#create-holder-provider').selectOption(provider);
+  const keyInputs = page.locator('#kv-list-container .kv-key');
+  await expect(keyInputs.first()).toBeVisible();
+  const keys = (await keyInputs.evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value))).filter(Boolean);
+  const missing: string[] = [];
+  for (let i = 0; i < keys.length; i++) {
+    const v = values[keys[i]];
+    if (v === undefined) { missing.push(keys[i]); continue; }
+    await page.locator('#kv-list-container .kv-value').nth(i).fill(v);
+  }
+  const respP = page.waitForResponse((r) => r.url().includes('/RegisterCredential'), { timeout: 180_000 });
+  await modal.getByRole('button', { name: /^Register$/ }).click();
+  const resp = await respP;
+  let body = '';
+  try { body = await resp.text(); } catch { /* ignore */ }
+  const toast = await page.locator('.toast, .toastify, [class*="toast"]').last().innerText({ timeout: 10_000 }).catch(() => '');
+  if (await modal.isVisible()) await modal.getByRole('button', { name: 'Cancel' }).click().catch(() => {});
+  return { keys, missing, status: resp.status(), body: scrub(body, values).slice(0, 600), toast: scrub(toast, values) };
+}
+````
+
 ## lib/iv3-k8s.ts
 
-해시 `aa749f1c` · 329줄
+해시 `98ee6fd2` · 329줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -1608,7 +1747,7 @@ import { WORKSPACE } from './data';
 import { selectWorkspaceProject } from './ui';
 import { ngCardId } from './iv4-k8s';
 
-// IV3 세션 K8s Workloads 헬퍼(IV3_S17~S22, IV4_S02). 2026-10-05 프로브 확인.
+// IV3 세션 K8s Workloads 헬퍼(TC-INFRA-022~S22, TC-INFRA-035). 2026-10-05 프로브 확인.
 // (lib/k8s.ts 는 다른 세션이 별도 용도로 사용 — 2026-10-05 23:06 덮어씀 → IV3 는 이 파일을 쓴다)
 //   목록 'List of Cluster' 컬럼: ProviderImg, Status, Name, Node Group, VPC, Subnet, Security Group
 //   'Add cluster' 링크(#createcluster) → 기본 폼: #cluster_name_dynamic, #cluster_provider_dynamic, #cluster_region_dynamic('[AWS] aws-ap-northeast-2'),
@@ -1835,7 +1974,7 @@ export async function deployNodeGroup(page: Page) {
 export async function selectNodeGroup(page: Page, cluster: string, ng: string) {
   await openCluster(page, cluster);
   // 카드 id 는 CSP SystemId(Alibaba·Tencent 는 이름과 다름) → 표시 이름으로 id 를 찾는다(2026-10-19)
-  // Updating 중에는 카드 목록이 잠시 비거나 늦게 그려진다(2026-10-20 Alibaba IV4_S02) → 이름이 맞는 카드가 나올 때까지 최대 60초 재시도
+  // Updating 중에는 카드 목록이 잠시 비거나 늦게 그려진다(2026-10-20 Alibaba TC-INFRA-035) → 이름이 맞는 카드가 나올 때까지 최대 60초 재시도
   let cid = ng;
   await expect.poll(async () => { cid = await ngCardId(page, ng); return page.locator(`[id="nodeGroup_status_icon_${cid}"]`).count(); },
     { timeout: 60_000, intervals: [3000] }).toBeGreaterThan(0).catch(() => {});
@@ -1873,7 +2012,7 @@ export async function editScaling(page: Page, desired: number, opts: { autoscali
   if (opts.max !== undefined) await m.locator('#ng-scaling-max').fill(String(opts.max));
   const vals = `desired=${await m.locator('#ng-scaling-desired').inputValue()} min=${await m.locator('#ng-scaling-min').inputValue()} max=${await m.locator('#ng-scaling-max').inputValue()} autoscaling=${await m.locator('#ng-scaling-enabled').isChecked()}`;
   test.info().annotations.push({ type: 'scaling', description: `${current} → ${vals}` });
-  // 현재 설정과 같으면 콘솔이 Apply 를 비활성으로 둔다(정상) → 클릭하지 않고 닫는다(2026-10-20 NHN IV4_S16: S02 가 이미 on·1~3 으로 맞춰 둠)
+  // 현재 설정과 같으면 콘솔이 Apply 를 비활성으로 둔다(정상) → 클릭하지 않고 닫는다(2026-10-20 NHN TC-INFRA-036: S02 가 이미 on·1~3 으로 맞춰 둠)
   await page.waitForTimeout(1000);
   if (await m.locator('#ng-scaling-submit-btn').isDisabled()) {
     const plan = (await m.locator('#ng-scaling-plan').innerText().catch(() => '')).replace(/\s+/g, ' ').trim();
@@ -1934,7 +2073,7 @@ export async function fillExpertCluster(page: Page, inp: ExpertClusterInput) {
 
 ## lib/iv3-mc10.ts
 
-해시 `edd949fa` · 149줄
+해시 `a3e3fa89` · 149줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -1942,7 +2081,7 @@ import type { Page, FrameLocator } from '@playwright/test';
 import { gotoWorkflows, openRun } from './workflow';
 import { openInfraDetail, gotoInfraList, waitInfraStatus, infraRowText } from './iv4-infra';
 
-// IV3_S08·S11, IV4_S03·S06·S08, CL_S02 (TC-WF-008·009, TC-INFRA-028·032·049·056) 공용 — 2026-10-16
+// TC-WF-009·S11, TC-INFRA-049·S06·S08, TC-INFRA-056 (TC-WF-008·009, TC-INFRA-028·032·049·056) 공용 — 2026-10-16
 // 멀티 CSP Infra mc10: Workflow multi-csp-vm-deploy 로 만든 Infra. NodeGroup 이름은 {INFRA_NODEGROUP_PREFIX}-{csp}(예 g10-aws), node g10-aws-1
 // (Drive TC-INFRA-049 문구의 g10a~g10h 는 직접 생성 계획 이름 — Workflow 생성 결과와 다름)
 export const MC10_NAME = 'mc10';
@@ -1957,10 +2096,10 @@ export const mc10Node = (wfCsp: string) => `${mc10Ng(wfCsp)}-1`;
 export interface NodeTarget { infra: string; ng: string; node: string; why: string; resume?: boolean; origStatus?: string }
 
 /**
- * CSP별 Infra 화면 TC(IV4_S06 Terminal, IV4_S08 Scale Policy)의 대상 node 고르기 — 화면 목록이 부르는 GetAllInfra(ns default) 응답 기준.
+ * CSP별 Infra 화면 TC(TC-INFRA-028 Terminal, TC-INFRA-032 Scale Policy)의 대상 node 고르기 — 화면 목록이 부르는 GetAllInfra(ns default) 응답 기준.
  * 우선순위(사용자 지시 2026-10-16):
- *   1) 환경변수 IV4_TARGET_INFRA(+IV4_TARGET_NODE) 지정값  2) IV3_S01 Workflow 결과 mw{n} 의 해당 CSP node 가 Running
- *   3) 이 세션이 IV3_S11 로 만든 mc10 의 g10-<csp>-1 이 Running
+ *   1) 환경변수 IV4_TARGET_INFRA(+IV4_TARGET_NODE) 지정값  2) TC-WF-007 Workflow 결과 mw{n} 의 해당 CSP node 가 Running
+ *   3) 이 세션이 TC-WF-008 로 만든 mc10 의 g10-<csp>-1 이 Running
  *   4) Running 이 없으면 Suspended 인 mw{n} → Drive 입력값 Infra mc{n}(node g{n}-1) 순으로 골라 resume=true
  *      ("Test에 필요한 infra가 suspended 상태면 resume 후 테스트 한다. 테스트 완료 후 다시 suspended 한다." — withResumed 사용)
  *   5) 없으면 undefined(사전 조건 없음 → SKIP)
@@ -1982,12 +2121,12 @@ export async function pickNodeTarget(page: Page, n: number, code: string): Promi
     return { target: v ? { infra: env, ng: v.ng, node: v.id, why: `환경변수 지정 ${env}` } : undefined, seen };
   }
   const mw = find(`mw${n}`, (x) => x.conn.startsWith(`${csp}-`));
-  if (mw) return { target: { infra: `mw${n}`, ng: mw.ng, node: mw.id, why: `IV3_S01 Workflow 결과 mw${n}` }, seen };
+  if (mw) return { target: { infra: `mw${n}`, ng: mw.ng, node: mw.id, why: `TC-WF-007 Workflow 결과 mw${n}` }, seen };
   const mc = find(MC10_NAME, (x) => x.id === mc10Node(csp));
-  if (mc) return { target: { infra: MC10_NAME, ng: mc.ng, node: mc.id, why: `IV3_S11 결과 mc10 의 ${csp} node(이 세션 생성)` }, seen };
+  if (mc) return { target: { infra: MC10_NAME, ng: mc.ng, node: mc.id, why: `TC-WF-008 결과 mc10 의 ${csp} node(이 세션 생성)` }, seen };
   // 4) Suspended → Resume 대상
   for (const [infra, pred, why] of [
-    [`mw${n}`, (x: { conn: string }) => x.conn.startsWith(`${csp}-`), `IV3_S01 Workflow 결과 mw${n}(Suspended → Resume)`],
+    [`mw${n}`, (x: { conn: string }) => x.conn.startsWith(`${csp}-`), `TC-WF-007 Workflow 결과 mw${n}(Suspended → Resume)`],
     [`mc${n}`, (x: { id: string; conn: string }) => x.id === `g${n}-1` || x.conn.startsWith(`${csp}-`), `Drive 입력값 Infra mc${n}(Suspended → Resume)`],
   ] as const) {
     const m = all.find((x) => x.id === infra);
@@ -2035,7 +2174,7 @@ export async function withResumed<T>(page: Page, t: NodeTarget, fn: () => Promis
 }
 
 /**
- * Infra 단위 제어(목록 카드 'List of Infra' 툴바 ⌄ 메뉴: MciSuspend / MciTerminate / MciDelete …) — IV4_S05·CL_S02(TC-INFRA-052·056)
+ * Infra 단위 제어(목록 카드 'List of Infra' 툴바 ⌄ 메뉴: MciSuspend / MciTerminate / MciDelete …) — TC-INFRA-052·TC-INFRA-056(TC-INFRA-052·056)
  * 대상 Infra 행을 클릭해 상세(Infra Info [ name ])를 연 상태에서 실행한다. 체크박스만 선택하면 대상 ID 가 빈 값으로 전송되는 결함이 있었음
  * (2026-10-02 'DelInfra infraId:""' 404) → 행 클릭으로 현재 Infra 를 지정하고, Confirm 이후 제어 API 요청 본문에 이름이 있는지 확인한다.
  * 반환: 확인 모달 문구, 제어 API 기록
@@ -2066,7 +2205,7 @@ export async function infraListAction(page: Page, name: string, item: 'Suspend' 
 }
 
 /**
- * RUN 팝업 열기(재시도). RUN 클릭 직후 팝업 본문이 20초 넘게 비어 있는 경우가 있음(2026-10-16 IV3_S08 1차) → Cancel 후 목록부터 다시, 최대 3회
+ * RUN 팝업 열기(재시도). RUN 클릭 직후 팝업 본문이 20초 넘게 비어 있는 경우가 있음(2026-10-16 TC-WF-009 1차) → Cancel 후 목록부터 다시, 최대 3회
  */
 export async function openRunRetry(page: Page, name: string): Promise<FrameLocator> {
   for (let attempt = 1; ; attempt++) {
@@ -2409,7 +2548,7 @@ export { gotoWorkflows, workflowRow, expect };
 
 ## lib/iv4-infra.ts
 
-해시 `c551eb39` · 465줄
+해시 `b2dc84f8` · 465줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -2424,7 +2563,7 @@ import { selectWorkspaceProject } from './ui';
 //  - Node Configuration: #ep_name, #ep_specId(검색 → #spec-search 'Node Recommendation'), #ep_imageId_input(검색 → #image-search 'Image Recommendation'), #ep_vm_add_cnt, #express_done_btn
 export const INFRA_URL = '/webconsole/operations/manage/workloads/infraworkloads';
 
-/** CSP 별 Add Infra 입력값(IV3_S02 사전점검 기준). AWS 외는 미확인 → 호출 측에서 SKIP/BLOCKED 판단 */
+/** CSP 별 Add Infra 입력값(TC-INFRA-018 사전점검 기준). AWS 외는 미확인 → 호출 측에서 SKIP/BLOCKED 판단 */
 const CREATE: Record<string, { provider: string; region: string; spec: string; mem: string; cpu: string; os: string; image?: string }> = {
   AWS: { provider: 'aws', region: 'ap-northeast-2', spec: 't3.micro', mem: '1', cpu: '2', os: 'ubuntu 22.04', image: 'ami-0efae34c528c68a9c' },
 };
@@ -2677,7 +2816,7 @@ export async function waitAsyncRequest(page: Page, reqId: string, timeoutMs = 5 
     }
     await page.keyboard.press('Escape');
     if (i < 0) {
-      // 패널에 없음: 같은 계정으로 여러 실행이 동시에 요청을 쌓으면 패널 목록에서 밀려난다(2026-10-20 NHN IV4_S07, 10-19 GCP IV4_S09 — 실제로는 완료)
+      // 패널에 없음: 같은 계정으로 여러 실행이 동시에 요청을 쌓으면 패널 목록에서 밀려난다(2026-10-20 NHN TC-INFRA-031, 10-19 GCP TC-INFRA-053 — 실제로는 완료)
       // → 요청 ID 로 GetRequest 를 직접 조회해 판정(첫 조회 404 는 알려진 레이스)
       const api = await page.evaluate(async (reqId) => {
         try { const res: any = await (window as any).webconsolejs['common/api/http'].commonAPIPost('/api/mc-infra-manager/GetRequest', { pathParams: { reqId } }); const d = res?.data?.responseData; return `${d?.status ?? ''} ${JSON.stringify(d ?? {}).slice(0, 200)}`; }
@@ -2803,7 +2942,7 @@ export async function watchInfraStatus(page: Page, name: string, done: RegExp, t
 }
 
 /**
- * 선행 상태 보장(멱등): Infra mc{n} 이 없으면 Add Infra 로 생성(IV3_S02 와 같은 구성: nodegroup g{n}, size 1)하고 Running 까지 대기.
+ * 선행 상태 보장(멱등): Infra mc{n} 이 없으면 Add Infra 로 생성(TC-INFRA-018 와 같은 구성: nodegroup g{n}, size 1)하고 Running 까지 대기.
  * 이미 있으면 생성하지 않는다(다른 세션이 만든 경우 포함).
  */
 export async function ensureInfra(page: Page, c: Csp) {
@@ -2854,7 +2993,7 @@ export async function ensureInfra(page: Page, c: Csp) {
     await expect(page.locator('#ep_imageId_input')).not.toHaveValue('');
 
     await page.locator('#express_done_btn').click();
-    await closeConfirmModal(page); // 'NodeGroup Validation ... Add to the list anyway?' (IV3_S10 관찰)
+    await closeConfirmModal(page); // 'NodeGroup Validation ... Add to the list anyway?' (TC-INFRA-019 관찰)
     await expect(page.getByText(new RegExp(`^${infraNodegroups(c)[0]}\\s*\\(1\\)`)).first()).toBeVisible({ timeout: 15_000 }).catch(() => {});
 
     // 생성 직전 재확인(다른 세션이 동시에 만들었을 수 있음): API 로 이름 존재 여부 확인
@@ -2880,7 +3019,7 @@ export async function ensureInfra(page: Page, c: Csp) {
 
 ## lib/iv4-k8s.ts
 
-해시 `ed2e2ca6` · 84줄
+해시 `79088a81` · 84줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -2934,7 +3073,7 @@ export async function clusterInfoField(page: Page, label: string) {
 
 /**
  * NodeGroup 카드 id 접미어(= CSP SystemId) 찾기. 콘솔은 카드 id 를 nodeGroup_status_icon_{IId.SystemId} 로 만든다(k8sworkloads.js displayNodeGroupStatusList).
- * AWS·GCP 는 SystemId = 이름이라 이름으로 찾아졌지만 Alibaba·Tencent 는 CSP 발급 id(2026-10-19 IV3_S20 FAIL 원인) → 카드에 표시된 이름(10자 초과는 …)으로 찾는다.
+ * AWS·GCP 는 SystemId = 이름이라 이름으로 찾아졌지만 Alibaba·Tencent 는 CSP 발급 id(2026-10-19 TC-INFRA-034 FAIL 원인) → 카드에 표시된 이름(10자 초과는 …)으로 찾는다.
  * 못 찾으면 이름 그대로 반환(카드 없음 판정은 호출자)
  */
 export async function ngCardId(page: Page, ng: string) {
@@ -2951,7 +3090,7 @@ export async function nodeGroupNames(page: Page) {
 
 /** NodeGroup 카드 텍스트/상태 클래스 + NodeGroup Info Status. 카드가 없으면 exists=false */
 export async function nodeGroupState(page: Page, ng: string) {
-  // 카드 목록이 늦게 그려지면 '카드 없음'으로 오판한다(2026-10-20 NCP IV4_S14 거짓 PASS) → 카드가 하나라도 보일 때까지 최대 30초 기다린 뒤 판단
+  // 카드 목록이 늦게 그려지면 '카드 없음'으로 오판한다(2026-10-20 NCP TC-INFRA-058 거짓 PASS) → 카드가 하나라도 보일 때까지 최대 30초 기다린 뒤 판단
   await page.locator('li[id^="nodeGroup_status_icon_"]').first().waitFor({ state: 'visible', timeout: 30_000 }).catch(() => {});
   const card = page.locator(`[id="nodeGroup_status_icon_${await ngCardId(page, ng)}"]`);
   if (!(await card.count())) return { exists: false, status: '', text: '(카드 없음)' };
@@ -2970,7 +3109,7 @@ export async function nodeGroupState(page: Page, ng: string) {
 
 ## lib/iv4-kubectl.ts
 
-해시 `9ff3568f` · 54줄
+해시 `91f5fbf6` · 54줄
 
 ````ts
 import { expect } from '@playwright/test';
@@ -2981,7 +3120,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { gotoK8s, clusterRow } from './iv3-k8s';
 
-// IV4_S19·S20(TC-INFRA-037·038) kubectl 헬퍼 — 2026-10-15
+// TC-INFRA-037·S20(TC-INFRA-037·038) kubectl 헬퍼 — 2026-10-15
 // - K8s Workloads 목록에서 클러스터 행 셀 클릭 → #cluster_info, #cluster_info_kubeconfig 의 'Copy KubeConfig'(a.btn) → 클립보드
 //   화면 데이터: POST /api/mc-infra-manager/GetK8sClusterKubeconfig (responseData.kubeconfig, CSP-native — EKS/GKE 는 exec 플러그인)
 // - 단기 토큰: 콘솔 API GetK8sClusterToken(api.yaml: /ns/{nsId}/k8sCluster/{k8sClusterId}/token) — 화면 버튼은 없어 콘솔 공용 호출(commonAPIPost)로 확인
@@ -3030,7 +3169,7 @@ export const kubectl = (f: string, args: string[], timeout = 120_000) =>
 
 ## lib/iv4-scale-workload.ts
 
-해시 `64bfcca8` · 36줄
+해시 `9cf40692` · 36줄
 
 ````ts
 import { test } from '@playwright/test';
@@ -3040,7 +3179,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-// autoscaler 경유 Scale 테스트용 워크로드(2026-10-20, NHN·IBM IV4_S02/S16)
+// autoscaler 경유 Scale 테스트용 워크로드(2026-10-20, NHN·IBM TC-INFRA-035/S16)
 // NHN·IBM 은 노드 수를 직접 바꾸는 경로가 없고(SPIDER-TECH-001) cluster autoscaler 만 노드를 늘리고 줄인다.
 // 노드당 1개만 뜨는 Deployment(podAntiAffinity hostname, cpu 10m) 의 replicas 로 필요한 노드 수를 만든다.
 // kubeconfig 는 GetK8sClusterKubeconfig(콘솔 API)로 받아 임시 파일에만 쓴다(값은 기록하지 않음).
@@ -3072,7 +3211,7 @@ export async function scaleWorkload(page: Page, nsId: string, cluster: string, r
 
 ## lib/iv4-ssh.ts
 
-해시 `53ca0beb` · 40줄
+해시 `3e96ff5b` · 44줄
 
 ````ts
 import { expect } from '@playwright/test';
@@ -3080,8 +3219,9 @@ import type { Page } from '@playwright/test';
 import { selectWorkspaceProject } from './ui';
 import { WORKSPACE } from './data';
 import { gotoInfraList, openInfraDetail } from './iv4-infra';
+import { projectsAllRows } from './projects'; // Tabulator page size 최대로(목록 공통)
 
-// IV4_S17·S18(TC-INFRA-026·027) SSH 접속 정보 헬퍼 — 2026-10-14 탐색(wsl/probe/infra-k8s-ssh-probe*.spec.ts)
+// TC-INFRA-026·S18(TC-INFRA-026·027) SSH 접속 정보 헬퍼 — 2026-10-14 탐색(wsl/probe/infra-k8s-ssh-probe*.spec.ts)
 // - Node Info: Public IP(IPv4) · 'User ID / Pwd cb-user / ***' · Keypair Name
 // - Settings > Cloud Resources > SSH Keys → Keypair 행 클릭 → Private Key 마스킹 + Show / Copy. Show 는 녹화 노출 때문에 쓰지 않는다
 export const SSH_INFRA = process.env.SSH_INFRA ?? 'mc1';
@@ -3106,6 +3246,9 @@ export async function copyPrivateKey(page: Page, keypair: string) {
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(page.url()).origin });
   await page.goto('/webconsole/settings/environment/cloudresources/sshkeys');
   await selectWorkspaceProject(page, WORKSPACE, 'default', true);
+  // 키가 늘면 기본 page size 로는 대상이 다음 페이지로 밀린다(2026-10-19 TC-INFRA-026·S18 실패) → 가장 큰 page size
+  await page.locator('.tabulator-row').first().waitFor({ timeout: 60_000 }).catch(() => {});
+  await projectsAllRows(page);
   const cell = page.getByRole('gridcell', { name: keypair, exact: true }).first();
   await expect(cell).toBeVisible({ timeout: 60_000 });
   await cell.click();
@@ -3117,7 +3260,7 @@ export async function copyPrivateKey(page: Page, keypair: string) {
 
 ## lib/iv5-app.ts
 
-해시 `8046b305` · 166줄
+해시 `bd68488f` · 166줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -3227,7 +3370,7 @@ export async function openRepositoryDetail(page: Page, name: string) {
 // ---------------- SW Catalog ----------------
 export const catalogList = async (page: Page) => ((await appApi(page, 'GET', '/catalog/software?name=')).body?.data ?? []) as any[];
 export const catalogItem = (f: Frame, title: string) =>
-  f.locator('#sc-list-group .list-group-item').filter({ has: f.locator('.col-5', { hasText: new RegExp(`^\\s*${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`) }) }).first();
+  f.locator('#sc-list-group .list-group-item').filter({ has: f.locator('.col-5', { hasText: new RegExp(`^\\s*${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\w)`) }) }).first(); // \b 는 ')' 로 끝나는 이름(Ghost CMS (edited))에서 불일치(2026-10-19)
 
 /** Register 마법사 열기 */
 export async function openRegister(page: Page) {
@@ -3289,7 +3432,7 @@ export { expect };
 
 ## lib/iv5-objstore.ts
 
-해시 `04dddc19` · 238줄
+해시 `1628bbee` · 238줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -3298,7 +3441,7 @@ import { gotoApp, CATALOG_URL, collectToasts, toastGone, clean } from './iv5-app
 import { gotoInfraList, openInfraDetail, readNodeInfo } from './iv4-infra';
 import { appAction, waitUninstalled } from './iv5';
 
-// IV5_S24~S29(TC-APP-024~029, mc-application-manager 시트에만 있던 Object Storage·Jupyter TC) 공용 헬퍼 — 2026-10-15 탐색(wsl/probe/app-jupyter-probe.spec.ts) + applicationFE 소스
+// TC-APP-024~S29(TC-APP-024~029, mc-application-manager 시트에만 있던 Object Storage·Jupyter TC) 공용 헬퍼 — 2026-10-15 탐색(wsl/probe/app-jupyter-probe.spec.ts) + applicationFE 소스
 // - SW Catalogs → Deploy → Application Installation(#install-form): Target Infra(#infra VM/K8S) · Namespace(#vm-namespace) · Infra ID(#vm-mci) · VM(#vm-name)
 //   Application '[JupyterLab for Object Storage] …' 선택 시 'Object Storage Configuration': Enable(#vmObjectStorageEnabled), 버킷 체크박스(#vm-object-storage-{id}),
 //   Refresh(GET /applications/object-storages?namespace=), Allowed Object Prefix(placeholder 'Optional: data/project-a/'), Access Mode(READ_ONLY/READ_WRITE),
@@ -3493,7 +3636,7 @@ export async function deployJupyterK8s(page: Page, o: ObjOpts & { project: strin
   return { storageClasses: scOpts, scSelected, specToasts, submit: `${sub?.status() ?? 0} ${subBody}`, done, status, toasts };
 }
 
-/** IV5_S26 에서 배포해 S28(Prefix)·S29(Uninstall)가 이어 쓰는 Jupyter 두 개 */
+/** TC-APP-026 에서 배포해 S28(Prefix)·S29(Uninstall)가 이어 쓰는 Jupyter 두 개 */
 export const APPS = { ro: { port: '8888', mode: 'READ_ONLY' as const, prefix: '' }, rw: { port: '8889', mode: 'READ_WRITE' as const, prefix: 'am-test/' } };
 /** App Status 행 식별(VM: "VM (default / mc3 / g3-1)") */
 export const jupyterTarget = () => ({ key: `/ ${OBJ_MCI} / ${OBJ_VM})`, project: OBJ_NS });
@@ -3820,14 +3963,14 @@ export async function waitUninstalled(page: Page, t: AppTarget, app: string, wai
 
 ## lib/iv7-obs-logs.ts
 
-해시 `baf23c89` · 24줄
+해시 `88c75bad` · 24줄
 
 ````ts
 import type { Page, Frame } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { collectResponses, clean } from './iv7-obs';
 
-// IV7_S31~S34(TC-OBS-031~034, '테스트 시나리오' 시트의 로그 TC — Framework 시트 026·027 과 정의가 달라 별도 번호, 사용자 결정 2026-10-15) 공통 본문
+// TC-OBS-031~S34(TC-OBS-031~034, '테스트 시나리오' 시트의 로그 TC — Framework 시트 026·027 과 정의가 달라 별도 번호, 사용자 결정 2026-10-15) 공통 본문
 // Logs 화면: Workload(Infra / Cluster) · Server · Keyword → Search → GET /api/o11y/log/query_range?query=LogQL
 export async function logSearch(page: Page, f: Frame, workload: string, keyword: string) {
   const q = collectResponses(page, /\/api\/o11y\/log\/query_range/);
@@ -4780,6 +4923,249 @@ export async function deleteRdb(page: Page, f: Frame, r: RdbSpec, api: () => str
 }
 ````
 
+## lib/iv9.ts
+
+해시 `dc57737b` · 237줄
+
+````ts
+import type { Locator, Page } from '@playwright/test';
+import { test, expect } from './fixtures';
+
+// IV9 (mc-iam-manager TC) 공용 헬퍼. 셀렉터는 2026-10-13 stage 프로브로 확인.
+//  - Workspaces 화면: 사이드 메뉴에 별도 항목이 없고 'Workspaces' 그룹의 href(/webconsole/operations/manage/workspaces)로 연다.
+//    목록 #Workspaceslist-table(Tabulator, 1열 rowSelection 체크박스), 상단 'Add Workspace' → #workspace-modal-add
+//    목록 카드 ⌄ 메뉴: Delete / Edit. Delete 는 체크된 행을 지우고 location.reload()
+//    행 클릭 → 하단 #workspace-info-card 탭(Details / Projects / Members / Cost Analytics)
+//    Members 탭: + (addUserModalInit) → #user-modal-add (#user-modal-add-userselector TomSelect, #user-modal-add-roleselector)
+//               ⌄ 'Unassign Members' → #commonDefaultModal Confirm
+//  - Roles 화면: 행 클릭 → Role Detail, 'Add Role' → Create New Role(#role-name-input, #role-description-input, #save-create-role-btn)
+//    목록 카드 ⌄ 메뉴 Delete → #commonDefaultModal('Would you like to delete this role ?')
+export const URL_WORKSPACES = '/webconsole/operations/manage/workspaces';
+export const URL_CLOUD_OVERVIEW = '/webconsole/settings/environment/cloudsps/cloudoverview';
+
+/** 이 시나리오에서 만들고 지워도 되는 이름(그 외는 절대 삭제하지 않는다) */
+export const IV9_WS = 'iv9ws';
+export const IV9_WS2 = 'iv9ws2';
+export const IV9_ROLE = 'iv9role';
+const DELETABLE_WS = [IV9_WS, IV9_WS2];
+const DELETABLE_ROLES = [IV9_ROLE];
+
+/**
+ * 역할/멤버 할당에 쓰는 테스트 사용자.
+ * stage 에 녹화용 rec####a/b 사용자가 없어(2026-10-13 Users 목록 9명) 실제 사람이 아닌 테스트 계정 pending01(승인 대기, 역할 없음)을 쓴다.
+ * 금지 대상: mcmp, <protected-user>, iam01/workflow01/app01/monitor01/cost01/cost02.
+ */
+export const IV9_USER = { id: 'pending01', name: 'pending 01', email: 'pending01@mcmp.test' };
+
+const exactName = (s: string) => new RegExp(`^\\s*${s}\\s*$`);
+export const tabRow = (page: Page, tableSel: string, field: string, value: string): Locator =>
+  page.locator(`${tableSel} .tabulator-row`).filter({ has: page.locator(`[tabulator-field="${field}"]`, { hasText: exactName(value) }) });
+
+export const toastTexts = async (page: Page) =>
+  (await page.locator('#toast-container .toast, [class*="toast"]').allInnerTexts()).map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
+
+// ---------------- Workspaces ----------------
+export const wsRow = (page: Page, name: string) => tabRow(page, '#Workspaceslist-table', 'name', name);
+
+export async function gotoWorkspaces(page: Page) {
+  await page.goto(URL_WORKSPACES);
+  for (let attempt = 1; ; attempt++) {
+    if (await wsRow(page, 'ws01').first().waitFor({ timeout: 30_000 }).then(() => true, () => false)) break;
+    if (attempt >= 3) throw new Error('Workspaces 목록(ws01)이 90초 동안 표시되지 않음');
+    test.info().annotations.push({ type: 'list-retry', description: `시도 ${attempt}: Workspaces 목록 미표시 → 새로고침` });
+    await page.reload();
+  }
+  // 페이지 크기 최대(행이 2페이지로 밀리지 않도록)
+  const sizeSel = page.locator('#Workspaceslist-table select.tabulator-page-size, #Workspaceslist-table ~ * select.tabulator-page-size').first();
+  if (await sizeSel.count()) {
+    const vals = (await sizeSel.locator('option').evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value))).filter((v) => /^\d+$/.test(v));
+    const max = vals.sort((a, b) => Number(b) - Number(a))[0];
+    if (max) await sizeSel.selectOption(max);
+  }
+  await page.waitForTimeout(1000);
+}
+
+/** Add Workspace 팝업으로 생성. 이미 있으면 false */
+export async function createWorkspace(page: Page, name: string, description: string) {
+  if (await wsRow(page, name).count()) return false;
+  await page.getByRole('link', { name: 'Add Workspace' }).click();
+  const m = page.locator('#workspace-modal-add');
+  await expect(m).toBeVisible();
+  await m.locator('#workspace-modal-add-name').fill(name);
+  await m.locator('#workspace-modal-add-description').fill(description);
+  await m.getByRole('button', { name: 'Confirm' }).click();
+  await expect(m, 'Add Workspace 팝업 닫힘(생성 성공)').toBeHidden({ timeout: 30_000 });
+  return true;
+}
+
+/** 카드 안에서 해당 항목을 가진 ⌄ 드롭다운을 펼치고 항목 클릭(정렬 드롭다운 등 다른 ⌄ 와 구분) */
+async function openDropdownItem(scope: Locator, item: RegExp) {
+  const dd = scope.locator('.dropdown').filter({ has: scope.page().locator('.dropdown-item', { hasText: item }) }).first();
+  await dd.locator('[data-bs-toggle="dropdown"]').first().click();
+  await dd.locator('.dropdown-item', { hasText: item }).first().click();
+}
+
+/** 목록 행을 체크(rowSelection)한다 */
+async function checkRow(row: Locator) {
+  const cb = row.locator('input[type="checkbox"]').first();
+  if (!(await cb.isChecked())) await cb.click();
+  await expect(cb).toBeChecked();
+}
+
+/** 체크 → 목록 카드 ⌄ → Delete → Confirm. iv9ws/iv9ws2 만 허용 */
+export async function deleteWorkspace(page: Page, name: string) {
+  if (!DELETABLE_WS.includes(name)) throw new Error(`삭제 금지 Workspace: ${name}`);
+  await gotoWorkspaces(page);
+  if (!(await wsRow(page, name).count())) return false;
+  // 다른 행이 체크돼 있지 않은지 확인(다른 Workspace 삭제 방지)
+  const checked = page.locator('#Workspaceslist-table .tabulator-row input[type="checkbox"]:checked');
+  expect(await checked.count(), '삭제 전 체크된 Workspace 없음').toBe(0);
+  await checkRow(wsRow(page, name).first());
+  expect(await checked.count(), `체크된 Workspace 는 ${name} 하나`).toBe(1);
+  const card = page.locator('.card').filter({ has: page.locator('#Workspaceslist-table') }).first();
+  await openDropdownItem(card, /^\s*Delete\s*$/);
+  const modal = page.locator('#commonDefaultModal');
+  await expect(modal).toBeVisible();
+  test.info().annotations.push({ type: 'confirm-modal', description: (await modal.innerText()).replace(/\s+/g, ' ').trim() });
+  const apis: string[] = [];
+  const onResp = async (r: import('@playwright/test').Response) => {
+    if (/workspace/i.test(r.url()) && r.request().method() !== 'GET' && r.request().method() !== 'OPTIONS')
+      apis.push(`${r.status()} ${r.request().method()} ${r.url().replace(/^https?:\/\/[^/]+/, '')} ${(r.request().postData() || '').slice(0, 120)} → ${(await r.text().catch(() => '')).slice(0, 200)}`);
+  };
+  page.on('response', onResp);
+  await modal.locator('#commonDefaultModal-confirm-btn').click();
+  await page.waitForLoadState('load');
+  await page.waitForTimeout(4000);
+  page.off('response', onResp);
+  test.info().annotations.push({ type: 'workspace-delete-api', description: apis.join(' | ') || '(요청 없음)' });
+  await gotoWorkspaces(page);
+  await expect(wsRow(page, name), `${name} 삭제됨`).toHaveCount(0, { timeout: 30_000 });
+  return true;
+}
+
+/** Workspace 행 클릭 → 하단 상세 카드 표시 */
+export async function openWorkspace(page: Page, name: string) {
+  await wsRow(page, name).first().locator('[tabulator-field="name"]').click();
+  await expect(page.locator('#workspace-details-name')).toHaveText(exactName(name), { timeout: 20_000 });
+}
+
+/** Members 표의 사용자 행(role 을 주면 역할까지 일치). 주의: 2026-10-13 stage 에서 Members 표는 워크스페이스와 무관하게 전체 매핑을 보여 준다 */
+export const memberRow = (page: Page, username: string, role?: string) => {
+  const r = tabRow(page, '#WorkspacesUserInfo-table', 'username', username);
+  return role ? r.filter({ has: page.locator('[tabulator-field="role"]', { hasText: exactName(role) }) }) : r;
+};
+
+export async function openMembersTab(page: Page) {
+  await page.locator('#workspace-info-card').getByRole('tab', { name: 'Members' }).click();
+  await page.waitForTimeout(2500);
+  // 페이지 크기 최대(기본 5행 → 다른 사용자가 2페이지로 밀림)
+  const sizeSel = page.locator('#workspace-members select.tabulator-page-size').first();
+  if (await sizeSel.count()) {
+    const vals = (await sizeSel.locator('option').evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value))).filter((v) => /^\d+$/.test(v));
+    const max = vals.sort((a, b) => Number(b) - Number(a))[0];
+    if (max) await sizeSel.selectOption(max);
+    await page.waitForTimeout(800);
+  }
+}
+
+/** Members 표의 사용자 이름 목록 */
+export const memberNames = async (page: Page) =>
+  (await page.locator('#WorkspacesUserInfo-table .tabulator-row [tabulator-field="username"]').allInnerTexts()).map((s) => s.trim());
+
+/** Members 탭 + → 사용자·역할 선택 → Confirm */
+export async function addMember(page: Page, username: string, role: string) {
+  await page.locator('#workspace-members a.btn-action[onclick*="addUserModalInit"]').click();
+  const m = page.locator('#user-modal-add');
+  await expect(m).toBeVisible({ timeout: 20_000 });
+  // TomSelect: 입력창 클릭 → 사용자 이름 입력 → 옵션 클릭
+  await m.locator('.ts-control').first().click();
+  await m.locator('.ts-control input').first().fill(username);
+  await page.locator('.ts-dropdown .option', { hasText: exactName(username) }).first().click();
+  await page.keyboard.press('Escape').catch(() => {});
+  // Escape 가 모달까지 닫으면 안 된다 → 모달 유지 확인
+  await expect(m).toBeVisible();
+  await m.locator('#user-modal-add-roleselector').selectOption({ label: role });
+  await m.getByRole('button', { name: 'Confirm' }).click();
+  await expect(m, 'Add/Assign user 팝업 닫힘').toBeHidden({ timeout: 30_000 });
+}
+
+/** Members 탭에서 해당 사용자 행만 체크 → ⌄ Unassign Members → Confirm */
+export async function unassignMember(page: Page, username: string, role?: string) {
+  const forbidden = ['mcmp', '<protected-user>', 'iam01', 'workflow01', 'app01', 'monitor01', 'cost01', 'cost02', 'infra01'];
+  if (forbidden.includes(username)) throw new Error(`해제 금지 사용자: ${username}`);
+  const checked = page.locator('#WorkspacesUserInfo-table .tabulator-row input[type="checkbox"]:checked');
+  expect(await checked.count(), 'Unassign 전 체크된 멤버 없음').toBe(0);
+  await checkRow(memberRow(page, username, role).first());
+  expect(await checked.count(), `체크된 멤버는 ${username} 하나`).toBe(1);
+  const pane = page.locator('#workspace-members');
+  await openDropdownItem(pane, /Unassign Members/);
+  const modal = page.locator('#commonDefaultModal');
+  await expect(modal).toBeVisible();
+  test.info().annotations.push({ type: 'confirm-modal', description: (await modal.innerText()).replace(/\s+/g, ' ').trim() });
+  const resp = page.waitForResponse((r) => r.url().includes('/api/mc-iam-manager/removeWorkspaceRole'), { timeout: 30_000 }).catch(() => null);
+  await modal.locator('#commonDefaultModal-confirm-btn').click();
+  const r = await resp;
+  const desc = r ? `${r.status()} ${r.request().postData()} → ${(await r.text().catch(() => '')).slice(0, 200)}` : '(요청 없음)';
+  test.info().annotations.push({ type: 'unassign-api', description: desc });
+  await page.waitForTimeout(2000);
+  return r?.ok() ?? false;
+}
+
+// ---------------- Roles ----------------
+export const roleRow = (page: Page, name: string) => page.locator('#roles-table .tabulator-row').filter({ has: page.getByRole('gridcell', { name, exact: true }) });
+
+export async function gotoRoles(page: Page, url: string) {
+  await page.goto(url);
+  for (let attempt = 1; ; attempt++) {
+    if (await roleRow(page, 'admin').first().waitFor({ timeout: 30_000 }).then(() => true, () => false)) break;
+    if (attempt >= 3) throw new Error('Roles 목록(admin)이 90초 동안 표시되지 않음');
+    test.info().annotations.push({ type: 'list-retry', description: `시도 ${attempt}: Roles 목록 미표시 → 새로고침` });
+    await page.reload();
+  }
+  const sizeSel = page.locator('select.tabulator-page-size').first();
+  if (await sizeSel.count()) {
+    const vals = (await sizeSel.locator('option').evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value))).filter((v) => /^\d+$/.test(v));
+    const max = vals.sort((a, b) => Number(b) - Number(a))[0];
+    if (max) await sizeSel.selectOption(max);
+  }
+  await page.waitForTimeout(1000);
+}
+
+/** 역할 행 클릭 → Role Detail 표시 */
+export async function openRole(page: Page, name: string) {
+  await roleRow(page, name).first().getByRole('gridcell', { name, exact: true }).click();
+  await expect(page.locator('#role-detail-rolename-text'), `Role Detail [${name}]`).toHaveText(name, { timeout: 20_000 });
+}
+
+/** 선택된 역할 Delete (iv9role 만 허용) */
+export async function deleteRole(page: Page, url: string, name: string) {
+  if (!DELETABLE_ROLES.includes(name)) throw new Error(`삭제 금지 Role: ${name}`);
+  await gotoRoles(page, url);
+  if (!(await roleRow(page, name).count())) return false;
+  await openRole(page, name);
+  const card = page.locator('.card').filter({ has: page.locator('#roles-table') }).first();
+  await openDropdownItem(card, /^\s*Delete\s*$/);
+  const modal = page.locator('#commonDefaultModal');
+  await expect(modal).toBeVisible();
+  test.info().annotations.push({ type: 'confirm-modal', description: (await modal.innerText()).replace(/\s+/g, ' ').trim() });
+  // 확인 직전 Role Detail 이 여전히 삭제 대상인지 재확인
+  await expect(page.locator('#role-detail-rolename-text')).toHaveText(name);
+  await modal.locator('#commonDefaultModal-confirm-btn').click();
+  await expect(roleRow(page, name), `${name} 삭제됨`).toHaveCount(0, { timeout: 30_000 });
+  return true;
+}
+
+// ---------------- Users > User Info > Workspace 카드 ----------------
+/** Users 화면에서 사용자 행 클릭 → User Info 표시 → Workspace 카드 이름 목록 반환 */
+export async function userWorkspaces(page: Page, u: { name: string; email: string }) {
+  await page.getByRole('gridcell', { name: u.name, exact: true }).first().click();
+  await expect(page.getByText(`[${u.name}]`).first(), 'User Info 표시').toBeVisible({ timeout: 20_000 });
+  await page.waitForTimeout(2500); // Workspace 카드는 별도 요청으로 채워진다
+  const names = (await page.locator('#workspace-roles-names').innerText()).split('\n').map((s) => s.trim()).filter((s) => s && s !== '-');
+  return names;
+}
+````
+
 ## lib/k8s.ts
 
 해시 `30879d5b` · 75줄
@@ -4861,145 +5247,9 @@ export async function deleteClusterFromList(page: Page, name: string): Promise<s
 }
 ````
 
-## lib/menu-access.ts
-
-해시 `1aab1499` · 128줄
-
-메뉴 URL 직접 접근 점검 (IV1_S13~S16 / TC-IAM-044~047). 로그인한 세션으로 사용자 메뉴(`GetAllAvailableMenus`)·전체 메뉴(`Getmenuresources`)를 조회해 사이드바와 같은 규칙으로 화면 URL 을 계산하고, 로그인 직후 화면과 전체 화면 메뉴의 직접 접근 결과(열림 / `/auth/unauthorized#menuNotAllowed` / 첫 메뉴 이동)를 판정한다. 기대값을 하드코딩하지 않아 역할 메뉴가 바뀌어도 그대로 쓴다.
-
-````ts
-import type { Page } from '@playwright/test';
-import { test, expect } from './fixtures';
-import { loginAndSettle } from './ui';
-import { USERS, pwOf } from './data';
-
-/**
- * 메뉴 URL 직접 접근 (IV1_S13~S16 / TC-IAM-044~047, WEB-BUG-126 수정 기준 2026-10-15).
- * 기준: 사용자 메뉴(GetAllAvailableMenus)에 있는 화면은 URL 직접 입력으로 열리고,
- *       전체 메뉴(Getmenuresources)에는 있지만 사용자 메뉴에 없는 화면은 /auth/unauthorized#menuNotAllowed 로 이동한다.
- *       로그인 직후 기본 화면(Infra Workloads)이 사용자 메뉴에 없으면 사이드바 순서상 첫 메뉴 화면으로 이동한다.
- * 기대값은 하드코딩하지 않고 로그인한 세션으로 메뉴를 조회해 계산한다(역할 메뉴가 바뀌어도 그대로 쓸 수 있다).
- * 화면 안 버튼·IAM API 권한(예: operator 의 GetRoleList 조회)은 이 시나리오 범위가 아니다.
- */
-export const MENU_ACCESS_USERS: Record<string, { id: string; tc: string }> = {
-  IV1_S13: { id: 'workflow01', tc: 'TC-IAM-044' },
-  IV1_S14: { id: 'monitor01', tc: 'TC-IAM-045' },
-  IV1_S15: { id: 'cost01', tc: 'TC-IAM-046' },
-  IV1_S16: { id: 'cost02', tc: 'TC-IAM-047' },
-};
-
-export const DEFAULT_PAGE = '/webconsole/operations/manage/workloads/infraworkloads';
-export const DENIED_PAGE = '/auth/unauthorized';
-
-interface IamMenu {
-  id: string; parentId?: string; displayName?: string; path?: string; viewType?: string;
-  isAction?: boolean | string; priority?: number; menuNumber?: number;
-}
-export interface MenuPage { id: string; name: string; href: string; trail: string }
-
-async function iamMenus(page: Page, operationId: string): Promise<IamMenu[]> {
-  const r = await page.request.post(`/api/mc-iam-manager/${operationId}`, { data: {} });
-  expect(r.ok(), `${operationId} HTTP ${r.status()}`).toBe(true);
-  return (await r.json()).responseData ?? [];
-}
-
-/** 사이드바(sidebar.js resolveMenuHref)와 같은 규칙으로 화면 메뉴의 URL 을 사이드바 순서대로 만든다. popup·그룹 메뉴는 제외 */
-export function menuPages(menus: IamMenu[]): MenuPage[] {
-  const byId = new Map(menus.map((m) => [m.id, m]));
-  const parentOf = (m: IamMenu) => (m.parentId && m.parentId !== 'home' && byId.has(m.parentId) ? m.parentId : '');
-  const chain = (m: IamMenu) => {
-    const ids = [m.id];
-    for (let p = parentOf(m); p && !ids.includes(p); p = parentOf(byId.get(p)!)) ids.unshift(p);
-    return ids;
-  };
-  const hrefOf = (m: IamMenu) => {
-    const view = (m.viewType || 'local').toLowerCase();
-    if (view === 'popup') return '';
-    if (view === 'iframe') return `/webconsole/_view/${m.id}`;
-    return m.path ? `/webconsole/${m.path.replace(/^\/+|\/+$/g, '')}` : `/webconsole/${chain(m).join('/')}`;
-  };
-  const children = new Map<string, IamMenu[]>();
-  for (const m of menus) children.set(parentOf(m), [...(children.get(parentOf(m)) ?? []), m]);
-  const pages: MenuPage[] = [];
-  const walk = (parent: string) => {
-    const list = [...(children.get(parent) ?? [])].sort((a, b) => (a.priority ?? 0) - (b.priority ?? 0) || (a.menuNumber ?? 0) - (b.menuNumber ?? 0));
-    for (const m of list) {
-      const href = hrefOf(m);
-      if (href && String(m.isAction).toLowerCase() === 'true') {
-        pages.push({ id: m.id, name: m.displayName ?? m.id, href, trail: chain(m).map((id) => byId.get(id)?.displayName ?? id).join(' > ') });
-      }
-      walk(m.id);
-    }
-  };
-  walk('');
-  return pages;
-}
-
-/** URL 을 직접 입력했을 때 도착한 곳: 'open'(그대로) / 'blocked'(Unauthorized) / 그 밖의 도착 경로 */
-async function visit(page: Page, href: string): Promise<string> {
-  await page.goto(href, { waitUntil: 'domcontentloaded' });
-  const u = new URL(page.url());
-  if (u.pathname.replace(/\/$/, '') === href) return 'open';
-  if (u.pathname.startsWith(DENIED_PAGE)) return u.hash === '#menuNotAllowed' ? 'blocked' : `unauthorized${u.hash}`;
-  return u.pathname;
-}
-
-export function menuAccessTest(scn: keyof typeof MENU_ACCESS_USERS) {
-  const { id, tc } = MENU_ACCESS_USERS[scn];
-  const role = USERS.find((u) => u.id === id)?.role ?? '';
-  test(`${scn} ${tc} 역할 ${role}: ${id} 메뉴 URL 직접 접근 — 메뉴에 있는 화면만 열림`, async ({ page }) => {
-    test.setTimeout(10 * 60_000);
-    let pages: MenuPage[] = [];
-    let mine = new Set<string>();
-
-    await test.step(`1. ${id} 로그인`, () => loginAndSettle(page, id, pwOf(id)));
-
-    await test.step('2. 사용자 메뉴(GetAllAvailableMenus)·전체 메뉴(Getmenuresources) 조회 → 화면 URL 계산', async () => {
-      mine = new Set((await iamMenus(page, 'GetAllAvailableMenus')).map((m) => m.id));
-      pages = menuPages(await iamMenus(page, 'Getmenuresources'));
-      expect(pages.length, '화면 메뉴').toBeGreaterThan(0);
-      const allowed = pages.filter((p) => mine.has(p.id)).length;
-      test.info().annotations.push({ type: 'menus', description: `화면 메뉴 ${pages.length}개 중 사용자 메뉴 ${allowed}개 (사용자 메뉴 항목 ${mine.size}개)` });
-    });
-
-    // Infra Workloads(기본 화면)가 메뉴에 없는 사용자는 Unauthorized 대신 사이드바 첫 메뉴 화면으로 이동한다
-    let firstPage = '';
-
-    await test.step('3. 로그인 직후 화면: Infra Workloads, 메뉴에 없으면 사이드바 첫 메뉴 화면 (Unauthorized 아님)', async () => {
-      firstPage = pages.find((p) => mine.has(p.id))?.href ?? '';
-      const expected = mine.has('infraworkloads') ? DEFAULT_PAGE : firstPage;
-      await page.goto('/', { waitUntil: 'domcontentloaded' });
-      const landed = new URL(page.url()).pathname;
-      test.info().annotations.push({ type: 'landing', description: `${landed} (기대 ${expected})` });
-      await page.screenshot({ path: test.info().outputPath(`${scn}-landing.png`) });
-      expect(landed).toBe(expected);
-    });
-
-    await test.step('4. 화면 메뉴 URL 을 하나씩 직접 입력 → 메뉴에 있으면 열림, 없으면 /auth/unauthorized#menuNotAllowed (기본 화면은 첫 메뉴로 이동)', async () => {
-      const rows: string[] = [];
-      for (const p of pages) {
-        const expected = mine.has(p.id) ? 'open' : p.href === DEFAULT_PAGE ? firstPage : 'blocked';
-        const actual = await visit(page, p.href);
-        const label = expected === 'open' ? '열림' : expected === 'blocked' ? '막힘' : '첫 메뉴';
-        rows.push(`${actual === expected ? 'OK' : 'NG'} ${label} ${p.trail} ${p.href}${actual === expected ? '' : ` → ${actual}`}`);
-        expect.soft(actual, `${p.trail} (${p.href})`).toBe(expected);
-        if (expected === 'blocked' && actual === 'blocked' && !rows.some((r) => r.startsWith('SHOT'))) {
-          await page.screenshot({ path: test.info().outputPath(`${scn}-blocked.png`) });
-          rows.push(`SHOT ${p.href}`);
-        }
-      }
-      const result = rows.filter((r) => !r.startsWith('SHOT'));
-      const count = (label: string) => result.filter((r) => r.includes(` ${label} `)).length;
-      test.info().annotations.push({ type: 'access', description: `열림 ${count('열림')} · 막힘 ${count('막힘')} · 첫 메뉴 이동 ${count('첫 메뉴')} · 불일치 ${result.filter((r) => r.startsWith('NG')).length}` });
-      await test.info().attach(`${scn}-access.txt`, { body: result.join('\n'), contentType: 'text/plain' });
-    });
-  });
-}
-````
-
 ## lib/projects.ts
 
-해시 `92fbb0b8` · 52줄
+해시 `511e5237` · 63줄
 
 ````ts
 import { test, expect } from './fixtures';
@@ -5018,10 +5268,20 @@ export const PROTECTED = ['default', 'p1', 'system'];
 export const projectRow = (page: Page, name: string): Locator =>
   page.locator('.tabulator-row').filter({ has: page.locator('[tabulator-field="name"]', { hasText: new RegExp(`^\\s*${name}\\s*$`) }) });
 
+/** 목록이 10개를 넘으면 기본 page size(10)로는 2페이지로 밀린다(2026-10-19 Projects 11개 → ptmp 미표시) → 가장 큰 page size 선택 */
+export async function projectsAllRows(page: Page) {
+  const ps = page.locator('.tabulator-page-size').first();
+  if (!(await ps.count())) return;
+  const vals = await ps.locator('option').evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value).filter(Boolean));
+  const max = vals.sort((a, b) => Number(b) - Number(a))[0];
+  if (max) { await ps.selectOption(max).catch(() => {}); await page.waitForTimeout(1000); }
+}
+
 export async function openProjects(page: Page) {
   await loginAsAdmin(page);
   await page.goto(PROJECTS_URL);
   await page.getByRole('gridcell', { name: 'default', exact: true }).first().waitFor({ timeout: 60_000 });
+  await projectsAllRows(page);
   await page.waitForTimeout(2000);
 }
 
@@ -5033,11 +5293,12 @@ export async function ensureTempProject(page: Page, name = TEMP_PROJECT) {
   const m = page.locator('#modal-project-add');
   await expect(m).toBeVisible();
   await m.locator('#add-project-name').fill(name);
-  await m.locator('#add-project-description').fill('임시 Project (IV3_S26~S28 테스트용)');
+  await m.locator('#add-project-description').fill('임시 Project (TC-IAM-055~S28 테스트용)');
   await m.getByRole('button', { name: 'Save' }).click();
   await expect(m).toBeHidden({ timeout: 30_000 });
   await page.goto(PROJECTS_URL);
   await page.getByRole('gridcell', { name: 'default', exact: true }).first().waitFor({ timeout: 60_000 });
+  await projectsAllRows(page);
   await expect(projectRow(page, name), `목록에 ${name}`).toHaveCount(1, { timeout: 60_000 });
   test.info().annotations.push({ type: 'created', description: `임시 Project ${name} 생성(ws01 할당)` });
   return true;
@@ -5057,7 +5318,7 @@ export async function protectedStillThere(page: Page) {
 
 ## lib/reco.ts
 
-해시 `fb58a69b` · 76줄
+해시 `fcb92183` · 76줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -5065,7 +5326,7 @@ import type { Page } from '@playwright/test';
 import type { Csp } from './data';
 import { INFRA_INPUT, gotoInfraList } from './infra';
 
-// Add Infra > + NodeGroup 의 Node Recommendation / Image Recommendation 팝업 확인용 헬퍼 (IV3_S23, IV3_S24).
+// Add Infra > + NodeGroup 의 Node Recommendation / Image Recommendation 팝업 확인용 헬퍼 (TC-INFRA-016, TC-INFRA-017).
 // 생성하지 않는다: 팝업에서 조회/선택만 하고 Add Infra 는 저장 없이 끝낸다.
 // 셀렉터 근거: lib/infra.ts addNodeGroup (2026-10-02/10-06 프로브) + 2026-10-06 Node Recommendation 팝업 프로브
 //   #assistRecommendSpecConnectionName(Priority Option/Limit(location): seoul/london/newyork), #spec-provider-{id},
@@ -5139,7 +5400,7 @@ export { expect };
 
 ## lib/resources.ts
 
-해시 `c011a892` · 229줄
+해시 `6de70ee9` · 229줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -5178,7 +5439,7 @@ export const VNET_BILLED = new Set(['NHNCloud']);
 
 /**
  * VPC 신규 생성이 불가능한 CSP(2026-10-08 NCP: PostVNet 500 returnCode 1015009 'You can no longer create a product').
- * IV2_S07 의 Resource Sync 로 가져온 기존 VPC / SG 를 사용한다(신규 생성 안 함, 없으면 SKIP).
+ * TC-INFRA-014 의 Resource Sync 로 가져온 기존 VPC / SG 를 사용한다(신규 생성 안 함, 없으면 SKIP).
  */
 export const SYNCED_ONLY = new Set(['NCP']);
 
@@ -5214,7 +5475,7 @@ async function fillRule(page: Page, i: number, port: string) {
 export const nameOf = (kind: ResKind, c: Csp) => ({ vnet: vnetName, sg: sgName, key: keyName, disk: diskName })[kind](c);
 
 /**
- * 리소스 생성 → 목록 표시 → CSP 필터 확인 (IV2_S01~S04 공통).
+ * 리소스 생성 → 목록 표시 → CSP 필터 확인 (TC-INFRA-007~S04 공통).
  * 이미 같은 이름이 있으면(재실행/이전 사전점검 잔존) 생성은 건너뛰고 목록·필터만 검증한다(annotation: preexisting).
  */
 export async function createListFilter(page: Page, c: Csp, kind: ResKind) {
@@ -5272,8 +5533,8 @@ export async function createListFilter(page: Page, c: Csp, kind: ResKind) {
       }
       const vpcOpt = dlg.locator('#create-sg-vnet-select option', { hasText: vpcLabel });
       if (!(await vpcOpt.waitFor({ state: 'attached', timeout: 30_000 }).then(() => true, () => false))) {
-        test.info().annotations.push({ type: 'blocked', description: `VPC 선택 목록에 ${vpcLabel} 없음(선행 IV2_S01 vNet 미생성)` });
-        throw new Error(`BLOCKED: VPC 선택 목록에 ${vpcLabel} 없음(선행 IV2_S01 실패)`);
+        test.info().annotations.push({ type: 'blocked', description: `VPC 선택 목록에 ${vpcLabel} 없음(선행 TC-INFRA-007 vNet 미생성)` });
+        throw new Error(`BLOCKED: VPC 선택 목록에 ${vpcLabel} 없음(선행 TC-INFRA-007 실패)`);
       }
       await dlg.locator('#create-sg-vnet-select').selectOption({ label: vpcLabel });
       await dlg.locator('#create-sg-name').fill(name);
@@ -5374,10 +5635,11 @@ export async function filterByProvider(page: Page, prov: string, name: string) {
 
 ## lib/roles.ts
 
-해시 `9c919115` · 94줄
+해시 `715aed48` · 129줄
 
 ````ts
 import fs from 'node:fs';
+import { oldOf } from './tc-map';
 import path from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
@@ -5386,7 +5648,7 @@ import { USERS, pwOf } from './data';
 import { URL_GROUPS, URL_USERS, URL_ROLES } from './forms';
 
 /**
- * 역할(role)별 메뉴 노출 / 타 메뉴 직접 접근 (IV1_S05~S09, IV1_S13~S16 이 공유).
+ * 역할(role)별 메뉴 노출 / 타 메뉴 직접 접근 (TC-IAM-039~S09, TC-IAM-044~S16 이 공유).
  * 2026-10-01 사전점검 결과 메뉴는 팀이 아니라 "역할" 기준이므로 역할별 대표 사용자 1명으로 검증한다.
  * 메뉴 기대값은 tests/baseline/menus.{user}.json 에 저장해 비교한다(없으면 첫 실행에서 생성 → 사람이 검토).
  */
@@ -5395,17 +5657,50 @@ const user = (id: string) => USERS.find((u) => u.id === id)!;
 
 /** 시나리오 번호 -> 대표 사용자 */
 export const MENU_USERS: Record<string, string> = {
-  IV1_S05: 'iam01', IV1_S06: 'workflow01', IV1_S07: 'monitor01', IV1_S08: 'cost01', IV1_S09: 'cost02',
+  'TC-IAM-039': 'iam01', 'TC-IAM-040': 'workflow01', 'TC-IAM-041': 'monitor01', 'TC-IAM-042': 'cost01', 'TC-IAM-043': 'cost02',
 };
 export const ACCESS_USERS: Record<string, string> = {
-  IV1_S13: 'workflow01', IV1_S14: 'monitor01', IV1_S15: 'cost01', IV1_S16: 'cost02',
+  'TC-IAM-044': 'workflow01', 'TC-IAM-045': 'monitor01', 'TC-IAM-046': 'cost01', 'TC-IAM-047': 'cost02',
 };
+
+/**
+ * 좌측 메뉴(aside)의 접힌 그룹(.nav-item.dropdown 의 .nav-link.dropdown-toggle)을 위에서부터 하나씩 펼쳐 하위 메뉴를 영상에 보인다.
+ * 그룹을 펼치면 다른 그룹이 닫힐 수 있어(Bootstrap dropdown) 그룹마다 펼친 상태로 잠시 머문다. 하위에 또 접힌 그룹이 있으면 이어서 펼친다.
+ * 2026-10-19 탐색: 열린 그룹은 li 에 'show' 클래스, 하위 목록은 div.dropdown-menu(.show)
+ */
+export async function expandSideMenus(page: Page, holdMs = 1500) {
+  const seen = new Set<string>();
+  for (let round = 0; round < 40; round++) {
+    const toggles = page.locator('aside .nav-link.dropdown-toggle:visible, aside .dropdown-item.dropdown-toggle:visible');
+    const n = await toggles.count();
+    let clicked = false;
+    for (let i = 0; i < n; i++) {
+      const t = toggles.nth(i);
+      const name = `${(await t.getAttribute('name')) ?? ''}|${(await t.innerText().catch(() => '')).trim()}`;
+      if (seen.has(name)) continue;
+      seen.add(name);
+      const open = await t.evaluate((el) => el.classList.contains('show') || !!el.closest('li')?.classList.contains('show'));
+      if (!open) await t.click().catch(() => {});
+      await page.waitForTimeout(holdMs);
+      const items = await t.evaluate((el) => {
+        const menu = el.closest('li, .dropdown')?.querySelector('.dropdown-menu') as HTMLElement | null;
+        return menu ? [...menu.querySelectorAll('a.dropdown-item')].map((a) => (a as HTMLElement).innerText.trim()).filter(Boolean) : [];
+      });
+      test.info().annotations.push({ type: `menu ${name.split('|')[1] || name}`, description: items.join(', ') || '(하위 없음)' });
+      clicked = true;
+      break; // 펼치면 목록이 바뀌므로 다시 찾는다
+    }
+    if (!clicked) break;
+  }
+}
 
 export function menuTest(scn: keyof typeof MENU_USERS) {
   const u = user(MENU_USERS[scn]);
-  test(`${scn} 역할 ${u.role}: ${u.id} 로그인 -> 노출 메뉴 확인`, async ({ page }) => {
-    await loginAndSettle(page, u.id, pwOf(u.id));
+  test(`${scn} 역할 ${u.role}: ${u.id} 로그인 -> 노출 메뉴 확인 (구 ${oldOf(scn)})`, async ({ page }) => {
+    await loginAndSettle(page, u.id, pwOf(u.id)); // 로그인 후 Workspace 선택 confirm 은 여기서 닫힘(dismissWorkspaceCheck)
     await selectWorkspaceProject(page, 'ws01', 'default');
+    // 2026-10-19 사용자 지시: 좌측 메뉴의 접힌 그룹을 하나씩 펼쳐 역할에 맞는 메뉴가 보이는지 확인(영상에 남김)
+    await expandSideMenus(page);
     const menus = await menuSnapshot(page);
     expect(menus.length).toBeGreaterThan(0);
 
@@ -5417,6 +5712,7 @@ export function menuTest(scn: keyof typeof MENU_USERS) {
     } else {
       expect(menus).toEqual(JSON.parse(fs.readFileSync(file, 'utf-8')));
     }
+    await page.waitForTimeout(3000); // 확인 후 3초 뒤 종료(2026-10-19 사용자 지시)
   });
 }
 
@@ -5451,14 +5747,14 @@ async function accessDenied(page: Page, url: string, api: string): Promise<{ den
 
 /**
  * 기준(사용자 지시, 2026-10-02): 좌측 메뉴에 있는 화면은 직접 URL 로도 열려야 하고, 메뉴에 없는 화면은 직접 접근이 막혀야 한다.
- * 메뉴 여부는 IV1_S05~S09 가 만든 tests/baseline/menus.{id}.json 으로 판단한다.
+ * 메뉴 여부는 TC-IAM-039~S09 가 만든 tests/baseline/menus.{id}.json 으로 판단한다.
  * 화면 안 버튼(Add Role 등)의 동작은 별도 policy 로 제어할 기능(미구현)이므로 여기서 검증하지 않는다.
  */
 export function accessTest(scn: keyof typeof ACCESS_USERS) {
   const u = user(ACCESS_USERS[scn]);
-  test(`${scn} 역할 ${u.role}: ${u.id} 타 메뉴 URL 직접 접근 (예상실패)`, async ({ page }) => {
+  test(`${scn} 역할 ${u.role}: ${u.id} 타 메뉴 URL 직접 접근 (예상실패) (구 ${oldOf(scn)})`, async ({ page }) => {
     const file = path.join(BASELINE_DIR, `menus.${u.id}.json`);
-    if (!fs.existsSync(file)) throw new Error(`메뉴 기준 없음: ${file} (IV1_S05~S09 를 먼저 실행)`);
+    if (!fs.existsSync(file)) throw new Error(`메뉴 기준 없음: ${file} (TC-IAM-039~S09 를 먼저 실행)`);
     const menuHrefs = new Set((JSON.parse(fs.readFileSync(file, 'utf-8')) as string[]).map((m) => m.split(' -> ')[1]));
 
     await loginAndSettle(page, u.id, pwOf(u.id));
@@ -5487,14 +5783,14 @@ export const REC_PREFIX = RUN_TAG ? `${RUN_TAG}_` : '';
 
 ## lib/sync.ts
 
-해시 `f9da44d1` · 128줄
+해시 `2fae36b9` · 128줄
 
 ````ts
 import { test, expect } from './fixtures';
 import type { Page } from '@playwright/test';
 import { selectWorkspaceProject, toasts } from './ui';
 
-// Cloud Resources > Resource Sync 화면 헬퍼 (2026-10-08 AWS/NHN/NCP 프로브로 확인 — 조건 입력은 IV2_S06 NHN 기준과 같다)
+// Cloud Resources > Resource Sync 화면 헬퍼 (2026-10-08 AWS/NHN/NCP 프로브로 확인 — 조건 입력은 TC-INFRA-013 NHN 기준과 같다)
 //  - 조건: radio name=query-provider-radio / query-restype-radio, 체크박스 value=<provider>(첫째=Provider, 둘째=Connection 그룹), <connection>, vNet/securityGroup/...
 //  - 'CSP Resource Sync Status' 표: 'Fetching resource status...' 후 연결별 행, 행 체크박스로 연결 선택(행 클릭은 Connection Detail 만)
 //  - Run Sync: #sync-ns, radio name=provider-radio / restype-radio, 연결을 고르면 Target Provider 가 자동 체크, 실행 시 브라우저 확인창
@@ -5619,9 +5915,1619 @@ export async function listProviderRows(page: Page, url: string, prov: string) {
 }
 ````
 
+## lib/tc-map.ts
+
+해시 `561ec990` · 1604줄
+
+````ts
+// spec 이름 TC-ID 통일(2026-10-22) 대응표 — docs/drive-sync/대응표_spec이름_TC통일_20261022.tsv 에서 생성. TC-ID → 구 번호·spec 경로
+export const TC_MAP: Record<string, { old: string; file: string; oldFile: string; fw: string }> = {
+ "TC-INFRA-059": {
+  "old": "CL_S01",
+  "file": "tests/infra/TC-INFRA-059.spec.ts",
+  "oldFile": "tests/cl/CL_S01.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-056": {
+  "old": "CL_S02",
+  "file": "tests/infra/TC-INFRA-056.spec.ts",
+  "oldFile": "tests/cl/CL_S02.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-ADMIN-001": {
+  "old": "IV0_S01",
+  "file": "tests/admin/TC-ADMIN-001.spec.ts",
+  "oldFile": "tests/iv0/IV0_S01.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-002": {
+  "old": "IV0_S02",
+  "file": "tests/admin/TC-ADMIN-002.spec.ts",
+  "oldFile": "tests/iv0/IV0_S02.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-003": {
+  "old": "IV0_S03",
+  "file": "tests/admin/TC-ADMIN-003.spec.ts",
+  "oldFile": "tests/iv0/IV0_S03.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-004": {
+  "old": "IV0_S04",
+  "file": "tests/admin/TC-ADMIN-004.spec.ts",
+  "oldFile": "tests/iv0/IV0_S04.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-005": {
+  "old": "IV0_S05",
+  "file": "tests/admin/TC-ADMIN-005.spec.ts",
+  "oldFile": "tests/iv0/IV0_S05.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-006": {
+  "old": "IV0_S06",
+  "file": "tests/admin/TC-ADMIN-006.spec.ts",
+  "oldFile": "tests/iv0/IV0_S06.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-007": {
+  "old": "IV0_S07",
+  "file": "tests/admin/TC-ADMIN-007.spec.ts",
+  "oldFile": "tests/iv0/IV0_S07.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-008": {
+  "old": "IV0_S08",
+  "file": "tests/admin/TC-ADMIN-008.spec.ts",
+  "oldFile": "tests/iv0/IV0_S08.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-009": {
+  "old": "IV0_S09",
+  "file": "tests/admin/TC-ADMIN-009.spec.ts",
+  "oldFile": "tests/iv0/IV0_S09.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-010": {
+  "old": "IV0_S10",
+  "file": "tests/admin/TC-ADMIN-010.spec.ts",
+  "oldFile": "tests/iv0/IV0_S10.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-011": {
+  "old": "IV0_S11",
+  "file": "tests/admin/TC-ADMIN-011.spec.ts",
+  "oldFile": "tests/iv0/IV0_S11.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-012": {
+  "old": "IV0_S12",
+  "file": "tests/admin/TC-ADMIN-012.spec.ts",
+  "oldFile": "tests/iv0/IV0_S12.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-013": {
+  "old": "IV0_S13",
+  "file": "tests/admin/TC-ADMIN-013.spec.ts",
+  "oldFile": "tests/iv0/IV0_S13.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-014": {
+  "old": "IV0_S14",
+  "file": "tests/admin/TC-ADMIN-014.spec.ts",
+  "oldFile": "tests/iv0/IV0_S14.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-015": {
+  "old": "IV0_S15",
+  "file": "tests/admin/TC-ADMIN-015.spec.ts",
+  "oldFile": "tests/iv0/IV0_S15.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-016": {
+  "old": "IV0_S16",
+  "file": "tests/admin/TC-ADMIN-016.spec.ts",
+  "oldFile": "tests/iv0/IV0_S16.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-017": {
+  "old": "IV0_S17",
+  "file": "tests/admin/TC-ADMIN-017.spec.ts",
+  "oldFile": "tests/iv0/IV0_S17.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-018": {
+  "old": "IV0_S18",
+  "file": "tests/admin/TC-ADMIN-018.spec.ts",
+  "oldFile": "tests/iv0/IV0_S18.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-019": {
+  "old": "IV0_S19",
+  "file": "tests/admin/TC-ADMIN-019.spec.ts",
+  "oldFile": "tests/iv0/IV0_S19.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-020": {
+  "old": "IV0_S20",
+  "file": "tests/admin/TC-ADMIN-020.spec.ts",
+  "oldFile": "tests/iv0/IV0_S20.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-021": {
+  "old": "IV0_S21",
+  "file": "tests/admin/TC-ADMIN-021.spec.ts",
+  "oldFile": "tests/iv0/IV0_S21.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-022": {
+  "old": "IV0_S22",
+  "file": "tests/admin/TC-ADMIN-022.spec.ts",
+  "oldFile": "tests/iv0/IV0_S22.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-023": {
+  "old": "IV0_S23",
+  "file": "tests/admin/TC-ADMIN-023.spec.ts",
+  "oldFile": "tests/iv0/IV0_S23.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-024": {
+  "old": "IV0_S24",
+  "file": "tests/admin/TC-ADMIN-024.spec.ts",
+  "oldFile": "tests/iv0/IV0_S24.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-025": {
+  "old": "IV0_S25",
+  "file": "tests/admin/TC-ADMIN-025.spec.ts",
+  "oldFile": "tests/iv0/IV0_S25.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-ADMIN-026": {
+  "old": "IV0_S26",
+  "file": "tests/admin/TC-ADMIN-026.spec.ts",
+  "oldFile": "tests/iv0/IV0_S26.spec.ts",
+  "fw": "mc-admin-cli"
+ },
+ "TC-IAM-021": {
+  "old": "IV1_S01",
+  "file": "tests/iam/TC-IAM-021.spec.ts",
+  "oldFile": "tests/iv1/IV1_S01.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-013": {
+  "old": "IV1_S02",
+  "file": "tests/iam/TC-IAM-013.spec.ts",
+  "oldFile": "tests/iv1/IV1_S02.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-005": {
+  "old": "IV1_S03",
+  "file": "tests/iam/TC-IAM-005.spec.ts",
+  "oldFile": "tests/iv1/IV1_S03.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-006": {
+  "old": "IV1_S04",
+  "file": "tests/iam/TC-IAM-006.spec.ts",
+  "oldFile": "tests/iv1/IV1_S04.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-039": {
+  "old": "IV1_S05",
+  "file": "tests/iam/TC-IAM-039.spec.ts",
+  "oldFile": "tests/iv1/IV1_S05.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-040": {
+  "old": "IV1_S06",
+  "file": "tests/iam/TC-IAM-040.spec.ts",
+  "oldFile": "tests/iv1/IV1_S06.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-041": {
+  "old": "IV1_S07",
+  "file": "tests/iam/TC-IAM-041.spec.ts",
+  "oldFile": "tests/iv1/IV1_S07.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-042": {
+  "old": "IV1_S08",
+  "file": "tests/iam/TC-IAM-042.spec.ts",
+  "oldFile": "tests/iv1/IV1_S08.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-043": {
+  "old": "IV1_S09",
+  "file": "tests/iam/TC-IAM-043.spec.ts",
+  "oldFile": "tests/iv1/IV1_S09.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-008": {
+  "old": "IV1_S10",
+  "file": "tests/iam/TC-IAM-008.spec.ts",
+  "oldFile": "tests/iv1/IV1_S10.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-009": {
+  "old": "IV1_S11",
+  "file": "tests/iam/TC-IAM-009.spec.ts",
+  "oldFile": "tests/iv1/IV1_S11.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-023": {
+  "old": "IV1_S12",
+  "file": "tests/iam/TC-IAM-023.spec.ts",
+  "oldFile": "tests/iv1/IV1_S12.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-044": {
+  "old": "IV1_S13",
+  "file": "tests/iam/TC-IAM-044.spec.ts",
+  "oldFile": "tests/iv1/IV1_S13.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-045": {
+  "old": "IV1_S14",
+  "file": "tests/iam/TC-IAM-045.spec.ts",
+  "oldFile": "tests/iv1/IV1_S14.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-046": {
+  "old": "IV1_S15",
+  "file": "tests/iam/TC-IAM-046.spec.ts",
+  "oldFile": "tests/iv1/IV1_S15.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-047": {
+  "old": "IV1_S16",
+  "file": "tests/iam/TC-IAM-047.spec.ts",
+  "oldFile": "tests/iv1/IV1_S16.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-029": {
+  "old": "IV1_S17",
+  "file": "tests/iam/TC-IAM-029.spec.ts",
+  "oldFile": "tests/iv1/IV1_S17.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-030": {
+  "old": "IV1_S18",
+  "file": "tests/iam/TC-IAM-030.spec.ts",
+  "oldFile": "tests/iv1/IV1_S18.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-031": {
+  "old": "IV1_S19",
+  "file": "tests/iam/TC-IAM-031.spec.ts",
+  "oldFile": "tests/iv1/IV1_S19.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-026": {
+  "old": "IV1_S20",
+  "file": "tests/iam/TC-IAM-026.spec.ts",
+  "oldFile": "tests/iv1/IV1_S20.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-027": {
+  "old": "IV1_S21",
+  "file": "tests/iam/TC-IAM-027.spec.ts",
+  "oldFile": "tests/iv1/IV1_S21.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-017": {
+  "old": "IV1_S22",
+  "file": "tests/iam/TC-IAM-017.spec.ts",
+  "oldFile": "tests/iv1/IV1_S22.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-037": {
+  "old": "IV1_S23",
+  "file": "tests/iam/TC-IAM-037.spec.ts",
+  "oldFile": "tests/iv1/IV1_S23.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-016": {
+  "old": "IV1_S24",
+  "file": "tests/iam/TC-IAM-016.spec.ts",
+  "oldFile": "tests/iv1/IV1_S24.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-022": {
+  "old": "IV1_S25",
+  "file": "tests/iam/TC-IAM-022.spec.ts",
+  "oldFile": "tests/iv1/IV1_S25.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-025": {
+  "old": "IV1_S26",
+  "file": "tests/iam/TC-IAM-025.spec.ts",
+  "oldFile": "tests/iv1/IV1_S26.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-032": {
+  "old": "IV1_S27",
+  "file": "tests/iam/TC-IAM-032.spec.ts",
+  "oldFile": "tests/iv1/IV1_S27.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-036": {
+  "old": "IV1_S28",
+  "file": "tests/iam/TC-IAM-036.spec.ts",
+  "oldFile": "tests/iv1/IV1_S28.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-024": {
+  "old": "IV1_S29",
+  "file": "tests/iam/TC-IAM-024.spec.ts",
+  "oldFile": "tests/iv1/IV1_S29.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-028": {
+  "old": "IV1_S30",
+  "file": "tests/iam/TC-IAM-028.spec.ts",
+  "oldFile": "tests/iv1/IV1_S30.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-007": {
+  "old": "IV1_S31",
+  "file": "tests/iam/TC-IAM-007.spec.ts",
+  "oldFile": "tests/iv1/IV1_S31.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-INFRA-001": {
+  "old": "IV1_S32",
+  "file": "tests/infra/TC-INFRA-001.spec.ts",
+  "oldFile": "tests/iv1/IV1_S32.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-002": {
+  "old": "IV1_S33",
+  "file": "tests/infra/TC-INFRA-002.spec.ts",
+  "oldFile": "tests/iv1/IV1_S33.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-003": {
+  "old": "IV1_S34",
+  "file": "tests/infra/TC-INFRA-003.spec.ts",
+  "oldFile": "tests/iv1/IV1_S34.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-004": {
+  "old": "IV1_S35",
+  "file": "tests/infra/TC-INFRA-004.spec.ts",
+  "oldFile": "tests/iv1/IV1_S35.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-005": {
+  "old": "IV1_S36",
+  "file": "tests/infra/TC-INFRA-005.spec.ts",
+  "oldFile": "tests/iv1/IV1_S36.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-006": {
+  "old": "IV1_S37",
+  "file": "tests/infra/TC-INFRA-006.spec.ts",
+  "oldFile": "tests/iv1/IV1_S37.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-007": {
+  "old": "IV2_S01",
+  "file": "tests/infra/TC-INFRA-007.spec.ts",
+  "oldFile": "tests/iv2/IV2_S01.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-008": {
+  "old": "IV2_S02",
+  "file": "tests/infra/TC-INFRA-008.spec.ts",
+  "oldFile": "tests/iv2/IV2_S02.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-009": {
+  "old": "IV2_S03",
+  "file": "tests/infra/TC-INFRA-009.spec.ts",
+  "oldFile": "tests/iv2/IV2_S03.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-010": {
+  "old": "IV2_S04",
+  "file": "tests/infra/TC-INFRA-010.spec.ts",
+  "oldFile": "tests/iv2/IV2_S04.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-012": {
+  "old": "IV2_S05",
+  "file": "tests/infra/TC-INFRA-012.spec.ts",
+  "oldFile": "tests/iv2/IV2_S05.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-013": {
+  "old": "IV2_S06",
+  "file": "tests/infra/TC-INFRA-013.spec.ts",
+  "oldFile": "tests/iv2/IV2_S06.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-014": {
+  "old": "IV2_S07",
+  "file": "tests/infra/TC-INFRA-014.spec.ts",
+  "oldFile": "tests/iv2/IV2_S07.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-015": {
+  "old": "IV2_S08",
+  "file": "tests/infra/TC-INFRA-015.spec.ts",
+  "oldFile": "tests/iv2/IV2_S08.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-WF-007": {
+  "old": "IV3_S01",
+  "file": "tests/wf/TC-WF-007.spec.ts",
+  "oldFile": "tests/iv3/IV3_S01.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-INFRA-018": {
+  "old": "IV3_S02",
+  "file": "tests/infra/TC-INFRA-018.spec.ts",
+  "oldFile": "tests/iv3/IV3_S02.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-030": {
+  "old": "IV3_S03",
+  "file": "tests/infra/TC-INFRA-030.spec.ts",
+  "oldFile": "tests/iv3/IV3_S03.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-039": {
+  "old": "IV3_S04",
+  "file": "tests/infra/TC-INFRA-039.spec.ts",
+  "oldFile": "tests/iv3/IV3_S04.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-040": {
+  "old": "IV3_S05",
+  "file": "tests/infra/TC-INFRA-040.spec.ts",
+  "oldFile": "tests/iv3/IV3_S05.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-047": {
+  "old": "IV3_S06",
+  "file": "tests/infra/TC-INFRA-047.spec.ts",
+  "oldFile": "tests/iv3/IV3_S06.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-045": {
+  "old": "IV3_S07",
+  "file": "tests/infra/TC-INFRA-045.spec.ts",
+  "oldFile": "tests/iv3/IV3_S07.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-WF-009": {
+  "old": "IV3_S08",
+  "file": "tests/wf/TC-WF-009.spec.ts",
+  "oldFile": "tests/iv3/IV3_S08.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-WF-010": {
+  "old": "IV3_S09",
+  "file": "tests/wf/TC-WF-010.spec.ts",
+  "oldFile": "tests/iv3/IV3_S09.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-INFRA-019": {
+  "old": "IV3_S10",
+  "file": "tests/infra/TC-INFRA-019.spec.ts",
+  "oldFile": "tests/iv3/IV3_S10.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-WF-008": {
+  "old": "IV3_S11",
+  "file": "tests/wf/TC-WF-008.spec.ts",
+  "oldFile": "tests/iv3/IV3_S11.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-IAM-052": {
+  "old": "IV3_S12",
+  "file": "tests/iam/TC-IAM-052.spec.ts",
+  "oldFile": "tests/iv3/IV3_S12.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-WF-011": {
+  "old": "IV3_S13",
+  "file": "tests/wf/TC-WF-011.spec.ts",
+  "oldFile": "tests/iv3/IV3_S13.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-INFRA-011": {
+  "old": "IV3_S14",
+  "file": "tests/infra/TC-INFRA-011.spec.ts",
+  "oldFile": "tests/iv3/IV3_S14.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-041": {
+  "old": "IV3_S15",
+  "file": "tests/infra/TC-INFRA-041.spec.ts",
+  "oldFile": "tests/iv3/IV3_S15.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-043": {
+  "old": "IV3_S16",
+  "file": "tests/infra/TC-INFRA-043.spec.ts",
+  "oldFile": "tests/iv3/IV3_S16.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-022": {
+  "old": "IV3_S17",
+  "file": "tests/infra/TC-INFRA-022.spec.ts",
+  "oldFile": "tests/iv3/IV3_S17.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-023": {
+  "old": "IV3_S18",
+  "file": "tests/infra/TC-INFRA-023.spec.ts",
+  "oldFile": "tests/iv3/IV3_S18.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-024": {
+  "old": "IV3_S19",
+  "file": "tests/infra/TC-INFRA-024.spec.ts",
+  "oldFile": "tests/iv3/IV3_S19.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-034": {
+  "old": "IV3_S20",
+  "file": "tests/infra/TC-INFRA-034.spec.ts",
+  "oldFile": "tests/iv3/IV3_S20.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-033": {
+  "old": "IV3_S21",
+  "file": "tests/infra/TC-INFRA-033.spec.ts",
+  "oldFile": "tests/iv3/IV3_S21.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-025": {
+  "old": "IV3_S22",
+  "file": "tests/infra/TC-INFRA-025.spec.ts",
+  "oldFile": "tests/iv3/IV3_S22.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-016": {
+  "old": "IV3_S23",
+  "file": "tests/infra/TC-INFRA-016.spec.ts",
+  "oldFile": "tests/iv3/IV3_S23.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-017": {
+  "old": "IV3_S24",
+  "file": "tests/infra/TC-INFRA-017.spec.ts",
+  "oldFile": "tests/iv3/IV3_S24.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-042": {
+  "old": "IV3_S25",
+  "file": "tests/infra/TC-INFRA-042.spec.ts",
+  "oldFile": "tests/iv3/IV3_S25.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-IAM-055": {
+  "old": "IV3_S26",
+  "file": "tests/iam/TC-IAM-055.spec.ts",
+  "oldFile": "tests/iv3/IV3_S26.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-054": {
+  "old": "IV3_S27",
+  "file": "tests/iam/TC-IAM-054.spec.ts",
+  "oldFile": "tests/iv3/IV3_S27.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-056": {
+  "old": "IV3_S28",
+  "file": "tests/iam/TC-IAM-056.spec.ts",
+  "oldFile": "tests/iv3/IV3_S28.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-INFRA-046": {
+  "old": "IV3_S29",
+  "file": "tests/infra/TC-INFRA-046.spec.ts",
+  "oldFile": "tests/iv3/IV3_S29.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-044": {
+  "old": "IV3_S30",
+  "file": "tests/infra/TC-INFRA-044.spec.ts",
+  "oldFile": "tests/iv3/IV3_S30.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-060": {
+  "old": "IV3_S31",
+  "file": "tests/infra/TC-INFRA-060.spec.ts",
+  "oldFile": "tests/iv3/IV3_S31.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-061": {
+  "old": "IV3_S32",
+  "file": "tests/infra/TC-INFRA-061.spec.ts",
+  "oldFile": "tests/iv3/IV3_S32.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-WF-004": {
+  "old": "IV3_S33",
+  "file": "tests/wf/TC-WF-004.spec.ts",
+  "oldFile": "tests/iv3/IV3_S33.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-WF-001": {
+  "old": "IV3_S34",
+  "file": "tests/wf/TC-WF-001.spec.ts",
+  "oldFile": "tests/iv3/IV3_S34.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-WF-002": {
+  "old": "IV3_S35",
+  "file": "tests/wf/TC-WF-002.spec.ts",
+  "oldFile": "tests/iv3/IV3_S35.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-WF-003": {
+  "old": "IV3_S36",
+  "file": "tests/wf/TC-WF-003.spec.ts",
+  "oldFile": "tests/iv3/IV3_S36.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-WF-005": {
+  "old": "IV3_S37",
+  "file": "tests/wf/TC-WF-005.spec.ts",
+  "oldFile": "tests/iv3/IV3_S37.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-WF-006": {
+  "old": "IV3_S38",
+  "file": "tests/wf/TC-WF-006.spec.ts",
+  "oldFile": "tests/iv3/IV3_S38.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-WF-014": {
+  "old": "IV3_S39",
+  "file": "tests/wf/TC-WF-014.spec.ts",
+  "oldFile": "tests/iv3/IV3_S39.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-WF-015": {
+  "old": "IV3_S40",
+  "file": "tests/wf/TC-WF-015.spec.ts",
+  "oldFile": "tests/iv3/IV3_S40.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-WF-016": {
+  "old": "IV3_S41",
+  "file": "tests/wf/TC-WF-016.spec.ts",
+  "oldFile": "tests/iv3/IV3_S41.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-WF-012": {
+  "old": "IV3_S42",
+  "file": "tests/wf/TC-WF-012.spec.ts",
+  "oldFile": "tests/iv3/IV3_S42.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-WF-013": {
+  "old": "IV3_S43",
+  "file": "tests/wf/TC-WF-013.spec.ts",
+  "oldFile": "tests/iv3/IV3_S43.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-WF-017": {
+  "old": "IV3_S44",
+  "file": "tests/wf/TC-WF-017.spec.ts",
+  "oldFile": "tests/iv3/IV3_S44.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-WF-018": {
+  "old": "IV3_S45",
+  "file": "tests/wf/TC-WF-018.spec.ts",
+  "oldFile": "tests/iv3/IV3_S45.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-WF-019": {
+  "old": "IV3_S46",
+  "file": "tests/wf/TC-WF-019.spec.ts",
+  "oldFile": "tests/iv3/IV3_S46.spec.ts",
+  "fw": "mc-workflow-manager"
+ },
+ "TC-INFRA-062": {
+  "old": "IV3_S47",
+  "file": "tests/infra/TC-INFRA-062.spec.ts",
+  "oldFile": "tests/iv3/IV3_S47.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-020": {
+  "old": "IV3_S48",
+  "file": "tests/infra/TC-INFRA-020.spec.ts",
+  "oldFile": "tests/iv3/IV3_S48.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-021": {
+  "old": "IV3_S49",
+  "file": "tests/infra/TC-INFRA-021.spec.ts",
+  "oldFile": "tests/iv3/IV3_S49.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-048": {
+  "old": "IV4_S01",
+  "file": "tests/infra/TC-INFRA-048.spec.ts",
+  "oldFile": "tests/iv4/IV4_S01.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-035": {
+  "old": "IV4_S02",
+  "file": "tests/infra/TC-INFRA-035.spec.ts",
+  "oldFile": "tests/iv4/IV4_S02.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-049": {
+  "old": "IV4_S03",
+  "file": "tests/infra/TC-INFRA-049.spec.ts",
+  "oldFile": "tests/iv4/IV4_S03.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-050": {
+  "old": "IV4_S04",
+  "file": "tests/infra/TC-INFRA-050.spec.ts",
+  "oldFile": "tests/iv4/IV4_S04.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-052": {
+  "old": "IV4_S05",
+  "file": "tests/infra/TC-INFRA-052.spec.ts",
+  "oldFile": "tests/iv4/IV4_S05.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-028": {
+  "old": "IV4_S06",
+  "file": "tests/infra/TC-INFRA-028.spec.ts",
+  "oldFile": "tests/iv4/IV4_S06.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-031": {
+  "old": "IV4_S07",
+  "file": "tests/infra/TC-INFRA-031.spec.ts",
+  "oldFile": "tests/iv4/IV4_S07.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-032": {
+  "old": "IV4_S08",
+  "file": "tests/infra/TC-INFRA-032.spec.ts",
+  "oldFile": "tests/iv4/IV4_S08.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-053": {
+  "old": "IV4_S09",
+  "file": "tests/infra/TC-INFRA-053.spec.ts",
+  "oldFile": "tests/iv4/IV4_S09.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-054": {
+  "old": "IV4_S10",
+  "file": "tests/infra/TC-INFRA-054.spec.ts",
+  "oldFile": "tests/iv4/IV4_S10.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-055": {
+  "old": "IV4_S11",
+  "file": "tests/infra/TC-INFRA-055.spec.ts",
+  "oldFile": "tests/iv4/IV4_S11.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-029": {
+  "old": "IV4_S12",
+  "file": "tests/infra/TC-INFRA-029.spec.ts",
+  "oldFile": "tests/iv4/IV4_S12.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-057": {
+  "old": "IV4_S13",
+  "file": "tests/infra/TC-INFRA-057.spec.ts",
+  "oldFile": "tests/iv4/IV4_S13.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-058": {
+  "old": "IV4_S14",
+  "file": "tests/infra/TC-INFRA-058.spec.ts",
+  "oldFile": "tests/iv4/IV4_S14.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-051": {
+  "old": "IV4_S15",
+  "file": "tests/infra/TC-INFRA-051.spec.ts",
+  "oldFile": "tests/iv4/IV4_S15.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-036": {
+  "old": "IV4_S16",
+  "file": "tests/infra/TC-INFRA-036.spec.ts",
+  "oldFile": "tests/iv4/IV4_S16.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-026": {
+  "old": "IV4_S17",
+  "file": "tests/infra/TC-INFRA-026.spec.ts",
+  "oldFile": "tests/iv4/IV4_S17.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-027": {
+  "old": "IV4_S18",
+  "file": "tests/infra/TC-INFRA-027.spec.ts",
+  "oldFile": "tests/iv4/IV4_S18.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-037": {
+  "old": "IV4_S19",
+  "file": "tests/infra/TC-INFRA-037.spec.ts",
+  "oldFile": "tests/iv4/IV4_S19.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-038": {
+  "old": "IV4_S20",
+  "file": "tests/infra/TC-INFRA-038.spec.ts",
+  "oldFile": "tests/iv4/IV4_S20.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-APP-013": {
+  "old": "IV5_S01",
+  "file": "tests/app/TC-APP-013.spec.ts",
+  "oldFile": "tests/iv5/IV5_S01.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-016": {
+  "old": "IV5_S02",
+  "file": "tests/app/TC-APP-016.spec.ts",
+  "oldFile": "tests/iv5/IV5_S02.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-014": {
+  "old": "IV5_S03",
+  "file": "tests/app/TC-APP-014.spec.ts",
+  "oldFile": "tests/iv5/IV5_S03.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-019": {
+  "old": "IV5_S04",
+  "file": "tests/app/TC-APP-019.spec.ts",
+  "oldFile": "tests/iv5/IV5_S04.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-020": {
+  "old": "IV5_S05",
+  "file": "tests/app/TC-APP-020.spec.ts",
+  "oldFile": "tests/iv5/IV5_S05.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-022": {
+  "old": "IV5_S06",
+  "file": "tests/app/TC-APP-022.spec.ts",
+  "oldFile": "tests/iv5/IV5_S06.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-021": {
+  "old": "IV5_S07",
+  "file": "tests/app/TC-APP-021.spec.ts",
+  "oldFile": "tests/iv5/IV5_S07.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-023": {
+  "old": "IV5_S08",
+  "file": "tests/app/TC-APP-023.spec.ts",
+  "oldFile": "tests/iv5/IV5_S08.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-001": {
+  "old": "IV5_S09",
+  "file": "tests/app/TC-APP-001.spec.ts",
+  "oldFile": "tests/iv5/IV5_S09.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-002": {
+  "old": "IV5_S10",
+  "file": "tests/app/TC-APP-002.spec.ts",
+  "oldFile": "tests/iv5/IV5_S10.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-003": {
+  "old": "IV5_S11",
+  "file": "tests/app/TC-APP-003.spec.ts",
+  "oldFile": "tests/iv5/IV5_S11.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-006": {
+  "old": "IV5_S12",
+  "file": "tests/app/TC-APP-006.spec.ts",
+  "oldFile": "tests/iv5/IV5_S12.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-007": {
+  "old": "IV5_S13",
+  "file": "tests/app/TC-APP-007.spec.ts",
+  "oldFile": "tests/iv5/IV5_S13.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-008": {
+  "old": "IV5_S14",
+  "file": "tests/app/TC-APP-008.spec.ts",
+  "oldFile": "tests/iv5/IV5_S14.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-009": {
+  "old": "IV5_S15",
+  "file": "tests/app/TC-APP-009.spec.ts",
+  "oldFile": "tests/iv5/IV5_S15.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-010": {
+  "old": "IV5_S16",
+  "file": "tests/app/TC-APP-010.spec.ts",
+  "oldFile": "tests/iv5/IV5_S16.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-011": {
+  "old": "IV5_S17",
+  "file": "tests/app/TC-APP-011.spec.ts",
+  "oldFile": "tests/iv5/IV5_S17.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-004": {
+  "old": "IV5_S18",
+  "file": "tests/app/TC-APP-004.spec.ts",
+  "oldFile": "tests/iv5/IV5_S18.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-012": {
+  "old": "IV5_S19",
+  "file": "tests/app/TC-APP-012.spec.ts",
+  "oldFile": "tests/iv5/IV5_S19.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-005": {
+  "old": "IV5_S20",
+  "file": "tests/app/TC-APP-005.spec.ts",
+  "oldFile": "tests/iv5/IV5_S20.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-017": {
+  "old": "IV5_S21",
+  "file": "tests/app/TC-APP-017.spec.ts",
+  "oldFile": "tests/iv5/IV5_S21.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-018": {
+  "old": "IV5_S22",
+  "file": "tests/app/TC-APP-018.spec.ts",
+  "oldFile": "tests/iv5/IV5_S22.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-015": {
+  "old": "IV5_S23",
+  "file": "tests/app/TC-APP-015.spec.ts",
+  "oldFile": "tests/iv5/IV5_S23.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-024": {
+  "old": "IV5_S24",
+  "file": "tests/app/TC-APP-024.spec.ts",
+  "oldFile": "tests/iv5/IV5_S24.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-025": {
+  "old": "IV5_S25",
+  "file": "tests/app/TC-APP-025.spec.ts",
+  "oldFile": "tests/iv5/IV5_S25.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-026": {
+  "old": "IV5_S26",
+  "file": "tests/app/TC-APP-026.spec.ts",
+  "oldFile": "tests/iv5/IV5_S26.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-027": {
+  "old": "IV5_S27",
+  "file": "tests/app/TC-APP-027.spec.ts",
+  "oldFile": "tests/iv5/IV5_S27.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-028": {
+  "old": "IV5_S28",
+  "file": "tests/app/TC-APP-028.spec.ts",
+  "oldFile": "tests/iv5/IV5_S28.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-APP-029": {
+  "old": "IV5_S29",
+  "file": "tests/app/TC-APP-029.spec.ts",
+  "oldFile": "tests/iv5/IV5_S29.spec.ts",
+  "fw": "mc-application-manager"
+ },
+ "TC-COST-007": {
+  "old": "IV6_S01",
+  "file": "tests/cost/TC-COST-007.spec.ts",
+  "oldFile": "tests/iv6/IV6_S01.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-001": {
+  "old": "IV6_S02",
+  "file": "tests/cost/TC-COST-001.spec.ts",
+  "oldFile": "tests/iv6/IV6_S02.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-008": {
+  "old": "IV6_S03",
+  "file": "tests/cost/TC-COST-008.spec.ts",
+  "oldFile": "tests/iv6/IV6_S03.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-009": {
+  "old": "IV6_S04",
+  "file": "tests/cost/TC-COST-009.spec.ts",
+  "oldFile": "tests/iv6/IV6_S04.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-010": {
+  "old": "IV6_S05",
+  "file": "tests/cost/TC-COST-010.spec.ts",
+  "oldFile": "tests/iv6/IV6_S05.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-011": {
+  "old": "IV6_S06",
+  "file": "tests/cost/TC-COST-011.spec.ts",
+  "oldFile": "tests/iv6/IV6_S06.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-002": {
+  "old": "IV6_S07",
+  "file": "tests/cost/TC-COST-002.spec.ts",
+  "oldFile": "tests/iv6/IV6_S07.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-003": {
+  "old": "IV6_S08",
+  "file": "tests/cost/TC-COST-003.spec.ts",
+  "oldFile": "tests/iv6/IV6_S08.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-004": {
+  "old": "IV6_S09",
+  "file": "tests/cost/TC-COST-004.spec.ts",
+  "oldFile": "tests/iv6/IV6_S09.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-005": {
+  "old": "IV6_S10",
+  "file": "tests/cost/TC-COST-005.spec.ts",
+  "oldFile": "tests/iv6/IV6_S10.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-006": {
+  "old": "IV6_S11",
+  "file": "tests/cost/TC-COST-006.spec.ts",
+  "oldFile": "tests/iv6/IV6_S11.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-012": {
+  "old": "IV6_S12",
+  "file": "tests/cost/TC-COST-012.spec.ts",
+  "oldFile": "tests/iv6/IV6_S12.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-013": {
+  "old": "IV6_S13",
+  "file": "tests/cost/TC-COST-013.spec.ts",
+  "oldFile": "tests/iv6/IV6_S13.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-014": {
+  "old": "IV6_S14",
+  "file": "tests/cost/TC-COST-014.spec.ts",
+  "oldFile": "tests/iv6/IV6_S14.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-015": {
+  "old": "IV6_S15",
+  "file": "tests/cost/TC-COST-015.spec.ts",
+  "oldFile": "tests/iv6/IV6_S15.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-016": {
+  "old": "IV6_S16",
+  "file": "tests/cost/TC-COST-016.spec.ts",
+  "oldFile": "tests/iv6/IV6_S16.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-017": {
+  "old": "IV6_S17",
+  "file": "tests/cost/TC-COST-017.spec.ts",
+  "oldFile": "tests/iv6/IV6_S17.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-018": {
+  "old": "IV6_S18",
+  "file": "tests/cost/TC-COST-018.spec.ts",
+  "oldFile": "tests/iv6/IV6_S18.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-019": {
+  "old": "IV6_S19",
+  "file": "tests/cost/TC-COST-019.spec.ts",
+  "oldFile": "tests/iv6/IV6_S19.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-COST-020": {
+  "old": "IV6_S20",
+  "file": "tests/cost/TC-COST-020.spec.ts",
+  "oldFile": "tests/iv6/IV6_S20.spec.ts",
+  "fw": "mc-cost-optimizer"
+ },
+ "TC-OBS-001": {
+  "old": "IV7_S01",
+  "file": "tests/obs/TC-OBS-001.spec.ts",
+  "oldFile": "tests/iv7/IV7_S01.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-004": {
+  "old": "IV7_S02",
+  "file": "tests/obs/TC-OBS-004.spec.ts",
+  "oldFile": "tests/iv7/IV7_S02.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-002": {
+  "old": "IV7_S03",
+  "file": "tests/obs/TC-OBS-002.spec.ts",
+  "oldFile": "tests/iv7/IV7_S03.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-005": {
+  "old": "IV7_S04",
+  "file": "tests/obs/TC-OBS-005.spec.ts",
+  "oldFile": "tests/iv7/IV7_S04.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-003": {
+  "old": "IV7_S05",
+  "file": "tests/obs/TC-OBS-003.spec.ts",
+  "oldFile": "tests/iv7/IV7_S05.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-006": {
+  "old": "IV7_S06",
+  "file": "tests/obs/TC-OBS-006.spec.ts",
+  "oldFile": "tests/iv7/IV7_S06.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-007": {
+  "old": "IV7_S07",
+  "file": "tests/obs/TC-OBS-007.spec.ts",
+  "oldFile": "tests/iv7/IV7_S07.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-008": {
+  "old": "IV7_S08",
+  "file": "tests/obs/TC-OBS-008.spec.ts",
+  "oldFile": "tests/iv7/IV7_S08.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-009": {
+  "old": "IV7_S09",
+  "file": "tests/obs/TC-OBS-009.spec.ts",
+  "oldFile": "tests/iv7/IV7_S09.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-010": {
+  "old": "IV7_S10",
+  "file": "tests/obs/TC-OBS-010.spec.ts",
+  "oldFile": "tests/iv7/IV7_S10.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-011": {
+  "old": "IV7_S11",
+  "file": "tests/obs/TC-OBS-011.spec.ts",
+  "oldFile": "tests/iv7/IV7_S11.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-012": {
+  "old": "IV7_S12",
+  "file": "tests/obs/TC-OBS-012.spec.ts",
+  "oldFile": "tests/iv7/IV7_S12.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-013": {
+  "old": "IV7_S13",
+  "file": "tests/obs/TC-OBS-013.spec.ts",
+  "oldFile": "tests/iv7/IV7_S13.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-014": {
+  "old": "IV7_S14",
+  "file": "tests/obs/TC-OBS-014.spec.ts",
+  "oldFile": "tests/iv7/IV7_S14.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-015": {
+  "old": "IV7_S15",
+  "file": "tests/obs/TC-OBS-015.spec.ts",
+  "oldFile": "tests/iv7/IV7_S15.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-016": {
+  "old": "IV7_S16",
+  "file": "tests/obs/TC-OBS-016.spec.ts",
+  "oldFile": "tests/iv7/IV7_S16.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-017": {
+  "old": "IV7_S17",
+  "file": "tests/obs/TC-OBS-017.spec.ts",
+  "oldFile": "tests/iv7/IV7_S17.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-018": {
+  "old": "IV7_S18",
+  "file": "tests/obs/TC-OBS-018.spec.ts",
+  "oldFile": "tests/iv7/IV7_S18.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-019": {
+  "old": "IV7_S19",
+  "file": "tests/obs/TC-OBS-019.spec.ts",
+  "oldFile": "tests/iv7/IV7_S19.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-020": {
+  "old": "IV7_S20",
+  "file": "tests/obs/TC-OBS-020.spec.ts",
+  "oldFile": "tests/iv7/IV7_S20.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-021": {
+  "old": "IV7_S21",
+  "file": "tests/obs/TC-OBS-021.spec.ts",
+  "oldFile": "tests/iv7/IV7_S21.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-022": {
+  "old": "IV7_S22",
+  "file": "tests/obs/TC-OBS-022.spec.ts",
+  "oldFile": "tests/iv7/IV7_S22.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-023": {
+  "old": "IV7_S23",
+  "file": "tests/obs/TC-OBS-023.spec.ts",
+  "oldFile": "tests/iv7/IV7_S23.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-024": {
+  "old": "IV7_S24",
+  "file": "tests/obs/TC-OBS-024.spec.ts",
+  "oldFile": "tests/iv7/IV7_S24.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-025": {
+  "old": "IV7_S25",
+  "file": "tests/obs/TC-OBS-025.spec.ts",
+  "oldFile": "tests/iv7/IV7_S25.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-026": {
+  "old": "IV7_S26",
+  "file": "tests/obs/TC-OBS-026.spec.ts",
+  "oldFile": "tests/iv7/IV7_S26.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-027": {
+  "old": "IV7_S27",
+  "file": "tests/obs/TC-OBS-027.spec.ts",
+  "oldFile": "tests/iv7/IV7_S27.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-028": {
+  "old": "IV7_S28",
+  "file": "tests/obs/TC-OBS-028.spec.ts",
+  "oldFile": "tests/iv7/IV7_S28.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-029": {
+  "old": "IV7_S29",
+  "file": "tests/obs/TC-OBS-029.spec.ts",
+  "oldFile": "tests/iv7/IV7_S29.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-030": {
+  "old": "IV7_S30",
+  "file": "tests/obs/TC-OBS-030.spec.ts",
+  "oldFile": "tests/iv7/IV7_S30.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-031": {
+  "old": "IV7_S31",
+  "file": "tests/obs/TC-OBS-031.spec.ts",
+  "oldFile": "tests/iv7/IV7_S31.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-032": {
+  "old": "IV7_S32",
+  "file": "tests/obs/TC-OBS-032.spec.ts",
+  "oldFile": "tests/iv7/IV7_S32.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-033": {
+  "old": "IV7_S33",
+  "file": "tests/obs/TC-OBS-033.spec.ts",
+  "oldFile": "tests/iv7/IV7_S33.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-OBS-034": {
+  "old": "IV7_S34",
+  "file": "tests/obs/TC-OBS-034.spec.ts",
+  "oldFile": "tests/iv7/IV7_S34.spec.ts",
+  "fw": "mc-observability"
+ },
+ "TC-DATA-002": {
+  "old": "IV8_S01",
+  "file": "tests/data/TC-DATA-002.spec.ts",
+  "oldFile": "tests/iv8/IV8_S01.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-003": {
+  "old": "IV8_S02",
+  "file": "tests/data/TC-DATA-003.spec.ts",
+  "oldFile": "tests/iv8/IV8_S02.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-016": {
+  "old": "IV8_S03",
+  "file": "tests/data/TC-DATA-016.spec.ts",
+  "oldFile": "tests/iv8/IV8_S03.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-004": {
+  "old": "IV8_S04",
+  "file": "tests/data/TC-DATA-004.spec.ts",
+  "oldFile": "tests/iv8/IV8_S04.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-005": {
+  "old": "IV8_S05",
+  "file": "tests/data/TC-DATA-005.spec.ts",
+  "oldFile": "tests/iv8/IV8_S05.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-006": {
+  "old": "IV8_S06",
+  "file": "tests/data/TC-DATA-006.spec.ts",
+  "oldFile": "tests/iv8/IV8_S06.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-007": {
+  "old": "IV8_S07",
+  "file": "tests/data/TC-DATA-007.spec.ts",
+  "oldFile": "tests/iv8/IV8_S07.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-017": {
+  "old": "IV8_S08",
+  "file": "tests/data/TC-DATA-017.spec.ts",
+  "oldFile": "tests/iv8/IV8_S08.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-018": {
+  "old": "IV8_S09",
+  "file": "tests/data/TC-DATA-018.spec.ts",
+  "oldFile": "tests/iv8/IV8_S09.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-019": {
+  "old": "IV8_S10",
+  "file": "tests/data/TC-DATA-019.spec.ts",
+  "oldFile": "tests/iv8/IV8_S10.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-008": {
+  "old": "IV8_S11",
+  "file": "tests/data/TC-DATA-008.spec.ts",
+  "oldFile": "tests/iv8/IV8_S11.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-009": {
+  "old": "IV8_S12",
+  "file": "tests/data/TC-DATA-009.spec.ts",
+  "oldFile": "tests/iv8/IV8_S12.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-010": {
+  "old": "IV8_S13",
+  "file": "tests/data/TC-DATA-010.spec.ts",
+  "oldFile": "tests/iv8/IV8_S13.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-011": {
+  "old": "IV8_S14",
+  "file": "tests/data/TC-DATA-011.spec.ts",
+  "oldFile": "tests/iv8/IV8_S14.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-020": {
+  "old": "IV8_S15",
+  "file": "tests/data/TC-DATA-020.spec.ts",
+  "oldFile": "tests/iv8/IV8_S15.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-012": {
+  "old": "IV8_S16",
+  "file": "tests/data/TC-DATA-012.spec.ts",
+  "oldFile": "tests/iv8/IV8_S16.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-013": {
+  "old": "IV8_S17",
+  "file": "tests/data/TC-DATA-013.spec.ts",
+  "oldFile": "tests/iv8/IV8_S17.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-014": {
+  "old": "IV8_S18",
+  "file": "tests/data/TC-DATA-014.spec.ts",
+  "oldFile": "tests/iv8/IV8_S18.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-015": {
+  "old": "IV8_S19",
+  "file": "tests/data/TC-DATA-015.spec.ts",
+  "oldFile": "tests/iv8/IV8_S19.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-DATA-021": {
+  "old": "IV8_S20",
+  "file": "tests/data/TC-DATA-021.spec.ts",
+  "oldFile": "tests/iv8/IV8_S20.spec.ts",
+  "fw": "mc-data-manager"
+ },
+ "TC-IAM-001": {
+  "old": "IV9_S01",
+  "file": "tests/iam/TC-IAM-001.spec.ts",
+  "oldFile": "tests/iv9/IV9_S01.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-002": {
+  "old": "IV9_S02",
+  "file": "tests/iam/TC-IAM-002.spec.ts",
+  "oldFile": "tests/iv9/IV9_S02.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-003": {
+  "old": "IV9_S03",
+  "file": "tests/iam/TC-IAM-003.spec.ts",
+  "oldFile": "tests/iv9/IV9_S03.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-004": {
+  "old": "IV9_S04",
+  "file": "tests/iam/TC-IAM-004.spec.ts",
+  "oldFile": "tests/iv9/IV9_S04.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-010": {
+  "old": "IV9_S05",
+  "file": "tests/iam/TC-IAM-010.spec.ts",
+  "oldFile": "tests/iv9/IV9_S05.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-011": {
+  "old": "IV9_S06",
+  "file": "tests/iam/TC-IAM-011.spec.ts",
+  "oldFile": "tests/iv9/IV9_S06.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-012": {
+  "old": "IV9_S07",
+  "file": "tests/iam/TC-IAM-012.spec.ts",
+  "oldFile": "tests/iv9/IV9_S07.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-014": {
+  "old": "IV9_S08",
+  "file": "tests/iam/TC-IAM-014.spec.ts",
+  "oldFile": "tests/iv9/IV9_S08.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-015": {
+  "old": "IV9_S09",
+  "file": "tests/iam/TC-IAM-015.spec.ts",
+  "oldFile": "tests/iv9/IV9_S09.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-018": {
+  "old": "IV9_S10",
+  "file": "tests/iam/TC-IAM-018.spec.ts",
+  "oldFile": "tests/iv9/IV9_S10.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-019": {
+  "old": "IV9_S11",
+  "file": "tests/iam/TC-IAM-019.spec.ts",
+  "oldFile": "tests/iv9/IV9_S11.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-020": {
+  "old": "IV9_S12",
+  "file": "tests/iam/TC-IAM-020.spec.ts",
+  "oldFile": "tests/iv9/IV9_S12.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-033": {
+  "old": "IV9_S13",
+  "file": "tests/iam/TC-IAM-033.spec.ts",
+  "oldFile": "tests/iv9/IV9_S13.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-034": {
+  "old": "IV9_S14",
+  "file": "tests/iam/TC-IAM-034.spec.ts",
+  "oldFile": "tests/iv9/IV9_S14.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-035": {
+  "old": "IV9_S15",
+  "file": "tests/iam/TC-IAM-035.spec.ts",
+  "oldFile": "tests/iv9/IV9_S15.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-038": {
+  "old": "IV9_S16",
+  "file": "tests/iam/TC-IAM-038.spec.ts",
+  "oldFile": "tests/iv9/IV9_S16.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-048": {
+  "old": "IV9_S17",
+  "file": "tests/iam/TC-IAM-048.spec.ts",
+  "oldFile": "tests/iv9/IV9_S17.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-049": {
+  "old": "IV9_S18",
+  "file": "tests/iam/TC-IAM-049.spec.ts",
+  "oldFile": "tests/iv9/IV9_S18.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-050": {
+  "old": "IV9_S19",
+  "file": "tests/iam/TC-IAM-050.spec.ts",
+  "oldFile": "tests/iv9/IV9_S19.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-051": {
+  "old": "IV9_S20",
+  "file": "tests/iam/TC-IAM-051.spec.ts",
+  "oldFile": "tests/iv9/IV9_S20.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-053": {
+  "old": "IV9_S21",
+  "file": "tests/iam/TC-IAM-053.spec.ts",
+  "oldFile": "tests/iv9/IV9_S21.spec.ts",
+  "fw": "mc-iam-manager"
+ }
+};
+/** TC-ID(또는 TC-ID_CSP) → 구 번호(같은 접미어 유지). 없으면 그대로 */
+export const oldOf = (id: string) => { const m = id.match(/^(TC-[A-Z]+-\d{3})(.*)$/); return m && TC_MAP[m[1]] ? TC_MAP[m[1]].old + m[2] : id; };
+/** 구 번호(또는 구 번호_CSP) → TC-ID. 없으면 그대로 */
+export const tcOf = (id: string) => { const m = id.match(/^((?:IV\d+|CL)_S\d+)(.*)$/); const e = m && Object.entries(TC_MAP).find(([, v]) => v.old === m[1]); return e ? e[0] + m![2] : id; };
+````
+
 ## lib/ui.ts
 
-해시 `bab45566` · 137줄
+해시 `0d6a702c` · 190줄
 
 ````ts
 import { test } from '@playwright/test';
@@ -5630,6 +7536,59 @@ import { ADMIN, WORKSPACE, DEFAULT_PROJECT } from './data';
 
 // 아래 셀렉터는 2026-10-01 IV1 사전점검에서 확인한 화면 기준이다.
 // 확인 못 한 화면(IV2 이후)의 셀렉터는 해당 spec 에 TODO 로 표시했다.
+
+/**
+ * 브라우저 alert/confirm 을 녹화에 남기기: 공통 fixture 의 즉시 수락 리스너를 떼고, 대화상자를 holdMs 동안 둔 뒤 수락,
+ * 이어서 화면 상단에 '[녹화 메모] …' 띠로 문구를 표시한다(브라우저 대화상자는 Playwright 녹화에 찍히지 않음). log 에 'type: message' 를 쌓는다.
+ * 2026-10-19 사용자 지적(TC-IAM-008·S11·S24: 영상에 alert 가 안 보임)
+ */
+export function dialogsWithMemo(page: Page, log: string[], holdMs = 3000) {
+  page.removeAllListeners('dialog');
+  page.on('dialog', async (d) => {
+    // 기록은 수락·메모 표시가 끝난 뒤에 남긴다 — 호출 쪽이 기록을 보고 다음 이동을 하면 열린 대화상자가 닫혀 accept 가 실패(2026-10-19 TC-IAM-016)
+    await new Promise((r) => setTimeout(r, holdMs)); // 대화상자가 열려 있는 동안 페이지 스크립트가 멈추므로 메모는 수락 직후 표시
+    await d.accept().catch(() => {});
+    await recMemo(page, `[녹화 메모] 브라우저 ${d.type()} 표시 후 확인 클릭: ${d.message()}`);
+    log.push(`${d.type()}: ${d.message()}`);
+  });
+}
+
+/**
+ * 화면 상단에 '[녹화 메모]' 띠를 표시(테스트가 덧붙인 표시임을 문구로 밝힘). 브라우저 대화상자·파일 선택처럼 녹화에 안 찍히는 동작을 영상에 남길 때 쓴다.
+ * 2026-10-19 사용자 지적(TC-IAM-031: 메시지를 확인할 수 없음) → 글씨를 크게.
+ */
+export async function recMemo(page: Page, text: string) {
+  await page.evaluate((m) => {
+    document.getElementById('rec-memo')?.remove();
+    const n = document.createElement('div');
+    n.id = 'rec-memo';
+    n.textContent = m;
+    n.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#fff3cd;color:#664d03;border-bottom:3px solid #ffb703;padding:14px 20px;font:bold 22px sans-serif;white-space:pre-line';
+    document.body.appendChild(n);
+  }, text).catch(() => {});
+}
+
+/**
+ * 로그인 거부 표시 확인: Login 클릭 → 브라우저 alert(예: 401) → 3초 뒤 확인 → toast 표시까지 기다려 녹화에 남긴다.
+ * 브라우저 alert 는 녹화에 찍히지 않으므로 확인 직후 화면 상단에 '[녹화 메모]' 로 alert 문구를 표시한다.
+ * 공통 fixture 의 dialog 즉시 수락 리스너는 떼어낸다(2026-10-19 사용자 지적: 영상이 Login 클릭 직후 끊김). 반환: alert 목록·toast 문구.
+ */
+export async function loginExpectRejected(page: Page, id: string, pw: string) {
+  await page.goto('/auth/login');
+  await page.getByPlaceholder('Your ID').fill(id);
+  await page.getByPlaceholder('Your password').fill(pw);
+  const alerts: string[] = [];
+  dialogsWithMemo(page, alerts);
+  await page.getByRole('button', { name: 'Login' }).click();
+  for (let i = 0; i < 40 && !alerts.length; i++) await page.waitForTimeout(500);
+  const toast = page.locator('[class*="toast"]:visible, [role="alert"]:visible').filter({ hasText: /\S/ }).first();
+  await toast.waitFor({ timeout: 15_000 }).catch(() => {});
+  const toastText = (await toast.innerText().catch(() => '')).replace(/\s+/g, ' ').trim();
+  await page.waitForTimeout(5000); // 거부 표시(toast·메모)가 영상에 보이도록 유지
+  test.info().annotations.push({ type: 'alert', description: alerts.join(' | ') || '(없음)' });
+  test.info().annotations.push({ type: 'toast', description: toastText || '(없음)' });
+  return { alerts, toast: toastText };
+}
 
 /** 로그인. 비밀번호는 호출하는 쪽에서 {id}_password 규칙으로 전달한다. */
 export async function login(page: Page, id: string, pw: string) {
@@ -5737,7 +7696,7 @@ export async function toasts(page: Page): Promise<string[]> {
 
 /**
  * 토스트 기록 시작 — 이후 나타난 토스트를 사라져도(autohide 5초) 모두 모은다. 반환 함수로 읽는다(시각 ms·텍스트).
- * 화면 이동(페이지 로드)이 있으면 기록이 끊기므로 같은 화면 안의 동작에만 쓴다(2026-10-14, IV3_S31).
+ * 화면 이동(페이지 로드)이 있으면 기록이 끊기므로 같은 화면 안의 동작에만 쓴다(2026-10-14, TC-INFRA-060).
  */
 export async function watchToasts(page: Page): Promise<() => Promise<string[]>> {
   await page.evaluate(() => {
@@ -5764,7 +7723,7 @@ export const lastDialog = (dialogs: string[]) => dialogs[dialogs.length - 1] ?? 
 
 ## lib/workflow.ts
 
-해시 `426003f4` · 164줄
+해시 `c7d75f31` · 164줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -5832,9 +7791,9 @@ export async function pickSearchable(f: FrameLocator, placeholder: string, query
 /** CSP 별 multi-csp-vm-deploy Run 입력값(확인된 CSP 만). spec/image 는 Tumblebug Parameter Selection 검색형 선택 */
 export interface VmDeployInput { csp: string; specQuery: string; specOption: string; imageQuery: string }
 export const VM_DEPLOY_INPUT: Record<string, VmDeployInput | undefined> = {
-  // Image: v07(clean 설치) 카탈로그에서 ami-0efae34c528c68a9c 는 ubuntu-noble-24.04 minimal(Image 칸 기본값). Ubuntu 22.04 server 는 ami-012a353bb3afb92ee (IV3_S24 에서 추천 목록으로 확인, 2026-10-07)
+  // Image: v07(clean 설치) 카탈로그에서 ami-0efae34c528c68a9c 는 ubuntu-noble-24.04 minimal(Image 칸 기본값). Ubuntu 22.04 server 는 ami-012a353bb3afb92ee (TC-INFRA-017 에서 추천 목록으로 확인, 2026-10-07)
   AWS: { csp: 'aws', specQuery: 't3.micro', specOption: 'aws+ap-northeast-2+t3.micro', imageQuery: process.env.WF_AWS_IMAGE ?? 'ami-012a353bb3afb92ee' },
-  // 2026-10-16 9 CSP 확장(IV3_S01): RUN 모달 상단 CSP 를 먼저 바꿔야 Spec/Image 검색 목록이 그 CSP 로 바뀐다(runVmDeploy).
+  // 2026-10-16 9 CSP 확장(TC-WF-007): RUN 모달 상단 CSP 를 먼저 바꿔야 Spec/Image 검색 목록이 그 CSP 로 바뀐다(runVmDeploy).
   //   값은 2026-10-16 화면 검색 결과(Ubuntu 22.04 계열). AWS 는 Image 검색 결과가 custom image img1(ubuntu-jammy-22.04 server 20260731 기반) 1건뿐 → WF_AWS_IMAGE=img1
   //   KT: Ubuntu 22.04 없음, Image 검색 결과 img9(os-ubuntu24.04-image-20260929) 1건뿐. Spec 은 Infra 생성 이력 1x1.itl
   Azure: { csp: 'azure', specQuery: 'Standard_B1s', specOption: 'azure+koreacentral+Standard_B1s', imageQuery: 'Canonical:0001-com-ubuntu-server-jammy:22_04-lts-gen2:22.04.202608060' },
@@ -5857,7 +7816,7 @@ export async function runVmDeploy(page: Page, inp: VmDeployInput, infraId: strin
   // 상단 CSP 기본값은 aws. 다른 CSP 는 먼저 CSP 를 바꿔야 Spec/Image 검색이 그 CSP 목록으로 바뀐다(2026-10-16)
   if (inp.csp !== 'aws') { await pickSearchable(f, 'CSP', inp.csp, new RegExp(`^\\s*${inp.csp}\\s*$`)); await page.waitForTimeout(4000); }
   await pickSearchable(f, 'VM/K8s Spec', inp.specQuery, inp.specOption);
-  // Image 도 상단 검색 선택으로 고른다. 파라미터 표의 {CSP}_IMAGE_ID 를 직접 바꾸면 값은 보이지만 Run 시 상단 선택값(기본 ubuntu-noble)으로 실행됨(2026-10-07 IV3_S01)
+  // Image 도 상단 검색 선택으로 고른다. 파라미터 표의 {CSP}_IMAGE_ID 를 직접 바꾸면 값은 보이지만 Run 시 상단 선택값(기본 ubuntu-noble)으로 실행됨(2026-10-07 TC-WF-007)
   await pickSearchable(f, 'Image', inp.imageQuery, inp.imageQuery);
   await setParam(f, 'CSP_LIST', inp.csp); // 줄이지 않으면 다른 CSP IMAGE/SPEC 재선택 오류(2026-10-01)
   await setParam(f, 'INFRA_ID', infraId);
@@ -5932,9 +7891,9 @@ export async function runAndCollectToasts(page: Page, f: FrameLocator, ms = 20_0
 }
 ````
 
-## tests/iv7/monitoring.ts
+## tests/obs/monitoring.ts
 
-해시 `5f35b1cd` · 168줄
+해시 `49f1153a` · 168줄
 
 ````ts
 import type { Page, FrameLocator } from '@playwright/test';
@@ -6042,7 +8001,7 @@ export async function requestInstall(page: Page, fr: FrameLocator, target: strin
 }
 
 
-// ---- node 단위 에이전트 설치 (IV7_S03~S06, 2026-10-08) ----
+// ---- node 단위 에이전트 설치 (TC-OBS-002~S06, 2026-10-08) ----
 // Config 화면 node 행(<tr>): Infra = Name | Node ID | Status | Monitoring Agent | Log Agent, K8s = Name(node id, Running 포함) | Monitoring Agent | Log Agent.
 // 에이전트 칸은 마지막 두 <td>(뒤에서 두 번째 = Monitoring, 마지막 = Log). 상태 문구: 'Not installed'+Install / 'INSTALLING Installing…' / 'Installed'(SUCCESS)+Uninstall / SERVICE_INACTIVE 등
 export type AgentKind = 'Monitoring' | 'Log';
@@ -6105,6 +8064,192 @@ export async function agentAction(page: Page, fr: FrameLocator, dialogs: string[
   const cls = classify(state);
   return { before, state, seen, cls, done: action === 'Install' ? ['installed', 'inactive'].includes(cls) : cls === 'not-installed' };
 }
+````
+
+## tests/admin/_cli.ts
+
+해시 `1754fd79` · 180줄
+
+````ts
+import { expect, test, type TestInfo } from '@playwright/test';
+import { spawn } from 'node:child_process';
+
+// IV0 공용 헬퍼 — mc-admin-cli(CLI) 테스트를 설치 대상 서버의 터미널 명령으로 실행한다.
+// 외부 의존은 @playwright/test 뿐이다. 이미 설치된 Playwright 프로젝트의 tests/iv0/ 에 이 파일과 spec 을 함께 복사한다.
+//
+// 공통 환경변수
+//   ADMIN_CLI_SSH          설치 대상 ssh 주소(예: ubuntu@<PUBLIC_IP>). 비우면 로컬에서 실행
+//   ADMIN_CLI_SSH_KEY      ssh 개인키 경로(선택)
+//   ADMIN_CLI_BIN          mc-admin-cli 의 bin 경로 (기본 ~/mc-admin-cli/bin)
+//   ADMIN_CLI_TB_AUTH      mc-infra-manager Basic 인증 user:password (기본 default:default)
+//   ADMIN_CLI_ALLOW_DESTRUCTIVE=1  설치·삭제처럼 서버 상태를 바꾸는 TC 실행 허용(기본: 건너뜀)
+
+export const SSH = process.env.ADMIN_CLI_SSH ?? '';
+export const KEY = process.env.ADMIN_CLI_SSH_KEY ?? '';
+export const BIN = process.env.ADMIN_CLI_BIN ?? '~/mc-admin-cli/bin';
+export const TB_AUTH = process.env.ADMIN_CLI_TB_AUTH ?? 'default:default';
+export const TB = 'http://localhost:1323/tumblebug';
+
+export type Run = { code: number; out: string };
+
+const q = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`;
+
+// 대상 서버에서 bash 명령 실행. stdin 으로 대화형 입력을 넘긴다. stdout+stderr 를 합쳐 돌려준다.
+export function sh(cmd: string, stdin = '', timeout = 120_000): Promise<Run> {
+  const args = SSH
+    ? ['-o', 'StrictHostKeyChecking=accept-new', '-o', 'ServerAliveInterval=30', ...(KEY ? ['-i', KEY] : []), SSH, 'bash', '-lc', q(cmd)]
+    : ['-lc', cmd];
+  return new Promise((resolve) => {
+    const p = spawn(SSH ? 'ssh' : 'bash', args, { env: { ...process.env, TERM: 'dumb' } });
+    let out = '';
+    p.stdout.on('data', (d) => (out += d));
+    p.stderr.on('data', (d) => (out += d));
+    const t = setTimeout(() => p.kill('SIGTERM'), timeout);
+    p.on('close', (code) => { clearTimeout(t); resolve({ code: code ?? -1, out }); });
+    p.stdin.end(stdin);
+  });
+}
+
+// bin 폴더에서 실행 (mcc, *.sh 는 bin 기준 상대경로를 쓴다)
+export const inBin = (cmd: string, stdin = '', timeout?: number) => sh(`cd ${BIN} && ${cmd}`, stdin, timeout);
+
+// 명령 출력을 리포트에 첨부
+export async function attach(testInfo: TestInfo, name: string, r: Run) {
+  await testInfo.attach(name, { body: `exit=${r.code}\n${r.out}`, contentType: 'text/plain' });
+}
+
+// 서버 상태를 바꾸는 TC 는 명시적으로 허용했을 때만 실행
+export function requireDestructive(what: string) {
+  test.skip(process.env.ADMIN_CLI_ALLOW_DESTRUCTIVE !== '1', `${what} — 서버 상태를 바꾸므로 ADMIN_CLI_ALLOW_DESTRUCTIVE=1 일 때만 실행`);
+}
+
+// installAll.sh 의 EXPECTED_CONTAINERS / NO_HEALTH_CHECK_CONTAINERS 배열 (버전마다 다르므로 스크립트에서 읽음)
+export async function readArray(name: string): Promise<string[]> {
+  const r = await inBin(`sed -n '/^${name}=(/,/^)/p' installAll.sh`);
+  return r.out.split('\n').map((l) => l.trim()).filter((l) => /^"[^"]+"$/.test(l)).map((l) => l.slice(1, -1));
+}
+
+// mcc infra info 출력에서 컨테이너별 상태 행을 찾는다(앞쪽 compose ps 표만 사용)
+export function psLine(info: string, name: string): string | undefined {
+  return info.split('[v]Status of M-CMP runtime images')[0].split('\n').find((l) => new RegExp(`^${name}\\s`).test(l));
+}
+
+// 기대 컨테이너 전체가 Up(+health check 가 있으면 healthy)인지 확인. 문제 목록을 돌려준다.
+// docker compose 버전에 따라 상태가 'Up 5 minutes (healthy)' 또는 'running (healthy)' 로 나온다.
+export async function unhealthy(names?: string[]): Promise<{ bad: string[]; info: Run }> {
+  const info = await inBin('./mcc infra info');
+  const expected = names ?? (await readArray('EXPECTED_CONTAINERS'));
+  const noHealth = new Set(await readArray('NO_HEALTH_CHECK_CONTAINERS'));
+  const bad: string[] = [];
+  for (const name of expected) {
+    const line = psLine(info.out, name);
+    if (!line) bad.push(`${name}: 없음`);
+    else if (!/\bUp\b|\brunning\b/.test(line) || /unhealthy|starting|restarting/i.test(line)) bad.push(`${name}: ${line.replace(/\s{2,}/g, ' ')}`);
+    else if (!noHealth.has(name) && !/\(healthy\)/.test(line)) bad.push(`${name}: healthy 표시 없음`);
+  }
+  return { bad, info };
+}
+
+// healthy 가 될 때까지 대기
+export async function waitHealthy(names?: string[], timeoutMs = 20 * 60_000) {
+  let last: string[] = [];
+  await expect.poll(async () => (last = (await unhealthy(names)).bad).length, { timeout: timeoutMs, intervals: [15_000] })
+    .toBe(0)
+    .catch(() => { throw new Error(`healthy 아닌 컨테이너:\n${last.join('\n')}`); });
+}
+
+// M-CMP(mcc compose 프로젝트) 컨테이너 이름 목록 — 이름이 mc- 로 시작하는 다른 제품 컨테이너(mc-terrarium 등)는 제외
+export async function mcContainers(all = true): Promise<string[]> {
+  const r = await sh(`docker ps ${all ? '-a' : ''} --filter label=com.docker.compose.project=mcc --format '{{.Names}}'`);
+  return r.out.split('\n').map((s) => s.trim()).filter(Boolean);
+}
+
+// 클린 설치 TC 의 선행 상태: mc- 컨테이너가 없어야 한다
+export async function requireClean() {
+  const existing = await mcContainers();
+  if (existing.length && process.env.ADMIN_CLI_ALLOW_REINSTALL !== '1') {
+    throw new Error(`M-CMP(mcc) 컨테이너 ${existing.length}개가 이미 있습니다. 클린 설치가 아니면 TC-ADMIN-005(cleanAll.sh) 후 실행하거나 ADMIN_CLI_ALLOW_REINSTALL=1 로 진행하세요.`);
+  }
+}
+
+// mc-infra-manager(tumblebug) REST 호출 — 대상 서버의 localhost 기준
+export async function tb(path: string, method = 'GET', body?: unknown): Promise<{ status: number; json: any; raw: string }> {
+  const data = body === undefined ? '' : ` -H 'Content-Type: application/json' -d ${q(JSON.stringify(body))}`;
+  const r = await sh(`curl -s -u ${q(TB_AUTH)} -X ${method} -w '\\n%{http_code}' ${q(TB + path)}${data}`);
+  const lines = r.out.trimEnd().split('\n');
+  const status = Number(lines.pop());
+  const raw = lines.join('\n');
+  let json: any = null;
+  try { json = JSON.parse(raw); } catch { /* 본문이 JSON 이 아님 */ }
+  return { status, json, raw };
+}
+
+// mc-iam-manager 플랫폼 관리자 토큰 — 계정은 대상 서버 .env 에서 읽고 화면·리포트에 남기지 않는다
+export async function iamToken(): Promise<string> {
+  const env = `${BIN}/../conf/docker/conf/mc-iam-manager/.env`;
+  const r = await sh(
+    `set -a; . ${env}; set +a; ` +
+      `curl -s -X POST http://localhost:5000/api/auth/login -H 'Content-Type: application/json' ` +
+      `-d "{\\"id\\":\\"$MC_IAM_MANAGER_PLATFORMADMIN_ID\\",\\"password\\":\\"$MC_IAM_MANAGER_PLATFORMADMIN_PASSWORD\\"}"`,
+  );
+  const token = (() => { try { return JSON.parse(r.out).access_token as string; } catch { return ''; } })();
+  expect(token, `플랫폼 관리자 로그인 실패: ${r.out.slice(0, 200)}`).toBeTruthy();
+  return token;
+}
+
+// mc-iam-manager POST */list 호출
+export async function iamList(token: string, path: string): Promise<any> {
+  const r = await sh(`curl -s -X POST ${q('http://localhost:5000' + path)} -H 'Content-Type: application/json' -H ${q('Authorization: Bearer ' + token)} -d '{}'`);
+  try { return JSON.parse(r.out); } catch { return r.out; }
+}
+
+// ── mcc rest 검증용 echo 서버 ─────────────────────────────────────────────
+// 대상 서버에 받은 요청(method, path, headers, body)을 JSON 으로 돌려주는 임시 서버를 띄운다.
+// ?status=NNN 이면 그 상태 코드로 응답한다. 테스트 끝에 stopEcho() 로 종료.
+export const ECHO_PORT = Number(process.env.ADMIN_CLI_ECHO_PORT ?? 18999);
+export const ECHO = `http://127.0.0.1:${ECHO_PORT}/echo`;
+const ECHO_PY = `
+import json, sys
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import urlparse, parse_qs
+class H(BaseHTTPRequestHandler):
+    def _h(self):
+        n = int(self.headers.get('Content-Length') or 0)
+        body = self.rfile.read(n).decode() if n else ''
+        st = int(parse_qs(urlparse(self.path).query).get('status', ['200'])[0])
+        out = json.dumps({'method': self.command, 'path': self.path, 'headers': dict(self.headers), 'body': body}).encode()
+        self.send_response(st); self.send_header('Content-Type', 'application/json'); self.send_header('X-Echo', 'iv0')
+        self.send_header('Content-Length', str(len(out))); self.end_headers()
+        if self.command != 'HEAD': self.wfile.write(out)
+    do_GET = do_POST = do_PUT = do_PATCH = do_DELETE = do_HEAD = _h
+    def log_message(self, *a): pass
+HTTPServer(('127.0.0.1', int(sys.argv[1])), H).serve_forever()
+`;
+export async function startEcho() {
+  await sh(`cat > /tmp/iv0-echo.py <<'PYEOF'\n${ECHO_PY}\nPYEOF\nnohup python3 /tmp/iv0-echo.py ${ECHO_PORT} >/dev/null 2>&1 & echo $! > /tmp/iv0-echo.pid; sleep 1`);
+  expect((await sh(`curl -s -o /dev/null -w '%{http_code}' ${ECHO}`)).out, 'echo 서버 기동 실패').toBe('200');
+}
+export async function stopEcho() {
+  await sh('kill $(cat /tmp/iv0-echo.pid) 2>/dev/null; rm -f /tmp/iv0-echo.pid /tmp/iv0-echo.py');
+}
+// mcc 출력에서 echo 응답 JSON 을 찾는다
+export function echoed(out: string): any {
+  const m = out.match(/\{"method".*\}/);
+  return m ? JSON.parse(m[0]) : null;
+}
+
+// ── mcc api 설정 ────────────────────────────────────────────────────────
+// conf/api.yaml 의 baseurl 은 docker 내부 호스트명(http://mc-infra-manager:1323 …)이라 서버 셸에서는 풀리지 않는다.
+// 문서 안내대로 '실제 서버 주소에 맞게' 호스트명만 localhost 로 바꾼 사본(/tmp/iv0-api.yaml)을 만든다.
+// ADMIN_CLI_API_CONFIG 를 주면 그 파일을 그대로 쓴다.
+export async function apiConfig(): Promise<string> {
+  if (process.env.ADMIN_CLI_API_CONFIG) return process.env.ADMIN_CLI_API_CONFIG;
+  await inBin(`sed -E 's#(baseurl: *"?https?://)[a-z0-9-]+:#\\1localhost:#' ../conf/api.yaml > /tmp/iv0-api.yaml`);
+  return '/tmp/iv0-api.yaml';
+}
+const [TBU, TBP] = TB_AUTH.split(':');
+// mc-infra-manager 호출 시 인증을 명령 인자로 덮어쓴다(--authUser/--authPassword)
+export const TB_AUTH_ARGS = `--authUser ${q(TBU)} --authPassword ${q(TBP)}`;
 ````
 
 ## playwright.config.ts
