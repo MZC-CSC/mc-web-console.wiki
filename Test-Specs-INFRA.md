@@ -39,7 +39,7 @@ mc-infra-manager 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절�
 | [TC-INFRA-030](#tc-infra-030) | IV3_S03 | `tests/infra/TC-INFRA-030.spec.ts` | 120 | 585a380c |
 | [TC-INFRA-031](#tc-infra-031) | IV4_S07 | `tests/infra/TC-INFRA-031.spec.ts` | 133 | eb17a0ad |
 | [TC-INFRA-032](#tc-infra-032) | IV4_S08 | `tests/infra/TC-INFRA-032.spec.ts` | 213 | 4c0f579f |
-| [TC-INFRA-033](#tc-infra-033) | IV3_S21 | `tests/infra/TC-INFRA-033.spec.ts` | 62 | 3ff66a15 |
+| [TC-INFRA-033](#tc-infra-033) | IV3_S21 | `tests/infra/TC-INFRA-033.spec.ts` | 68 | 7c7cd882 |
 | [TC-INFRA-034](#tc-infra-034) | IV3_S20 | `tests/infra/TC-INFRA-034.spec.ts` | 75 | 33060571 |
 | [TC-INFRA-035](#tc-infra-035) | IV4_S02 | `tests/infra/TC-INFRA-035.spec.ts` | 95 | fb1c2a06 |
 | [TC-INFRA-036](#tc-infra-036) | IV4_S16 | `tests/infra/TC-INFRA-036.spec.ts` | 100 | 6fb3eedd |
@@ -2081,7 +2081,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-033 (구 IV3_S21)
 
-`tests/infra/TC-INFRA-033.spec.ts` · 62줄 · 해시 `3ff66a15` · [시나리오 보기](Test-Scenarios-IV3#iv3_s21)
+`tests/infra/TC-INFRA-033.spec.ts` · 68줄 · 해시 `7c7cd882` · [시나리오 보기](Test-Scenarios-IV3#iv3_s21)
 
 ````ts
 // TC-INFRA-033: K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인 [정상, CSP별]
@@ -2125,6 +2125,12 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     // IBM 은 화면이 bx2.4x16, 입력·계획은 bx2-4x16 → 구분자(. -) 차이는 같은 Spec 으로 본다 (2026-10-26)
     const norm = (s: string) => s.replace(/[.-]/g, '');
     expect(norm(ng.info), `Spec ${inp!.spec}`).toContain(norm(inp!.spec));
+    // IBM 은 콘솔이 Node List 를 'Not visible in IBM' 으로 표시(IBM 이 node 목록을 주지 않음) → NodeGroup Active 면 정상으로 판정(2026-10-26 사용자 결정)
+    if (/Node List \/ Status Not visible in IBM/i.test(ng.info)) {
+      test.info().annotations.push({ type: 'node-list', description: 'IBM: Node List 미표시(Not visible in IBM) — NodeGroup Active 로 정상 판정, node 상세 단계 생략' });
+      await page.waitForTimeout(3000);
+      return;
+    }
     expect(ng.nodes.length, 'Node List 에 node 1개 이상').toBeGreaterThan(0);
 
     // node 선택 → 상세

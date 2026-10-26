@@ -27,7 +27,7 @@
 | [IV3_S18](#iv3_s18) | [TC-INFRA-023](Test-Cases-INFRA#tc-infra-023) | K8s 직접 생성 타입 B: Cluster 와 NodeGroup 한 번에 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ 5건 · ⏭️ AWS, Alibaba, Tencent, KT | [IV3_S18](Test-Specs-IV3#iv3_s18) |
 | [IV3_S19](#iv3_s19) | [TC-INFRA-024](Test-Cases-INFRA#tc-infra-024) | K8s 직접 생성 Expert 모드: VPC/Subnet/Security Group 선택 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) | 정상 | ✅ 8건 · ⏭️ KT | [IV3_S19](Test-Specs-IV3#iv3_s19) |
 | [IV3_S20](#iv3_s20) | [TC-INFRA-034](Test-Cases-INFRA#tc-infra-034) | K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) | 정상 | ✅ 8건 · ⏭️ KT | [IV3_S20](Test-Specs-IV3#iv3_s20) |
-| [IV3_S21](#iv3_s21) | [TC-INFRA-033](Test-Cases-INFRA#tc-infra-033) | K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인 | 정상 | ✅ 7건 · ⏭️ KT · ⬜ IBM | [IV3_S21](Test-Specs-IV3#iv3_s21) |
+| [IV3_S21](#iv3_s21) | [TC-INFRA-033](Test-Cases-INFRA#tc-infra-033) | K8s 목록에서 Cluster 선택 → NodeGroup 선택 → node 확인 | 정상 | ✅ 8건 · ⏭️ KT | [TC-INFRA-033](Test-Specs-INFRA#tc-infra-033) |
 | [IV3_S22](#iv3_s22) | [TC-INFRA-025](Test-Cases-INFRA#tc-infra-025) | K8s Expert 생성 — Subnet 1개(단일 AZ) 선택 시 오류 (예상실패) | 예상실패 | ✅ AWS | [IV3_S22](Test-Specs-IV3#iv3_s22) |
 | [IV3_S23](#iv3_s23) | [TC-INFRA-016](Test-Cases-INFRA#tc-infra-016) | Infra Node Recommendation 확인 (Provider 별) | 정상 | ✅ 9건 | [IV3_S23](Test-Specs-IV3#iv3_s23) |
 | [IV3_S24](#iv3_s24) | [TC-INFRA-017](Test-Cases-INFRA#tc-infra-017) | Infra Image Recommendation 확인 (Spec 조회 선행) | 정상 | ✅ 9건 | [IV3_S24](Test-Specs-IV3#iv3_s24) |
@@ -655,7 +655,7 @@ NodeGroup 추가 요청이 접수되고 상세 NodeGroup List 에 g1d 가 표시
 | 화면 | Workloads > K8s Workloads > 목록에서 Cluster 선택 > 상세 > NodeGroup 선택 > Node 목록 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=p1 선택 상태에서 시작. IV3_S20 의 NodeGroup g1d 가 Ready (타입 B 로 판별된 CSP 는 IV3_S18 의 k1e / g1e) |
-| 자동화 | [IV3_S21](Test-Specs-IV3#iv3_s21) |
+| 자동화 | [TC-INFRA-033](Test-Specs-INFRA#tc-infra-033) |
 
 **절차**
 
@@ -674,6 +674,7 @@ NodeGroup g1d 의 node 가 1개 Ready 로 표시되고 Spec/Connection 정보가
 - **Tencent** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Cluster → NodeGroup → node 확인 · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_Tencent.webm`
 - **NHN Cloud** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Cluster → NodeGroup → node 확인 · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_NHNCloud.webm`
 - **NCP** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): Cluster → NodeGroup → node 확인 · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_NCP.webm`
+- **IBM** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20 11:28 실행, 2026-10-26 판정 확정): Cluster k8f(1.35.9_1546) Active → NodeGroup g8f(bx2.4x16, Desired 1) Active 확인. IBM 은 콘솔이 Node List·Image·Root Disk 를 'Not visible in IBM' 으로 표시(IBM 제공 정보 없음) → NodeGroup Active 로 정상 판정(사용자 결정). 당시 테스트 FAIL 은 Spec 표기 차이(bx2-4x16 기… · 녹화 `v07_IV3_S21_K8sWorkloads_SelectCluster-NodeGroup-ViewNode_IBM.webm`
 - **KT** ⏭️ SKIP (2026-10-19) — SKIP(2026-10-19): KT 는 K8s 미지원(lib/data KT k8s.note, 사용자 지시 "KT 는 skip") — 미실행
 
 ### IV3_S22
