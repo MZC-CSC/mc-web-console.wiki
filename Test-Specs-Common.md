@@ -1,6 +1,6 @@
 # Test Specs — Common (lib · 헬퍼 · 설정)
 
-> 생성: 2026-10-22 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-26 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 여정별 spec 이 공통으로 쓰는 코드입니다. 실행 방법은 아래 요약을 참고하세요.

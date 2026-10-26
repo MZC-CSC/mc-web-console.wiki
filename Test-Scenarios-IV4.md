@@ -14,7 +14,7 @@
 | [IV4_S05](#iv4_s05) | [TC-INFRA-052](Test-Cases-INFRA#tc-infra-052) | CSP 테스트 종료: Infra 전체 중지 (비용 방지, 녹화 선택) | 정상 | ✅ 9건 | [IV4_S05](Test-Specs-IV4#iv4_s05) |
 | [IV4_S06](#iv4_s06) | [TC-INFRA-028](Test-Cases-INFRA#tc-infra-028) | Infra Terminal 접속 (Infra/Node) | 정상 | ✅ 8건 · ❌ KT | [IV4_S06](Test-Specs-IV4#iv4_s06) |
 | [IV4_S07](#iv4_s07) | [TC-INFRA-031](Test-Cases-INFRA#tc-infra-031) | Infra NodeGroup Scale (Scale Group Size) out | 정상 | ✅ 9건 | [IV4_S07](Test-Specs-IV4#iv4_s07) |
-| [IV4_S08](#iv4_s08) | [TC-INFRA-032](Test-Cases-INFRA#tc-infra-032) | Scale Policy 등록 → 확인 | 정상 | ❌ 9건 | [IV4_S08](Test-Specs-IV4#iv4_s08) |
+| [IV4_S08](#iv4_s08) | [TC-INFRA-032](Test-Cases-INFRA#tc-infra-032) | Scale Policy 등록 → 확인 | 정상 | ✅ 9건 | [TC-INFRA-032](Test-Specs-INFRA#tc-infra-032) |
 | [IV4_S09](#iv4_s09) | [TC-INFRA-053](Test-Cases-INFRA#tc-infra-053) | Infra Node 라이프사이클 ③: Node Terminate | 정상 | ✅ 9건 | [IV4_S09](Test-Specs-IV4#iv4_s09) |
 | [IV4_S10](#iv4_s10) | [TC-INFRA-054](Test-Cases-INFRA#tc-infra-054) | Infra Node 라이프사이클 ④: Terminated Node Delete | 정상 | ✅ 9건 | [IV4_S10](Test-Specs-IV4#iv4_s10) |
 | [IV4_S11](#iv4_s11) | [TC-INFRA-055](Test-Cases-INFRA#tc-infra-055) | NodeGroup 삭제 (nodegroup 내 node 전체 삭제) | 정상 | ✅ 8건 · ⬜ Azure | [IV4_S11](Test-Specs-IV4#iv4_s11) |
@@ -255,7 +255,7 @@ scale out 시 node 1개 추가 후 Running, 목록 Total Nodes 갱신 (Infra 는
 | 화면 | Infra Workloads > Infra 선택 > 상세 Policy 탭(Add Policy) / Group 탭(Check Scale Policy) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra Running |
-| 자동화 | [IV4_S08](Test-Specs-IV4#iv4_s08) |
+| 자동화 | [TC-INFRA-032](Test-Specs-INFRA#tc-infra-032) |
 
 **절차**
 
@@ -267,15 +267,15 @@ scale out 시 node 1개 추가 후 Running, 목록 Total Nodes 갱신 (Infra 는
 
 **결과 (v07)**
 
-- **AWS** ❌ FAIL (2026-10-16) — v07 FAIL(사본 rf-stub1, 대상 mc10): Create Policy(cpu > 99, Node Name sp1) Deploy → alert 'Error deploying policy occurred: Request failed with status code 400', PostInfraPolicy 400 'Unmarshal type error: expected=int, got=string, field=policy.autoAction.nodeGroupDynamicReq.nodeGrou… · 녹화 `v07_IV4_S08_AWS.webm`
-- **Azure** ❌ FAIL (2026-10-16) — v07 FAIL(사본 rf-stub1, 대상 mw2): Create Policy(cpu > 99, Node Name sp1) Deploy → alert 'Error deploying policy occurred: Request failed with status code 400', PostInfraPolicy 400 'Unmarshal type error: expected=int, got=string, field=policy.autoAction.nodeGroupDynamicReq.nodeGroup… · 녹화 `v07_IV4_S08_Azure.webm`
-- **Alibaba** ❌ FAIL (2026-10-16) — v07 FAIL(사본 rf-stub1, 대상 mw3): Create Policy(cpu > 99, Node Name sp1) Deploy → alert 'Error deploying policy occurred: Request failed with status code 400', PostInfraPolicy 400 'Unmarshal type error: expected=int, got=string, field=policy.autoAction.nodeGroupDynamicReq.nodeGroup… · 녹화 `v07_IV4_S08_Alibaba.webm`
-- **GCP** ❌ FAIL (2026-10-16) — v07 FAIL(사본 rf-stub1, 대상 mw4): Create Policy(cpu > 99, Node Name sp1) Deploy → alert 'Error deploying policy occurred: Request failed with status code 400', PostInfraPolicy 400 'Unmarshal type error: expected=int, got=string, field=policy.autoAction.nodeGroupDynamicReq.nodeGroup… · 녹화 `v07_IV4_S08_GCP.webm`
-- **Tencent** ❌ FAIL (2026-10-16) — v07 FAIL(사본 rf-stub1, 대상 mw5): Create Policy(cpu > 99, Node Name sp1) Deploy → alert 'Error deploying policy occurred: Request failed with status code 400', PostInfraPolicy 400 'Unmarshal type error: expected=int, got=string, field=policy.autoAction.nodeGroupDynamicReq.nodeGroup… · 녹화 `v07_IV4_S08_Tencent.webm`
-- **NHN Cloud** ❌ FAIL (2026-10-16) — v07 FAIL(사본 rf-stub1, 대상 mc6): Create Policy(cpu > 99, Node Name sp1) Deploy → alert 'Error deploying policy occurred: Request failed with status code 400', PostInfraPolicy 400 'Unmarshal type error: expected=int, got=string, field=policy.autoAction.nodeGroupDynamicReq.nodeGroup… · 녹화 `v07_IV4_S08_NHNCloud.webm`
-- **NCP** ❌ FAIL (2026-10-16) — v07 FAIL(사본 rf-stub1, 대상 mc7): Create Policy(cpu > 99, Node Name sp1) Deploy → alert 'Error deploying policy occurred: Request failed with status code 400', PostInfraPolicy 400 'Unmarshal type error: expected=int, got=string, field=policy.autoAction.nodeGroupDynamicReq.nodeGroup… · 녹화 `v07_IV4_S08_NCP.webm`
-- **IBM** ❌ FAIL (2026-10-16) — v07 FAIL(사본 rf-stub1, 대상 mw8): Create Policy(cpu > 99, Node Name sp1) Deploy → alert 'Error deploying policy occurred: Request failed with status code 400', PostInfraPolicy 400 'Unmarshal type error: expected=int, got=string, field=policy.autoAction.nodeGroupDynamicReq.nodeGroup… · 녹화 `v07_IV4_S08_IBM.webm`
-- **KT** ❌ FAIL (2026-10-16) — v07 FAIL(80s, 사본 rf-kt): mc9 대상 Create Policy(sp9, cpu > 99, 1x1.itl) Deploy → alert 'Error deploying policy occurred: Request failed with status code 400', PostInfraPolicy 400 'Unmarshal type error: expected=int, got=string, field=policy.autoAction.nodeGroupDynamicReq.nodeGroup… · 녹화 `v07_IV4_S08_KT.webm`
+- **AWS** ✅ PASS (2026-10-26) — v07 PASS(2026-10-26, 재측정): stage 재설치(web 0.7.2) 후 AWS Infra mc1 하나를 대상으로 AWS Spec/Image 템플릿 Policy(cpu > 99, ScaleOut) 생성 → 'Policy creation completed.'(PostInfraPolicy 200) → Scale Policy List·Check Scale Policy 표시 → Delete → 목록에서 제거. 10-16 FAIL(숫자 필드 문자열 전송 400)은 WEB-BUG-128(P… · 녹화 `v07_IV4_S08_AWS.webm`
+- **Azure** ✅ PASS (2026-10-26) — v07 PASS(2026-10-26, 재측정): stage 재설치(web 0.7.2) 후 AWS Infra mc1 하나를 대상으로 Azure Spec/Image 템플릿 Policy(cpu > 99, ScaleOut) 생성 → 'Policy creation completed.'(PostInfraPolicy 200) → Scale Policy List·Check Scale Policy 표시 → Delete → 목록에서 제거. 10-16 FAIL(숫자 필드 문자열 전송 400)은 WEB-BUG-128… · 녹화 `v07_IV4_S08_Azure.webm`
+- **Alibaba** ✅ PASS (2026-10-26) — v07 PASS(2026-10-26, 재측정): stage 재설치(web 0.7.2) 후 AWS Infra mc1 하나를 대상으로 Alibaba Spec/Image 템플릿 Policy(cpu > 99, ScaleOut) 생성 → 'Policy creation completed.'(PostInfraPolicy 200) → Scale Policy List·Check Scale Policy 표시 → Delete → 목록에서 제거. 10-16 FAIL(숫자 필드 문자열 전송 400)은 WEB-BUG-1… · 녹화 `v07_IV4_S08_Alibaba.webm`
+- **GCP** ✅ PASS (2026-10-26) — v07 PASS(2026-10-26, 재측정): stage 재설치(web 0.7.2) 후 AWS Infra mc1 하나를 대상으로 GCP Spec/Image 템플릿 Policy(cpu > 99, ScaleOut) 생성 → 'Policy creation completed.'(PostInfraPolicy 200) → Scale Policy List·Check Scale Policy 표시 → Delete → 목록에서 제거. 10-16 FAIL(숫자 필드 문자열 전송 400)은 WEB-BUG-128(P… · 녹화 `v07_IV4_S08_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-26) — v07 PASS(2026-10-26, 재측정): stage 재설치(web 0.7.2) 후 AWS Infra mc1 하나를 대상으로 Tencent Spec/Image 템플릿 Policy(cpu > 99, ScaleOut) 생성 → 'Policy creation completed.'(PostInfraPolicy 200) → Scale Policy List·Check Scale Policy 표시 → Delete → 목록에서 제거. 10-16 FAIL(숫자 필드 문자열 전송 400)은 WEB-BUG-1… · 녹화 `v07_IV4_S08_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-26) — v07 PASS(2026-10-26, 재측정): stage 재설치(web 0.7.2) 후 AWS Infra mc1 하나를 대상으로 NHN Cloud Spec/Image 템플릿 Policy(cpu > 99, ScaleOut) 생성 → 'Policy creation completed.'(PostInfraPolicy 200) → Scale Policy List·Check Scale Policy 표시 → Delete → 목록에서 제거. 10-16 FAIL(숫자 필드 문자열 전송 400)은 WEB-BUG… · 녹화 `v07_IV4_S08_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-26) — v07 PASS(2026-10-26, 재측정): stage 재설치(web 0.7.2) 후 AWS Infra mc1 하나를 대상으로 NCP Spec/Image 템플릿 Policy(cpu > 99, ScaleOut) 생성 → 'Policy creation completed.'(PostInfraPolicy 200) → Scale Policy List·Check Scale Policy 표시 → Delete → 목록에서 제거. 10-16 FAIL(숫자 필드 문자열 전송 400)은 WEB-BUG-128(P… · 녹화 `v07_IV4_S08_NCP.webm`
+- **IBM** ✅ PASS (2026-10-26) — v07 PASS(2026-10-26, 재측정): stage 재설치(web 0.7.2) 후 AWS Infra mc1 하나를 대상으로 IBM Spec/Image 템플릿 Policy(cpu > 99, ScaleOut) 생성 → 'Policy creation completed.'(PostInfraPolicy 200) → Scale Policy List·Check Scale Policy 표시 → Delete → 목록에서 제거. 10-16 FAIL(숫자 필드 문자열 전송 400)은 WEB-BUG-128(P… · 녹화 `v07_IV4_S08_IBM.webm`
+- **KT** ✅ PASS (2026-10-26) — v07 PASS(2026-10-26, 재측정): stage 재설치(web 0.7.2) 후 AWS Infra mc1 하나를 대상으로 KT Spec/Image 템플릿 Policy(cpu > 99, ScaleOut) 생성 → 'Policy creation completed.'(PostInfraPolicy 200) → Scale Policy List·Check Scale Policy 표시 → Delete → 목록에서 제거. 10-16 FAIL(숫자 필드 문자열 전송 400)은 WEB-BUG-128(PR… · 녹화 `v07_IV4_S08_KT.webm`
 
 ### IV4_S09
 
