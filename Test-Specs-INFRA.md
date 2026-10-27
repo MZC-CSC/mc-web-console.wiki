@@ -1,6 +1,6 @@
 # Test Specs — INFRA (mc-infra-manager)
 
-> 생성: 2026-10-26 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-10-27 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 mc-infra-manager 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절마다 앵커는 `#<TC-ID 소문자>`(예: `#tc-infra-001`)이고, 제목 끝 `(구 …)` 는 이전 시나리오 번호입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
@@ -41,8 +41,8 @@ mc-infra-manager 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절�
 | [TC-INFRA-032](#tc-infra-032) | IV4_S08 | `tests/infra/TC-INFRA-032.spec.ts` | 213 | 4c0f579f |
 | [TC-INFRA-033](#tc-infra-033) | IV3_S21 | `tests/infra/TC-INFRA-033.spec.ts` | 68 | 7c7cd882 |
 | [TC-INFRA-034](#tc-infra-034) | IV3_S20 | `tests/infra/TC-INFRA-034.spec.ts` | 75 | 33060571 |
-| [TC-INFRA-035](#tc-infra-035) | IV4_S02 | `tests/infra/TC-INFRA-035.spec.ts` | 95 | fb1c2a06 |
-| [TC-INFRA-036](#tc-infra-036) | IV4_S16 | `tests/infra/TC-INFRA-036.spec.ts` | 100 | 6fb3eedd |
+| [TC-INFRA-035](#tc-infra-035) | IV4_S02 | `tests/infra/TC-INFRA-035.spec.ts` | 112 | 57fa168e |
+| [TC-INFRA-036](#tc-infra-036) | IV4_S16 | `tests/infra/TC-INFRA-036.spec.ts` | 115 | 2ebbf848 |
 | [TC-INFRA-037](#tc-infra-037) | IV4_S19 | `tests/infra/TC-INFRA-037.spec.ts` | 40 | 14d82df3 |
 | [TC-INFRA-038](#tc-infra-038) | IV4_S20 | `tests/infra/TC-INFRA-038.spec.ts` | 51 | db0341b7 |
 | [TC-INFRA-039](#tc-infra-039) | IV3_S04 | `tests/infra/TC-INFRA-039.spec.ts` | 39 | 8248bd85 |
@@ -65,7 +65,7 @@ mc-infra-manager 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절�
 | [TC-INFRA-056](#tc-infra-056) | CL_S02 | `tests/infra/TC-INFRA-056.spec.ts` | 60 | 1513f6c6 |
 | [TC-INFRA-057](#tc-infra-057) | IV4_S13 | `tests/infra/TC-INFRA-057.spec.ts` | 95 | 8db74c20 |
 | [TC-INFRA-058](#tc-infra-058) | IV4_S14 | `tests/infra/TC-INFRA-058.spec.ts` | 67 | 2c770bbb |
-| [TC-INFRA-059](#tc-infra-059) | CL_S01 | `tests/infra/TC-INFRA-059.spec.ts` | 49 | 43ea139b |
+| [TC-INFRA-059](#tc-infra-059) | CL_S01 | `tests/infra/TC-INFRA-059.spec.ts` | 49 | 008f7027 |
 | [TC-INFRA-060](#tc-infra-060) | IV3_S31 | `tests/infra/TC-INFRA-060.spec.ts` | 70 | a3271353 |
 | [TC-INFRA-061](#tc-infra-061) | IV3_S32 | `tests/infra/TC-INFRA-061.spec.ts` | 48 | 57484512 |
 | [TC-INFRA-062](#tc-infra-062) | IV3_S47 | `tests/infra/TC-INFRA-062.spec.ts` | 95 | dfcd896e |
@@ -2240,7 +2240,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-035 (구 IV4_S02)
 
-`tests/infra/TC-INFRA-035.spec.ts` · 95줄 · 해시 `fb1c2a06` · [시나리오 보기](Test-Scenarios-IV4#iv4_s02)
+`tests/infra/TC-INFRA-035.spec.ts` · 112줄 · 해시 `57fa168e` · [시나리오 보기](Test-Scenarios-IV4#iv4_s02)
 
 ````ts
 // TC-INFRA-035: [K8s] K8s NodeGroup(K8s node) Scale out (1→2) [정상, CSP별]  (Scale in 은 TC-INFRA-036 으로 분리, 사용자 지시 2026-10-07)
@@ -2299,12 +2299,29 @@ async function scaleTo(page: import('@playwright/test').Page, prj: string, clust
   if (before.nodes.length === target) {
     test.info().annotations.push({ type: 'preexisting', description: `node 이미 ${target}개(Desired 표시 ${before.desired}) → Apply 생략, 상태 확인만` });
   } else {
+    // 2026-10-27 사용자 지시(Azure 재측정): node 수 동기화 시점·설정값이 다를 수 있음 → 콘솔이 보낸 요청 본문과 응답을 그대로 기록
+    const api: string[] = [];
+    const onResp = async (r: import('@playwright/test').Response) => {
+      if (!/NodeGroup|Autoscale|Scale/i.test(r.url()) || /GetAll|GetK8s/i.test(r.url())) return;
+      api.push(`${r.status()} ${r.url().split('/api/')[1] ?? r.url()} req=${(r.request().postData() ?? '').slice(0, 300)} res=${(await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 300)}`);
+    };
+    page.on('response', onResp);
     await editScaling(page, target);
+    await page.waitForTimeout(5000);
+    page.off('response', onResp);
+    test.info().annotations.push({ type: 'scale-api', description: api.join(' || ') || '(요청 미수집)' });
   }
-  // node 수가 target 이 될 때까지 확인(최대 15분). Desired 표시값은 기록만
+  // node 수가 target 이 될 때까지 확인(기본 15분, K8S_SCALE_WAIT_MIN). 조회마다 경과 시간·node 수·Desired 표시·Status 를 기록(동기화 시점 확인)
   let st = before;
-  await expect.poll(async () => { await gotoK8s(page, prj); st = await selectNodeGroup(page, cluster, ng); return st.nodes.length; },
-    { message: `${ng} node 수 ${target}`, timeout: 15 * 60_000, intervals: [30_000] }).toBe(target);
+  const t0 = Date.now(); const timeline: string[] = [];
+  const waitMin = Number(process.env.K8S_SCALE_WAIT_MIN || 15);
+  await expect.poll(async () => {
+    await gotoK8s(page, prj); st = await selectNodeGroup(page, cluster, ng);
+    timeline.push(`${Math.round((Date.now() - t0) / 1000)}s node=${st.nodes.length} desired=${st.desired} status=${st.info.match(/Status (\S+)/)?.[1] ?? '?'}`);
+    return st.nodes.length;
+  }, { message: `${ng} node 수 ${target}`, timeout: waitMin * 60_000, intervals: [30_000] }).toBe(target).finally(() => {
+    test.info().annotations.push({ type: 'timeline', description: timeline.join(' | ').slice(0, 1400) });
+  });
   test.info().annotations.push({ type: 'desired-display', description: `Desired Node Size 표시 ${st.desired} / node ${st.nodes.length}개` });
   test.info().annotations.push({ type: 'after', description: `${st.info.slice(0, 400)} / nodes=${st.nodes.join(',')}` });
   // GKE 는 node 수가 바뀐 뒤에도 NodeGroup 이 한동안 Updating(2026-10-15) — Active 복귀까지 최대 20분 재조회
@@ -2314,7 +2331,7 @@ async function scaleTo(page: import('@playwright/test').Page, prj: string, clust
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
   const inp = INPUT[c.code];
-  const prj = k8sProject(c);
+  const prj = process.env.K8S_PROJECT || k8sProject(c); // K8S_PROJECT: stage 재설치 후 p{n} 이 없을 때(2026-10-27)
   // 제목 첫 단어 = 녹화 파일명 (대상 구분: [K8s] K8s NodeGroup(K8s node) — Infra NodeGroup scale 은 TC-INFRA-031)
   test(`TC-INFRA-035_K8sWorkloads_EditScaling-ScaleOut_${c.code} [K8s] K8s NodeGroup scale out 1→2 (K8s node) (구 IV4_S02)`, async ({ page }) => {
     test.skip(!inp, `${c.name}: 대상 미지정`);
@@ -2343,7 +2360,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-036 (구 IV4_S16)
 
-`tests/infra/TC-INFRA-036.spec.ts` · 100줄 · 해시 `6fb3eedd` · [시나리오 보기](Test-Scenarios-IV4#iv4_s16)
+`tests/infra/TC-INFRA-036.spec.ts` · 115줄 · 해시 `2ebbf848` · [시나리오 보기](Test-Scenarios-IV4#iv4_s16)
 
 ````ts
 // TC-INFRA-036: [K8s] K8s NodeGroup(K8s node) Scale in (2→1) [정상, CSP별]  (TC-INFRA-035 Scale out 의 후속, 사용자 지시 2026-10-07)
@@ -2393,7 +2410,7 @@ async function waitActive(page: import('@playwright/test').Page, prj: string, cl
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
   const inp = INPUT[c.code];
-  const prj = k8sProject(c);
+  const prj = process.env.K8S_PROJECT || k8sProject(c); // 2026-10-27
   test(`TC-INFRA-036_K8sWorkloads_EditScaling-ScaleIn_${c.code} [K8s] K8s NodeGroup scale in 2→1 (K8s node) (구 IV4_S16)`, async ({ page }) => {
     test.setTimeout(60 * 60_000);
     test.skip(!inp, `${c.name}: 대상 미지정`);
@@ -2424,7 +2441,22 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     await loginAsAdmin(page);
     await gotoK8s(page, prj);
     let before = await selectNodeGroup(page, inp!.cluster, inp!.ng);
-    test.skip(before.nodes.length !== 2, `선행 조건 없음: ${inp!.ng} node 가 ${before.nodes.length}개(2개여야 함, TC-INFRA-035 Scale out 먼저)`);
+    // K8S_SCALE_FROM/TO(2026-10-27 사용자 지시, Azure 3→2): 일반 모드에서도 시작·목표 node 수 지정. FROM 과 다르면 먼저 콘솔 Edit Scaling 으로 FROM 까지 늘린다(준비)
+    const from = Number(process.env.K8S_SCALE_FROM ?? 2), to = Number(process.env.K8S_SCALE_TO ?? 1);
+    const toasts0: string[] = [];
+    const grabToasts = async () => { for (const t of await page.locator('.toast, .alert, [role="alert"]').allInnerTexts().catch(() => [])) { const v = t.replace(/\s+/g, ' ').trim(); if (v && !toasts0.includes(v)) toasts0.push(v.slice(0, 400)); } };
+    if (process.env.K8S_SCALE_FROM && before.nodes.length !== from) {
+      test.info().annotations.push({ type: 'prepare', description: `준비: ${inp!.ng} node ${before.nodes.length} → ${from} (콘솔 Edit Scaling)` });
+      await editScaling(page, from);
+      for (let i = 0; i < 6; i++) { await grabToasts(); await page.waitForTimeout(5000); }
+      const tp = Date.now(); const tl: string[] = [];
+      await expect.poll(async () => { await gotoK8s(page, prj); before = await selectNodeGroup(page, inp!.cluster, inp!.ng); tl.push(`${Math.round((Date.now() - tp) / 1000)}s node=${before.nodes.length} desired=${before.desired}`); return before.nodes.length; },
+        { message: `준비: ${inp!.ng} node 수 ${from}`, timeout: 20 * 60_000, intervals: [30_000] }).toBe(from).finally(() => {
+        test.info().annotations.push({ type: 'prepare-timeline', description: tl.join(' | ').slice(0, 1200) });
+        test.info().annotations.push({ type: 'prepare-toasts', description: toasts0.join(' || ').slice(0, 1200) || '(없음)' });
+      });
+    }
+    test.skip(before.nodes.length !== from, `선행 조건 없음: ${inp!.ng} node 가 ${before.nodes.length}개(${from}개여야 함, TC-INFRA-035 Scale out 먼저)`);
     expect(before.info, 'NodeGroup Active').toMatch(/Status Active/i);
     // Desired 표시 갱신 확인(최대 5분)
     const t0 = Date.now();
@@ -2434,11 +2466,11 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
       before = await selectNodeGroup(page, inp!.cluster, inp!.ng);
     }
     test.info().annotations.push({ type: 'before', description: `Desired 표시 ${before.desired} / node ${before.nodes.length}개 (표시 확인 ${Math.round((Date.now() - t0) / 1000)}s) ${before.info.slice(0, 300)}` });
-    await editScaling(page, 1);
+    await editScaling(page, to);
     let st = before;
     await expect.poll(async () => { await gotoK8s(page, prj); st = await selectNodeGroup(page, inp!.cluster, inp!.ng); return st.nodes.length; },
       // AWS K8s Scale in 은 node 가 줄어드는 데 14분 이상 걸린다(2026-10-07: 15분 한도 초과로 실패, 이후 1개 확인) → 40분까지 대기
-      { message: `${inp!.ng} node 수 1`, timeout: 40 * 60_000, intervals: [30_000] }).toBe(1);
+      { message: `${inp!.ng} node 수 ${to}`, timeout: 40 * 60_000, intervals: [30_000] }).toBe(to);
     test.info().annotations.push({ type: 'after', description: `Desired 표시 ${st.desired} / node ${st.nodes.length}개 / ${st.info.slice(0, 300)}` });
     // GKE 는 node 수가 바뀐 뒤에도 NodeGroup 이 한동안 Updating(2026-10-15) — Active 복귀까지 최대 20분 재조회
     await expect.poll(async () => { if (/Status Active/i.test(st.info)) return 'Active'; await page.waitForTimeout(30_000); await gotoK8s(page, prj); st = await selectNodeGroup(page, inp!.cluster, inp!.ng); return st.info.match(/Status (\S+)/)?.[1] ?? '?'; },
@@ -4065,7 +4097,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-059 (구 CL_S01)
 
-`tests/infra/TC-INFRA-059.spec.ts` · 49줄 · 해시 `43ea139b` · [시나리오 보기](Test-Scenarios-CL#cl_s01)
+`tests/infra/TC-INFRA-059.spec.ts` · 49줄 · 해시 `008f7027` · [시나리오 보기](Test-Scenarios-CL#cl_s01)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -4079,7 +4111,7 @@ import { openK8sList, deleteClusterFromList, clusterRow, waitList } from '../../
 for (const c of activeCsps()) {
   test(`${tid('TC-INFRA-059', c)} CSP 테스트 자원 전체 삭제 (K8s 단계만 구현) (구 CL_S01)`, async ({ page }) => {
     test.skip(c.code === 'KT', 'KT Credential 없음');
-    const project = k8sProject(c);
+    const project = process.env.K8S_PROJECT || k8sProject(c); // 2026-10-27 stage 재설치 후 p{n} 없음
     const targets = (process.env.CL_K8S ?? `${k8sName(c)}d`).split(',').map((s) => s.trim()).filter(Boolean);
     test.info().annotations.push({ type: 'scope', description: `ws01 / ${project} / K8s=${targets.join(',')} (TC-INFRA-059 5번만)` });
 
