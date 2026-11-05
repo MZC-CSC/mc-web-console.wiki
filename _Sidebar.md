@@ -5,6 +5,7 @@
   * [Features & Usages](Features-and-Usages)
 * Install & Start Guide
   * [Install Guide](Install-Guide)
+  * [kt cloud VM SSH 접속 설정](KT-Cloud-VM-SSH-Guide)
 * Test Reports
   * [Test Guide](Test-Guide)
   * [Test Scenarios](Test-Scenarios)
