@@ -100,7 +100,7 @@ D1을 다시 신청하면 kt cloud 쪽 자원은 새로 시작하지만, M-CMP�
 
 | 증상 | 원인 | 해결 |
 | --- | --- | --- |
-| Infra 생성이 2분 안에 Failed. tumblebug 로그에 `Network <id> could not be found` (KT 400) | `default-shared-kt-kr1` vNet 기록이 예전 계정·프로젝트의 network ID를 가리킴. SSH Key는 tumblebug이 없어진 것을 감지해 다시 만들지만 vNet은 다시 만들지 않음 | P2: Cloud Resources에서 Network `default-shared-kt-kr1`과 KT Security Group·SSH Key 기록을 지운 뒤 다시 생성 |
+| Infra 생성이 2분 안에 Failed. tumblebug 로그에 `Network <id> could not be found` (KT 400) | `default-shared-kt-kr1` vNet 기록이 예전 계정·프로젝트의 network ID를 가리킴. SSH Key는 tumblebug이 없어진 것을 감지해 다시 만들지만 vNet은 다시 만들지 않음 | P2: Cloud Resources에서 Network `default-shared-kt-kr1`과 KT Security Group·SSH Key 기록을 지운 뒤 다시 생성. [cloud-barista/cb-tumblebug#2853](https://github.com/cloud-barista/cb-tumblebug/issues/2853) |
 | Deploy 후 화면이 멈춘 것처럼 보이고 Infra가 목록에 안 생김 | 생성 전 검토 결과가 Warning이면 "Infra Deployment Warning … Deploy anyway?" 확인창이 한 번 더 뜸. 이전 실패 이력이 있으면 "Spec … failure rate" 경고가 붙음 | 확인창에서 Confirm |
 | 새로 만든 VM인데 Monitoring/Log Agent가 `SERVICE_INACTIVE` + Uninstall로 표시됨 | mc-observability가 node를 이름(ns/infra/node)으로만 구분해 예전 같은 이름 node의 agent 기록을 이어받음. VM에는 agent가 없음 | Uninstall로 기록을 정리한 뒤 Install. [m-cmp/mc-observability#366](https://github.com/m-cmp/mc-observability/issues/366) |
 | spec 선택 시 `.itl`이 아닌 spec으로 생성 실패 | 현재 KT 프로비저닝은 이름에 `.itl`이 들어간 spec만 지원(검토 결과 NOTICE) | `.itl` spec 사용(예: `1x1.itl`) |
