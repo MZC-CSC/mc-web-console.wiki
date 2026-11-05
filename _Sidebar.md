@@ -6,6 +6,7 @@
 * Install & Start Guide
   * [Install Guide](Install-Guide)
   * [kt cloud VM SSH 접속 설정](KT-Cloud-VM-SSH-Guide)
+  * [kt cloud D1 플랫폼 해지·신청](KT-Cloud-D1-Platform-Guide)
 * Test Reports
   * [Test Guide](Test-Guide)
   * [Test Scenarios](Test-Scenarios)

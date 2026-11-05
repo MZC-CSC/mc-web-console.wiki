@@ -4,6 +4,8 @@ kt cloud에서 VM을 만든 뒤 외부에서 SSH로 접속하려면 **공인 IP 
 
 > M-CMP(cb-tumblebug/cb-spider)로 만든 KT VM도 같습니다. KT의 Security Group은 cb-spider 내부에만 저장되고, kt cloud 쪽에 포트포워딩·방화벽 규칙으로 자동 반영되지 않는 경우가 있습니다. 접속이 안 되면 아래 두 설정이 kt cloud 콘솔에 실제로 있는지 먼저 확인하세요.
 
+> D1 플랫폼을 해지하거나 다시 신청할 때의 순서와 M-CMP 쪽 후속 작업은 [kt cloud D1 플랫폼 해지·신청 가이드](KT-Cloud-D1-Platform-Guide)를 봅니다.
+
 ## 구성 요소
 
 | 항목 | 설명 | 콘솔 위치 |
