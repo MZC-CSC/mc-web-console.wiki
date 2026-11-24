@@ -14,21 +14,21 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 
 - TC 판정: 커버리지 항목 중 FAIL 1건 이상 → ❌ FAIL / 아니면 PASS 1건 이상 → ✅ PASS / BLOCKED → 🚧 / 전부 SKIP → ⏭️ / 그 밖 → ⬜ 미실행 / 테스트 시나리오 없음 → 📝 미작성
 - 커버리지 = PASS·FAIL 이 난 Provider 수 / 대상 Provider 수
-- 아래 표는 기능목록 제외 TC 5개(TC-IAM-044, TC-IAM-045, TC-IAM-046, TC-IAM-047, TC-INFRA-020)를 뺀 262개 기준입니다. 제외 TC 도 Framework 페이지에는 있습니다.
+- 아래 표는 기능목록 제외 TC 5개(TC-IAM-044, TC-IAM-045, TC-IAM-046, TC-IAM-047, TC-INFRA-020)를 뺀 271개 기준입니다. 제외 TC 도 Framework 페이지에는 있습니다.
 
 ## Framework 별
 
 | Framework | TC | 시나리오 있음 | ✅ PASS | ❌ FAIL | 🚧 BLOCKED | ⏭️ SKIP | ⬜ 미실행 | 📝 미작성 | 페이지 |
 |---|---|---|---|---|---|---|---|---|---|
 | mc-admin-cli | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | [Test-Cases-ADMIN](Test-Cases-ADMIN) |
-| mc-iam-manager | 52 | 31 | 31 | 0 | 0 | 0 | 0 | 21 | [Test-Cases-IAM](Test-Cases-IAM) |
+| mc-iam-manager | 61 | 40 | 39 | 1 | 0 | 0 | 0 | 21 | [Test-Cases-IAM](Test-Cases-IAM) |
 | mc-infra-manager | 61 | 61 | 55 | 5 | 0 | 1 | 0 | 0 | [Test-Cases-INFRA](Test-Cases-INFRA) |
 | mc-application-manager | 29 | 29 | 20 | 6 | 2 | 1 | 0 | 0 | [Test-Cases-APP](Test-Cases-APP) |
 | mc-workflow-manager | 19 | 19 | 17 | 1 | 1 | 0 | 0 | 0 | [Test-Cases-WF](Test-Cases-WF) |
 | mc-data-manager | 21 | 20 | 20 | 0 | 0 | 0 | 0 | 1 | [Test-Cases-DATA](Test-Cases-DATA) |
 | mc-observability | 34 | 34 | 26 | 6 | 1 | 1 | 0 | 0 | [Test-Cases-OBS](Test-Cases-OBS) |
 | mc-cost-optimizer | 20 | 20 | 12 | 1 | 0 | 7 | 0 | 0 | [Test-Cases-COST](Test-Cases-COST) |
-| **합계** | 262 | 214 | 181 | 19 | 4 | 10 | 0 | 48 | |
+| **합계** | 271 | 223 | 189 | 20 | 4 | 10 | 0 | 48 | |
 
 ## 분류 (명칭 > 대분류 > 중분류 > 소분류)
 
@@ -46,6 +46,7 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 조직(그룹) | [TC-IAM-021 ~ 032](Test-Cases-IAM) | 12/12 | ✅ 12 | 12/12 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 역할·권한 | [TC-IAM-033 ~ 043<br>TC-IAM-048](Test-Cases-IAM) | 7/12 | ✅ 7 📝 5 | 7/7 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 워크스페이스·프로젝트 | [TC-IAM-049 ~ 056](Test-Cases-IAM) | 4/8 | ✅ 4 📝 4 | 4/4 |
+| C2 | [운영자]환경구성 | 플랫폼 온보딩 | CSP Role·정책 | [TC-IAM-063 ~ 071](Test-Cases-IAM) | 9/9 | ✅ 8 ❌ 1 | 9/9 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | CSP Credential | [TC-INFRA-001 ~ 006](Test-Cases-INFRA) | 6/6 | ✅ 5 ⏭️ 1 | 12/13 |
 | C3 | [사용자]서비스 생성 및 활용 (WF 활용) | WF 등록 | Workflow | [TC-WF-002 ~ 003](Test-Cases-WF) | 2/2 | ✅ 2 | 2/2 |
 | C3 | [사용자]서비스 생성 및 활용 (WF 활용) | 등록된 WF 조회 및 수정 | Workflow | [TC-WF-004 ~ 006](Test-Cases-WF) | 3/3 | ✅ 3 | 3/3 |

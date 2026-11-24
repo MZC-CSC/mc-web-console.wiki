@@ -2,11 +2,13 @@
 
 > 생성: 2026-09-28 · 결과 기준: 최근 실행 2026-09-16 · 대상 배포 버전: `web:0.5.2 infra:0.12.9 conn:0.12.18 wf:0.5.1 app:0.5.2 data:0.5.3 cost:0.5.2 obs:0.5.0`
 
+> 2026-11-24: CSP Roles 표만 WEB-BUG-147 반영 예정 기준(미머지)으로 갱신했다(기능 16→28, API 11→17). 다른 화면 표는 위 생성 기준 그대로다.
+
 mc-web-console은 M-CMP 프레임워크들의 기능을 하나의 웹 콘솔로 통합한다. 화면은 콘솔이 직접 구현한 **native** 화면과, 각 프레임워크의 UI를 콘솔 안에 띄우는 **iframe** 화면으로 나뉜다. 이 문서는 mc-web-console 소스(메뉴 정의·템플릿·JS 핸들러·API 정의)에서 자동 추출한 **화면 → 기능 → 호출 API(operationId)** 목록과, 각 기능을 검증하는 테스트 케이스를 연결해 보여준다.
 
 | 기능영역 | 화면 | 기능 | API(operationId) | TC |
 |---|---|---|---|---|
-| 11 | 61 | 411 | 206 | 197 |
+| 11 | 61 | 423 | 211 | 197 |
 
 - 기능 ID 규칙: `F-{화면ID}[-{탭}]-{NN}` · 카테고리는 화면 포맷별 표준 기능 분류(①진입 자동조회, ③제어 액션 등)
 - 화면 포맷: F1 목록+상세, F2 목록+탭, F3 트리/권한, F4 워크로드(목록+상세+제어), F5 동기화, F6 대시보드/단일, F0 iframe
@@ -29,14 +31,14 @@ mc-web-console은 M-CMP 프레임워크들의 기능을 하나의 웹 콘솔로 
 ### 1. Operations › Manage › Workspaces
 
 - **Workspaces** (`workspaces`) — native F2 · 기능 15개
-- **CSP Roles** (`csproles`) — native F2 · 기능 16개
+- **CSP Roles** (`csproles`) — native F2 · 기능 28개 (WEB-BUG-147 반영 예정 기준)
 - **Projects** (`projects`) — native F6 · 기능 10개
 - **Roles** (`roles`) — native F3 · 기능 10개
 
 | 화면ID | 화면명 | URL | 통합 | 포맷 | 기능수 | API수 | TC수 |
 |---|---|---|---|---|---|---|---|
 | `workspaces` | Workspaces | `/webconsole/operations/manage/workspaces` | native | F2 | 15 | 21 | 0 |
-| `csproles` | CSP Roles | `/webconsole/operations/manage/workspaces/csproles` | native | F2 | 16 | 11 | 0 |
+| `csproles` | CSP Roles | `/webconsole/operations/manage/workspaces/csproles` | native | F2 | 28 | 17 | 0 |
 | `projects` | Projects | `/webconsole/operations/manage/workspaces/projects` | native | F6 | 10 | 8 | 0 |
 | `roles` | Roles | `/webconsole/operations/manage/workspaces/roles` | native | F3 | 10 | 14 | 0 |
 
@@ -64,7 +66,9 @@ mc-web-console은 M-CMP 프레임워크들의 기능을 하나의 웹 콘솔로 
 </details>
 
 <details>
-<summary><b>CSP Roles</b> 세부 기능 16개</summary>
+<summary><b>CSP Roles</b> 세부 기능 28개</summary>
+
+> **WEB-BUG-147 반영 예정 기준(미머지)** — mc-web-console worktree `fix-web-csproles-policy-api`(bf89b56c)에서 `npm run map:console`로 다시 추출한 표다. IAM-TECH-052 계약 기준이다. 추출기가 `callPolicyApi("<operationId>")` 래퍼와 Tabulator 동적 버튼(Retry apply/detach, 행 클릭)을 읽지 못해, 호출 API 열과 26~28행은 `csproles.js`·`csproles_api.js`를 따라가 손으로 채웠다.
 
 | 기능ID | 탭 | 카테고리 | 기능 | 트리거 | 호출 API | 검증 TC |
 |---|---|---|---|---|---|---|
@@ -73,17 +77,29 @@ mc-web-console은 M-CMP 프레임워크들의 기능을 하나의 웹 콘솔로 
 | F-CSPROLES-03 | – | ②새로고침 | refresh | `a[onclick*="refreshCspRolesList"]` | `mc-iam-manager/listCSPRoles` | – |
 | F-CSPROLES-04 | – | ⑥수정 | Edit CSPRole | `a[onclick*="editCSPRole"]` | `mc-iam-manager/GetCspRoleById` | – |
 | F-CSPROLES-POLICIES-05 | tabs-csprole-policies | 기타 | Sort Policies | `a[onclick*="sortPolicies"]` | – | – |
-| F-CSPROLES-POLICIES-06 | tabs-csprole-policies | ⑦삭제 | PolicyDelete | `a[onclick*="deletePolicy"]` | `mc-iam-manager/DeleteCspPolicy` | – |
-| F-CSPROLES-POLICIES-07 | tabs-csprole-policies | ②새로고침 | refresh | `a[onclick*="refreshPoliciesList"]` | `mc-iam-manager/GetPoliciesByRoleId` | – |
-| F-CSPROLES-POLICIES-08 | tabs-csprole-policies | ⑥수정 | Edit Selected Policy | `a[onclick*="editSelectedPolicy"]` | `mc-iam-manager/GetCspPolicyById` | – |
-| F-CSPROLES-POLICIES-09 | tabs-csprole-policies | ⑤생성 | Import Policy | `a[onclick*="importPolicy"]` | – | – |
-| F-CSPROLES-POLICIES-10 | tabs-csprole-policies | 기타 | Toggle Policy Context Json | `button[onclick*="togglePolicyContextJson"]` | – | – |
-| F-CSPROLES-11 | – | ⑤생성 | Add Role | `button[onclick*="addSelectedCspRole"]` | `mc-iam-manager/CreateCspRole`<br>`mc-iam-manager/listCSPRoles` | – |
-| F-CSPROLES-12 | – | ⑥수정 | Save Changes | `button[onclick*="saveEditedCspRole"]` | `mc-iam-manager/GetCspRoleById`<br>`mc-iam-manager/GetPoliciesByRoleId`<br>`mc-iam-manager/listCSPRoles`<br>`mc-iam-manager/UpdateCspRole` | – |
-| F-CSPROLES-13 | – | ⑤생성 | Create Policy | `button[onclick*="createNewPolicy"]` | `mc-iam-manager/CreateCspPolicy`<br>`mc-iam-manager/GetPoliciesByRoleId` | – |
-| F-CSPROLES-14 | – | 기타 | Toggle Policy Document | `button[onclick*="togglePolicyDocument"]` | – | – |
-| F-CSPROLES-15 | – | 기타 | Clear Policy Document | `button[onclick*="clearPolicyDocument"]` | – | – |
-| F-CSPROLES-16 | – | ⑥수정 | Save Changes | `button[onclick*="savePolicyDocument"]` | `mc-iam-manager/GetPoliciesByRoleId`<br>`mc-iam-manager/UpdateCspPolicy` | – |
+| F-CSPROLES-POLICIES-06 | tabs-csprole-policies | ⑤생성 | Attach Policy (Show Add Policy Modal) | `#policy-action-attach` | `mc-iam-manager/listCspPolicies` | – |
+| F-CSPROLES-POLICIES-07 | tabs-csprole-policies | ⑤생성 | Create Policy (Show Create Policy Modal) | `#policy-action-create` | `mc-iam-manager/listCspAccounts` | – |
+| F-CSPROLES-POLICIES-08 | tabs-csprole-policies | 기타 | Unbind Selected Policies | `#policy-action-unbind` | `mc-iam-manager/DetachPolicyFromRole`<br>`mc-iam-manager/GetPoliciesByRoleId` | – |
+| F-CSPROLES-POLICIES-09 | tabs-csprole-policies | ④Execute(실행) | Import Policies from CSP (Show Sync Policies Modal) | `#policy-action-sync` | `mc-iam-manager/listCspAccounts` | – |
+| F-CSPROLES-POLICIES-10 | tabs-csprole-policies | ⑦삭제 | Delete Policy (PolicyDelete) | `a[onclick*="deletePolicy"]` | `mc-iam-manager/DeleteCspPolicy`<br>`mc-iam-manager/GetPoliciesByRoleId` | – |
+| F-CSPROLES-POLICIES-11 | tabs-csprole-policies | ②새로고침 | refresh | `a[onclick*="refreshPoliciesList"]` | `mc-iam-manager/GetPoliciesByRoleId` | – |
+| F-CSPROLES-POLICIES-12 | tabs-csprole-policies | ⑥수정 | Edit Policy (Edit Selected Policy) | `a[onclick*="editSelectedPolicy"]` | `mc-iam-manager/GetCspPolicyById`<br>`mc-iam-manager/getPolicyDocument` | – |
+| F-CSPROLES-POLICIES-13 | tabs-csprole-policies | ⑤생성 | Import Policy (JSON 파일 → Context JSON) | `a[onclick*="importPolicy"]` | – | – |
+| F-CSPROLES-POLICIES-14 | tabs-csprole-policies | 기타 | Toggle Policy Context Json | `button[onclick*="togglePolicyContextJson"]` | – | – |
+| F-CSPROLES-15 | – | ⑤생성 | Add Role | `button[onclick*="addSelectedCspRole"]` | `mc-iam-manager/CreateCspRole`<br>`mc-iam-manager/listCSPRoles` | – |
+| F-CSPROLES-16 | – | ⑥수정 | Save Changes | `button[onclick*="saveEditedCspRole"]` | `mc-iam-manager/GetCspRoleById`<br>`mc-iam-manager/listCSPRoles`<br>`mc-iam-manager/UpdateCspRole` | – |
+| F-CSPROLES-17 | – | ⑥수정 | Edit Selected Policy | `#addPolicyEditBtn` | `mc-iam-manager/GetCspPolicyById`<br>`mc-iam-manager/getPolicyDocument` | – |
+| F-CSPROLES-18 | – | ⑧다중 삭제 | Delete Selected Policy | `#addPolicyDeleteBtn` | `mc-iam-manager/DeleteCspPolicy`<br>`mc-iam-manager/listCspPolicies` | – |
+| F-CSPROLES-19 | – | ⑤생성 | Attach | `#addPolicyAttachBtn` | `mc-iam-manager/AttachPolicyToRole`<br>`mc-iam-manager/GetPoliciesByRoleId` | – |
+| F-CSPROLES-20 | – | ⑤생성 | On Create Policy Type Change | `#createPolicyType` | – | – |
+| F-CSPROLES-21 | – | ⑤생성 | Create Policy | `#createPolicySubmitBtn` | `mc-iam-manager/CreateCspPolicy`<br>`mc-iam-manager/AttachPolicyToRole`<br>`mc-iam-manager/GetPoliciesByRoleId` | – |
+| F-CSPROLES-22 | – | ④Execute(실행) | Import | `#syncPoliciesSubmitBtn` | `mc-iam-manager/SyncCspPolicies` | – |
+| F-CSPROLES-23 | – | 기타 | Toggle Policy Document | `button[onclick*="togglePolicyDocument"]` | – | – |
+| F-CSPROLES-24 | – | 기타 | Clear Policy Document | `button[onclick*="clearPolicyDocument"]` | – | – |
+| F-CSPROLES-25 | – | ⑥수정 | Save Changes | `button[onclick*="savePolicyDocument"]` | `mc-iam-manager/UpdateCspPolicy`<br>`mc-iam-manager/GetPoliciesByRoleId` | – |
+| F-CSPROLES-POLICIES-26 | tabs-csprole-policies | ④Execute(실행) | Retry apply | `.policy-retry-btn[data-action="attach"]` | `mc-iam-manager/AttachPolicyToRole`<br>`mc-iam-manager/GetPoliciesByRoleId` | – |
+| F-CSPROLES-POLICIES-27 | tabs-csprole-policies | ④Execute(실행) | Retry detach | `.policy-retry-btn[data-action="detach"]` | `mc-iam-manager/DetachPolicyFromRole`<br>`mc-iam-manager/GetPoliciesByRoleId` | – |
+| F-CSPROLES-POLICIES-28 | tabs-csprole-policies | 기타 | 정책 행 클릭 — 상세 패널 | `(row click)` | `mc-iam-manager/getPolicyDocument` | – |
 
 </details>
 

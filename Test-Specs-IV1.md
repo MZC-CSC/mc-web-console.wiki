@@ -44,6 +44,15 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV1_S35](#iv1_s35) | → [TC-INFRA-004](Test-Specs-INFRA#tc-infra-004) | | |
 | [IV1_S36](#iv1_s36) | → [TC-INFRA-005](Test-Specs-INFRA#tc-infra-005) | | |
 | [IV1_S37](#iv1_s37) | → [TC-INFRA-006](Test-Specs-INFRA#tc-infra-006) | | |
+| [IV1_S38](#iv1_s38) | → [TC-IAM-063](Test-Specs-IAM#tc-iam-063) | | |
+| [IV1_S39](#iv1_s39) | → [TC-IAM-064](Test-Specs-IAM#tc-iam-064) | | |
+| [IV1_S40](#iv1_s40) | → [TC-IAM-065](Test-Specs-IAM#tc-iam-065) | | |
+| [IV1_S41](#iv1_s41) | → [TC-IAM-066](Test-Specs-IAM#tc-iam-066) | | |
+| [IV1_S42](#iv1_s42) | → [TC-IAM-067](Test-Specs-IAM#tc-iam-067) | | |
+| [IV1_S43](#iv1_s43) | → [TC-IAM-068](Test-Specs-IAM#tc-iam-068) | | |
+| [IV1_S44](#iv1_s44) | → [TC-IAM-069](Test-Specs-IAM#tc-iam-069) | | |
+| [IV1_S45](#iv1_s45) | → [TC-IAM-070](Test-Specs-IAM#tc-iam-070) | | |
+| [IV1_S46](#iv1_s46) | → [TC-IAM-071](Test-Specs-IAM#tc-iam-071) | | |
 
 ## IV1_S01
 
@@ -192,3 +201,39 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 ## IV1_S37
 
 → [Test-Specs-INFRA#tc-infra-006](Test-Specs-INFRA#tc-infra-006) — spec 이 `tests/infra/TC-INFRA-006.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
+
+## IV1_S38
+
+→ [Test-Specs-IAM#tc-iam-063](Test-Specs-IAM#tc-iam-063) — spec 이 `tests/iam/TC-IAM-063.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
+
+## IV1_S39
+
+→ [Test-Specs-IAM#tc-iam-064](Test-Specs-IAM#tc-iam-064) — spec 이 `tests/iam/TC-IAM-064.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
+
+## IV1_S40
+
+→ [Test-Specs-IAM#tc-iam-065](Test-Specs-IAM#tc-iam-065) — spec 이 `tests/iam/TC-IAM-065.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
+
+## IV1_S41
+
+→ [Test-Specs-IAM#tc-iam-066](Test-Specs-IAM#tc-iam-066) — spec 이 `tests/iam/TC-IAM-066.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
+
+## IV1_S42
+
+→ [Test-Specs-IAM#tc-iam-067](Test-Specs-IAM#tc-iam-067) — spec 이 `tests/iam/TC-IAM-067.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
+
+## IV1_S43
+
+→ [Test-Specs-IAM#tc-iam-068](Test-Specs-IAM#tc-iam-068) — spec 이 `tests/iam/TC-IAM-068.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
+
+## IV1_S44
+
+→ [Test-Specs-IAM#tc-iam-069](Test-Specs-IAM#tc-iam-069) — spec 이 `tests/iam/TC-IAM-069.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
+
+## IV1_S45
+
+→ [Test-Specs-IAM#tc-iam-070](Test-Specs-IAM#tc-iam-070) — spec 이 `tests/iam/TC-IAM-070.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
+
+## IV1_S46
+
+→ [Test-Specs-IAM#tc-iam-071](Test-Specs-IAM#tc-iam-071) — spec 이 `tests/iam/TC-IAM-071.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).

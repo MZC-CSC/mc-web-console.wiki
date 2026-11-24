@@ -44,6 +44,15 @@
 | [IV1_S35](#iv1_s35) | [TC-INFRA-004](Test-Cases-INFRA#tc-infra-004) | Credential 등록 — AWS UI: Register Credential → holder test · Provider aws → 자동 Key → Register | 정상 | ✅ AWS | [IV1_S35](Test-Specs-IV1#iv1_s35) |
 | [IV1_S36](#iv1_s36) | [TC-INFRA-005](Test-Cases-INFRA#tc-infra-005) | Credential 등록 — CSP별 UI: Provider 마다 자동 Key 로 등록 | 정상 | ✅ 8건 | [IV1_S36](Test-Specs-IV1#iv1_s36) |
 | [IV1_S37](#iv1_s37) | [TC-INFRA-006](Test-Cases-INFRA#tc-infra-006) | Credential 삭제: Credentials 화면에서 holder 삭제 | 정상 | ⏭️ 공통 | [IV1_S37](Test-Specs-IV1#iv1_s37) |
+| [IV1_S38](#iv1_s38) | [TC-IAM-063](Test-Cases-IAM#tc-iam-063) | CSP Role 준비: Add CSP Role · Roles 화면 CSP Role Name → Allocate → Save Changes 로 CSP 에 Role 생성 | 정상 | ✅ AWS | [TC-IAM-063](Test-Specs-IAM#tc-iam-063) |
+| [IV1_S39](#iv1_s39) | [TC-IAM-064](Test-Cases-IAM#tc-iam-064) | Customer managed 정책 생성(문서) → AWS mciam-<name> v1 → 두 Role 연결 applied → 문서 수정 v2 | 정상 | ✅ AWS | [TC-IAM-064](Test-Specs-IAM#tc-iam-064) |
+| [IV1_S40](#iv1_s40) | [TC-IAM-065](Test-Cases-IAM#tc-iam-065) | Inline 정책: 생성·연결 applied → 두 번째 Role 연결 400 → 문서 수정이 get-role-policy 에 반영 | 정상 | ✅ AWS | [TC-IAM-065](Test-Specs-IAM#tc-iam-065) |
+| [IV1_S41](#iv1_s41) | [TC-IAM-066](Test-Cases-IAM#tc-iam-066) | AWS managed: 없는 ARN 연결 failed 표시 → 연결 중 ARN 변경 409 → Unbind → ARN 수정 → Attach 로 applied | 정상 | ❌ AWS | [TC-IAM-066](Test-Specs-IAM#tc-iam-066) |
+| [IV1_S42](#iv1_s42) | [TC-IAM-067](Test-Cases-IAM#tc-iam-067) | Customer managed ARN 등록: AWS 에 없으면 failed → AWS 에 생성 → Retry apply → applied | 정상 | ✅ AWS | [TC-IAM-067](Test-Specs-IAM#tc-iam-067) |
+| [IV1_S43](#iv1_s43) | [TC-IAM-068](Test-Cases-IAM#tc-iam-068) | 여러 정책 Unbind: "N of N policies detached" 항목별 결과, AWS 에서도 해제 | 정상 | ✅ AWS | [TC-IAM-068](Test-Specs-IAM#tc-iam-068) |
+| [IV1_S44](#iv1_s44) | [TC-IAM-069](Test-Cases-IAM#tc-iam-069) | 정책 거부: AdministratorAccess 403 · Action "*" 403 · 연결된 inline 이름 변경 409 · custom 이름 변경 400 · 연결 중 삭제 409 | 예상실패 | ✅ AWS | [TC-IAM-069](Test-Specs-IAM#tc-iam-069) |
+| [IV1_S45](#iv1_s45) | [TC-IAM-070](Test-Cases-IAM#tc-iam-070) | Import Policies(Local): mciam-* 고객 관리형만 들어옴 | 정상 | ✅ AWS | [TC-IAM-070](Test-Specs-IAM#tc-iam-070) |
+| [IV1_S46](#iv1_s46) | [TC-IAM-071](Test-Cases-IAM#tc-iam-071) | 정리: 해제·정책 삭제 → Roles 매핑 해제·플랫폼 역할 삭제 → CSP Role 삭제, AWS mciam-t045-<sfx>-* 0건 | 정상 | ✅ AWS | [TC-IAM-071](Test-Specs-IAM#tc-iam-071) |
 
 ## 상세
 
@@ -957,3 +966,219 @@ holder·연결 삭제
 **결과 (v07)**
 
 - **공통** ⏭️ SKIP (2026-10-14) — v07 SKIP(2026-10-14 오전 최초 실행): Credentials 화면에 삭제 기능 없음(Delete 버튼 0개), mc-infra-manager 에 credential 삭제 API 없음 — 판정 불가(WEB-TECH-107)
+
+### IV1_S38
+
+**CSP Role 준비: Add CSP Role · Roles 화면 CSP Role Name → Allocate → Save Changes 로 CSP 에 Role 생성**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-IAM-063](Test-Cases-IAM#tc-iam-063) CSP Role 준비 (Add CSP Role · Roles 화면 CSP Role 매핑으로 CSP 에 Role 생성) |
+| 화면 | Workspaces > CSP Roles (Add CSP Role) / Workspaces > Roles (Add Role → Edit → CSP Role) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인, ws01/default. IAM 에 IAM-TECH-052 포함(stage 반영 전에는 BASE_URL=dev). 리소스 접두사 mciam-t045-<TC_SUFFIX>-*(기본 e2e) / 선행 없음 |
+| 자동화 | [TC-IAM-063](Test-Specs-IAM#tc-iam-063) |
+
+**절차**
+
+1.CSP Roles → Add CSP Role(AWS, OIDC) mciam-t045-<sfx>-r1 2.목록·Details·Edit CSP Role 의 IAM Role ID 확인, AWS get-role 3.Roles → Add Role mciam-t045-<sfx>-p1(Workspace access) → Save Role 4.p1 Edit → CSP Role: Provider AWS, 이름 비움 → Allocate 5.CSP Role Name t045-<sfx>-r2 → Allocate → Save Changes 6.CSP Roles 목록·Details(Platform Role) + AWS get-role
+
+**기대결과**
+
+r1·r2 가 CSP Roles 목록에 있고 AWS 에 같은 이름 Role 이 생긴다. 이름이 비면 alert 'please input CSP Role Name' 이고 매핑·CSP Role 이 생기지 않는다. Save Changes alert 'role updated successfully … mciam-t045-<sfx>-r2: created in CSP and mapped', r2 의 Platform Role = p1
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-11-24) — v07 PASS(139s, 2026-11-24 dev(IAM 0.7.3-052a + web worktree fix-web-csproles-policy-api bf89b56c), mcmp-e2e playwright.tc-iam-csppolicy.config.ts, TC_SUFFIX=e2e): r1 Add CSP Role·Details ID·IAM Role ID 확인, AWS get-role r1·r2 / 이름 비움 → alert "please input CSP Role Name"(매핑 추가 안 됨… · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-063_CSPRoles_PrepareRoles_AWS.webm`
+
+### IV1_S39
+
+**Customer managed 정책 생성(문서) → AWS mciam-<name> v1 → 두 Role 연결 applied → 문서 수정 v2**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-IAM-064](Test-Cases-IAM#tc-iam-064) Customer managed 정책 새로 만들기(문서) · 두 Role 공유 · 문서 수정 시 AWS 기본 버전 변경 |
+| 화면 | Workspaces > CSP Roles (Policies 탭) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인, ws01/default. IAM 에 IAM-TECH-052 포함(stage 반영 전에는 BASE_URL=dev). 리소스 접두사 mciam-t045-<TC_SUFFIX>-*(기본 e2e) / 선행 TC-IAM-063 |
+| 자동화 | [TC-IAM-064](Test-Specs-IAM#tc-iam-064) |
+
+**절차**
+
+1.r1 → Create Policy: Customer managed / Create new, 이름 t045-<sfx>-c1, 문서 v1, 생성 후 연결 2.AWS get-policy mciam-t045-<sfx>-c1 3.r2 → Attach Policy(c1) 4.c1 Edit Policy → 문서 v2 → Save Changes
+
+**기대결과**
+
+toast 'attached and applied', 두 Role 배지 applied, AWS 에 mciam-t045-<sfx>-c1 v1 → 두 Role 에 연결. 문서 수정 toast 'Policy updated', AWS 기본 버전 v2(s3:GetBucketLocation 포함)
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-11-24) — v07 PASS(133s, 2026-11-24 dev(IAM 0.7.3-052a + web worktree fix-web-csproles-policy-api bf89b56c), mcmp-e2e playwright.tc-iam-csppolicy.config.ts, TC_SUFFIX=e2e): toast "Policy attached and applied: mciam-t045-e2e-c1", r1·r2 applied, AWS 두 Role 연결, 문서 수정 → 기본 버전 v1→v2(s3:GetBuck… · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-064_CSPRoles_CustomManagedShare_AWS.webm`
+
+### IV1_S40
+
+**Inline 정책: 생성·연결 applied → 두 번째 Role 연결 400 → 문서 수정이 get-role-policy 에 반영**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-IAM-065](Test-Cases-IAM#tc-iam-065) Inline 정책 생성·연결 · 두 번째 Role 연결 거부(400) · 문서 수정 반영 |
+| 화면 | Workspaces > CSP Roles (Policies 탭) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인, ws01/default. IAM 에 IAM-TECH-052 포함(stage 반영 전에는 BASE_URL=dev). 리소스 접두사 mciam-t045-<TC_SUFFIX>-*(기본 e2e) / 선행 TC-IAM-063 |
+| 자동화 | [TC-IAM-065](Test-Specs-IAM#tc-iam-065) |
+
+**절차**
+
+1.r1 → Create Policy: Inline mciam-t045-<sfx>-i1 + 생성 후 연결 2.r2 → Attach Policy(i1) 3.r1 → i1 Edit Policy → 문서 v2 → Save
+
+**기대결과**
+
+1.applied, AWS list-role-policies(r1) 에 i1 2.결과 모달 HTTP 400 invalid_request "An inline policy can be attached to only one CSP Role…", AWS r2 에 생기지 않음 3.AWS get-role-policy 에 ec2:DescribeAvailabilityZones 반영
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-11-24) — v07 PASS(133s, 2026-11-24 dev(IAM 0.7.3-052a + web worktree fix-web-csproles-policy-api bf89b56c), mcmp-e2e playwright.tc-iam-csppolicy.config.ts, TC_SUFFIX=e2e): applied, r2 연결 HTTP 400 invalid_request "An inline policy can be attached to only one CSP Role…", AWS r2 inline 없음, … · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-065_CSPRoles_InlinePolicy_AWS.webm`
+
+### IV1_S41
+
+**AWS managed: 없는 ARN 연결 failed 표시 → 연결 중 ARN 변경 409 → Unbind → ARN 수정 → Attach 로 applied**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-IAM-066](Test-Cases-IAM#tc-iam-066) AWS managed 정책 등록 · 없는 ARN 실패 표시 · 연결 중 ARN 변경 409 · Unbind → ARN 수정 → Attach 복구 |
+| 화면 | Workspaces > CSP Roles (Policies 탭) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인, ws01/default. IAM 에 IAM-TECH-052 포함(stage 반영 전에는 BASE_URL=dev). 리소스 접두사 mciam-t045-<TC_SUFFIX>-*(기본 e2e) / 선행 TC-IAM-063 |
+| 자동화 | [TC-IAM-066](Test-Specs-IAM#tc-iam-066) |
+
+**절차**
+
+1.r1 → Create Policy: AWS managed mciam-t045-<sfx>-m1, 없는 ARN + 생성 후 연결 2.m1 Edit Policy(문서·안내 확인) 3.연결 상태에서 ARN → AmazonS3ReadOnlyAccess 저장 4.Unbind → Attach 모달 Edit Selected Policy 로 ARN 수정 → Attach 5.편집기 문서·AWS 연결 확인
+
+**기대결과**
+
+1.toast created + 모달 "Policy saved, but not applied to AWS"(NoSuchEntity / csp_error), 배지 failed·상세 last_error 2.문서 {} + 읽기 전용 안내 3.HTTP 409 4.Unbind "1 of 1 policies detached." → applied 5.편집기에 AWS 문서, AWS r1 에 AmazonS3ReadOnlyAccess
+
+**결과 (v07)**
+
+- **AWS** ❌ FAIL (2026-11-24) — v07 FAIL(173s, 2026-11-24 dev(IAM 0.7.3-052a + web worktree fix-web-csproles-policy-api bf89b56c), mcmp-e2e playwright.tc-iam-csppolicy.config.ts, TC_SUFFIX=e2e): step1~4 실측과 같음(모달 "Policy saved, but not applied to AWS" NoSuchEntity/csp_error, failed·last_error, 편집기 {}+읽기 전용 안내,… · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-066_CSPRoles_ManagedFailRecover_AWS.webm`
+
+### IV1_S42
+
+**Customer managed ARN 등록: AWS 에 없으면 failed → AWS 에 생성 → Retry apply → applied**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-IAM-067](Test-Cases-IAM#tc-iam-067) Customer managed 기존 정책 ARN 등록 · AWS 에 없으면 failed · 생성 후 Retry apply |
+| 화면 | Workspaces > CSP Roles (Policies 탭) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인, ws01/default. IAM 에 IAM-TECH-052 포함(stage 반영 전에는 BASE_URL=dev). 리소스 접두사 mciam-t045-<TC_SUFFIX>-*(기본 e2e) / 선행 TC-IAM-063 |
+| 자동화 | [TC-IAM-067](Test-Specs-IAM#tc-iam-067) |
+
+**절차**
+
+1.r1 → Create Policy: Customer managed / Register existing(ARN) mciam-t045-<sfx>-ext + 생성 후 연결 2.AWS 에 같은 이름 정책 생성(aws iam create-policy) 3.목록 Action 열 Retry apply
+
+**기대결과**
+
+1."Policy saved, but not applied to AWS", 배지 failed 3.toast 'Policy applied', 배지 applied, AWS r1 에 ext 연결
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-11-24) — v07 PASS(94s, 2026-11-24 dev(IAM 0.7.3-052a + web worktree fix-web-csproles-policy-api bf89b56c), mcmp-e2e playwright.tc-iam-csppolicy.config.ts, TC_SUFFIX=e2e): ARN 등록 → "Policy saved, but not applied to AWS"·failed → aws iam create-policy mciam-t045-e2e-ext → Retry apply → "Po… · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-067_CSPRoles_CustomArnRetry_AWS.webm`
+
+### IV1_S43
+
+**여러 정책 Unbind: "N of N policies detached" 항목별 결과, AWS 에서도 해제**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-IAM-068](Test-Cases-IAM#tc-iam-068) 여러 정책 한 번에 Unbind · 항목별 결과 · AWS 해제 |
+| 화면 | Workspaces > CSP Roles (Policies 탭) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인, ws01/default. IAM 에 IAM-TECH-052 포함(stage 반영 전에는 BASE_URL=dev). 리소스 접두사 mciam-t045-<TC_SUFFIX>-*(기본 e2e) / 선행 TC-IAM-063 |
+| 자동화 | [TC-IAM-068](Test-Specs-IAM#tc-iam-068) |
+
+**절차**
+
+1.r1 → 연결된 정책(c1·i1·m1·ext) 체크 2.Unbind Selected Policies 3.결과 모달·목록 확인 4.AWS list-attached-role-policies·list-role-policies(r1)
+
+**기대결과**
+
+"N of N policies detached." + 항목별 결과, 목록 "No policies linked to this CSP Role.", AWS r1 의 연결·inline 정책 비어 있음
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-11-24) — v07 PASS(67s, 2026-11-24 dev(IAM 0.7.3-052a + web worktree fix-web-csproles-policy-api bf89b56c), mcmp-e2e playwright.tc-iam-csppolicy.config.ts, TC_SUFFIX=e2e): c1·i1·m1·ext 4건 → "4 of 4 policies detached." 항목별 결과, AWS r1 연결·inline 비어 있음 · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-068_CSPRoles_UnbindMulti_AWS.webm`
+
+### IV1_S44
+
+**정책 거부: AdministratorAccess 403 · Action "*" 403 · 연결된 inline 이름 변경 409 · custom 이름 변경 400 · 연결 중 삭제 409**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-IAM-069](Test-Cases-IAM#tc-iam-069) 정책 거부 규칙 (거부 정책 403 · Action * 403 · 연결 중 변경·삭제 409 · Customer managed 이름 변경 400) |
+| 화면 | Workspaces > CSP Roles (Policies 탭) |
+| 구분 | 예상실패 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인, ws01/default. IAM 에 IAM-TECH-052 포함(stage 반영 전에는 BASE_URL=dev). 리소스 접두사 mciam-t045-<TC_SUFFIX>-*(기본 e2e) / 선행 TC-IAM-063 |
+| 자동화 | [TC-IAM-069](Test-Specs-IAM#tc-iam-069) |
+
+**절차**
+
+a.r1 → AWS managed AdministratorAccess 등록 + 연결 b.Customer managed 문서 Action "*" 생성 c.r2 → i1 연결 → 이름 변경 d.c1 이름 변경 e.r2 → c1 Delete Policy
+
+**기대결과**
+
+a.403 forbidden_policy, AWS 연결 없음 b.403 forbidden_policy c.409 conflict d.400 e.409 conflict, AWS 에 c1 그대로
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-11-24) — v07 PASS(199s, 2026-11-24 dev(IAM 0.7.3-052a + web worktree fix-web-csproles-policy-api bf89b56c), mcmp-e2e playwright.tc-iam-csppolicy.config.ts, TC_SUFFIX=e2e): AdministratorAccess 403 forbidden_policy(privilege escalation guard), Action "*" 403, 연결된 inline 이름 변경 409, custom 이… · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-069_CSPRoles_PolicyDenied_AWS_NG.webm`
+
+### IV1_S45
+
+**Import Policies(Local): mciam-* 고객 관리형만 들어옴**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-IAM-070](Test-Cases-IAM#tc-iam-070) Import Policies from CSP (Local) — mciam-* 고객 관리형만 가져옴 |
+| 화면 | Workspaces > CSP Roles (Policies 탭) |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인, ws01/default. IAM 에 IAM-TECH-052 포함(stage 반영 전에는 BASE_URL=dev). 리소스 접두사 mciam-t045-<TC_SUFFIX>-*(기본 e2e) / 선행 TC-IAM-063 |
+| 자동화 | [TC-IAM-070](Test-Specs-IAM#tc-iam-070) |
+
+**절차**
+
+1.r1 → Import Policies from CSP 2.계정, Scope Local → Import 3.결과 모달 이름 확인 4.AWS Local 정책 개수(참고)
+
+**기대결과**
+
+"N policies imported (scope: Local)." 가져온 정책 이름이 모두 mciam- 로 시작(다른 사람의 mciam-* 가 함께 보이는 것은 정상)
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-11-24) — v07 PASS(72s, 2026-11-24 dev(IAM 0.7.3-052a + web worktree fix-web-csproles-policy-api bf89b56c), mcmp-e2e playwright.tc-iam-csppolicy.config.ts, TC_SUFFIX=e2e): "3 policies imported (scope: Local)" 모두 mciam-*, AWS Local 72건 중 mciam-* 아닌 69건 제외 · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-070_CSPRoles_ImportLocal_AWS.webm`
+
+### IV1_S46
+
+**정리: 해제·정책 삭제 → Roles 매핑 해제·플랫폼 역할 삭제 → CSP Role 삭제, AWS mciam-t045-<sfx>-* 0건**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-IAM-071](Test-Cases-IAM#tc-iam-071) CSP Role 정책 테스트 정리 (해제·정책 삭제 · 플랫폼 역할 매핑 해제·삭제 · CSP Role 삭제 · AWS 잔존 0건) |
+| 화면 | Workspaces > CSP Roles / Workspaces > Roles |
+| 구분 | 정상 · CSP별 |
+| 사전 조건 | admin(mcmp) 로그인, ws01/default. IAM 에 IAM-TECH-052 포함(stage 반영 전에는 BASE_URL=dev). 리소스 접두사 mciam-t045-<TC_SUFFIX>-*(기본 e2e) / 선행 TC-IAM-063 |
+| 자동화 | [TC-IAM-071](Test-Specs-IAM#tc-iam-071) |
+
+**절차**
+
+1.r1·r2 의 접두사 정책 Unbind 2.Attach Policy 모달 접두사 검색 → Delete Selected Policy 반복 3.Roles → p1 Edit → r2 Deallocate → Save Changes → p1 Delete 4.CSP Roles → r1·r2 Delete 5.AWS list-roles·list-policies --scope Local
+
+**기대결과**
+
+화면에서 모두 삭제(매핑 해제 alert 'mapping removed'), 새로고침 후 목록에 r1·r2 없음, AWS 에 mciam-t045-<sfx>-* Role·정책 0건. 화면 정리 실패 시 afterAll 이 AWS 에서 자기 접두사만 직접 정리
+
+**결과 (v07)**
+
+- **AWS** ✅ PASS (2026-11-24) — v07 PASS(207s, 2026-11-24 dev(IAM 0.7.3-052a + web worktree fix-web-csproles-policy-api bf89b56c), mcmp-e2e playwright.tc-iam-csppolicy.config.ts, TC_SUFFIX=e2e): 정책 5건 삭제, 매핑 해제 "mapping removed", p1·r1·r2 삭제, AWS mciam-t045-e2e* 0건. known-issue: CSP Role 삭제 오알림 "Error deleting… · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-071_CSPRoles_Cleanup_AWS.webm`

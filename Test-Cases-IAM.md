@@ -3,7 +3,7 @@
 > 생성: 2026-10-15 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 56개 · 테스트 시나리오 있음 35 · ✅ PASS 31 · 📝 미작성 21 (판정 집계는 기능목록 제외 4개 제외)
+TC 65개 · 테스트 시나리오 있음 44 · ✅ PASS 39 · ❌ FAIL 1 · 📝 미작성 21 (판정 집계는 기능목록 제외 4개 제외)
 
 ## 목록
 
@@ -65,6 +65,15 @@ TC 56개 · 테스트 시나리오 있음 35 · ✅ PASS 31 · 📝 미작성 21
 | [TC-IAM-054](#tc-iam-054) | 프로젝트 할당 해제 (Unassign) | 정상 | C2 플랫폼 온보딩 / 워크스페이스·프로젝트 | [IV3_S27](Test-Scenarios-IV3#iv3_s27) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-IAM-055](#tc-iam-055) | 워크스페이스에 할당된 프로젝트 삭제 거부 | 예외 | C2 플랫폼 온보딩 / 워크스페이스·프로젝트 | [IV3_S26](Test-Scenarios-IV3#iv3_s26) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-IAM-056](#tc-iam-056) | 할당 해제된 프로젝트 삭제 | 정상 | C2 플랫폼 온보딩 / 워크스페이스·프로젝트 | [IV3_S28](Test-Scenarios-IV3#iv3_s28) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-IAM-063](#tc-iam-063) | CSP Role 준비 (Add CSP Role · Roles 화면 CSP Role 매핑으로 CSP 에 Role 생성) | 정상 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S38](Test-Scenarios-IV1#iv1_s38) | ✅ PASS | 1/1 | ✅ AWS |
+| [TC-IAM-064](#tc-iam-064) | Customer managed 정책 새로 만들기(문서) · 두 Role 공유 · 문서 수정 시 AWS 기본 버전 변경 | 정상 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S39](Test-Scenarios-IV1#iv1_s39) | ✅ PASS | 1/1 | ✅ AWS |
+| [TC-IAM-065](#tc-iam-065) | Inline 정책 생성·연결 · 두 번째 Role 연결 거부(400) · 문서 수정 반영 | 정상 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S40](Test-Scenarios-IV1#iv1_s40) | ✅ PASS | 1/1 | ✅ AWS |
+| [TC-IAM-066](#tc-iam-066) | AWS managed 정책 등록 · 없는 ARN 실패 표시 · 연결 중 ARN 변경 409 · Unbind → ARN 수정 → Attach 복구 | 정상 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S41](Test-Scenarios-IV1#iv1_s41) | ❌ FAIL | 1/1 | ❌ AWS |
+| [TC-IAM-067](#tc-iam-067) | Customer managed 기존 정책 ARN 등록 · AWS 에 없으면 failed · 생성 후 Retry apply | 정상 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S42](Test-Scenarios-IV1#iv1_s42) | ✅ PASS | 1/1 | ✅ AWS |
+| [TC-IAM-068](#tc-iam-068) | 여러 정책 한 번에 Unbind · 항목별 결과 · AWS 해제 | 정상 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S43](Test-Scenarios-IV1#iv1_s43) | ✅ PASS | 1/1 | ✅ AWS |
+| [TC-IAM-069](#tc-iam-069) | 정책 거부 규칙 (거부 정책 403 · Action * 403 · 연결 중 변경·삭제 409 · Customer managed 이름 변경 400) | 예외 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S44](Test-Scenarios-IV1#iv1_s44) | ✅ PASS | 1/1 | ✅ AWS |
+| [TC-IAM-070](#tc-iam-070) | Import Policies from CSP (Local) — mciam-* 고객 관리형만 가져옴 | 정상 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S45](Test-Scenarios-IV1#iv1_s45) | ✅ PASS | 1/1 | ✅ AWS |
+| [TC-IAM-071](#tc-iam-071) | CSP Role 정책 테스트 정리 (해제·정책 삭제 · 플랫폼 역할 매핑 해제·삭제 · CSP Role 삭제 · AWS 잔존 0건) | 정상 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S46](Test-Scenarios-IV1#iv1_s46) | ✅ PASS | 1/1 | ✅ AWS |
 
 ## 상세 (테스트 시나리오가 있는 TC)
 
@@ -662,3 +671,156 @@ TC 56개 · 테스트 시나리오 있음 35 · ✅ PASS 31 · 📝 미작성 21
 **Provider 결과 (v07)**
 
 - **공통** ✅ PASS (2026-10-08) · 녹화 `v07_IV3_S28_Projects_DeleteUnassigned.webm`
+
+### TC-IAM-063
+
+**CSP Role 준비 (Add CSP Role · Roles 화면 CSP Role 매핑으로 CSP 에 Role 생성)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / CSP Role·정책 |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV1_S38](Test-Scenarios-IV1#iv1_s38) CSP Role 준비: Add CSP Role · Roles 화면 CSP Role Name → Allocate → Save Changes 로 CSP 에 Role 생성 |
+| spec | [IV1_S38](Test-Specs-IV1#iv1_s38) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-11-24) · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-063_CSPRoles_PrepareRoles_AWS.webm`
+
+### TC-IAM-064
+
+**Customer managed 정책 새로 만들기(문서) · 두 Role 공유 · 문서 수정 시 AWS 기본 버전 변경**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / CSP Role·정책 |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV1_S39](Test-Scenarios-IV1#iv1_s39) Customer managed 정책 생성(문서) → AWS mciam-<name> v1 → 두 Role 연결 applied → 문서 수정 v2 |
+| spec | [IV1_S39](Test-Specs-IV1#iv1_s39) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-11-24) · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-064_CSPRoles_CustomManagedShare_AWS.webm`
+
+### TC-IAM-065
+
+**Inline 정책 생성·연결 · 두 번째 Role 연결 거부(400) · 문서 수정 반영**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / CSP Role·정책 |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV1_S40](Test-Scenarios-IV1#iv1_s40) Inline 정책: 생성·연결 applied → 두 번째 Role 연결 400 → 문서 수정이 get-role-policy 에 반영 |
+| spec | [IV1_S40](Test-Specs-IV1#iv1_s40) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-11-24) · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-065_CSPRoles_InlinePolicy_AWS.webm`
+
+### TC-IAM-066
+
+**AWS managed 정책 등록 · 없는 ARN 실패 표시 · 연결 중 ARN 변경 409 · Unbind → ARN 수정 → Attach 복구**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / CSP Role·정책 |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV1_S41](Test-Scenarios-IV1#iv1_s41) AWS managed: 없는 ARN 연결 failed 표시 → 연결 중 ARN 변경 409 → Unbind → ARN 수정 → Attach 로 applied |
+| spec | [IV1_S41](Test-Specs-IV1#iv1_s41) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ❌ FAIL · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ❌ FAIL (2026-11-24) · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-066_CSPRoles_ManagedFailRecover_AWS.webm`
+
+### TC-IAM-067
+
+**Customer managed 기존 정책 ARN 등록 · AWS 에 없으면 failed · 생성 후 Retry apply**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / CSP Role·정책 |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV1_S42](Test-Scenarios-IV1#iv1_s42) Customer managed ARN 등록: AWS 에 없으면 failed → AWS 에 생성 → Retry apply → applied |
+| spec | [IV1_S42](Test-Specs-IV1#iv1_s42) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-11-24) · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-067_CSPRoles_CustomArnRetry_AWS.webm`
+
+### TC-IAM-068
+
+**여러 정책 한 번에 Unbind · 항목별 결과 · AWS 해제**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / CSP Role·정책 |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV1_S43](Test-Scenarios-IV1#iv1_s43) 여러 정책 Unbind: "N of N policies detached" 항목별 결과, AWS 에서도 해제 |
+| spec | [IV1_S43](Test-Specs-IV1#iv1_s43) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-11-24) · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-068_CSPRoles_UnbindMulti_AWS.webm`
+
+### TC-IAM-069
+
+**정책 거부 규칙 (거부 정책 403 · Action * 403 · 연결 중 변경·삭제 409 · Customer managed 이름 변경 400)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / CSP Role·정책 |
+| 유형 | 예외 |
+| 테스트 시나리오 | [IV1_S44](Test-Scenarios-IV1#iv1_s44) 정책 거부: AdministratorAccess 403 · Action "*" 403 · 연결된 inline 이름 변경 409 · custom 이름 변경 400 · 연결 중 삭제 409 |
+| spec | [IV1_S44](Test-Specs-IV1#iv1_s44) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-11-24) · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-069_CSPRoles_PolicyDenied_AWS_NG.webm`
+
+### TC-IAM-070
+
+**Import Policies from CSP (Local) — mciam-* 고객 관리형만 가져옴**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / CSP Role·정책 |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV1_S45](Test-Scenarios-IV1#iv1_s45) Import Policies(Local): mciam-* 고객 관리형만 들어옴 |
+| spec | [IV1_S45](Test-Specs-IV1#iv1_s45) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-11-24) · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-070_CSPRoles_ImportLocal_AWS.webm`
+
+### TC-IAM-071
+
+**CSP Role 정책 테스트 정리 (해제·정책 삭제 · 플랫폼 역할 매핑 해제·삭제 · CSP Role 삭제 · AWS 잔존 0건)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / CSP Role·정책 |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV1_S46](Test-Scenarios-IV1#iv1_s46) 정리: 해제·정책 삭제 → Roles 매핑 해제·플랫폼 역할 삭제 → CSP Role 삭제, AWS mciam-t045-<sfx>-* 0건 |
+| spec | [IV1_S46](Test-Specs-IV1#iv1_s46) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **AWS** ✅ PASS (2026-11-24) · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-071_CSPRoles_Cleanup_AWS.webm`
