@@ -63,15 +63,15 @@ mc-iam-manager 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절마
 | [TC-IAM-054](#tc-iam-054) | IV3_S27 | `tests/iam/TC-IAM-054.spec.ts` | 51 | 35451b76 |
 | [TC-IAM-055](#tc-iam-055) | IV3_S26 | `tests/iam/TC-IAM-055.spec.ts` | 28 | 97e8ccc4 |
 | [TC-IAM-056](#tc-iam-056) | IV3_S28 | `tests/iam/TC-IAM-056.spec.ts` | 29 | f4516ac3 |
-| [TC-IAM-063](#tc-iam-063) | IV1_S38 | `tests/iam/TC-IAM-063.spec.ts` | 115 | 68116db9 |
+| [TC-IAM-063](#tc-iam-063) | IV1_S38 | `tests/iam/TC-IAM-063.spec.ts` | 113 | ef530599 |
 | [TC-IAM-064](#tc-iam-064) | IV1_S39 | `tests/iam/TC-IAM-064.spec.ts` | 70 | e61cef4d |
 | [TC-IAM-065](#tc-iam-065) | IV1_S40 | `tests/iam/TC-IAM-065.spec.ts` | 62 | fc4b524e |
-| [TC-IAM-066](#tc-iam-066) | IV1_S41 | `tests/iam/TC-IAM-066.spec.ts` | 105 | 06c4c9b8 |
+| [TC-IAM-066](#tc-iam-066) | IV1_S41 | `tests/iam/TC-IAM-066.spec.ts` | 97 | 7db63c24 |
 | [TC-IAM-067](#tc-iam-067) | IV1_S42 | `tests/iam/TC-IAM-067.spec.ts` | 52 | f6eed593 |
 | [TC-IAM-068](#tc-iam-068) | IV1_S43 | `tests/iam/TC-IAM-068.spec.ts` | 40 | 8322e3bb |
-| [TC-IAM-069](#tc-iam-069) | IV1_S44 | `tests/iam/TC-IAM-069.spec.ts` | 95 | 1cd0a629 |
-| [TC-IAM-070](#tc-iam-070) | IV1_S45 | `tests/iam/TC-IAM-070.spec.ts` | 45 | 1464d5e9 |
-| [TC-IAM-071](#tc-iam-071) | IV1_S46 | `tests/iam/TC-IAM-071.spec.ts` | 124 | e351feca |
+| [TC-IAM-069](#tc-iam-069) | IV1_S44 | `tests/iam/TC-IAM-069.spec.ts` | 95 | d3c59a78 |
+| [TC-IAM-070](#tc-iam-070) | IV1_S45 | `tests/iam/TC-IAM-070.spec.ts` | 45 | 139727ed |
+| [TC-IAM-071](#tc-iam-071) | IV1_S46 | `tests/iam/TC-IAM-071.spec.ts` | 124 | 788a4e2d |
 
 <a id="tc-iam-001"></a>
 
@@ -2231,7 +2231,7 @@ test('TC-IAM-056 Project 삭제: 할당 해제된 Project 삭제 (구 IV3_S28)',
 
 ## TC-IAM-063 (구 IV1_S38)
 
-`tests/iam/TC-IAM-063.spec.ts` · 115줄 · 해시 `68116db9` · [시나리오 보기](Test-Scenarios-IV1#iv1_s38)
+`tests/iam/TC-IAM-063.spec.ts` · 113줄 · 해시 `ef530599` · [시나리오 보기](Test-Scenarios-IV1#iv1_s38)
 
 ````ts
 // TC-IAM-063: CSP Role 준비 — Add CSP Role / Roles 화면 CSP Role 매핑(CSP 에 Role 생성) [AWS]
@@ -2239,19 +2239,19 @@ test('TC-IAM-056 Project 삭제: 할당 해제된 Project 삭제 (구 IV3_S28)',
 // 시작 상태: admin(mcmp) 로그인, ws01/default. IAM 에 IAM-TECH-052 가 있어야 한다(stage 반영 전에는 BASE_URL 로 dev 지정)
 // 절차: 1.CSP Roles → Add CSP Role(mciam-t045-<sfx>-r1) 2.목록·Details(ID)·Edit CSP Role 의 IAM Role ID 확인 + AWS get-role
 //       3.Roles → Add Role(mciam-t045-<sfx>-p1, Workspace access) → Save Role
-//       4.Edit → CSP Role 카드 → Provider AWS, CSP Role Name 비움 → Allocate → alert 'please input CSP Role Name'(CSP Role 이 생기지 않음)
-//       5.CSP Role Name t045-<sfx>-r2 → Allocate → Save Changes → alert 'created in CSP and mapped' 6.CSP Roles 목록·Details(Platform Role) + AWS get-role
+//       4.Edit → CSP Role 카드 → Provider AWS, CSP Role Name 비움 → Allocate → toast 'please input CSP Role Name'(CSP Role 이 생기지 않음)
+//       5.CSP Role Name t045-<sfx>-r2 → Allocate → Save Changes → 결과 모달 'created in CSP and mapped' 6.CSP Roles 목록·Details(Platform Role) + AWS get-role
 // 기대결과: r1·r2 가 CSP Roles 목록에 있고 AWS 에 같은 이름 Role 이 있다. 이름이 비면 매핑이 추가되지 않는다. r2 의 Platform Role 은 p1
-// 실측(사용자 dev 수동, 2026-11-24): Save changes 뒤 alert "role updated successfully … created in CSP and mapped"
+// 실측(사용자 dev 수동, 2026-11-24): Save changes 뒤 "role updated successfully … created in CSP and mapped" — web 255c650b 부터 alert 대신 공통 결과 모달
 // 멱등: 이미 있는 Role·플랫폼 역할은 만들지 않고 확인만 한다(preexisting). 정리는 TC-IAM-071
 import { test, expect } from '../../lib/fixtures';
 import {
-  enableWorkspaceAccess, openCreateRole, PFX, ROLE1, ROLE2, ROLE2_INPUT, PLATFORM_ROLE, skipIfNotAws, openCspRoles, cspRoleRow, cspRoleExists, filterCspRoles, addCspRole, cspRoleDetails, awsRole,
+  enableWorkspaceAccess, openCreateRole, PFX, ROLE1, ROLE2, ROLE2_INPUT, PLATFORM_ROLE, skipIfNotAws, openCspRoles, cspRoleRow, cspRoleExists, filterCspRoles, addCspRole, waitToast, readResult, resultTitle, cspRoleDetails, awsRole,
   showBox, banner, hold, gotoRolesPage, roleRow, openPlatformRole, openRoleEditCsp, selectEditProviderAws, editMappingTable, URL_CSPROLES,
 } from '../../lib/csp-policy';
 import { dismissWorkspaceCheck } from '../../lib/ui';
 
-test(`TC-IAM-063_AWS CSP Role 준비: Add CSP Role(${ROLE1}) · Roles 화면 매핑으로 CSP 에 Role 생성(${ROLE2})`, async ({ page, dialogs }) => {
+test(`TC-IAM-063_AWS CSP Role 준비: Add CSP Role(${ROLE1}) · Roles 화면 매핑으로 CSP 에 Role 생성(${ROLE2})`, async ({ page }) => {
   skipIfNotAws();
   await test.step('1. admin 로그인 → Workspaces > CSP Roles', async () => {
     await openCspRoles(page);
@@ -2287,9 +2287,8 @@ test(`TC-IAM-063_AWS CSP Role 준비: Add CSP Role(${ROLE1}) · Roles 화면 매
     await page.locator('#role-name-input').fill(PLATFORM_ROLE);
     await page.locator('#role-description-input').fill('TC-IAM-063 CSP Role mapping test');
     await enableWorkspaceAccess(page);
-    const before = dialogs.length;
     await page.locator('#save-create-role-btn').click();
-    await expect.poll(() => dialogs.slice(before).join(' | '), { timeout: 30_000 }).toMatch(/created successfully/i);
+    test.info().annotations.push({ type: 'toast', description: await waitToast(page, /role created successfully/i) });
     await expect(roleRow(page, PLATFORM_ROLE).first()).toBeVisible({ timeout: 30_000 });
   });
 
@@ -2299,21 +2298,19 @@ test(`TC-IAM-063_AWS CSP Role 준비: Add CSP Role(${ROLE1}) · Roles 화면 매
   }));
   if (alreadyMapped) test.info().annotations.push({ type: 'preexisting', description: `${ROLE2} 이미 있음 → 매핑 단계는 확인만` });
 
-  await test.step(`5. ${PLATFORM_ROLE} Edit → CSP Role: Provider AWS, 이름 비움 → Allocate → 예상: alert 'please input CSP Role Name', 매핑 추가 안 됨`, async () => {
+  await test.step(`5. ${PLATFORM_ROLE} Edit → CSP Role: Provider AWS, 이름 비움 → Allocate → 예상: toast 'please input CSP Role Name', 매핑 추가 안 됨`, async () => {
     await gotoRolesPage(page);
     await openPlatformRole(page, PLATFORM_ROLE);
     await openRoleEditCsp(page);
     await selectEditProviderAws(page);
     const rowsBefore = await editMappingTable(page).locator('.tabulator-row').count();
     await page.locator('#edit-csp-role-name-select').fill('');
-    const before = dialogs.length;
     await page.locator('#add-csp-mapping-btn').click();
-    await expect.poll(() => dialogs.slice(before).join(' | '), { timeout: 10_000 }).toMatch(/please input CSP Role Name/i);
+    test.info().annotations.push({ type: 'empty-name', description: await waitToast(page, /please input CSP Role Name/i) });
     await expect(editMappingTable(page).locator('.tabulator-row')).toHaveCount(rowsBefore);
-    test.info().annotations.push({ type: 'empty-name', description: dialogs.slice(before).join(' | ') });
   });
 
-  await test.step(`6. CSP Role Name ${ROLE2_INPUT} → Allocate → Save Changes → 예상: alert 'created in CSP and mapped'`, async () => {
+  await test.step(`6. CSP Role Name ${ROLE2_INPUT} → Allocate → Save Changes → 예상: 결과 모달 'created in CSP and mapped'`, async () => {
     if (alreadyMapped) { test.info().annotations.push({ type: 'skip-step', description: '이미 매핑됨 → Save 생략' }); return; }
     await banner(page, `CSP Role Name ${ROLE2_INPUT} → Allocate → Save Changes`);
     await page.locator('#edit-csp-role-name-select').fill(ROLE2_INPUT);
@@ -2324,11 +2321,12 @@ test(`TC-IAM-063_AWS CSP Role 준비: Add CSP Role(${ROLE1}) · Roles 화면 매
     await mapRow.scrollIntoViewIfNeeded();
     await hold(page, 2500); // 확인 배지(CSP 에 없음 → 저장 시 생성)
     test.info().annotations.push({ type: 'mapping-row', description: (await mapRow.innerText()).replace(/\s+/g, ' ') }); // 2026-11-24 dev: Status 'Check failed'(CSP 에 아직 없음) — 저장 때 생성된다
-    const before = dialogs.length;
     await page.locator('#save-edit-role-btn').click();
-    await expect.poll(() => dialogs.slice(before).join(' | '), { timeout: 60_000 }).toMatch(/updated successfully/i);
-    const msg = dialogs.slice(before).join(' | ');
-    test.info().annotations.push({ type: 'save-alert', description: msg });
+    // web 255c650b: CSP Role 매핑 결과는 공통 결과 모달 'CSP Role mapping result'(요약 'role updated successfully.')
+    await expect(resultTitle(page)).toHaveText('CSP Role mapping result', { timeout: 90_000 });
+    const msg = await readResult(page);
+    test.info().annotations.push({ type: 'save-result', description: msg.replace(/\s+/g, ' ') });
+    expect(msg).toMatch(/role updated successfully/i);
     expect(msg).toMatch(new RegExp(`(mciam-)?${ROLE2_INPUT}: created in CSP and mapped`));
   });
 
@@ -2502,28 +2500,30 @@ test(`TC-IAM-065_AWS Inline 정책: 생성·연결(applied) → 두 번째 Role 
 
 ## TC-IAM-066 (구 IV1_S41)
 
-`tests/iam/TC-IAM-066.spec.ts` · 105줄 · 해시 `06c4c9b8` · [시나리오 보기](Test-Scenarios-IV1#iv1_s41)
+`tests/iam/TC-IAM-066.spec.ts` · 97줄 · 해시 `7db63c24` · [시나리오 보기](Test-Scenarios-IV1#iv1_s41)
 
 ````ts
-// TC-IAM-066: AWS managed 정책 등록 · 없는 ARN 연결 실패 표시 · 연결 중 ARN 변경 거부(409) · Unbind → ARN 수정 → Attach 로 복구 [AWS, 예외 포함]
-// 화면: Workspaces > CSP Roles → Role 선택 → Policies 탭 ⌄ Create Policy(AWS managed) · 정책 상세 Edit Policy · Unbind Selected Policies · Attach Policy(Edit Selected Policy)
-// 시작 상태: TC-IAM-063 완료(mciam-t045-<sfx>-r1)
+// TC-IAM-066: AWS managed 정책 등록 · 없는 ARN 연결 실패 표시 · failed 상태에서 ARN 수정 → Retry apply 로 복구 · applied 상태 ARN 변경 거부(409) [AWS, 예외 포함]
+// 화면: Workspaces > CSP Roles → Role 선택 → Policies 탭 ⌄ Create Policy(AWS managed) · 정책 상세 Edit Policy · 목록 Action 열 Retry apply
+// 시작 상태: TC-IAM-063 완료(mciam-t045-<sfx>-r1). 기준: IAM 0.7.3-052b(IAM-BUG-058 failed 연결은 ARN 변경 가드 제외, 정책 API errorCode,
+//   mciam-admin 에 AWS 관리형 GetPolicy·GetPolicyVersion) + web d3e92772(문서 로드 실패 표시)·255c650b(공통 토스트·결과 모달)
 // 절차: 1.r1 → Create Policy: AWS managed mciam-t045-<sfx>-m1, 없는 ARN(arn:aws:iam::aws:policy/<접두사>-NoSuchPolicy) + 생성 후 연결
-//         → toast 'Policy created' + 결과 모달 "Policy saved, but not applied to AWS"(NoSuchEntity / csp_error) → 배지 failed, 상세 last_error
-//       2.m1 Edit Policy → 문서 {} + 읽기 전용 안내("AWS managed policy: the document is read-only…")
-//       3.연결된 상태에서 ARN 을 AmazonS3ReadOnlyAccess 로 바꿔 Save → HTTP 409(편집기 안 오류)
-//       4.Unbind → 결과 "1 of 1 policies detached." → Attach Policy 모달 Edit Selected Policy 로 ARN 수정 → Attach → applied
-//       5.편집기에 AWS 문서(AmazonS3ReadOnlyAccess) 표시, AWS r1 에 AmazonS3ReadOnlyAccess 연결
-// 기대결과: AWS 반영 실패는 저장 + failed 표시로 남고, 연결 중 ARN 변경은 409 로 막혀 해제 → 수정 → 재연결로 복구한다
-// known-issue: 결과 모달의 'Retry apply' 안내가 실제 복구 흐름(409 → Unbind → 수정 → Attach)과 다름 / document 404 에 errorCode 없음
+//         → toast 'Policy created' + 결과 모달 "Policy saved, but not applied to AWS"(NoSuchEntity / csp_error, "Fix the cause and use Retry apply") → 배지 failed, 상세 last_error
+//       2.m1 Edit Policy → 읽기 전용 안내 + 편집기 오류 "Failed to load policy document: … not_found"(AWS 에 없는 ARN 문서 404)
+//       3.failed 연결이 남은 채로 ARN 을 AmazonS3ReadOnlyAccess 로 바꿔 Save → toast 'Policy updated'(200)
+//       4.목록 Action 열 Retry apply → toast 'Policy applied' → 배지 applied, AWS r1 에 AmazonS3ReadOnlyAccess
+//       5.Edit Policy → 편집기에 AWS 문서(s3:Get*/List*) 표시 → applied 상태에서 ARN 변경 Save → HTTP 409(편집기 안 오류)
+// 기대결과: AWS 반영 실패는 저장 + failed 표시로 남고, 안내대로 원인(ARN)을 고친 뒤 Retry apply 로 applied 가 된다. applied 연결이 있으면 ARN 변경은 409
+// 이력: 2026-11-24 첫 실행(052a)은 failed 상태 ARN 변경도 409(Unbind → 수정 → Attach 로 우회)였고 편집기 문서가 {}(mciam-admin GetPolicy 403)라 FAIL → 052b 로 해소
 import { test, expect } from '../../lib/fixtures';
 import {
   ROLE1, MANAGED, MANAGED_BAD_ARN, MANAGED_FIX_ARN, skipIfNotAws, openCspRoles, requireRoles, selectRole, createPolicy, waitToast, readResult,
-  readOutcome, expectStatus, openPolicyDetail, openEditor, saveEditor, closeEditor, editorDocument, unbindSelected, pickInAttachModal,
-  attachedPolicies, showBox, banner, known, policyRow, hold,
+  readOutcome, expectStatus, openPolicyDetail, openEditor, saveEditor, closeEditor, editorDocument, attachedPolicies, showBox, banner, policyRow, hold,
 } from '../../lib/csp-policy';
 
-test(`TC-IAM-066_AWS AWS managed 정책: 없는 ARN → failed 표시 · 연결 중 ARN 변경 409 · Unbind → ARN 수정 → Attach 로 applied`, async ({ page }) => {
+const OTHER_ARN = 'arn:aws:iam::aws:policy/AmazonEC2ReadOnlyAccess'; // applied 상태 ARN 변경 거부 확인용(저장되지 않아야 함)
+
+test(`TC-IAM-066_AWS AWS managed 정책: 없는 ARN → failed 표시 · ARN 수정 → Retry apply 로 applied · applied 상태 ARN 변경 409`, async ({ page }) => {
   skipIfNotAws();
   await test.step('0. admin 로그인 → CSP Roles, 선행 Role 확인', async () => {
     await openCspRoles(page);
@@ -2539,9 +2539,9 @@ test(`TC-IAM-066_AWS AWS managed 정책: 없는 ARN → failed 표시 · 연결 
     const m = await readResult(page);
     test.info().annotations.push({ type: 'attach-result', description: m.replace(/\s+/g, ' ') });
     expect(m).toContain('Policy saved, but not applied to AWS');
+    expect(m).toContain('Fix the cause and use Retry apply');
     expect(m).toMatch(/NoSuchEntity/);
     expect(m).toMatch(/csp_error/);
-    known('managedRetryGuide');
     await expectStatus(page, MANAGED, 'failed');
     await openPolicyDetail(page, MANAGED);
     const lastErr = (await page.locator('#policy-detail-last-error').innerText()).trim();
@@ -2549,64 +2549,54 @@ test(`TC-IAM-066_AWS AWS managed 정책: 없는 ARN → failed 표시 · 연결 
     expect(lastErr).not.toBe('');
   });
 
-  await test.step(`2. ${MANAGED} Edit Policy → 예상: 문서 {} + 읽기 전용 안내`, async () => {
+  await test.step(`2. ${MANAGED} Edit Policy → 예상: 읽기 전용 안내 + 편집기 오류 "Failed to load policy document"(not_found)`, async () => {
     await openEditor(page, MANAGED);
     await expect(page.locator('#policyEditorDocument')).toHaveJSProperty('readOnly', true);
-    await expect(page.locator('#policyEditorReadonlyNotice')).toBeVisible();
     await expect(page.locator('#policyEditorReadonlyNotice')).toContainText(/AWS managed policy: the document is read-only/);
-    const doc = (await editorDocument(page)).replace(/\s+/g, '');
-    test.info().annotations.push({ type: 'editor-doc', description: doc.slice(0, 200) });
-    expect(doc, '없는 ARN → AWS 문서를 못 읽어 빈 객체').toBe('{}');
-    known('document404');
+    const err = page.locator('#policyEditorError');
+    await expect(err).toContainText('Failed to load policy document', { timeout: 20_000 });
+    const t = (await err.innerText()).trim();
+    test.info().annotations.push({ type: 'doc-error', description: t });
+    expect(t, 'AWS 에 없는 ARN 문서 → 404 not_found(errorCode)').toMatch(/not_found|HTTP 404/);
+    await hold(page, 1500);
   });
 
-  await test.step(`3. 연결된 상태에서 ARN → ${MANAGED_FIX_ARN} 저장 → 예상: HTTP 409(연결 중 ARN 변경 거부)`, async () => {
-    await banner(page, `Edit ARN while attached → 409 conflict expected`);
+  await test.step(`3. failed 연결이 남은 채로 ARN → ${MANAGED_FIX_ARN} 저장 → 예상: toast 'Policy updated'(200, IAM-BUG-058)`, async () => {
+    await banner(page, `Edit ARN while the binding is failed → saved (200)`);
     await page.locator('#policyEditorArn').fill(MANAGED_FIX_ARN);
+    await saveEditor(page);
+    test.info().annotations.push({ type: 'toast', description: await waitToast(page, /Policy updated/) });
+    if (await page.locator('#policyEditorModal.show').isVisible().catch(() => false)) await closeEditor(page);
+  });
+
+  await test.step(`4. Retry apply → 예상: toast 'Policy applied', 배지 applied, AWS ${ROLE1} 에 AmazonS3ReadOnlyAccess`, async () => {
+    await banner(page, `Retry apply ${MANAGED} on ${ROLE1}`);
+    const retry = policyRow(page, MANAGED).locator('.policy-retry-btn[data-action="attach"]');
+    await retry.scrollIntoViewIfNeeded();
+    await retry.click();
+    test.info().annotations.push({ type: 'toast', description: await waitToast(page, /Policy applied/) });
+    await expectStatus(page, MANAGED, 'applied');
+    const a = attachedPolicies(ROLE1);
+    await showBox(page, `aws iam list-attached-role-policies ${ROLE1}`, a);
+    expect(a).toContain('AmazonS3ReadOnlyAccess');
+  });
+
+  await test.step(`5. Edit Policy → 예상: 편집기에 AWS 문서 표시 → applied 상태 ARN 변경 저장 → HTTP 409`, async () => {
+    await openEditor(page, MANAGED);
+    await expect.poll(async () => (await editorDocument(page)).length, { timeout: 20_000 }).toBeGreaterThan(10);
+    const doc = await editorDocument(page);
+    test.info().annotations.push({ type: 'editor-doc', description: doc.replace(/\s+/g, ' ').slice(0, 200) });
+    expect(doc, '편집기에 AWS 관리형 정책 문서(AmazonS3ReadOnlyAccess) 표시').toMatch(/s3:(Get|List)/);
+    await page.locator('#policyEditorDocument').scrollIntoViewIfNeeded();
+    await hold(page, 2000);
+    await banner(page, `Edit ARN while applied → 409 conflict expected`);
+    await page.locator('#policyEditorArn').fill(OTHER_ARN);
     await saveEditor(page);
     const o = await readOutcome(page);
     test.info().annotations.push({ type: 'edit-409', description: o.replace(/\s+/g, ' ') });
     expect(o).toContain('HTTP 409');
     await closeEditor(page);
-  });
-
-  await test.step(`4. Unbind ${MANAGED} → 예상: "1 of 1 policies detached." → Attach 모달 Edit Selected Policy 로 ARN 수정 → Attach → applied`, async () => {
-    await banner(page, `Unbind ${MANAGED} → edit ARN → Attach again`);
-    const u = await unbindSelected(page, [MANAGED]);
-    test.info().annotations.push({ type: 'unbind', description: u.replace(/\s+/g, ' ') });
-    expect(u).toContain('1 of 1 policies detached');
-    await pickInAttachModal(page, MANAGED);
-    await page.locator('#addPolicyEditBtn').click();
-    await expect(page.locator('#policyEditorModal')).toBeVisible();
-    await expect(page.locator('#policyEditorName')).toHaveValue(MANAGED, { timeout: 15_000 });
-    await page.locator('#policyEditorArn').fill(MANAGED_FIX_ARN);
-    await saveEditor(page);
-    await waitToast(page, /Policy updated/);
-    await expect(page.locator('#policyEditorModal')).toBeHidden({ timeout: 15_000 }).catch(() => {});
-    // 편집기를 닫으면 Attach 모달로 돌아온다 — 같은 정책을 다시 골라 Attach
-    if (!(await page.locator('#addPolicyModal').isVisible().catch(() => false))) await pickInAttachModal(page, MANAGED);
-    else {
-      await page.locator('#addPolicySearch').fill(MANAGED);
-      await page.locator(`#availablePoliciesList label.policy-item[data-policy-name="${MANAGED}"] input[type=radio]`).check();
-    }
-    await page.locator('#addPolicyAttachBtn').click();
-    test.info().annotations.push({ type: 'toast', description: await waitToast(page, /attached and applied/) });
-    await expectStatus(page, MANAGED, 'applied');
-  });
-
-  await test.step(`5. 예상: 편집기에 AWS 문서 표시, AWS ${ROLE1} 에 AmazonS3ReadOnlyAccess 연결`, async () => {
-    await openEditor(page, MANAGED);
-    // 실측(사용자 dev 수동): ARN 수정 뒤 편집기에 AWS 문서가 보인다. soft 로 단정해 아래 AWS 확인까지 진행한다
-    //   2026-11-24 자동 실행: '{}' — 브라우저 콘솔 "Policy document not available: … GetPolicy … 403 AccessDenied (assumed-role/mciam-admin)"
-    await expect.poll(async () => (await editorDocument(page)).length, { timeout: 20_000 }).toBeGreaterThan(10).catch(() => {});
-    const doc = await editorDocument(page);
-    test.info().annotations.push({ type: 'editor-doc', description: doc.replace(/\s+/g, ' ').slice(0, 200) });
-    expect.soft(doc, '편집기에 AWS 관리형 정책 문서(AmazonS3ReadOnlyAccess) 표시').toMatch(/s3:(Get|List)/);
-    await hold(page, 2000);
-    await closeEditor(page);
-    const a = attachedPolicies(ROLE1);
-    await showBox(page, `aws iam list-attached-role-policies ${ROLE1}`, a);
-    expect(a).toContain('AmazonS3ReadOnlyAccess');
+    expect(attachedPolicies(ROLE1), 'AWS 연결은 그대로').toContain('AmazonS3ReadOnlyAccess');
   });
 });
 ````
@@ -2723,7 +2713,7 @@ test(`TC-IAM-068_AWS 여러 정책 Unbind: 항목별 결과 "N of N policies det
 
 ## TC-IAM-069 (구 IV1_S44)
 
-`tests/iam/TC-IAM-069.spec.ts` · 95줄 · 해시 `1cd0a629` · [시나리오 보기](Test-Scenarios-IV1#iv1_s44)
+`tests/iam/TC-IAM-069.spec.ts` · 95줄 · 해시 `d3c59a78` · [시나리오 보기](Test-Scenarios-IV1#iv1_s44)
 
 ````ts
 // TC-IAM-069: 정책 거부 규칙 — 거부 정책 403 · Action "*" 403 · 연결 중 inline 이름 변경 409 · Customer managed 이름 변경 400 · 연결 중 삭제 409 [AWS, 예외]
@@ -2735,7 +2725,7 @@ test(`TC-IAM-068_AWS 여러 정책 Unbind: 항목별 결과 "N of N policies det
 //       d.c1 이름 변경 Save → 400("AWS policies cannot be renamed")
 //       e.r2 → c1 선택 → ⌄ Delete Policy → 409 conflict, AWS 에 c1 그대로
 // 기대결과: 거부 정책·과한 권한 문서는 403, 연결 중 변경·삭제는 409, Customer managed 이름 변경은 400 으로 막히고 AWS 는 바뀌지 않는다
-// known-issue: 이름 변경 규칙이 타입마다 다름(inline 연결 중 409 / custom 항상 400 / managed 200)
+// known-issue(IAM-BUG-059 planned): 이름 변경 규칙이 타입마다 다름(inline 연결(applied) 중 409 / custom 항상 400 / managed 200)
 import { test, expect } from '../../lib/fixtures';
 import {
   ROLE1, ROLE2, CUSTOM, CUSTOM_RENAMED, INLINE, ADMIN_POLICY, ADMIN_ARN, STAR_INPUT, STAR_DOC, skipIfNotAws, openCspRoles, requireRoles,
@@ -2826,7 +2816,7 @@ test(`TC-IAM-069_AWS 정책 거부 규칙: AdministratorAccess·Action "*" 403, 
 
 ## TC-IAM-070 (구 IV1_S45)
 
-`tests/iam/TC-IAM-070.spec.ts` · 45줄 · 해시 `1464d5e9` · [시나리오 보기](Test-Scenarios-IV1#iv1_s45)
+`tests/iam/TC-IAM-070.spec.ts` · 45줄 · 해시 `139727ed` · [시나리오 보기](Test-Scenarios-IV1#iv1_s45)
 
 ````ts
 // TC-IAM-070: Import Policies from CSP(Local) — mciam-* 고객 관리형만 가져옴 [AWS]
@@ -2836,7 +2826,7 @@ test(`TC-IAM-069_AWS 정책 거부 규칙: AdministratorAccess·Action "*" 403, 
 //       4.AWS list-policies --scope Local 의 mciam-* / 그 밖 개수(이름은 남기지 않음)
 // 기대결과: 가져온 정책 이름이 모두 mciam- 로 시작한다(다른 사람이 만든 mciam-* 정책이 함께 보이는 것은 정상)
 import { test, expect } from '../../lib/fixtures';
-import { ROLE1, skipIfNotAws, openCspRoles, requireRoles, selectRole, policyAction, readResult, aws, showBox, banner } from '../../lib/csp-policy';
+import { ROLE1, skipIfNotAws, openCspRoles, requireRoles, selectRole, policyAction, readResult, aws, showBox, banner, RESULT_MODAL } from '../../lib/csp-policy';
 import { browseDetail } from '../../lib/ui';
 
 test(`TC-IAM-070_AWS Import Policies(Local): mciam-* 고객 관리형만 들어옴`, async ({ page }) => {
@@ -2854,9 +2844,9 @@ test(`TC-IAM-070_AWS Import Policies(Local): mciam-* 고객 관리형만 들어�
     await expect(page.locator('#syncPoliciesAccount option').first()).not.toHaveText(/Loading/, { timeout: 15_000 });
     await page.locator('#syncPoliciesScope').selectOption('Local');
     await page.locator('#syncPoliciesSubmitBtn').click();
-    const modal = page.locator('#policyResultModal');
+    const modal = page.locator(RESULT_MODAL);
     await expect(modal).toBeVisible({ timeout: 120_000 });
-    const names = await modal.locator('.policy-result-item strong').allInnerTexts();
+    const names = await modal.locator('.common-result-item strong').allInnerTexts();
     await browseDetail(page, modal.locator('.modal-body'));
     const text = await readResult(page);
     const policyNames = names.filter((n) => !n.startsWith('...')).map((n) => n.replace(/ \(ID \d+\)$/, '').trim());
@@ -2879,7 +2869,7 @@ test(`TC-IAM-070_AWS Import Policies(Local): mciam-* 고객 관리형만 들어�
 
 ## TC-IAM-071 (구 IV1_S46)
 
-`tests/iam/TC-IAM-071.spec.ts` · 124줄 · 해시 `e351feca` · [시나리오 보기](Test-Scenarios-IV1#iv1_s46)
+`tests/iam/TC-IAM-071.spec.ts` · 124줄 · 해시 `788a4e2d` · [시나리오 보기](Test-Scenarios-IV1#iv1_s46)
 
 ````ts
 // TC-IAM-071: CSP Role 정책 테스트 정리 — 해제 · 정책 삭제 · Roles 매핑 해제·플랫폼 역할 삭제 · CSP Role 삭제 · AWS 잔존 0건 [AWS, 정리]
@@ -2887,14 +2877,14 @@ test(`TC-IAM-070_AWS Import Policies(Local): mciam-* 고객 관리형만 들어�
 // 시작 상태: TC-IAM-063~070 실행 뒤(중간에 실패했어도 실행). 대상은 이 TC 접두사 mciam-t045-<sfx>-* 만(다른 사람의 mciam-t045-* 는 건드리지 않음)
 // 절차: 1.r1·r2 에 연결된 접두사 정책 Unbind 2.Attach Policy 모달에서 접두사 검색 → Delete Selected Policy 반복(Customer managed 는 AWS 정책도 삭제)
 //       3.Roles → p1 Edit → CSP Role 매핑(r2) Deallocate → Save Changes → alert 'mapping removed' → p1 Delete
-//       4.CSP Roles → r1·r2 Delete(오알림 known-issue) → 새로고침 후 목록에 없음 5.AWS list-roles·list-policies --scope Local 에 접두사 0건
+//       4.CSP Roles → r1·r2 Delete → 성공 토스트(오류 없음), 새로고침 후 목록에 없음 5.AWS list-roles·list-policies --scope Local 에 접두사 0건
 // 기대결과: 화면에서 모두 지워지고 AWS 에 접두사 Role·정책이 0건. 화면 정리가 중간에 실패하면 afterAll 이 AWS 에서 자기 접두사만 직접 지운다(IAM DB 잔존은 annotation)
-// known-issue: CSP Role 삭제가 성공해도 "Error deleting CSP Role occurred." alert
+// 이력: 052a·web bf89b56c 에서는 CSP Role 삭제 성공에도 "Error deleting CSP Role occurred." alert(known-issue) → web 255c650b 로 해소, 성공 토스트로 단정
 import { test, expect } from '../../lib/fixtures';
 import {
   PFX, ROLE1, ROLE2, PLATFORM_ROLE, skipIfNotAws, openCspRoles, cspRoleRow, cspRoleExists, filterCspRoles, selectRole, rolePolicyNames, unbindSelected, policyAction, readResult,
   gotoRolesPage, roleRow, openPlatformRole, openRoleEditCsp, editMappingTable, deletePlatformRole, deleteCspRoleUi, awsLeftovers,
-  awsForceCleanup, showBox, banner, known, hold, URL_CSPROLES, mask,
+  awsForceCleanup, showBox, banner, hold, URL_CSPROLES, mask, RESULT_MODAL, resultTitle, noToast,
 } from '../../lib/csp-policy';
 import { dismissWorkspaceCheck } from '../../lib/ui';
 
@@ -2907,7 +2897,7 @@ test.afterAll(async () => {
   console.log(`[TC-IAM-071 afterAll] AWS 직접 정리 ${log.length}건 → 남은 ${mask(left)}`);
 });
 
-test(`TC-IAM-071_AWS CSP Role 정책 테스트 정리: 해제·정책 삭제 → 플랫폼 역할 매핑 해제·삭제 → CSP Role 삭제, AWS ${PFX}-* 0건`, async ({ page, dialogs }) => {
+test(`TC-IAM-071_AWS CSP Role 정책 테스트 정리: 해제·정책 삭제 → 플랫폼 역할 매핑 해제·삭제 → CSP Role 삭제, AWS ${PFX}-* 0건`, async ({ page }) => {
   skipIfNotAws();
   started = true;
   await test.step('0. admin 로그인 → CSP Roles', async () => {
@@ -2946,7 +2936,7 @@ test(`TC-IAM-071_AWS CSP Role 정책 테스트 정리: 해제·정책 삭제 →
       await page.locator('#addPolicyDeleteBtn').click();
       const outcome = await Promise.race([
         page.locator('#toast-container .toast', { hasText: `Policy deleted: ${name}` }).last().waitFor({ timeout: 60_000 }).then(() => 'deleted'),
-        page.locator('#policyResultModal.show').waitFor({ timeout: 60_000 }).then(() => 'error'),
+        page.locator(`${RESULT_MODAL}.show`).waitFor({ timeout: 60_000 }).then(() => 'error'),
       ]);
       if (outcome === 'error') { results.push(`${name}: ${(await readResult(page)).replace(/\s+/g, ' ')}`); break; }
       results.push(`${name}: deleted`);
@@ -2957,7 +2947,7 @@ test(`TC-IAM-071_AWS CSP Role 정책 테스트 정리: 해제·정책 삭제 →
     expect(results.filter((r) => !r.endsWith(': deleted')), '정책 삭제 실패 없음').toEqual([]);
   });
 
-  await test.step(`3. Roles → ${PLATFORM_ROLE} Edit → CSP Role 매핑 Deallocate → Save Changes → 예상: alert 'mapping removed' → ${PLATFORM_ROLE} Delete`, async () => {
+  await test.step(`3. Roles → ${PLATFORM_ROLE} Edit → CSP Role 매핑 Deallocate → Save Changes → 예상: 결과 모달 'mapping removed' → ${PLATFORM_ROLE} Delete`, async () => {
     await gotoRolesPage(page);
     if ((await roleRow(page, PLATFORM_ROLE).count()) === 0) { test.info().annotations.push({ type: 'absent', description: `${PLATFORM_ROLE} 없음` }); return; }
     await openPlatformRole(page, PLATFORM_ROLE);
@@ -2967,29 +2957,29 @@ test(`TC-IAM-071_AWS CSP Role 정책 테스트 정리: 해제·정책 삭제 →
       await banner(page, `${PLATFORM_ROLE}: Deallocate ${ROLE2} → Save Changes`);
       await mapRow.locator('button:has-text("Deallocate")').click();
       await expect(mapRow).toHaveCount(0, { timeout: 10_000 });
-      const before = dialogs.length;
       await page.locator('#save-edit-role-btn').click();
-      await expect.poll(() => dialogs.slice(before).join(' | '), { timeout: 60_000 }).toMatch(/updated successfully/i);
-      const msg = dialogs.slice(before).join(' | ');
-      test.info().annotations.push({ type: 'unmap-alert', description: msg });
-      expect(msg).toContain('mapping removed');
+      // web 255c650b: 매핑 결과는 공통 결과 모달 'CSP Role mapping result'
+      await expect(resultTitle(page)).toHaveText('CSP Role mapping result', { timeout: 90_000 });
+      const msg = await readResult(page);
+      test.info().annotations.push({ type: 'unmap-result', description: msg.replace(/\s+/g, ' ') });
+      expect(msg).toMatch(/role updated successfully/i);
+      expect(msg).toContain(`${ROLE2}: mapping removed`);
     }
     await banner(page, `Delete platform role ${PLATFORM_ROLE}`);
     expect(await deletePlatformRole(page, PLATFORM_ROLE)).toBe(true);
   });
 
-  await test.step(`4. CSP Roles → ${ROLE1}·${ROLE2} Delete → 예상: 새로고침 후 목록에 없음(오알림 known-issue)`, async () => {
+  await test.step(`4. CSP Roles → ${ROLE1}·${ROLE2} Delete → 예상: 오류 없이 'CSP Role deleted' 토스트, 새로고침 후 목록에 없음`, async () => {
     await page.goto(URL_CSPROLES);
     await dismissWorkspaceCheck(page);
     await page.locator('#csp-roles-table .tabulator-row').first().waitFor({ timeout: 30_000 });
     for (const role of [ROLE1, ROLE2]) {
       if (!(await cspRoleExists(page, role))) continue;
       await banner(page, `Delete CSP Role ${role}`);
-      const before = dialogs.length;
-      await deleteCspRoleUi(page, role);
-      const msg = dialogs.slice(before).join(' | ');
-      test.info().annotations.push({ type: `delete-${role}`, description: msg || '(alert 없음)' });
-      if (/Error deleting CSP Role occurred/.test(msg)) known('cspRoleDeleteAlert');
+      const t = await deleteCspRoleUi(page, role); // 성공 토스트 'CSP Role deleted: <이름>' 를 기다린다
+      test.info().annotations.push({ type: `delete-${role}`, description: t });
+      expect(await noToast(page, /Error deleting CSP Role|failed to delete/i, 500), '오류 토스트 없음').toBe(true);
+      expect(await page.locator(`${RESULT_MODAL}.show`).count(), '오류 결과 모달 없음').toBe(0);
     }
     await page.reload();
     await dismissWorkspaceCheck(page);

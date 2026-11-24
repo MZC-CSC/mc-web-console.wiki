@@ -3,7 +3,7 @@
 > 생성: 2026-10-15 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 65개 · 테스트 시나리오 있음 44 · ✅ PASS 39 · ❌ FAIL 1 · 📝 미작성 21 (판정 집계는 기능목록 제외 4개 제외)
+TC 65개 · 테스트 시나리오 있음 44 · ✅ PASS 40 · 📝 미작성 21 (판정 집계는 기능목록 제외 4개 제외)
 
 ## 목록
 
@@ -68,7 +68,7 @@ TC 65개 · 테스트 시나리오 있음 44 · ✅ PASS 39 · ❌ FAIL 1 · �
 | [TC-IAM-063](#tc-iam-063) | CSP Role 준비 (Add CSP Role · Roles 화면 CSP Role 매핑으로 CSP 에 Role 생성) | 정상 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S38](Test-Scenarios-IV1#iv1_s38) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-IAM-064](#tc-iam-064) | Customer managed 정책 새로 만들기(문서) · 두 Role 공유 · 문서 수정 시 AWS 기본 버전 변경 | 정상 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S39](Test-Scenarios-IV1#iv1_s39) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-IAM-065](#tc-iam-065) | Inline 정책 생성·연결 · 두 번째 Role 연결 거부(400) · 문서 수정 반영 | 정상 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S40](Test-Scenarios-IV1#iv1_s40) | ✅ PASS | 1/1 | ✅ AWS |
-| [TC-IAM-066](#tc-iam-066) | AWS managed 정책 등록 · 없는 ARN 실패 표시 · 연결 중 ARN 변경 409 · Unbind → ARN 수정 → Attach 복구 | 정상 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S41](Test-Scenarios-IV1#iv1_s41) | ❌ FAIL | 1/1 | ❌ AWS |
+| [TC-IAM-066](#tc-iam-066) | AWS managed 정책 등록 · 없는 ARN 실패 표시 · failed 상태 ARN 수정 → Retry apply 복구 · applied 상태 ARN 변경 409 | 정상 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S41](Test-Scenarios-IV1#iv1_s41) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-IAM-067](#tc-iam-067) | Customer managed 기존 정책 ARN 등록 · AWS 에 없으면 failed · 생성 후 Retry apply | 정상 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S42](Test-Scenarios-IV1#iv1_s42) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-IAM-068](#tc-iam-068) | 여러 정책 한 번에 Unbind · 항목별 결과 · AWS 해제 | 정상 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S43](Test-Scenarios-IV1#iv1_s43) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-IAM-069](#tc-iam-069) | 정책 거부 규칙 (거부 정책 403 · Action * 403 · 연결 중 변경·삭제 409 · Customer managed 이름 변경 400) | 예외 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S44](Test-Scenarios-IV1#iv1_s44) | ✅ PASS | 1/1 | ✅ AWS |
@@ -725,20 +725,20 @@ TC 65개 · 테스트 시나리오 있음 44 · ✅ PASS 39 · ❌ FAIL 1 · �
 
 ### TC-IAM-066
 
-**AWS managed 정책 등록 · 없는 ARN 실패 표시 · 연결 중 ARN 변경 409 · Unbind → ARN 수정 → Attach 복구**
+**AWS managed 정책 등록 · 없는 ARN 실패 표시 · failed 상태 ARN 수정 → Retry apply 복구 · applied 상태 ARN 변경 409**
 
 | 항목 | 내용 |
 |---|---|
 | 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / CSP Role·정책 |
 | 유형 | 정상 |
-| 테스트 시나리오 | [IV1_S41](Test-Scenarios-IV1#iv1_s41) AWS managed: 없는 ARN 연결 failed 표시 → 연결 중 ARN 변경 409 → Unbind → ARN 수정 → Attach 로 applied |
+| 테스트 시나리오 | [IV1_S41](Test-Scenarios-IV1#iv1_s41) AWS managed: 없는 ARN 연결 failed 표시 → failed 상태에서 ARN 수정 → Retry apply 로 applied → applied 상태 ARN 변경 409 |
 | spec | [IV1_S41](Test-Specs-IV1#iv1_s41) |
 | v0.6 TC-ID | — |
-| 판정 · 커버리지 | ❌ FAIL · 1/1 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
 
 **Provider 결과 (v07)**
 
-- **AWS** ❌ FAIL (2026-11-24) · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-066_CSPRoles_ManagedFailRecover_AWS.webm`
+- **AWS** ✅ PASS (2026-11-24) · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-066_CSPRoles_ManagedFailRecover_AWS.webm`
 
 ### TC-IAM-067
 

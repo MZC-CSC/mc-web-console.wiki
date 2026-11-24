@@ -7,7 +7,7 @@ MC-Web-Console은 여러 CSP의 자원을 하나의 Workspace/Project 단위로 
 
 > 생성: 2026-09-28 · 결과 기준: 최근 실행 2026-09-16 · 대상 배포 버전: `web:0.5.2 infra:0.12.9 conn:0.12.18 wf:0.5.1 app:0.5.2 data:0.5.3 cost:0.5.2 obs:0.5.0`
 
-> [CSP Role 정책 관리 Guide](#csp-role-정책-관리-guide) 절은 **IAM-TECH-052·WEB-BUG-147 반영 예정 기준(미머지)**이다 (2026-11-24 추가).
+> [CSP Role 정책 관리 Guide](#csp-role-정책-관리-guide) 절은 **IAM-TECH-052(052b)·WEB-BUG-147 반영 예정 기준(미머지)**이다 (2026-11-24 추가).
 
 ### 콘솔 이용 흐름
 
@@ -132,7 +132,7 @@ Infra Workload를 **Express** 모드로 만들면 네트워크 등 기본 자원
 
 ### CSP Role 정책 관리 Guide
 
-> **IAM-TECH-052·WEB-BUG-147 반영 예정 기준(미머지)** — mc-iam-manager IAM-TECH-052와 mc-web-console WEB-BUG-147이 develop에 머지되기 전 동작을 기준으로 쓴 절이다. 머지 때 화면 문구나 API 계약이 바뀌면 이 절을 함께 고친다.
+> **IAM-TECH-052(052b)·WEB-BUG-147 반영 예정 기준(미머지)** — mc-iam-manager IAM-TECH-052와 mc-web-console WEB-BUG-147이 develop에 머지되기 전 동작을 기준으로 쓴 절이다. 머지 때 화면 문구나 API 계약이 바뀌면 이 절을 함께 고친다.
 
 CSP Role(예: AWS IAM Role)에 붙는 정책(Policy)을 콘솔에서 만들고, 연결하고, 해제한다.
 화면은 **Operations › Manage › Workspaces › CSP Roles**이고, 정책은 CSP Role을 선택한 뒤 **Policies** 탭에서 다룬다.
@@ -169,7 +169,7 @@ CSP Role(예: AWS IAM Role)에 붙는 정책(Policy)을 콘솔에서 만들고, 
 5. CSP Role을 선택한 상태라면 `Attach to the selected CSP Role (<name>) after creation`이 체크되어 있다. 그대로 두면 생성 직후 연결까지 한다.
 6. **Create Policy**를 누른다. 성공하면 `Policy created: <name>` 토스트가 뜬다. 실패하면 모달 안에 `Failed to create policy: ...`가 나오고 입력값은 남는다.
 
-검증 TC: [TC-IAM-064](Test-Scenarios-IV1#iv1_s39) ✅ · [TC-IAM-065](Test-Scenarios-IV1#iv1_s40) ✅ · [TC-IAM-066](Test-Scenarios-IV1#iv1_s41) ❌ · [TC-IAM-067](Test-Scenarios-IV1#iv1_s42) ✅
+검증 TC: [TC-IAM-064](Test-Scenarios-IV1#iv1_s39) ✅ · [TC-IAM-065](Test-Scenarios-IV1#iv1_s40) ✅ · [TC-IAM-066](Test-Scenarios-IV1#iv1_s41) ✅ · [TC-IAM-067](Test-Scenarios-IV1#iv1_s42) ✅
 
 #### Step 2. 정책 연결
 
@@ -198,18 +198,19 @@ Policies 탭 목록의 **AWS Status** 열은 정책이 CSP에 실제로 반영�
 1. 빨간 배지 위에 마우스를 올리면 실패 원인(`last_error`)이 툴팁으로 보인다. 예: 없는 ARN이면 `NoSuchEntity`.
 2. 목록 행을 클릭하면 아래에 정책 상세 패널이 열린다.
 
-검증 TC: [TC-IAM-066](Test-Scenarios-IV1#iv1_s41) ❌ · [TC-IAM-067](Test-Scenarios-IV1#iv1_s42) ✅
+검증 TC: [TC-IAM-066](Test-Scenarios-IV1#iv1_s41) ✅ · [TC-IAM-067](Test-Scenarios-IV1#iv1_s42) ✅
 
 #### Step 4. Retry
 
 1. 실패 원인이 정책 밖(AWS 쪽 권한, Role 상태 등)에 있었다면 원인을 고친 뒤 해당 행의 **Retry apply** 또는 **Retry detach**를 누른다.
 2. 성공하면 `Policy applied: <name>` 또는 `Policy detached: <name>` 토스트가 뜨고 배지가 바뀐다. 다시 실패하면 **Retry apply failed** / **Retry detach failed** 결과 모달이 뜬다.
-3. 원인이 정책 자체(잘못된 ARN 등)라면 Retry로 풀리지 않는다. 연결 중인 정책의 ARN은 바꿀 수 없으므로(409) 다음 순서로 고친다.
-   1. Step 5로 정책을 해제한다.
-   2. **Attach Policy** 모달에서 그 정책을 고르고 **Edit Selected Policy**로 ARN을 고친 뒤 **Save Changes**를 누른다.
-   3. 다시 **Attach**한다.
+3. 원인이 정책 자체(잘못된 ARN 등)라면 정책을 고친 뒤 Retry한다. `failed` 연결은 변경을 막지 않으므로 연결된 채로 고칠 수 있다.
+   1. 목록 행을 클릭해 상세 패널을 열고 **Edit Policy**를 누른다(Step 6).
+   2. ARN을 고치고 **Save Changes**를 누른다. `Policy updated: <name>` 토스트가 뜬다.
+   3. 해당 행의 **Retry apply**를 누르면 `applied`가 된다.
+4. 같은 정책이 다른 Role에 `applied`·`detach_failed`·`not applied`로 연결돼 있으면 ARN·이름 변경은 409로 막힌다. 이때만 Step 5로 그 연결을 해제한 뒤 고치고 다시 **Attach**한다.
 
-검증 TC: [TC-IAM-066](Test-Scenarios-IV1#iv1_s41) ❌ · [TC-IAM-067](Test-Scenarios-IV1#iv1_s42) ✅
+검증 TC: [TC-IAM-066](Test-Scenarios-IV1#iv1_s41) ✅ · [TC-IAM-067](Test-Scenarios-IV1#iv1_s42) ✅
 
 #### Step 5. 여러 건 Unbind
 
@@ -231,9 +232,9 @@ Policies 탭 목록의 **AWS Status** 열은 정책이 CSP에 실제로 반영�
 4. 문서를 고칠 수 있는 정책은 Inline과 `mciam-*` Customer managed뿐이다. 나머지는 문서가 읽기 전용이다.
    - AWS managed: `AWS managed policy: the document is read-only. You can change the name, ARN and description.`
    - IAM 밖 Customer managed: `Customer managed policy outside IAM (not mciam-*): the document is read-only.`
-5. AWS managed 정책의 문서는 IAM이 AWS에서 읽어 와 읽기 전용으로 보여 준다. 문서를 읽지 못하면 편집기 오류 박스에 `Failed to load policy document: <IAM 메시지>`가, 상세 패널에 `Document not available: ...`가 뜬다. 이때 문서 영역은 비어 있는 읽기 전용이고, 저장해도 문서는 바뀌지 않는다(아래 "알려진 차이" 참조).
+5. AWS managed 정책의 문서는 IAM이 AWS에서 읽어 와 편집기와 상세 패널에 읽기 전용으로 보여 준다. AWS에 없는 ARN이면 편집기 오류 박스에 `Failed to load policy document: ... (HTTP 404, not_found)`가, 상세 패널에 `Document not available: ...`가 뜬다. 이때 문서 영역은 비어 있고 저장해도 문서는 바뀌지 않는다. ARN을 고치면 된다(Step 4).
 
-검증 TC: [TC-IAM-064](Test-Scenarios-IV1#iv1_s39) ✅ · [TC-IAM-065](Test-Scenarios-IV1#iv1_s40) ✅ · [TC-IAM-066](Test-Scenarios-IV1#iv1_s41) ❌
+검증 TC: [TC-IAM-064](Test-Scenarios-IV1#iv1_s39) ✅ · [TC-IAM-065](Test-Scenarios-IV1#iv1_s40) ✅ · [TC-IAM-066](Test-Scenarios-IV1#iv1_s41) ✅
 
 #### Step 7. CSP에서 정책 가져오기 (Import)
 
@@ -264,17 +265,18 @@ Policies 탭 목록의 **AWS Status** 열은 정책이 CSP에 실제로 반영�
 
 #### 화면 메시지와 대처
 
+정책 API 오류는 메시지 끝에 `(HTTP <상태>, <errorCode>)`가 붙는다. 아래 표는 그 상태·errorCode 기준이다.
+
 | 상황 | 화면 메시지 | 대처 |
 |---|---|---|
 | 400 — Inline 정책을 두 번째 Role에 연결 | **Failed to attach policy** / `An inline policy can be attached to only one CSP Role. Use a customer managed policy to share it across roles.` | 여러 Role이 쓸 권한은 Customer managed로 만든다 |
 | 403 `forbidden_policy` — 거부 대상 정책 | **Failed to attach policy** 또는 생성·저장 오류에 `(HTTP 403, forbidden_policy)` | `mciam-*`가 아닌 Role·정책, 거부 정책(예: AdministratorAccess), 문서의 Action `*`·`iam:*`·NotAction은 콘솔에서 쓸 수 없다. 권한을 좁힌다 |
-| 409 `conflict` — 연결 중 변경·삭제 | `(HTTP 409, conflict)` | 연결 중인 정책의 이름·ARN 변경과 삭제는 막힌다. Step 5로 해제한 뒤 수정·삭제하고, 필요하면 다시 연결한다 |
-| 502 `csp_error` 또는 연결 후 `failed` | **Policy saved, but not applied to AWS**, 배지 `failed`, `last_error`(예: NoSuchEntity) | 툴팁의 원인을 확인한다. 원인이 정책 밖이면 고친 뒤 **Retry apply**, 정책 자체(ARN 등)면 해제 → **Edit Selected Policy**로 수정 → 재연결 |
+| 409 `conflict` — 연결 중 변경·삭제 | `Failed to update policy: policy <name> is attached to N CSP role(s) in AWS; detach it before changing policy_arn (connections that failed to apply do not block the change; retry them after fixing) (HTTP 409, conflict)` 등 | `applied`·`detach_failed`·`not applied` 연결이 있는 정책의 이름·ARN 변경과 삭제는 막힌다. Step 5로 해제한 뒤 수정·삭제하고, 필요하면 다시 연결한다. `failed` 연결만 있으면 막히지 않으므로 연결된 채로 고치고 **Retry apply**한다 |
+| 502 `csp_error` 또는 연결 후 `failed` | **Policy saved, but not applied to AWS**, 배지 `failed`, `last_error`(예: NoSuchEntity) | 툴팁의 원인을 확인한다. 원인이 정책 밖이면 고친 뒤 **Retry apply**, 정책 자체(ARN 등)면 연결된 채로 **Edit Policy**에서 고친 뒤 **Retry apply**(Step 4) |
 
 #### 알려진 차이 (사용자 주의)
 
-- **Policy saved, but not applied to AWS** 모달은 `Fix the cause and use Retry apply.`라고 안내하지만, 원인이 ARN이면 연결 중 수정이 409로 막힌다. 해제 → 수정 → 재연결 순서를 쓴다(IAM-BUG-058).
-- 현재 AWS managed 정책 문서가 표시되지 않는다. 편집기 오류 박스에 `Failed to load policy document: <IAM 메시지>`, 상세 패널에 `Document not available: ...`가 뜬다. 관리용 Role 권한 부족으로 IAM이 AWS 문서를 읽지 못하는 문제이며, IAM 쪽 권한 수정 예정이다.
+- 정책 이름 변경 규칙이 타입마다 다르다. AWS managed는 저장되고(200), Customer managed는 400, 연결된 Inline은 409로 막힌다(IAM-BUG-059, 정리 예정).
 
 ### 프레임워크 통합 화면
 
