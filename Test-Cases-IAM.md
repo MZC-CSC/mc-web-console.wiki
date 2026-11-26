@@ -738,7 +738,7 @@ TC 65개 · 테스트 시나리오 있음 44 · ✅ PASS 40 · 📝 미작성 21
 
 **Provider 결과 (v07)**
 
-- **AWS** ✅ PASS (2026-11-24) · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-066_CSPRoles_ManagedFailRecover_AWS.webm`
+- **AWS** ✅ PASS (2026-11-26) · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-066_CSPRoles_ManagedFailRecover_AWS.webm`
 
 ### TC-IAM-067
 

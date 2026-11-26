@@ -989,7 +989,7 @@ r1·r2 가 CSP Roles 목록에 있고 AWS 에 같은 이름 Role 이 생긴다. 
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-11-24) — v07 PASS(152s, 2026-11-24 dev IAM 0.7.3-052b + web worktree fix-web-csproles-policy-api 255c650b(d3e92772 포함), mcmp-e2e playwright.tc-iam-csppolicy.config.ts, TC_SUFFIX=e2e): r1 Add CSP Role(toast "CSP Role added successfully")·Details ID·IAM Role ID, AWS get-role r1·r2 / 이름 비움 … · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-063_CSPRoles_PrepareRoles_AWS.webm`
+- **AWS** ✅ PASS (2026-11-24) — IAM develop 머지본(#221) 재확인 PASS(151s, 2026-11-26, dev IAM mc-iam-manager:0.7.4-051a(feat-iam-051-saml-client-env, develop 머지 #221 ccc402df 포함) + web worktree 255c650b, TC-IAM-066 선행으로 실행): 같은 결과. 이전: v07 PASS(152s, 2026-11-24 dev IAM 0.7.3-052b + web worktree fix-web-csproles-pol… · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-063_CSPRoles_PrepareRoles_AWS.webm`
 
 ### IV1_S39
 
@@ -1061,7 +1061,7 @@ toast 'attached and applied', 두 Role 배지 applied, AWS 에 mciam-t045-<sfx>-
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-11-24) — v07 PASS(105s, 2026-11-24 dev IAM 0.7.3-052b + web worktree fix-web-csproles-policy-api 255c650b(d3e92772 포함), mcmp-e2e playwright.tc-iam-csppolicy.config.ts, TC_SUFFIX=e2e): 결과 모달 "Policy saved, but not applied to AWS"(NoSuchEntity/csp_error, "Fix the cause and use Retry apply"… · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-066_CSPRoles_ManagedFailRecover_AWS.webm`
+- **AWS** ✅ PASS (2026-11-26) — IAM develop 머지본(#221) 재확인 PASS(123s, 2026-11-26, dev IAM mc-iam-manager:0.7.4-051a(feat-iam-051-saml-client-env, develop 머지 #221 ccc402df 포함) + web worktree 255c650b, mcmp-e2e 063→066→071): 052b 와 같은 결과 — 없는 ARN failed·문서 404 not_found → failed 상태 ARN 수정 200 → Retry apply applie… · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-066_CSPRoles_ManagedFailRecover_AWS.webm`
 
 ### IV1_S42
 
@@ -1181,4 +1181,4 @@ a.403 forbidden_policy, AWS 연결 없음 b.403 forbidden_policy c.409 conflict 
 
 **결과 (v07)**
 
-- **AWS** ✅ PASS (2026-11-24) — v07 PASS(203s, 2026-11-24 dev IAM 0.7.3-052b + web worktree fix-web-csproles-policy-api 255c650b(d3e92772 포함), mcmp-e2e playwright.tc-iam-csppolicy.config.ts, TC_SUFFIX=e2e): 정책 5건 삭제, 매핑 해제 결과 모달 "mapping removed", p1 삭제, r1·r2 삭제 toast "CSP Role deleted: …"(오류 표시 없음 — 이전 오알림은 … · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-071_CSPRoles_Cleanup_AWS.webm`
+- **AWS** ✅ PASS (2026-11-24) — IAM develop 머지본(#221) 재확인 PASS(183s, 2026-11-26, dev IAM mc-iam-manager:0.7.4-051a(feat-iam-051-saml-client-env, develop 머지 #221 ccc402df 포함) + web worktree 255c650b, TC-IAM-066 뒤 정리): CSP Role 삭제 토스트·AWS mciam-t045-e2e* 0건. 이전: v07 PASS(203s, 2026-11-24 dev IAM 0.7.3-052b + web… · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-071_CSPRoles_Cleanup_AWS.webm`
