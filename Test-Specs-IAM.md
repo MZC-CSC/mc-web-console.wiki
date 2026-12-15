@@ -1,6 +1,6 @@
 # Test Specs — IAM (mc-iam-manager)
 
-> 생성: 2026-10-26 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-12-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 mc-iam-manager 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절마다 앵커는 `#<TC-ID 소문자>`(예: `#tc-iam-001`)이고, 제목 끝 `(구 …)` 는 이전 시나리오 번호입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
@@ -11,40 +11,40 @@ mc-iam-manager 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절마
 | [TC-IAM-002](#tc-iam-002) | IV9_S02 | `tests/iam/TC-IAM-002.spec.ts` | 29 | 5bf2f140 |
 | [TC-IAM-003](#tc-iam-003) | IV9_S03 | `tests/iam/TC-IAM-003.spec.ts` | 42 | 36e9a879 |
 | [TC-IAM-004](#tc-iam-004) | IV9_S04 | `tests/iam/TC-IAM-004.spec.ts` | 33 | 2516bd76 |
-| [TC-IAM-005](#tc-iam-005) | IV1_S03 | `tests/iam/TC-IAM-005.spec.ts` | 27 | 8892ff9e |
-| [TC-IAM-006](#tc-iam-006) | IV1_S04 | `tests/iam/TC-IAM-006.spec.ts` | 25 | 3fd6a340 |
-| [TC-IAM-007](#tc-iam-007) | IV1_S31 | `tests/iam/TC-IAM-007.spec.ts` | 18 | 00ea3019 |
+| [TC-IAM-005](#tc-iam-005) | IV1_S03 | `tests/iam/TC-IAM-005.spec.ts` | 28 | 767ab9b8 |
+| [TC-IAM-006](#tc-iam-006) | IV1_S04 | `tests/iam/TC-IAM-006.spec.ts` | 25 | 6280acf6 |
+| [TC-IAM-007](#tc-iam-007) | IV1_S31 | `tests/iam/TC-IAM-007.spec.ts` | 19 | 07026438 |
 | [TC-IAM-008](#tc-iam-008) | IV1_S10 | `tests/iam/TC-IAM-008.spec.ts` | 15 | 5a9fcd45 |
 | [TC-IAM-009](#tc-iam-009) | IV1_S11 | `tests/iam/TC-IAM-009.spec.ts` | 23 | cb0c25d7 |
 | [TC-IAM-010](#tc-iam-010) | IV9_S05 | `tests/iam/TC-IAM-010.spec.ts` | 44 | 85ab8c2e |
 | [TC-IAM-011](#tc-iam-011) | IV9_S06 | `tests/iam/TC-IAM-011.spec.ts` | 29 | d33b1f03 |
 | [TC-IAM-012](#tc-iam-012) | IV9_S07 | `tests/iam/TC-IAM-012.spec.ts` | 30 | 7d42d398 |
-| [TC-IAM-013](#tc-iam-013) | IV1_S02 | `tests/iam/TC-IAM-013.spec.ts` | 26 | 977676b3 |
+| [TC-IAM-013](#tc-iam-013) | IV1_S02 | `tests/iam/TC-IAM-013.spec.ts` | 27 | 75583f9f |
 | [TC-IAM-014](#tc-iam-014) | IV9_S08 | `tests/iam/TC-IAM-014.spec.ts` | 27 | 4a0315a4 |
 | [TC-IAM-015](#tc-iam-015) | IV9_S09 | `tests/iam/TC-IAM-015.spec.ts` | 29 | 0fa0474d |
-| [TC-IAM-016](#tc-iam-016) | IV1_S24 | `tests/iam/TC-IAM-016.spec.ts` | 44 | 3aef86c2 |
-| [TC-IAM-017](#tc-iam-017) | IV1_S22 | `tests/iam/TC-IAM-017.spec.ts` | 32 | bc74c0bd |
+| [TC-IAM-016](#tc-iam-016) | IV1_S24 | `tests/iam/TC-IAM-016.spec.ts` | 44 | c8da2dbc |
+| [TC-IAM-017](#tc-iam-017) | IV1_S22 | `tests/iam/TC-IAM-017.spec.ts` | 32 | de84c4d5 |
 | [TC-IAM-018](#tc-iam-018) | IV9_S10 | `tests/iam/TC-IAM-018.spec.ts` | 36 | bb5fe8a6 |
 | [TC-IAM-019](#tc-iam-019) | IV9_S11 | `tests/iam/TC-IAM-019.spec.ts` | 31 | 410e51de |
 | [TC-IAM-020](#tc-iam-020) | IV9_S12 | `tests/iam/TC-IAM-020.spec.ts` | 45 | b79a6080 |
-| [TC-IAM-021](#tc-iam-021) | IV1_S01 | `tests/iam/TC-IAM-021.spec.ts` | 24 | dd67fafc |
-| [TC-IAM-022](#tc-iam-022) | IV1_S25 | `tests/iam/TC-IAM-022.spec.ts` | 23 | 67222c0d |
+| [TC-IAM-021](#tc-iam-021) | IV1_S01 | `tests/iam/TC-IAM-021.spec.ts` | 24 | 4b0d4d45 |
+| [TC-IAM-022](#tc-iam-022) | IV1_S25 | `tests/iam/TC-IAM-022.spec.ts` | 23 | 56674622 |
 | [TC-IAM-023](#tc-iam-023) | IV1_S12 | `tests/iam/TC-IAM-023.spec.ts` | 20 | 34af23c8 |
 | [TC-IAM-024](#tc-iam-024) | IV1_S29 | `tests/iam/TC-IAM-024.spec.ts` | 21 | 91d034c6 |
 | [TC-IAM-025](#tc-iam-025) | IV1_S26 | `tests/iam/TC-IAM-025.spec.ts` | 28 | b8c501b8 |
-| [TC-IAM-026](#tc-iam-026) | IV1_S20 | `tests/iam/TC-IAM-026.spec.ts` | 27 | ef59ceb0 |
-| [TC-IAM-027](#tc-iam-027) | IV1_S21 | `tests/iam/TC-IAM-027.spec.ts` | 32 | 9a24a37a |
+| [TC-IAM-026](#tc-iam-026) | IV1_S20 | `tests/iam/TC-IAM-026.spec.ts` | 27 | 8d029e19 |
+| [TC-IAM-027](#tc-iam-027) | IV1_S21 | `tests/iam/TC-IAM-027.spec.ts` | 32 | 4ae97a8c |
 | [TC-IAM-028](#tc-iam-028) | IV1_S30 | `tests/iam/TC-IAM-028.spec.ts` | 31 | e5c53c88 |
 | [TC-IAM-029](#tc-iam-029) | IV1_S17 | `tests/iam/TC-IAM-029.spec.ts` | 36 | 7f948740 |
 | [TC-IAM-030](#tc-iam-030) | IV1_S18 | `tests/iam/TC-IAM-030.spec.ts` | 38 | 70ca17bc |
 | [TC-IAM-031](#tc-iam-031) | IV1_S19 | `tests/iam/TC-IAM-031.spec.ts` | 25 | 4118a6a7 |
-| [TC-IAM-032](#tc-iam-032) | IV1_S27 | `tests/iam/TC-IAM-032.spec.ts` | 35 | 174e26db |
-| [TC-IAM-033](#tc-iam-033) | IV9_S13 | `tests/iam/TC-IAM-033.spec.ts` | 52 | 9ab2ad0d |
-| [TC-IAM-034](#tc-iam-034) | IV9_S14 | `tests/iam/TC-IAM-034.spec.ts` | 31 | 70ad9dc6 |
-| [TC-IAM-035](#tc-iam-035) | IV9_S15 | `tests/iam/TC-IAM-035.spec.ts` | 47 | 273bc77c |
-| [TC-IAM-036](#tc-iam-036) | IV1_S28 | `tests/iam/TC-IAM-036.spec.ts` | 36 | a39bd510 |
-| [TC-IAM-037](#tc-iam-037) | IV1_S23 | `tests/iam/TC-IAM-037.spec.ts` | 38 | 22033f9e |
-| [TC-IAM-038](#tc-iam-038) | IV9_S16 | `tests/iam/TC-IAM-038.spec.ts` | 76 | 73de227b |
+| [TC-IAM-032](#tc-iam-032) | IV1_S27 | `tests/iam/TC-IAM-032.spec.ts` | 35 | 7073b260 |
+| [TC-IAM-033](#tc-iam-033) | IV9_S13 | `tests/iam/TC-IAM-033.spec.ts` | 58 | db5d7a5a |
+| [TC-IAM-034](#tc-iam-034) | IV9_S14 | `tests/iam/TC-IAM-034.spec.ts` | 45 | e5eeedf1 |
+| [TC-IAM-035](#tc-iam-035) | IV9_S15 | `tests/iam/TC-IAM-035.spec.ts` | 56 | 159d6f2f |
+| [TC-IAM-036](#tc-iam-036) | IV1_S28 | `tests/iam/TC-IAM-036.spec.ts` | 50 | fa3a96de |
+| [TC-IAM-037](#tc-iam-037) | IV1_S23 | `tests/iam/TC-IAM-037.spec.ts` | 38 | 650b1000 |
+| [TC-IAM-038](#tc-iam-038) | IV9_S16 | `tests/iam/TC-IAM-038.spec.ts` | 66 | 2cdb0b52 |
 | [TC-IAM-039](#tc-iam-039) | IV1_S05 | `tests/iam/TC-IAM-039.spec.ts` | 5 | d39c7170 |
 | [TC-IAM-040](#tc-iam-040) | IV1_S06 | `tests/iam/TC-IAM-040.spec.ts` | 5 | 2cb111d9 |
 | [TC-IAM-041](#tc-iam-041) | IV1_S07 | `tests/iam/TC-IAM-041.spec.ts` | 5 | 28d2a530 |
@@ -56,13 +56,13 @@ mc-iam-manager 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절마
 | [TC-IAM-047](#tc-iam-047) | IV1_S16 | `tests/iam/TC-IAM-047.spec.ts` | 5 | f19d17fd |
 | [TC-IAM-048](#tc-iam-048) | IV9_S17 | `tests/iam/TC-IAM-048.spec.ts` | 30 | 383d14fd |
 | [TC-IAM-049](#tc-iam-049) | IV9_S18 | `tests/iam/TC-IAM-049.spec.ts` | 30 | f48fb0f9 |
-| [TC-IAM-050](#tc-iam-050) | IV9_S19 | `tests/iam/TC-IAM-050.spec.ts` | 37 | a8d8a7ff |
-| [TC-IAM-051](#tc-iam-051) | IV9_S20 | `tests/iam/TC-IAM-051.spec.ts` | 73 | 34613fc5 |
+| [TC-IAM-050](#tc-iam-050) | IV9_S19 | `tests/iam/TC-IAM-050.spec.ts` | 38 | 21e30e81 |
+| [TC-IAM-051](#tc-iam-051) | IV9_S20 | `tests/iam/TC-IAM-051.spec.ts` | 70 | 6f52dd9f |
 | [TC-IAM-052](#tc-iam-052) | IV3_S12 | `tests/iam/TC-IAM-052.spec.ts` | 54 | b422c0c9 |
-| [TC-IAM-053](#tc-iam-053) | IV9_S21 | `tests/iam/TC-IAM-053.spec.ts` | 77 | 275eaaef |
-| [TC-IAM-054](#tc-iam-054) | IV3_S27 | `tests/iam/TC-IAM-054.spec.ts` | 51 | 35451b76 |
+| [TC-IAM-053](#tc-iam-053) | IV9_S21 | `tests/iam/TC-IAM-053.spec.ts` | 73 | 6392117b |
+| [TC-IAM-054](#tc-iam-054) | IV3_S27 | `tests/iam/TC-IAM-054.spec.ts` | 59 | cc6ef3ea |
 | [TC-IAM-055](#tc-iam-055) | IV3_S26 | `tests/iam/TC-IAM-055.spec.ts` | 28 | 97e8ccc4 |
-| [TC-IAM-056](#tc-iam-056) | IV3_S28 | `tests/iam/TC-IAM-056.spec.ts` | 29 | f4516ac3 |
+| [TC-IAM-056](#tc-iam-056) | IV3_S28 | `tests/iam/TC-IAM-056.spec.ts` | 36 | 03487df8 |
 | [TC-IAM-063](#tc-iam-063) | IV1_S38 | `tests/iam/TC-IAM-063.spec.ts` | 113 | ef530599 |
 | [TC-IAM-064](#tc-iam-064) | IV1_S39 | `tests/iam/TC-IAM-064.spec.ts` | 70 | e61cef4d |
 | [TC-IAM-065](#tc-iam-065) | IV1_S40 | `tests/iam/TC-IAM-065.spec.ts` | 62 | fc4b524e |
@@ -264,24 +264,25 @@ test('TC-IAM-004 프로젝트 동기화 (sync-diff → sync-projects → 차이 
 
 ## TC-IAM-005 (구 IV1_S03)
 
-`tests/iam/TC-IAM-005.spec.ts` · 27줄 · 해시 `8892ff9e` · [시나리오 보기](Test-Scenarios-IV1#iv1_s03)
+`tests/iam/TC-IAM-005.spec.ts` · 28줄 · 해시 `767ab9b8` · [시나리오 보기](Test-Scenarios-IV1#iv1_s03)
 
 ````ts
 import { test } from '../../lib/fixtures';
 import { loginAsAdmin, logout } from '../../lib/ui';
 import { USERS } from '../../lib/data';
 import { signUp, pendingApproval } from '../../lib/forms';
-import { REC_SIGNUP_USER, userExistsAll } from '../../lib/groups';
+import { REC_SIGNUP_USER, ensureRecUserAbsent, userExistsAll, realUsersUnlessRecOnly } from '../../lib/groups';
 
 // TC-IAM-005 : 사용자 직접 가입 (로그인 화면 -> Sign Up). 관리자가 만드는 흐름(TC-IAM-013)과 별개.
 // 실제 대상(workflow01 …)은 이미 가입돼 있어 가입 장면이 녹화되지 않으므로(2026-10-04 사용자 지적),
-//   녹화용 사용자 rec{MMDD}b 로 Sign Up → 'Registration request submitted' 안내까지 보여 준다(승인은 TC-IAM-006).
+//   녹화용 사용자 applicant01(사용자가 직접 Sign Up 하는 사용자, 이름 고정. 이미 있으면 삭제 후 다시 — 2026-10-30)로 Sign Up → 'Registration request submitted' 안내까지 보여 준다(승인은 TC-IAM-006).
 // 재실행 가능: 이미 가입/승인된 사용자는 건너뛴다(어노테이션 'preexisting').
 // 존재 확인은 Users 목록 전체 페이지 기준(userExistsAll) — 사용자가 늘어 2페이지로 밀리면 '없음'으로 오판하던 문제(2026-10-05) 보완.
 test('TC-IAM-005 신규 가입 (workflow01, app01, monitor01, cost01, cost02) (구 IV1_S03)', async ({ page }) => {
-  const targets = [REC_SIGNUP_USER, ...USERS.filter((x) => x.via === 'signup')];
+  const targets = [REC_SIGNUP_USER, ...realUsersUnlessRecOnly(USERS.filter((x) => x.via === 'signup'))];
   const todo: typeof targets = [];
   await loginAsAdmin(page, 'ws01', null);
+  await ensureRecUserAbsent(page, REC_SIGNUP_USER); // 같은 이름이 있으면 삭제 후 다시(여정 이름 고정)
   for (const u of targets) {
     if ((await userExistsAll(page, u)) || (await pendingApproval(page, u))) {
       test.info().annotations.push({ type: 'preexisting', description: `${u.id}: 이미 가입/승인됨 → 가입 건너뜀` });
@@ -299,21 +300,21 @@ test('TC-IAM-005 신규 가입 (workflow01, app01, monitor01, cost01, cost02) (�
 
 ## TC-IAM-006 (구 IV1_S04)
 
-`tests/iam/TC-IAM-006.spec.ts` · 25줄 · 해시 `3fd6a340` · [시나리오 보기](Test-Scenarios-IV1#iv1_s04)
+`tests/iam/TC-IAM-006.spec.ts` · 25줄 · 해시 `6280acf6` · [시나리오 보기](Test-Scenarios-IV1#iv1_s04)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
 import { USERS } from '../../lib/data';
 import { pendingApproval } from '../../lib/forms';
-import { REC_SIGNUP_USER, pendingApprovalWait } from '../../lib/groups';
+import { REC_SIGNUP_USER, pendingApprovalWait, realUsersUnlessRecOnly } from '../../lib/groups';
 
 // TC-IAM-006 : admin 가입 승인 (Organizations > Approvals > Approve) — 한 테스트 = 한 동작(2026-10-05 사용자 지시)
 //   조직 할당은 TC-IAM-032, 역할 부여는 TC-IAM-036 로 분리.
-// 선행: TC-IAM-005(가입). 녹화용 rec{MMDD}b 는 승인 대기여야 하므로 목록이 뜰 때까지 기다린다. 실제 대상은 대기 중일 때만 승인(멱등).
+// 선행: TC-IAM-005(가입). 녹화용 applicant01 는 승인 대기여야 하므로 목록이 뜰 때까지 기다린다. 실제 대상은 대기 중일 때만 승인(멱등).
 test('TC-IAM-006 admin: 가입 승인 (Approvals) (구 IV1_S04)', async ({ page, dialogs }) => {
   await loginAsAdmin(page, 'ws01', null);
-  for (const u of [REC_SIGNUP_USER, ...USERS.filter((x) => x.via === 'signup')]) {
+  for (const u of [REC_SIGNUP_USER, ...realUsersUnlessRecOnly(USERS.filter((x) => x.via === 'signup'))]) {
     const pending = u === REC_SIGNUP_USER ? await pendingApprovalWait(page, u) : await pendingApproval(page, u);
     if (!pending) {
       test.info().annotations.push({ type: 'preexisting', description: `${u.id}: 승인 대기 없음(이미 승인됨 또는 미가입)` });
@@ -332,7 +333,7 @@ test('TC-IAM-006 admin: 가입 승인 (Approvals) (구 IV1_S04)', async ({ page,
 
 ## TC-IAM-007 (구 IV1_S31)
 
-`tests/iam/TC-IAM-007.spec.ts` · 18줄 · 해시 `00ea3019` · [시나리오 보기](Test-Scenarios-IV1#iv1_s31)
+`tests/iam/TC-IAM-007.spec.ts` · 19줄 · 해시 `07026438` · [시나리오 보기](Test-Scenarios-IV1#iv1_s31)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -341,7 +342,8 @@ import { pwOf } from '../../lib/data';
 import { REC_SIGNUP_USER } from '../../lib/groups';
 
 // TC-IAM-007 : 승인된 사용자 로그인 — 가입(TC-IAM-005) → 관리자 승인(TC-IAM-006) → 로그인 흐름의 마지막 단계(2026-10-05 사용자 요청)
-// 녹화용 rec{MMDD}b 가 가입 때 입력한 비밀번호({id}_password)로 로그인한다. 이 시점에는 조직·역할이 아직 없다(TC-IAM-032·S28 에서 할당).
+// 녹화용 applicant01 가 가입 때 입력한 비밀번호({id}_password)로 로그인한다.
+// 2026-10-30: stage 0.7.2 는 역할이 없는 사용자를 /auth/pending 으로 보낸다 → 여정 흐름은 가입 → 승인 → 조직 할당(032) → 역할 부여(036) → 로그인(이 TC)
 // 기대: 로그인 성공(콘솔 화면 진입). 역할이 없을 때 보이는 메뉴·화면은 어노테이션으로 기록.
 test('TC-IAM-007 승인된 사용자 로그인 (구 IV1_S31)', async ({ page, dialogs }) => {
   const u = REC_SIGNUP_USER;
@@ -539,22 +541,23 @@ test('TC-IAM-012 토큰 검증 (유효 토큰 valid:true · 무효 토큰은 ref
 
 ## TC-IAM-013 (구 IV1_S02)
 
-`tests/iam/TC-IAM-013.spec.ts` · 26줄 · 해시 `977676b3` · [시나리오 보기](Test-Scenarios-IV1#iv1_s02)
+`tests/iam/TC-IAM-013.spec.ts` · 27줄 · 해시 `75583f9f` · [시나리오 보기](Test-Scenarios-IV1#iv1_s02)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
 import { USERS } from '../../lib/data';
 import { adminCreateUser } from '../../lib/forms';
-import { REC_ADMIN_USER, gotoUsersAll, userExistsAll } from '../../lib/groups';
+import { REC_ADMIN_USER, ensureRecUserAbsent, gotoUsersAll, userExistsAll, realUsersUnlessRecOnly } from '../../lib/groups';
 
 // TC-IAM-013 : admin 사용자 추가 (Users > Add User) — 한 테스트 = 한 동작(2026-10-05 사용자 지시)
 //   조직·역할 할당은 TC-IAM-037, 비밀번호 설정은 TC-IAM-016 로 분리.
-// 녹화용 사용자 rec{MMDD}a 로 생성 장면을 보여 준다(TC-IAM-017 에서 삭제되므로 재녹화 시 다시 생성됨).
+// 녹화용 사용자 staff01(관리자가 Add User 로 만드는 사용자, 이름 고정)로 생성 장면을 보여 준다. 이미 있으면 삭제 후 다시 만든다(2026-10-30).
 // 실제 사용자 iam01·infra01 은 없을 때만 생성(멱등).
 test('TC-IAM-013 admin: 사용자 추가 (Add User) (구 IV1_S02)', async ({ page, dialogs }) => {
   await loginAsAdmin(page, 'ws01', null);
-  for (const u of [REC_ADMIN_USER, ...USERS.filter((x) => x.via === 'admin')]) {
+  await ensureRecUserAbsent(page, REC_ADMIN_USER); // 같은 이름이 있으면 삭제 후 다시(여정 이름 고정)
+  for (const u of [REC_ADMIN_USER, ...realUsersUnlessRecOnly(USERS.filter((x) => x.via === 'admin'))]) {
     if (await userExistsAll(page, u)) {
       test.info().annotations.push({ type: 'preexisting', description: `${u.id}: 이미 존재 → 생성 건너뜀` });
       continue;
@@ -645,14 +648,14 @@ test('TC-IAM-015 사용자 상세 조회 (구 IV9_S09)', async ({ page }) => {
 
 ## TC-IAM-016 (구 IV1_S24)
 
-`tests/iam/TC-IAM-016.spec.ts` · 44줄 · 해시 `3aef86c2` · [시나리오 보기](Test-Scenarios-IV1#iv1_s24)
+`tests/iam/TC-IAM-016.spec.ts` · 44줄 · 해시 `c8da2dbc` · [시나리오 보기](Test-Scenarios-IV1#iv1_s24)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin, loginAndSettle, logout, dialogsWithMemo } from '../../lib/ui';
 import { USERS, pwOf } from '../../lib/data';
 import { selectUserRow } from '../../lib/forms';
-import { REC_ADMIN_USER, gotoUsersAll, userExistsAll } from '../../lib/groups';
+import { REC_ADMIN_USER, gotoUsersAll, userExistsAll, realUsersUnlessRecOnly } from '../../lib/groups';
 
 // TC-IAM-016 : admin 사용자 비밀번호 설정 (Users > 사용자 선택 > Reset Password) — TC-IAM-013 에서 분리(2026-10-05)
 // 시나리오: 관리자가 사용자의 비밀번호를 설정한다. Add User 폼에는 비밀번호 입력란이 없어 Reset Password 로 {id}_password 를 설정한다.
@@ -665,7 +668,7 @@ test('TC-IAM-016 admin: 사용자 비밀번호 설정 (Reset Password) (구 IV1_
   const r = REC_ADMIN_USER;
   test.skip(!(await userExistsAll(page, r)), `선행 TC-IAM-013 의 ${r.id} 없음`);
   dialogsWithMemo(page, dialogs); // 성공 alert 를 녹화에 남김(공통 dialogs 기록에도 쌓임)
-  for (const u of [r, ...USERS.filter((x) => x.via === 'admin' && x.id !== r.id)]) {
+  for (const u of [r, ...realUsersUnlessRecOnly(USERS.filter((x) => x.via === 'admin' && x.id !== r.id))]) {
     await test.step(`${u.id}: Users → 사용자 선택 → Reset Password → 새 비밀번호 입력 → Reset Password`, async () => {
       await gotoUsersAll(page);
       await selectUserRow(page, u);
@@ -697,7 +700,7 @@ test('TC-IAM-016 admin: 사용자 비밀번호 설정 (Reset Password) (구 IV1_
 
 ## TC-IAM-017 (구 IV1_S22)
 
-`tests/iam/TC-IAM-017.spec.ts` · 32줄 · 해시 `bc74c0bd` · [시나리오 보기](Test-Scenarios-IV1#iv1_s22)
+`tests/iam/TC-IAM-017.spec.ts` · 32줄 · 해시 `de84c4d5` · [시나리오 보기](Test-Scenarios-IV1#iv1_s22)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -705,13 +708,13 @@ import { loginAsAdmin, dialogsWithMemo } from '../../lib/ui';
 import { REC_USER_ID, deleteUserByRow, gotoUsersAll, recUserFromId } from '../../lib/groups';
 
 // TC-IAM-017 : admin 사용자 삭제 (Users > 사용자 행 클릭 > ⌄ Delete) [정상]
-// 대상: TC-IAM-013~S04 녹화용 사용자 rec{MMDD}{a|b…}(삭제 가능, 2026-10-05 사용자 확인). 실제 사용자(iam01 등)는 대상 아님.
+// 대상: TC-IAM-013~S04 녹화용 사용자 staff01·applicant01(삭제 가능, 2026-10-05 사용자 확인). 실제 사용자(iam01 등)는 대상 아님.
 // 사용자마다 행을 클릭해 선택한 뒤 Delete(체크박스 선택은 사용하지 않음, 2026-10-05 사용자 지시) → 목록에서 사라짐 확인
 test('TC-IAM-017 admin: 사용자 삭제 (녹화용 사용자) (구 IV1_S22)', async ({ page, dialogs }) => {
   await loginAsAdmin(page, 'ws01', null);
   await gotoUsersAll(page);
-  const emails = await page.getByRole('row').filter({ hasText: /rec\d{4}[a-z]{1,2}@mcmp\.test/ }).allInnerTexts();
-  const ids = [...new Set(emails.map((t) => t.match(/(rec\d{4}[a-z]{1,2})@mcmp\.test/)?.[1]).filter((x): x is string => !!x && REC_USER_ID.test(x)))].sort();
+  const emails = await page.getByRole('row').filter({ hasText: /(staff01|applicant01)@mcmp\.test/ }).allInnerTexts();
+  const ids = [...new Set(emails.map((t) => t.match(/(staff01|applicant01)@mcmp\.test/)?.[1]).filter((x): x is string => !!x && REC_USER_ID.test(x)))].sort();
   test.info().annotations.push({ type: 'targets', description: ids.join(', ') || '(없음)' });
   test.skip(!ids.length, '삭제할 녹화용 사용자 없음');
   const users = ids.map(recUserFromId);
@@ -873,7 +876,7 @@ test('TC-IAM-020 회사 정보 수정·비활성화·활성화 (수정 → inact
 
 ## TC-IAM-021 (구 IV1_S01)
 
-`tests/iam/TC-IAM-021.spec.ts` · 24줄 · 해시 `dd67fafc` · [시나리오 보기](Test-Scenarios-IV1#iv1_s01)
+`tests/iam/TC-IAM-021.spec.ts` · 24줄 · 해시 `4b0d4d45` · [시나리오 보기](Test-Scenarios-IV1#iv1_s01)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -882,9 +885,9 @@ import { REC_ORG, createGroup, gotoGroups, openGroup, treeItem } from '../../lib
 
 // TC-IAM-021 : admin 최상위 조직 생성 (Groups > Create Org, Parent=None)
 // 한 테스트 = 한 동작(2026-10-05 사용자 지시): 하위 조직 생성은 TC-IAM-022, 실제 조직(mcmp + 6개 팀) 확인은 TC-IAM-025.
-// 실제 조직은 사용자가 배정돼 있어 다시 만들 수 없으므로(2026-10-04 사용자 결정) 녹화용 조직 recorg 로 생성 장면을 보여 준다.
-// recorg 는 TC-IAM-027(삭제)에서 정리된다. 이미 있으면 생성은 건너뛰고(preexisting) 상세만 확인.
-test('TC-IAM-021 admin: 최상위 조직 생성 (recorg) (구 IV1_S01)', async ({ page, dialogs }) => {
+// 실제 조직은 사용자가 배정돼 있어 다시 만들 수 없으므로(2026-10-04 사용자 결정) 녹화용 조직 cloudops 로 생성 장면을 보여 준다.
+// cloudops 는 TC-IAM-027(삭제)에서 정리된다. 이미 있으면 생성은 건너뛰고(preexisting) 상세만 확인.
+test('TC-IAM-021 admin: 최상위 조직 생성 (cloudops) (구 IV1_S01)', async ({ page, dialogs }) => {
   await loginAsAdmin(page, 'ws01', null);
   dialogsWithMemo(page, dialogs); // 브라우저 alert 를 [녹화 메모]로 영상에 남김(2026-10-19)
   await gotoGroups(page);
@@ -905,16 +908,16 @@ test('TC-IAM-021 admin: 최상위 조직 생성 (recorg) (구 IV1_S01)', async (
 
 ## TC-IAM-022 (구 IV1_S25)
 
-`tests/iam/TC-IAM-022.spec.ts` · 23줄 · 해시 `67222c0d` · [시나리오 보기](Test-Scenarios-IV1#iv1_s25)
+`tests/iam/TC-IAM-022.spec.ts` · 23줄 · 해시 `56674622` · [시나리오 보기](Test-Scenarios-IV1#iv1_s25)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin, dialogsWithMemo } from '../../lib/ui';
 import { REC_ORG, REC_TEAM, createGroup, gotoGroups, openGroup, treeItem } from '../../lib/groups';
 
-// TC-IAM-022 : admin 하위 조직 생성 (Groups > Create Org, Parent=recorg) — TC-IAM-021 에서 분리(2026-10-05)
-// 선행: TC-IAM-021(recorg). recteam 은 TC-IAM-026(수정)·TC-IAM-027(삭제)에서 이어서 사용. 이미 있으면 생성은 건너뛰고 상세만 확인.
-test('TC-IAM-022 admin: 하위 조직 생성 (recteam) (구 IV1_S25)', async ({ page, dialogs }) => {
+// TC-IAM-022 : admin 하위 조직 생성 (Groups > Create Org, Parent=cloudops) — TC-IAM-021 에서 분리(2026-10-05)
+// 선행: TC-IAM-021(cloudops). migration 은 TC-IAM-026(수정)·TC-IAM-027(삭제)에서 이어서 사용. 이미 있으면 생성은 건너뛰고 상세만 확인.
+test('TC-IAM-022 admin: 하위 조직 생성 (migration) (구 IV1_S25)', async ({ page, dialogs }) => {
   await loginAsAdmin(page, 'ws01', null);
   dialogsWithMemo(page, dialogs); // 브라우저 alert 를 [녹화 메모]로 영상에 남김(2026-10-19)
   await gotoGroups(page);
@@ -1029,7 +1032,7 @@ test('TC-IAM-025 admin: 실제 조직 구성 확인 (mcmp + 6개 팀) (구 IV1_S
 
 ## TC-IAM-026 (구 IV1_S20)
 
-`tests/iam/TC-IAM-026.spec.ts` · 27줄 · 해시 `ef59ceb0` · [시나리오 보기](Test-Scenarios-IV1#iv1_s20)
+`tests/iam/TC-IAM-026.spec.ts` · 27줄 · 해시 `8d029e19` · [시나리오 보기](Test-Scenarios-IV1#iv1_s20)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -1037,8 +1040,8 @@ import { loginAsAdmin, dialogsWithMemo } from '../../lib/ui';
 import { REC_ORG, REC_TEAM, REC_TEAM_EDITED, editGroup, gotoGroups, groupToasts, openGroup, treeItem } from '../../lib/groups';
 
 // TC-IAM-026 : admin 조직 수정 (Groups > 조직 선택 > Edit) [정상]
-// 대상: TC-IAM-021 에서 만든 녹화용 하위 조직 recteam → 이름 recteam2, 설명 변경 → 트리·상세(Path/Description) 반영 확인
-// 멱등: 이미 recteam2 로 바뀌어 있으면 수정은 건너뛰고 상태만 확인.
+// 대상: TC-IAM-021 에서 만든 녹화용 하위 조직 migration → 이름 taskforce, 설명 변경 → 트리·상세(Path/Description) 반영 확인
+// 멱등: 이미 taskforce 로 바뀌어 있으면 수정은 건너뛰고 상태만 확인.
 test('TC-IAM-026 admin: 조직 수정 (Edit) (구 IV1_S20)', async ({ page, dialogs }) => {
   await loginAsAdmin(page, 'ws01', null);
   dialogsWithMemo(page, dialogs); // 브라우저 alert 를 [녹화 메모]로 영상에 남김(2026-10-19)
@@ -1064,7 +1067,7 @@ test('TC-IAM-026 admin: 조직 수정 (Edit) (구 IV1_S20)', async ({ page, dial
 
 ## TC-IAM-027 (구 IV1_S21)
 
-`tests/iam/TC-IAM-027.spec.ts` · 32줄 · 해시 `9a24a37a` · [시나리오 보기](Test-Scenarios-IV1#iv1_s21)
+`tests/iam/TC-IAM-027.spec.ts` · 32줄 · 해시 `4ae97a8c` · [시나리오 보기](Test-Scenarios-IV1#iv1_s21)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -1073,7 +1076,7 @@ import { REC_ORG, REC_TEAM, REC_TEAM_EDITED, deleteGroup, gotoGroups, groupToast
 
 // TC-IAM-027 : admin 조직 삭제 (Groups > 조직 선택 > Delete) — 하위 조직 → 상위 조직 순서로 삭제
 // 하위 조직이 있는 조직의 삭제 거부는 TC-IAM-028 으로 분리(2026-10-05).
-// 대상: 녹화용 recteam2(TC-IAM-026 수정 후, 없으면 recteam) → recorg. 실제 조직은 대상 아님.
+// 대상: 녹화용 taskforce(TC-IAM-026 수정 후, 없으면 migration) → cloudops. 실제 조직은 대상 아님.
 test('TC-IAM-027 admin: 조직 삭제 (Delete) (구 IV1_S21)', async ({ page, dialogs }) => {
   await loginAsAdmin(page, 'ws01', null);
   dialogsWithMemo(page, dialogs); // 브라우저 alert 를 [녹화 메모]로 영상에 남김(2026-10-19)
@@ -1266,24 +1269,24 @@ test('TC-IAM-031 admin: Groups Import JSON 잘못된 파일 (예상실패) (구 
 
 ## TC-IAM-032 (구 IV1_S27)
 
-`tests/iam/TC-IAM-032.spec.ts` · 35줄 · 해시 `174e26db` · [시나리오 보기](Test-Scenarios-IV1#iv1_s27)
+`tests/iam/TC-IAM-032.spec.ts` · 35줄 · 해시 `7073b260` · [시나리오 보기](Test-Scenarios-IV1#iv1_s27)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin, dialogsWithMemo } from '../../lib/ui';
 import { USERS } from '../../lib/data';
 import { selectUserRow, addGroupFromUsers } from '../../lib/forms';
-import { REC_SIGNUP_USER, gotoUsersAll, inviteToGroup, roleAssignedAll, userDetail, userExistsAll } from '../../lib/groups';
+import { REC_SIGNUP_USER, gotoUsersAll, inviteToGroup, roleAssignedAll, userDetail, userExistsAll, realUsersUnlessRecOnly } from '../../lib/groups';
 
 // TC-IAM-032 : admin 가입 사용자 조직 할당 — TC-IAM-006 에서 분리(2026-10-05)
-// 할당 방법 2종: 녹화용 rec{MMDD}b·workflow01·app01 = Groups > 조직 선택 > Invite Member, 나머지(monitor01·cost01·cost02) = Users > Add Group.
+// 할당 방법 2종: 녹화용 applicant01·workflow01·app01 = Groups > 조직 선택 > Invite Member, 나머지(monitor01·cost01·cost02) = Users > Add Group.
 // 선행: TC-IAM-006(승인). Invite Member 는 이미 멤버면 체크박스가 비활성 → 건너뜀. 실제 사용자는 역할까지 끝난(Platform Roles=Y) 경우 건너뜀.
 test('TC-IAM-032 admin: 가입 사용자 조직 할당 (Invite Member / Add Group) (구 IV1_S27)', async ({ page, dialogs }) => {
   await loginAsAdmin(page, 'ws01', null);
   dialogsWithMemo(page, dialogs); // 브라우저 alert 를 [녹화 메모]로 영상에 남김(2026-10-19)
   const r = REC_SIGNUP_USER;
   test.skip(!(await userExistsAll(page, r)), `선행 TC-IAM-005·S04 의 ${r.id} 없음(미승인 사용자는 Users 목록에 없음)`);
-  for (const u of [r, ...USERS.filter((x) => x.via === 'signup')]) {
+  for (const u of [r, ...realUsersUnlessRecOnly(USERS.filter((x) => x.via === 'signup'))]) {
     if (u !== r && (await roleAssignedAll(page, u))) {
       test.info().annotations.push({ type: 'preexisting', description: `${u.id}: 조직·역할 이미 할당됨 → 건너뜀` });
       continue;
@@ -1309,59 +1312,65 @@ test('TC-IAM-032 admin: 가입 사용자 조직 할당 (Invite Member / Add Grou
 
 ## TC-IAM-033 (구 IV9_S13)
 
-`tests/iam/TC-IAM-033.spec.ts` · 52줄 · 해시 `9ab2ad0d` · [시나리오 보기](Test-Scenarios-IV9#iv9_s13)
+`tests/iam/TC-IAM-033.spec.ts` · 58줄 · 해시 `db5d7a5a` · [시나리오 보기](Test-Scenarios-IV9#iv9_s13)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
-import { loginAsAdmin, clickMenu } from '../../lib/ui';
+import { loginAsAdmin, clickMenu, browseDetail } from '../../lib/ui';
 import { URL_ROLES } from '../../lib/forms';
-import { IV9_ROLE, deleteRole, gotoRoles, openRole, roleRow } from '../../lib/iv9';
+import { REC_ROLE, deleteRole, gotoRoles, openRole, roleRow } from '../../lib/iv9';
+import { enableWorkspaceAccess } from '../../lib/custom-roles';
 
 // TC-IAM-033 역할 생성 (Roles > Add Role > Create New Role > Role Name/Description > Save Role)
-// 테스트 전용 역할 iv9role 을 만들고, 마지막 정리 단계에서 삭제한다(실패해도 finally 로 삭제 시도).
+// 2026-11-02 여정 기준 이름으로 정리(REVIEW-FLOW #2): 예전에는 iv9role 을 만들고 TC 안에서 바로 삭제해 뒤 단계와 이어지지 않았다.
+//   → P1 여정 역할 tfmember(전환 TF 구성원용 워크스페이스 역할)를 만들고 남긴다. 034 목록 → 035 상세 → 051·038 워크스페이스 할당에서 이어 쓰고,
+//     정리는 tests/iam/prereq-p1-ws-cleanup.spec.ts. 같은 이름이 있으면 삭제 후 다시 만든다(새 이름 금지).
+//   Workspace access 를 켠다: 워크스페이스 Members/User Info 에서 이 역할을 할당하려면 워크스페이스 역할이어야 한다.
+const DESC = 'Cloud transition TF member - workspace role';
 test('TC-IAM-033 역할 생성 (구 IV9_S13)', async ({ page, dialogs }) => {
-  const desc = `iv9 test role ${Date.now()}`;
-  try {
-    await test.step('1. admin 로그인 후 Workspaces > Roles 이동', async () => {
-      await loginAsAdmin(page);
-      await clickMenu(page, 'Workspaces', 'Roles');
+  await test.step('1. admin 로그인 후 Workspaces > Roles 이동', async () => {
+    await loginAsAdmin(page);
+    await clickMenu(page, 'Workspaces', 'Roles');
+    await gotoRoles(page, URL_ROLES);
+    if (await roleRow(page, REC_ROLE).count()) {
+      test.info().annotations.push({ type: 'preexisting', description: `${REC_ROLE} 잔존(이전 실행) → 먼저 삭제 후 다시 생성` });
+      await deleteRole(page, URL_ROLES, REC_ROLE);
       await gotoRoles(page, URL_ROLES);
-      if (await roleRow(page, IV9_ROLE).count()) {
-        test.info().annotations.push({ type: 'preexisting', description: `${IV9_ROLE} 잔존(이전 실행) → 먼저 삭제` });
-        await deleteRole(page, URL_ROLES, IV9_ROLE);
-      }
-    });
-    await test.step('2. Add Role 클릭 → Create New Role 영역 표시', async () => {
-      await page.getByRole('link', { name: 'Add Role' }).click();
-      await expect(page.locator('#create_role')).toBeVisible();
-      await expect(page.getByText('Create New Role')).toBeVisible();
-    });
-    await test.step(`3. Role Name(${IV9_ROLE}) · Description 입력`, async () => {
-      await page.locator('#role-name-input').fill(IV9_ROLE);
-      await page.locator('#role-description-input').fill(desc);
-    });
-    await test.step('4. Save Role 클릭 → 저장 결과 확인', async () => {
-      const before = dialogs.length;
-      await page.locator('#save-create-role-btn').click();
-      await expect.poll(() => dialogs.slice(before).join(' | '), { timeout: 30_000 }).not.toBe('');
-      test.info().annotations.push({ type: 'save-alert', description: dialogs.slice(before).join(' | ') });
-      expect(dialogs.slice(before).join(' | ')).toMatch(/created successfully/i);
-    });
-    await test.step(`5. 역할 목록에 ${IV9_ROLE} 표시 · 상세 확인`, async () => {
-      await gotoRoles(page, URL_ROLES);
-      await expect(roleRow(page, IV9_ROLE).first(), `목록에 ${IV9_ROLE}`).toBeVisible({ timeout: 30_000 });
-      await openRole(page, IV9_ROLE);
-      await expect(page.locator('#role-detail-desc-view')).toContainText(desc);
-      await page.waitForTimeout(1500);
-    });
-  } finally {
-    await test.step(`6. (정리) ${IV9_ROLE} 삭제`, async () => {
-      const deleted = await deleteRole(page, URL_ROLES, IV9_ROLE);
-      test.info().annotations.push({ type: 'cleanup', description: deleted ? `${IV9_ROLE} 삭제 완료` : `${IV9_ROLE} 없음(삭제 불필요)` });
-      await gotoRoles(page, URL_ROLES);
-      await expect(roleRow(page, IV9_ROLE), `${IV9_ROLE} 정리됨`).toHaveCount(0);
-    });
-  }
+    }
+  });
+  await test.step('2. Add Role 클릭 → Create New Role 영역 표시', async () => {
+    await page.getByRole('link', { name: 'Add Role' }).click();
+    await expect(page.locator('#create_role')).toBeVisible();
+    await expect(page.getByText('Create New Role')).toBeVisible();
+  });
+  await test.step(`3. Role Name(${REC_ROLE}) · Description 입력`, async () => {
+    await page.locator('#role-name-input').fill(REC_ROLE);
+    await page.locator('#role-description-input').fill(DESC);
+    await page.waitForTimeout(1000);
+  });
+  await test.step('4. Workspace access 펼침 → 스위치 On(워크스페이스 역할로 할당 가능하게)', async () => {
+    await enableWorkspaceAccess(page);
+    await page.locator('#workspace-menu-create-body').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1500);
+  });
+  await test.step('5. Save Role 클릭 → 저장 결과 확인', async () => {
+    const before = dialogs.length;
+    await page.locator('#save-create-role-btn').click();
+    await expect.poll(() => dialogs.slice(before).join(' | '), { timeout: 30_000 }).not.toBe('');
+    test.info().annotations.push({ type: 'save-alert', description: dialogs.slice(before).join(' | ') });
+    expect(dialogs.slice(before).join(' | ')).toMatch(/created successfully/i);
+  });
+  await test.step(`6. 역할 목록에 ${REC_ROLE} 표시(Workspace access Y) · 상세 끝까지 확인`, async () => {
+    await gotoRoles(page, URL_ROLES);
+    const row = roleRow(page, REC_ROLE).first();
+    await expect(row, `목록에 ${REC_ROLE}`).toBeVisible({ timeout: 30_000 });
+    const t = (await row.innerText()).replace(/\s+/g, '');
+    test.info().annotations.push({ type: 'row', description: t });
+    expect(t, 'Workspace access Y').toMatch(/[YN]Y[YN]$/);
+    await openRole(page, REC_ROLE);
+    await expect(page.locator('#role-detail-desc-view')).toContainText(DESC);
+    await browseDetail(page, page.locator('#role-detail-card'));
+  });
 });
 ````
 
@@ -1369,16 +1378,17 @@ test('TC-IAM-033 역할 생성 (구 IV9_S13)', async ({ page, dialogs }) => {
 
 ## TC-IAM-034 (구 IV9_S14)
 
-`tests/iam/TC-IAM-034.spec.ts` · 31줄 · 해시 `70ad9dc6` · [시나리오 보기](Test-Scenarios-IV9#iv9_s14)
+`tests/iam/TC-IAM-034.spec.ts` · 45줄 · 해시 `e5eeedf1` · [시나리오 보기](Test-Scenarios-IV9#iv9_s14)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin, clickMenu } from '../../lib/ui';
 import { URL_ROLES } from '../../lib/forms';
-import { gotoRoles, roleRow } from '../../lib/iv9';
+import { REC_ROLE, gotoRoles, roleRow } from '../../lib/iv9';
 
 // TC-IAM-034 역할 목록 조회 (Workspaces > Roles, Refresh)
 // 기본 역할 5종(admin, operator, viewer, billadmin, billviewer) 표시 확인. 2026-10-13: 목록은 트리(계층)가 아닌 표 형태로 표시됨 → 기록.
+// 2026-11-02 A안(사용자 결정): P1 본 여정은 역할 생성을 TC-IAM-057(workflowmanager 등)로 대표 → 목록은 기존 8개(tfmember 없음)로 녹화.
 const BASE_ROLES = ['admin', 'operator', 'viewer', 'billadmin', 'billviewer'];
 test('TC-IAM-034 역할 목록 조회 (구 IV9_S14)', async ({ page }) => {
   await test.step('1. admin 로그인', async () => {
@@ -1393,14 +1403,27 @@ test('TC-IAM-034 역할 목록 조회 (구 IV9_S14)', async ({ page }) => {
     await page.locator('a.btn-action[onclick*="refreshRolesList"]').click();
     await page.waitForTimeout(3000);
     await expect(roleRow(page, 'admin').first()).toBeVisible({ timeout: 30_000 });
+    // 2026-11-02: Refresh 가 Page Size 를 5 로 되돌린다 → 역할 9개(기본 5 + 관리자 정의 3 + tfmember)가 2페이지로 밀려 billadmin 미표시로 실패 → 최대 크기로 다시 맞춤
+    const sizeSel = page.locator('select.tabulator-page-size').first();
+    if (await sizeSel.count()) {
+      const vals = (await sizeSel.locator('option').evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value))).filter((v) => /^\d+$/.test(v));
+      const max = vals.sort((a, b) => Number(b) - Number(a))[0];
+      if (max) await sizeSel.selectOption(max);
+      await page.waitForTimeout(1000);
+    }
   });
   await test.step('4. 역할 목록 표시 확인(admin, operator, viewer, billadmin, billviewer)', async () => {
     for (const r of BASE_ROLES) await expect(roleRow(page, r).first(), `역할 ${r}`).toBeVisible();
     const rows = (await page.locator('#roles-table .tabulator-row').allInnerTexts()).map((s) => s.replace(/\s+/g, ' ').trim());
     const tree = await page.locator('#roles-table .tabulator-data-tree-control, #roles-table .tabulator-data-tree-branch').count();
     test.info().annotations.push({ type: 'roles', description: `${rows.length}개: ${rows.join(' / ')}` });
+    // 2026-11-02 A안(사용자 결정): P1 본 여정은 기존 역할(기본 5 + 관리자 정의 3)만 본다. 별도 여정용 tfmember 가 남아 있으면 기록만
+    if (await roleRow(page, REC_ROLE).count()) test.info().annotations.push({ type: 'note', description: `${REC_ROLE} 존재(별도 여정 자원)` });
+    const last = page.locator('#roles-table .tabulator-row').last();
+    await last.scrollIntoViewIfNeeded();
     test.info().annotations.push({ type: 'display', description: tree ? `계층(트리) 표시: 트리 컨트롤 ${tree}개` : '계층(트리) 표시 아님 — 평면 표(Role Master ID / Name / Platform access / Workspace access / CSP Role)' });
   });
+  await page.waitForTimeout(3000); // 목록 확인 후 머묾(여정 영상)
 });
 ````
 
@@ -1408,15 +1431,16 @@ test('TC-IAM-034 역할 목록 조회 (구 IV9_S14)', async ({ page }) => {
 
 ## TC-IAM-035 (구 IV9_S15)
 
-`tests/iam/TC-IAM-035.spec.ts` · 47줄 · 해시 `273bc77c` · [시나리오 보기](Test-Scenarios-IV9#iv9_s15)
+`tests/iam/TC-IAM-035.spec.ts` · 56줄 · 해시 `159d6f2f` · [시나리오 보기](Test-Scenarios-IV9#iv9_s15)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
-import { loginAsAdmin, clickMenu } from '../../lib/ui';
+import { loginAsAdmin, clickMenu, browseDetail } from '../../lib/ui';
 import { URL_ROLES } from '../../lib/forms';
-import { gotoRoles, openRole } from '../../lib/iv9';
+import { gotoRoles, openRole, roleRow } from '../../lib/iv9';
 
 // TC-IAM-035 역할 상세 조회 (Roles > 역할 클릭 > Role Detail). 조회만, 변경 없음.
+// 2026-11-02 A안(사용자 결정): 대상은 viewer(P1 사용자 staff01·applicant01 이 받는 역할). 별도 여정에서는 ROLE_TARGET=tfmember 로 실행.
 // 2026-10-19 사용자 지시: 상세 폼이 나타나면 접혀 있는 Platform access / Workspace access / CSP Role 을 펼쳐 확인하고, 모두 끝난 뒤 3초 후 종료
 test('TC-IAM-035 역할 상세 조회 (구 IV9_S15)', async ({ page }) => {
   await test.step('1. admin 로그인 후 Workspaces > Roles 이동', async () => {
@@ -1424,13 +1448,15 @@ test('TC-IAM-035 역할 상세 조회 (구 IV9_S15)', async ({ page }) => {
     await clickMenu(page, 'Workspaces', 'Roles');
     await gotoRoles(page, URL_ROLES);
   });
-  await test.step('2. 목록에서 역할(viewer) 클릭', async () => {
-    await openRole(page, 'viewer');
+  const target = process.env.ROLE_TARGET ?? 'viewer';
+  await test.step(`2. 목록에서 역할(${target}) 클릭`, async () => {
+    await expect(roleRow(page, target).first(), `역할 ${target}`).toBeVisible();
+    await openRole(page, target);
   });
   const card = page.locator('#role-detail-card');
   await test.step('3. 하단 Role Detail 정보(Name, Description, Platform/Workspace access, CSP Role) 표시 확인', async () => {
     await expect(card).toBeVisible();
-    await expect(page.locator('#role-detail-name-view')).toHaveText('viewer');
+    await expect(page.locator('#role-detail-name-view')).toHaveText(target);
     const text = (await card.innerText()).replace(/\s+/g, ' ');
     test.info().annotations.push({ type: 'role-detail', description: text.slice(0, 500) });
     expect(text).toMatch(/Platform access/);
@@ -1448,6 +1474,11 @@ test('TC-IAM-035 역할 상세 조회 (구 IV9_S15)', async ({ page }) => {
   for (const [name, btn, body] of sections) {
     await test.step(`4. ${name} 펼쳐서 확인`, async () => {
       const b = page.locator(body);
+      // 2026-11-02: 권한이 없는 섹션(tfmember 의 Platform access N 등)은 토글 버튼이 숨겨져 펼칠 내용이 없다 → 기록만
+      if (!(await b.isVisible()) && !(await page.locator(btn).isVisible())) {
+        test.info().annotations.push({ type: `expanded ${name}`, description: '(토글 버튼 숨김 — 이 역할에 해당 권한 없음)' });
+        return;
+      }
       if (!(await b.isVisible())) await page.locator(btn).click();
       await expect(b, `${name} 펼쳐짐`).toBeVisible({ timeout: 10_000 });
       await b.scrollIntoViewIfNeeded();
@@ -1455,6 +1486,7 @@ test('TC-IAM-035 역할 상세 조회 (구 IV9_S15)', async ({ page }) => {
       test.info().annotations.push({ type: `expanded ${name}`, description: (await b.innerText()).replace(/\s+/g, ' ').slice(0, 300) });
     });
   }
+  await browseDetail(page, card); // 2026-11-02: 펼친 상세를 끝까지 스크롤(재녹화 규칙)
   await page.waitForTimeout(3000); // 모두 확인한 뒤 3초 후 종료
 });
 ````
@@ -1463,23 +1495,23 @@ test('TC-IAM-035 역할 상세 조회 (구 IV9_S15)', async ({ page }) => {
 
 ## TC-IAM-036 (구 IV1_S28)
 
-`tests/iam/TC-IAM-036.spec.ts` · 36줄 · 해시 `a39bd510` · [시나리오 보기](Test-Scenarios-IV1#iv1_s28)
+`tests/iam/TC-IAM-036.spec.ts` · 50줄 · 해시 `fa3a96de` · [시나리오 보기](Test-Scenarios-IV1#iv1_s28)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin } from '../../lib/ui';
 import { USERS } from '../../lib/data';
 import { selectUserRow, addBothRoles } from '../../lib/forms';
-import { REC_SIGNUP_USER, gotoUsersAll, roleAssignedAll, userDetail, userExistsAll } from '../../lib/groups';
+import { REC_SIGNUP_USER, gotoUsersAll, roleAssignedAll, userDetail, userExistsAll, realUsersUnlessRecOnly } from '../../lib/groups';
 
 // TC-IAM-036 : admin 가입 사용자 역할 부여 (Users > 사용자 선택 > Add platform role / Add Workspace role) — TC-IAM-006 에서 분리(2026-10-05)
-// 선행: TC-IAM-032(조직 할당). 녹화용 rec{MMDD}b = viewer, 실제 workflow01·app01=operator, monitor01=viewer, cost01=billviewer, cost02=billadmin.
+// 선행: TC-IAM-032(조직 할당). 녹화용 applicant01 = viewer, 실제 workflow01·app01=operator, monitor01=viewer, cost01=billviewer, cost02=billadmin.
 // Platform Roles=Y 인 사용자는 건너뛴다(멱등).
 test('TC-IAM-036 admin: 가입 사용자 역할 부여 (구 IV1_S28)', async ({ page }) => {
   await loginAsAdmin(page, 'ws01', null);
   const r = REC_SIGNUP_USER;
   test.skip(!(await userExistsAll(page, r)), `선행 TC-IAM-005·S04 의 ${r.id} 없음`);
-  for (const u of [r, ...USERS.filter((x) => x.via === 'signup')]) {
+  for (const u of [r, ...realUsersUnlessRecOnly(USERS.filter((x) => x.via === 'signup'))]) {
     if (await roleAssignedAll(page, u)) {
       test.info().annotations.push({ type: 'preexisting', description: `${u.id}: 역할 이미 할당됨 → 건너뜀` });
       continue;
@@ -1488,6 +1520,20 @@ test('TC-IAM-036 admin: 가입 사용자 역할 부여 (구 IV1_S28)', async ({ 
     await selectUserRow(page, u);
     await addBothRoles(page, u.role);
     test.info().annotations.push({ type: 'assigned', description: `${u.id} → ${u.role} (platform·workspace)` });
+    if (u.id === r.id) {
+      // 2026-11-03 사용자 지시: Add Role 직후 같은 화면에서 Workspace 칸에 할당된 ws01 이 보이는 것을 확인하고 넘어간다
+      // (이전에는 클릭 직후 Users 로 다시 이동해 'Preparing Data' 중에 화면이 바뀌고 확인 장면이 없었음)
+      const wsInPlace = () => page.locator('body').innerText().then((t) => /Workspace\s+Name\s+ws01\b/.test(t.replace(/\s+/g, ' ')));
+      let shown = await expect.poll(wsInPlace, { timeout: 10_000 }).toBe(true).then(() => true, () => false);
+      if (!shown) {
+        // 같은 화면에서 사용자 행을 다시 눌러 상세를 새로 불러온다(주소 이동 없음)
+        await selectUserRow(page, u);
+        shown = await expect.poll(wsInPlace, { timeout: 10_000 }).toBe(true).then(() => true, () => false);
+      }
+      test.info().annotations.push({ type: 'ws-inplace', description: shown ? 'Add Role 직후 같은 화면 Workspace 칸 ws01 표시' : 'Add Role 뒤 같은 화면에서 ws01 미표시(재선택 후에도)' });
+      await page.getByText('Workspace', { exact: true }).last().scrollIntoViewIfNeeded().catch(() => {});
+      await page.waitForTimeout(3000); // 할당된 Workspace 값이 영상에 보이도록
+    }
   }
   expect(await roleAssignedAll(page, r), `${r.id} Platform Roles=Y`).toBe(true);
   // 2026-10-19 사용자 지시: 역할 할당 후 상세 화면에서 해당 역할이 제대로 할당됐는지 확인하고 영상 종료
@@ -1507,24 +1553,24 @@ test('TC-IAM-036 admin: 가입 사용자 역할 부여 (구 IV1_S28)', async ({ 
 
 ## TC-IAM-037 (구 IV1_S23)
 
-`tests/iam/TC-IAM-037.spec.ts` · 38줄 · 해시 `22033f9e` · [시나리오 보기](Test-Scenarios-IV1#iv1_s23)
+`tests/iam/TC-IAM-037.spec.ts` · 38줄 · 해시 `650b1000` · [시나리오 보기](Test-Scenarios-IV1#iv1_s23)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { loginAsAdmin, dialogsWithMemo } from '../../lib/ui';
 import { USERS } from '../../lib/data';
 import { selectUserRow, addGroupFromUsers, addBothRoles } from '../../lib/forms';
-import { REC_ADMIN_USER, gotoUsersAll, roleAssignedAll, userDetail, userExistsAll } from '../../lib/groups';
+import { REC_ADMIN_USER, gotoUsersAll, roleAssignedAll, userDetail, userExistsAll, realUsersUnlessRecOnly } from '../../lib/groups';
 
 // TC-IAM-037 : admin 사용자 조직·역할 할당 (Users > 사용자 선택 > Add Group, Add platform role / Add Workspace role) — TC-IAM-013 에서 분리(2026-10-05)
-// 선행: TC-IAM-013. 녹화용 rec{MMDD}a = 조직 monitor / 역할 viewer, 실제 iam01(iam/admin)·infra01(infra/operator).
+// 선행: TC-IAM-013. 녹화용 staff01 = 조직 taskforce / 역할 viewer, 실제 iam01(iam/admin)·infra01(infra/operator).
 // 이미 역할이 할당된 사용자(Platform Roles=Y)는 건너뛴다(멱등).
 test('TC-IAM-037 admin: 사용자 조직·역할 할당 (구 IV1_S23)', async ({ page, dialogs }) => {
   await loginAsAdmin(page, 'ws01', null);
   dialogsWithMemo(page, dialogs); // 'Group assigned successfully' alert 를 [녹화 메모]로 영상에 남김(2026-10-19)
   const r = REC_ADMIN_USER;
   test.skip(!(await userExistsAll(page, r)), `선행 TC-IAM-013 의 ${r.id} 없음`);
-  for (const u of [r, ...USERS.filter((x) => x.via === 'admin')]) {
+  for (const u of [r, ...realUsersUnlessRecOnly(USERS.filter((x) => x.via === 'admin'))]) {
     if (await roleAssignedAll(page, u)) {
       test.info().annotations.push({ type: 'preexisting', description: `${u.id}: 역할 이미 할당됨 → 건너뜀` });
       continue;
@@ -1553,83 +1599,73 @@ test('TC-IAM-037 admin: 사용자 조직·역할 할당 (구 IV1_S23)', async ({
 
 ## TC-IAM-038 (구 IV9_S16)
 
-`tests/iam/TC-IAM-038.spec.ts` · 76줄 · 해시 `73de227b` · [시나리오 보기](Test-Scenarios-IV9#iv9_s16)
+`tests/iam/TC-IAM-038.spec.ts` · 66줄 · 해시 `2cdb0b52` · [시나리오 보기](Test-Scenarios-IV9#iv9_s16)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
-import { loginAsAdmin, clickMenu } from '../../lib/ui';
-import { WORKSPACE } from '../../lib/data';
-import { gotoUsersAll } from '../../lib/groups';
-import { IV9_USER, gotoWorkspaces, memberRow, openMembersTab, openWorkspace, unassignMember, userWorkspaces } from '../../lib/iv9';
+import { loginAsAdmin, clickMenu, browseDetail, selectWorkspaceProject } from '../../lib/ui';
+import { REC_SIGNUP_USER, gotoUsersAll } from '../../lib/groups';
+import { REC_ROLE, REC_WS, userWorkspaces } from '../../lib/iv9';
 
 // TC-IAM-038 사용자에게 워크스페이스 역할 할당 (Users > 사용자 선택 > User Info > Workspace > Actions + > 역할 선택)
-// 대상: 테스트 계정 pending01 (stage 에 rec####a/b 사용자가 없어 대체, 2026-10-13). ws01 에 viewer 를 할당하고 마지막에 해제한다.
-// 2026-10-13 확인: Add Role Mapping 팝업에는 Workspace 선택란이 없고, 상단 Workspace 선택값(ws01)에 할당된다.
-//   Users 화면 Workspace 카드의 삭제(휴지통) 버튼은 API 를 호출하지 않는 미구현 기능(소스 TODO) → 정리는 Workspaces > ws01 > Members > Unassign Members 로 한다.
-const ROLE = 'viewer';
+// 2026-11-02 여정 기준 이름으로 정리(REVIEW-FLOW #4): 예전에는 pending01 에 ws01 viewer 를 주고 바로 해제했다.
+//   → 직접 가입·승인된 applicant01(TC-IAM-005·006)에게 transition(050) 워크스페이스의 tfmember(033) 역할을 준다(남김, 정리는 prereq-p1-ws-cleanup).
+//   여정 순서: 050 생성 → 051 staff01(Members 탭) → 038 applicant01(Users 화면) — 같은 워크스페이스에 두 화면으로 사람을 붙인다.
+// 2026-10-13 확인: Add Role Mapping 팝업에는 Workspace 선택란이 없고, 상단 Workspace 선택값에 할당된다 → 상단 Workspace 를 transition 으로 바꾼 뒤 할당.
+//   Users 화면 Workspace 카드의 삭제(휴지통) 버튼은 API 를 호출하지 않는 미구현 기능(소스 TODO) → 해제는 Workspaces > Members > Unassign Members.
+const u = { id: REC_SIGNUP_USER.id, name: `${REC_SIGNUP_USER.first} ${REC_SIGNUP_USER.last}`, email: REC_SIGNUP_USER.email };
 test('TC-IAM-038 사용자에게 워크스페이스 역할 할당 (구 IV9_S16)', async ({ page, dialogs }) => {
-  const u = IV9_USER;
-  let assignedByTest = false;
-  try {
-    await test.step(`1. admin 로그인(상단 Workspace=${WORKSPACE}) 후 Organizations > Users 이동`, async () => {
-      await loginAsAdmin(page);
-      await expect(page.locator('#select-current-workspace')).toHaveValue(/.+/);
-      await clickMenu(page, 'Organizations', 'Users');
-      await gotoUsersAll(page);
-    });
-    let before: string[] = [];
-    await test.step(`2. 사용자(${u.id}) 선택 → User Info 의 Workspace 영역 확인`, async () => {
-      before = await userWorkspaces(page, u);
-      test.info().annotations.push({ type: 'workspaces-before', description: `${u.id}: ${before.join(', ') || '(없음)'}` });
-    });
-    if (before.includes(WORKSPACE)) {
-      test.info().annotations.push({ type: 'preexisting', description: `${u.id} 는 이미 ${WORKSPACE} 역할 보유 → 할당 생략(해제도 하지 않음)` });
-    } else {
-      await test.step(`3. Workspace 영역 Actions + 클릭 → Role Type=Workspace Role, Role=${ROLE} 선택 → Add Role`, async () => {
-        await page.locator('#workspace-roles-actions button[title="Add Workspace role"]').click();
-        const m = page.locator('#add-role-mapping-modal');
-        await expect(m).toBeVisible();
-        await expect(m.locator('#role-mapping-type')).toHaveValue('workspace');
-        await m.locator('#role-mapping-role').selectOption({ label: ROLE });
-        const n = dialogs.length;
-        const apis: string[] = [];
-        const onResp = async (r: import('@playwright/test').Response) => {
-          if (r.url().includes('/api/mc-iam-manager/') && r.request().method() === 'POST' && /role/i.test(r.url()) && !/list/i.test(r.url()))
-            apis.push(`${r.status()} ${r.url().replace(/^https?:\/\/[^/]+/, '')} ${(r.request().postData() || '').slice(0, 150)}`);
-        };
-        page.on('response', onResp);
-        assignedByTest = true; // 클릭 이후에는 결과와 관계없이 정리 단계를 수행
-        await m.getByRole('button', { name: 'Add Role' }).click();
-        await expect(m, 'Add Role Mapping 팝업 닫힘(저장 완료)').toBeHidden({ timeout: 30_000 });
-        await page.waitForTimeout(2000);
-        page.off('response', onResp);
-        test.info().annotations.push({ type: 'add-role-api', description: apis.join(' | ') || '(요청 없음)' });
-        // 화면 소스의 성공 알림(Utils.showAlert)은 빈 함수라 메시지가 표시되지 않는다(2026-10-13 확인) → 기록만
-        test.info().annotations.push({ type: 'add-message', description: dialogs.slice(n).join(' | ') || '(성공 메시지 표시 없음)' });
-      });
-    }
-    await test.step(`4. Workspace 영역에 ${WORKSPACE} 표시 확인(목록 다시 열어 저장 확인)`, async () => {
-      await gotoUsersAll(page);
-      const after = await userWorkspaces(page, u);
-      test.info().annotations.push({ type: 'workspaces-after', description: `${u.id}: ${after.join(', ') || '(없음)'}` });
-      expect(after, `${u.id} Workspace 에 ${WORKSPACE}`).toContain(WORKSPACE);
-      await page.locator('#workspace-roles-names').scrollIntoViewIfNeeded();
-      await page.waitForTimeout(1500);
-    });
-  } finally {
-    if (assignedByTest) {
-      await test.step(`5. (정리) Workspaces > ${WORKSPACE} > Members 에서 ${u.id}(${ROLE}) Unassign → Users 에서 해제 확인`, async () => {
-        await gotoWorkspaces(page);
-        await openWorkspace(page, WORKSPACE);
-        await openMembersTab(page);
-        if (await memberRow(page, u.id, ROLE).count()) await unassignMember(page, u.id, ROLE);
-        await gotoUsersAll(page);
-        const ws = await userWorkspaces(page, u);
-        test.info().annotations.push({ type: 'cleanup', description: `${u.id} Workspace(정리 후): ${ws.join(', ') || '(없음)'}` });
-        expect(ws, `${u.id} 의 ${WORKSPACE} 역할 해제됨`).not.toContain(WORKSPACE);
-      });
-    }
-  }
+  await test.step(`1. admin 로그인 → 상단 Workspace=${REC_WS} 선택 → Organizations > Users 이동`, async () => {
+    await loginAsAdmin(page);
+    await page.locator('#refresh-user-ws-prj').click().catch(() => {});
+    await page.waitForTimeout(2000);
+    await selectWorkspaceProject(page, REC_WS, null, true);
+    await expect(page.locator('#select-current-workspace option:checked'), `상단 Workspace ${REC_WS}`).toHaveText(REC_WS);
+    await clickMenu(page, 'Organizations', 'Users');
+    await gotoUsersAll(page);
+    // 페이지 이동 뒤에도 상단 Workspace 가 유지되는지(할당 대상 결정)
+    const cur = (await page.locator('#select-current-workspace option:checked').innerText().catch(() => '')).trim();
+    test.info().annotations.push({ type: 'header-workspace', description: cur });
+    if (cur !== REC_WS) await selectWorkspaceProject(page, REC_WS, null, true);
+    await expect(page.locator('#select-current-workspace option:checked')).toHaveText(REC_WS);
+  });
+  let before: string[] = [];
+  await test.step(`2. 사용자(${u.id}) 선택 → User Info 의 Workspace 영역 확인`, async () => {
+    before = await userWorkspaces(page, u);
+    test.info().annotations.push({ type: 'workspaces-before', description: `${u.id}: ${before.join(', ') || '(없음)'}` });
+    expect(before, `${u.id} 는 아직 ${REC_WS} 역할 없음`).not.toContain(REC_WS);
+  });
+  await test.step(`3. Workspace 영역 Actions + 클릭 → Role Type=Workspace Role, Role=${REC_ROLE} 선택 → Add Role`, async () => {
+    await page.locator('#workspace-roles-actions button[title="Add Workspace role"]').click();
+    const m = page.locator('#add-role-mapping-modal');
+    await expect(m).toBeVisible();
+    await expect(m.locator('#role-mapping-type')).toHaveValue('workspace');
+    await m.locator('#role-mapping-role').selectOption({ label: REC_ROLE });
+    await page.waitForTimeout(1200);
+    const n = dialogs.length;
+    const apis: string[] = [];
+    const onResp = async (r: import('@playwright/test').Response) => {
+      if (r.url().includes('/api/mc-iam-manager/') && r.request().method() === 'POST' && /role/i.test(r.url()) && !/list/i.test(r.url()))
+        apis.push(`${r.status()} ${r.url().replace(/^https?:\/\/[^/]+/, '')} ${(r.request().postData() || '').slice(0, 200)}`);
+    };
+    page.on('response', onResp);
+    await m.getByRole('button', { name: 'Add Role' }).click();
+    await expect(m, 'Add Role Mapping 팝업 닫힘(저장 완료)').toBeHidden({ timeout: 30_000 });
+    await page.waitForTimeout(2000);
+    page.off('response', onResp);
+    test.info().annotations.push({ type: 'add-role-api', description: apis.join(' | ') || '(요청 없음)' });
+    // 화면 소스의 성공 알림(Utils.showAlert)은 빈 함수라 메시지가 표시되지 않는다(2026-10-13 확인) → 기록만
+    test.info().annotations.push({ type: 'add-message', description: dialogs.slice(n).join(' | ') || '(성공 메시지 표시 없음)' });
+  });
+  await test.step(`4. Workspace 영역에 ${REC_WS} 표시 확인(목록 다시 열어 저장 확인, 상세 끝까지)`, async () => {
+    await gotoUsersAll(page);
+    const after = await userWorkspaces(page, u);
+    test.info().annotations.push({ type: 'workspaces-after', description: `${u.id}: ${after.join(', ') || '(없음)'}` });
+    expect(after, `${u.id} Workspace 에 ${REC_WS}`).toContain(REC_WS);
+    await page.locator('#workspace-roles-names').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1500);
+    await browseDetail(page, page.getByText(`[${u.name}]`).first());
+  });
 });
 ````
 
@@ -1830,44 +1866,45 @@ test('TC-IAM-049 워크스페이스 목록 조회 (구 IV9_S18)', async ({ page 
 
 ## TC-IAM-050 (구 IV9_S19)
 
-`tests/iam/TC-IAM-050.spec.ts` · 37줄 · 해시 `a8d8a7ff` · [시나리오 보기](Test-Scenarios-IV9#iv9_s19)
+`tests/iam/TC-IAM-050.spec.ts` · 38줄 · 해시 `21e30e81` · [시나리오 보기](Test-Scenarios-IV9#iv9_s19)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
-import { loginAsAdmin } from '../../lib/ui';
-import { IV9_WS, createWorkspace, deleteWorkspace, gotoWorkspaces, openWorkspace, toastTexts, wsRow } from '../../lib/iv9';
+import { loginAsAdmin, browseDetail } from '../../lib/ui';
+import { REC_ADMIN_USER, REC_SIGNUP_USER } from '../../lib/groups';
+import { REC_ROLE, REC_WS, createWorkspace, deleteWorkspace, gotoWorkspaces, memberRow, openMembersTab, openWorkspace, toastTexts, unassignMember, wsRow } from '../../lib/iv9';
 
 // TC-IAM-050 워크스페이스 생성 (Workspaces > Add Workspace > 이름·설명 > Confirm)
-// 테스트 전용 iv9ws 를 만들고 마지막 정리 단계에서 삭제한다(실패해도 finally 로 삭제 시도).
+// 2026-11-02 여정 기준 이름으로 정리(REVIEW-FLOW #4): 예전에는 iv9ws 를 만들고 TC 안에서 바로 삭제해 뒤 단계와 이어지지 않았다.
+//   → P1 여정 워크스페이스 transition(클라우드 전환 TF 작업 공간)을 만들고 남긴다. 051(staff01 멤버)·038(applicant01 역할)·053(wave1 할당)이 이어 쓰고,
+//     정리는 tests/iam/prereq-p1-ws-cleanup.spec.ts. 같은 이름이 있으면 멤버 해제·삭제 후 다시 만든다(새 이름 금지).
+const DESC = 'Cloud transition TF workspace';
 test('TC-IAM-050 워크스페이스 생성 (구 IV9_S19)', async ({ page }) => {
-  const desc = `iv9 test workspace ${Date.now()}`;
-  try {
-    await test.step('1. admin 로그인 후 Workspaces 화면 이동', async () => {
-      await loginAsAdmin(page);
-      await gotoWorkspaces(page);
-      if (await wsRow(page, IV9_WS).count()) {
-        test.info().annotations.push({ type: 'preexisting', description: `${IV9_WS} 잔존(이전 실행) → 먼저 삭제` });
-        await deleteWorkspace(page, IV9_WS);
-      }
-    });
-    await test.step(`2. Add Workspace 클릭 → 이름(${IV9_WS})·설명 입력 → Confirm`, async () => {
-      expect(await createWorkspace(page, IV9_WS, desc)).toBe(true);
-      await page.waitForTimeout(1000);
-      test.info().annotations.push({ type: 'toast', description: (await toastTexts(page)).join(' | ') || '(없음)' });
-    });
-    await test.step(`3. 목록에 ${IV9_WS} 표시 · 상세(이름/설명) 확인`, async () => {
-      await expect(wsRow(page, IV9_WS).first(), `목록에 ${IV9_WS}`).toBeVisible({ timeout: 30_000 });
-      await openWorkspace(page, IV9_WS);
-      await expect(page.locator('#workspace-details-description')).toContainText(desc);
-      await page.waitForTimeout(1500);
-    });
-  } finally {
-    await test.step(`4. (정리) ${IV9_WS} 삭제`, async () => {
-      const deleted = await deleteWorkspace(page, IV9_WS);
-      test.info().annotations.push({ type: 'cleanup', description: deleted ? `${IV9_WS} 삭제 완료` : `${IV9_WS} 없음(삭제 불필요)` });
-      await expect(wsRow(page, 'ws01').first(), 'ws01 유지').toBeVisible();
-    });
-  }
+  await test.step('1. admin 로그인 후 Workspaces 화면 이동', async () => {
+    await loginAsAdmin(page);
+    await gotoWorkspaces(page);
+    if (await wsRow(page, REC_WS).count()) {
+      test.info().annotations.push({ type: 'preexisting', description: `${REC_WS} 잔존(이전 실행) → 멤버 해제·삭제 후 다시 생성` });
+      await openWorkspace(page, REC_WS);
+      await openMembersTab(page);
+      for (const u of [REC_ADMIN_USER, REC_SIGNUP_USER]) if (await memberRow(page, u.id, REC_ROLE).count()) { await unassignMember(page, u.id, REC_ROLE); await openMembersTab(page); }
+      await deleteWorkspace(page, REC_WS);
+    }
+  });
+  await test.step(`2. Add Workspace 클릭 → 이름(${REC_WS})·설명 입력 → Confirm`, async () => {
+    expect(await createWorkspace(page, REC_WS, DESC)).toBe(true);
+    await page.waitForTimeout(1000);
+    test.info().annotations.push({ type: 'toast', description: (await toastTexts(page)).join(' | ') || '(없음)' });
+  });
+  await test.step(`3. 목록에 ${REC_WS} 표시 · 상세(이름/설명) 끝까지 확인`, async () => {
+    await gotoWorkspaces(page);
+    await expect(wsRow(page, REC_WS).first(), `목록에 ${REC_WS}`).toBeVisible({ timeout: 30_000 });
+    test.info().annotations.push({ type: 'row', description: (await wsRow(page, REC_WS).first().innerText()).replace(/\s+/g, ' ') });
+    await openWorkspace(page, REC_WS);
+    await expect(page.locator('#workspace-details-description')).toContainText(DESC);
+    await browseDetail(page, page.locator('#workspace-info-card'));
+    await expect(wsRow(page, 'ws01').first(), 'ws01 유지').toBeVisible();
+  });
 });
 ````
 
@@ -1875,80 +1912,77 @@ test('TC-IAM-050 워크스페이스 생성 (구 IV9_S19)', async ({ page }) => {
 
 ## TC-IAM-051 (구 IV9_S20)
 
-`tests/iam/TC-IAM-051.spec.ts` · 73줄 · 해시 `34613fc5` · [시나리오 보기](Test-Scenarios-IV9#iv9_s20)
+`tests/iam/TC-IAM-051.spec.ts` · 70줄 · 해시 `6f52dd9f` · [시나리오 보기](Test-Scenarios-IV9#iv9_s20)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
-import { loginAsAdmin } from '../../lib/ui';
-import { gotoUsersAll } from '../../lib/groups';
-import {
-  IV9_USER, IV9_WS2, addMember, createWorkspace, deleteWorkspace, gotoWorkspaces, memberNames, memberRow, openMembersTab, openWorkspace,
-  unassignMember, userWorkspaces, wsRow,
-} from '../../lib/iv9';
+import { loginAsAdmin, browseDetail, recMemo } from '../../lib/ui';
+import { REC_ADMIN_USER, gotoUsersAll } from '../../lib/groups';
+import { REC_ROLE, REC_WS, gotoWorkspaces, memberNames, memberRow, openMembersTab, openWorkspace, userWorkspaces, wsRow } from '../../lib/iv9';
 
 // TC-IAM-051 워크스페이스에 사용자 추가 (Workspaces > 워크스페이스 선택 > Members 탭 > + > 사용자·역할 > Confirm)
-// 임시 워크스페이스 iv9ws2 를 만들고 테스트 사용자 pending01(stage 에 rec#### 사용자가 없어 대체)을 viewer 로 추가한 뒤 정리한다.
-// 정리 순서: 멤버 해제(Unassign Members) → 워크스페이스 삭제. 멤버가 남아 있으면 삭제 API 가 500 으로 실패한다(2026-10-13 확인).
+// 2026-11-02 여정 기준 이름으로 정리(REVIEW-FLOW #4): 예전에는 임시 iv9ws2 를 만들어 pending01 을 넣고 바로 지웠다.
+//   → 050 에서 만든 transition 에 직원 staff01(TC-IAM-013 Add User)을 033 에서 만든 tfmember 역할로 추가하고 남긴다(정리는 prereq-p1-ws-cleanup).
+//   선행: TC-IAM-050(transition), TC-IAM-033(tfmember), staff01 존재. 없으면 SKIP.
 // 2026-10-13 확인(제품): Members 표가 선택한 워크스페이스와 무관하게 모든 워크스페이스의 사용자-역할 매핑을 보여 준다
-//   (mc-iam-manager listUsersAndRolesByWorkspaces 가 경로의 workspaceId 를 쓰지 않음).
-//   이 TC 는 '사용자 추가' 기능을 판정하므로 추가 후 대상 사용자 표시로 확인하고, 다른 워크스페이스 멤버가 섞여 보이는 현상은 결함 메모(annotation)로만 남긴다(2026-10-13 사용자 결정).
-const ROLE = 'viewer';
+//   (mc-iam-manager listUsersAndRolesByWorkspaces 가 경로의 workspaceId 를 쓰지 않음) → 결함 메모(annotation)로만 남긴다(2026-10-13 사용자 결정).
+const u = { id: REC_ADMIN_USER.id, name: `${REC_ADMIN_USER.first} ${REC_ADMIN_USER.last}`, email: REC_ADMIN_USER.email };
 test('TC-IAM-051 워크스페이스에 사용자 추가 (구 IV9_S20)', async ({ page }) => {
-  const u = IV9_USER;
-  let created = false;
-  try {
-    await test.step(`1. admin 로그인 후 Workspaces 화면에서 임시 워크스페이스 ${IV9_WS2} 생성`, async () => {
-      await loginAsAdmin(page);
-      await gotoWorkspaces(page);
-      if (await wsRow(page, IV9_WS2).count()) {
-        test.info().annotations.push({ type: 'preexisting', description: `${IV9_WS2} 잔존(이전 실행) → 정리 후 다시 생성` });
-        await openWorkspace(page, IV9_WS2);
-        await openMembersTab(page);
-        if (await memberRow(page, u.id, ROLE).count()) await unassignMember(page, u.id, ROLE);
-        await deleteWorkspace(page, IV9_WS2);
-      }
-      created = await createWorkspace(page, IV9_WS2, 'iv9 temp workspace for member test');
-      await expect(wsRow(page, IV9_WS2).first()).toBeVisible({ timeout: 30_000 });
-    });
-    await test.step(`2. ${IV9_WS2} 행 클릭 → Members 탭 열기`, async () => {
-      await openWorkspace(page, IV9_WS2);
-      await openMembersTab(page);
-      const before = await memberNames(page);
-      test.info().annotations.push({ type: 'members-before', description: `${IV9_WS2} Members(추가 전): ${before.join(', ') || '(없음)'}` });
-      if (before.length) test.info().annotations.push({ type: '결함 메모', description: `새 워크스페이스 Members 에 다른 워크스페이스 멤버 ${before.length}명 표시(${before.join(', ')}) — 목록 API 가 workspaceId 를 무시` });
-    });
-    await test.step(`3. + 클릭 → 사용자(${u.id})·역할(${ROLE}) 선택 → Confirm`, async () => {
-      await addMember(page, u.id, ROLE);
-    });
-    await test.step(`4. Members 목록에 ${u.id}(${ROLE}) 표시 확인`, async () => {
-      await openMembersTab(page);
-      const row = memberRow(page, u.id, ROLE).first();
-      await expect(row, `멤버 ${u.id}(${ROLE})`).toBeVisible({ timeout: 30_000 });
-      test.info().annotations.push({ type: 'member', description: (await row.innerText()).replace(/\s+/g, ' ').trim() });
-    });
-    await test.step(`5. Users > ${u.id} > User Info 의 Workspace 에 ${IV9_WS2} 표시 확인`, async () => {
-      await gotoUsersAll(page);
-      const ws = await userWorkspaces(page, u);
-      test.info().annotations.push({ type: 'user-workspaces', description: `${u.id}: ${ws.join(', ') || '(없음)'}` });
-      expect(ws, `${u.id} 의 Workspace 에 ${IV9_WS2}`).toContain(IV9_WS2);
-    });
-  } finally {
-    await test.step(`6. (정리) ${u.id} 멤버 해제 → 임시 워크스페이스 ${IV9_WS2} 삭제`, async () => {
-      await gotoWorkspaces(page);
-      if (await wsRow(page, IV9_WS2).count()) {
-        await openWorkspace(page, IV9_WS2);
-        await openMembersTab(page);
-        if (await memberRow(page, u.id, ROLE).count()) await unassignMember(page, u.id, ROLE);
-        await deleteWorkspace(page, IV9_WS2);
-      }
-      test.info().annotations.push({ type: 'cleanup', description: `${IV9_WS2} ${created ? '생성분 ' : ''}삭제 완료` });
-      await expect(wsRow(page, IV9_WS2)).toHaveCount(0);
-      await expect(wsRow(page, 'ws01').first(), 'ws01 유지').toBeVisible();
-      await gotoUsersAll(page);
-      const ws = await userWorkspaces(page, u);
-      expect(ws, `${u.id} 의 Workspace 에서 ${IV9_WS2} 제거됨`).not.toContain(IV9_WS2);
-    });
-  }
+  await test.step(`1. admin 로그인 후 Workspaces 화면 → ${REC_WS} 확인`, async () => {
+    await loginAsAdmin(page);
+    await gotoWorkspaces(page);
+    test.skip(!(await wsRow(page, REC_WS).count()), `선행 TC-IAM-050: ${REC_WS} 없음`);
+  });
+  await test.step(`2. ${REC_WS} 행 클릭 → Members 탭 열기`, async () => {
+    await openWorkspace(page, REC_WS);
+    await openMembersTab(page);
+    const before = await memberNames(page);
+    test.info().annotations.push({ type: 'members-before', description: `${REC_WS} Members(추가 전): ${before.join(', ') || '(없음)'}` });
+    if (before.length) test.info().annotations.push({ type: '결함 메모', description: `새 워크스페이스 Members 에 다른 워크스페이스 멤버 ${before.length}명 표시(${before.join(', ')}) — 목록 API 가 workspaceId 를 무시` });
+    expect(await memberRow(page, u.id, REC_ROLE).count(), `${u.id}(${REC_ROLE}) 아직 없음`).toBe(0);
+  });
+  await test.step(`3. + 클릭 → 사용자(${u.id})·역할(${REC_ROLE}) 선택 → Confirm`, async () => {
+    // 2026-11-02 확인(제품 결함): 사용자 후보에서 'Members 목록에 이미 있는 사용자'를 뺀다. 그런데 Members 목록 API 가 workspaceId 를 무시해
+    //   다른 워크스페이스(ws01)에 역할이 있는 사용자까지 빠진다 → 여정에서 조직·역할을 받은 staff01 이 후보에 없음(후보: mcmp, pending01).
+    //   후보에 없으면 드롭다운('No results found')을 보여 주고 결함으로 기록한 뒤 실패 처리한다.
+    await page.locator('#workspace-members a.btn-action[onclick*="addUserModalInit"]').click();
+    const m = page.locator('#user-modal-add');
+    await expect(m).toBeVisible({ timeout: 20_000 });
+    await m.locator('.ts-control').first().click();
+    await page.waitForTimeout(1500);
+    const cands = (await page.locator('.ts-dropdown .option').allInnerTexts()).map((x) => x.trim());
+    test.info().annotations.push({ type: 'user-candidates', description: cands.join(', ') || '(없음)' });
+    await m.locator('.ts-control input').first().fill(u.id);
+    const opt = page.locator('.ts-dropdown .option', { hasText: new RegExp(`^\\s*${u.id}\\s*$`) }).first();
+    if (!(await opt.waitFor({ timeout: 5000 }).then(() => true, () => false))) {
+      await recMemo(page, `[녹화 메모] Add/Assign user 사용자 후보에 ${u.id} 없음 — 후보: ${cands.join(', ')}\n다른 워크스페이스(ws01)에 역할이 있는 사용자는 후보에서 빠짐(Members 목록 API 가 workspaceId 무시)`);
+      await page.waitForTimeout(4000);
+      test.info().annotations.push({ type: '결함', description: `Members > Add/Assign user 후보에서 ${u.id} 제외(후보 ${cands.join(', ')}). listUsersAndRolesByWorkspaces 가 workspaceId 를 무시해 ws01 역할 보유자가 '이미 멤버'로 처리됨 → 다른 워크스페이스에 역할이 있는 사용자를 새 워크스페이스에 추가할 수 없음` });
+      expect(cands, `사용자 후보에 ${u.id}`).toContain(u.id);
+    }
+    await opt.click();
+    await page.keyboard.press('Escape').catch(() => {});
+    await expect(m).toBeVisible();
+    await m.locator('#user-modal-add-roleselector').selectOption({ label: REC_ROLE });
+    await m.getByRole('button', { name: 'Confirm' }).click();
+    await expect(m, 'Add/Assign user 팝업 닫힘').toBeHidden({ timeout: 30_000 });
+  });
+  await test.step(`4. Members 목록에 ${u.id}(${REC_ROLE}) 표시 확인`, async () => {
+    await openMembersTab(page);
+    const row = memberRow(page, u.id, REC_ROLE).first();
+    await expect(row, `멤버 ${u.id}(${REC_ROLE})`).toBeVisible({ timeout: 30_000 });
+    test.info().annotations.push({ type: 'member', description: (await row.innerText()).replace(/\s+/g, ' ').trim() });
+    await row.scrollIntoViewIfNeeded();
+    await row.hover();
+    await page.waitForTimeout(1500);
+  });
+  await test.step(`5. Users > ${u.id} > User Info 의 Workspace 에 ${REC_WS} 표시 확인(상세 끝까지)`, async () => {
+    await gotoUsersAll(page);
+    const ws = await userWorkspaces(page, u);
+    test.info().annotations.push({ type: 'user-workspaces', description: `${u.id}: ${ws.join(', ') || '(없음)'}` });
+    expect(ws, `${u.id} 의 Workspace 에 ${REC_WS}`).toContain(REC_WS);
+    await browseDetail(page, page.getByText(`[${u.name}]`).first());
+  });
 });
 ````
 
@@ -2018,84 +2052,80 @@ test('TC-IAM-052 Project 생성 → Workspace(ws01) 할당 (구 IV3_S12)', async
 
 ## TC-IAM-053 (구 IV9_S21)
 
-`tests/iam/TC-IAM-053.spec.ts` · 77줄 · 해시 `275eaaef` · [시나리오 보기](Test-Scenarios-IV9#iv9_s21)
+`tests/iam/TC-IAM-053.spec.ts` · 73줄 · 해시 `6392117b` · [시나리오 보기](Test-Scenarios-IV9#iv9_s21)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
-import { PROJECTS_URL, PROTECTED, TEMP_PROJECT, ensureTempProject, openProjects, projectRow, protectedStillThere, selectProject } from '../../lib/projects';
-import { toastTexts } from '../../lib/iv9';
+import { browseDetail } from '../../lib/ui';
+import { PROJECTS_URL, REC_PROJECT, openProjects, projectRow, projectsAllRows, protectedStillThere, removeProject, selectProject } from '../../lib/projects';
+import { REC_WS, toastTexts } from '../../lib/iv9';
 
 // TC-IAM-053 프로젝트 수정 (Workspaces > Projects > 프로젝트 선택 > Edit > 설명 변경 > Save)
-// 대상: 임시 Project ptmp(lib/projects.ts ensureTempProject). default / p1 / system 은 수정하지 않는다.
-// 이 테스트가 ptmp 를 새로 만들었으면 마지막에 정리한다(ws01 Unassign → Delete). 원래 있던 ptmp 는 그대로 둔다.
+// 2026-11-02 여정 기준 이름으로 정리(REVIEW-FLOW #4): 예전에는 임시 ptmp(ws01)를 만들어 수정하고 바로 지웠다.
+//   → P1 여정 Project wave1(클라우드 전환 1차 대상 묶음)을 Add Project 로 만들며 050 의 transition 워크스페이스에 할당(Initial Workspace)하고,
+//     설명을 수정한다. 남겨 두고 054(할당 해제) → 056(삭제)이 이어 쓴다. 같은 이름이 있으면 해제·삭제 후 다시 만든다(새 이름 금지).
+//   default / p1 / p5 / system 은 수정하지 않는다.
+const DESC0 = 'Migration wave 1';
+const DESC1 = 'Migration wave 1 - web and DB servers (cutover in progress)';
 test('TC-IAM-053 프로젝트 수정 (구 IV9_S21)', async ({ page }) => {
-  const newDesc = `iv9 edited ${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}`;
-  let created = false;
-  try {
-    await test.step('1. admin 로그인 후 Workspaces > Projects 이동', async () => {
-      await openProjects(page);
-    });
-    await test.step(`2. 임시 Project ${TEMP_PROJECT} 준비(없으면 Add Project 로 생성)`, async () => {
-      expect(PROTECTED).not.toContain(TEMP_PROJECT);
-      created = await ensureTempProject(page);
-      test.info().annotations.push({ type: 'temp-project', description: created ? `${TEMP_PROJECT} 생성(테스트 후 삭제)` : `${TEMP_PROJECT} 기존 것 사용` });
-    });
-    await test.step(`3. ${TEMP_PROJECT} 행 클릭 → 상세 표시 → Edit 클릭`, async () => {
-      await selectProject(page, TEMP_PROJECT);
-      await expect(page.locator('#detail-name')).toHaveText(TEMP_PROJECT);
-      test.info().annotations.push({ type: 'desc-before', description: (await page.locator('#detail-description').innerText()).trim() });
-      await page.locator('#project-detail-panel').getByRole('button', { name: 'Edit', exact: true }).click();
-      await expect(page.locator('#modal-project-edit')).toBeVisible();
-      await expect(page.locator('#edit-project-name')).toHaveValue(TEMP_PROJECT);
-    });
-    await test.step(`4. Description 을 '${newDesc}' 로 변경 → Save`, async () => {
-      const m = page.locator('#modal-project-edit');
-      await m.locator('#edit-project-description').fill(newDesc);
-      await m.getByRole('button', { name: 'Save' }).click();
-      await expect(m, 'Edit 팝업 닫힘').toBeHidden({ timeout: 30_000 });
-      await page.waitForTimeout(800);
-      const t = await toastTexts(page);
-      test.info().annotations.push({ type: 'toast', description: t.join(' | ') || '(없음)' });
-      expect(t.join(' | ')).toMatch(/Project updated/i);
-    });
-    await test.step('5. 상세·목록에 변경된 설명 표시 확인(다시 열어 저장 확인)', async () => {
-      await expect(page.locator('#detail-description')).toHaveText(newDesc, { timeout: 20_000 });
-      await page.goto(PROJECTS_URL);
-      await expect(projectRow(page, TEMP_PROJECT).first()).toBeVisible({ timeout: 60_000 });
-      await expect(projectRow(page, TEMP_PROJECT).first().locator('[tabulator-field="description"]')).toHaveText(newDesc);
-      await selectProject(page, TEMP_PROJECT);
-      await expect(page.locator('#detail-description')).toHaveText(newDesc);
-      await protectedStillThere(page);
-    });
-  } finally {
-    if (created) {
-      await test.step(`6. (정리) 이 테스트가 만든 ${TEMP_PROJECT}: ws01 Unassign → Delete`, async () => {
-        await page.goto(PROJECTS_URL);
-        await expect(projectRow(page, TEMP_PROJECT).first()).toBeVisible({ timeout: 60_000 });
-        await selectProject(page, TEMP_PROJECT);
-        await expect(page.locator('#detail-name')).toHaveText(TEMP_PROJECT);
-        const assigned = page.locator('#assign-list > div').filter({ hasText: 'ws01' });
-        if (await assigned.count()) {
-          await assigned.getByRole('button', { name: 'Unassign' }).click();
-          await expect(page.locator('#assign-list > div').filter({ hasText: 'ws01' })).toHaveCount(0, { timeout: 30_000 });
-        }
-        await expect(page.locator('#detail-name')).toHaveText(TEMP_PROJECT);
-        await page.locator('#project-detail-panel').getByRole('button', { name: 'Delete', exact: true }).click();
-        const modal = page.locator('#commonDefaultModal');
-        await expect(modal).toBeVisible();
-        const msg = (await modal.innerText()).replace(/\s+/g, ' ').trim();
-        test.info().annotations.push({ type: 'confirm-modal', description: msg });
-        expect(msg).toContain(`"${TEMP_PROJECT}"`);
-        await modal.locator('#commonDefaultModal-confirm-btn').click();
-        await expect(projectRow(page, TEMP_PROJECT)).toHaveCount(0, { timeout: 30_000 });
-        test.info().annotations.push({ type: 'cleanup', description: `${TEMP_PROJECT} 삭제 완료 / 토스트: ${(await toastTexts(page)).join(' | ')}` });
-        await page.goto(PROJECTS_URL);
-        await page.getByRole('gridcell', { name: 'default', exact: true }).first().waitFor({ timeout: 60_000 });
-        await expect(projectRow(page, TEMP_PROJECT), `${TEMP_PROJECT} 정리됨`).toHaveCount(0, { timeout: 30_000 });
-        await protectedStillThere(page);
-      });
+  await test.step('1. admin 로그인 후 Workspaces > Projects 이동', async () => {
+    await openProjects(page);
+    if (await projectRow(page, REC_PROJECT).count()) {
+      test.info().annotations.push({ type: 'preexisting', description: `${REC_PROJECT} 잔존(이전 실행) → 해제·삭제 후 다시 생성` });
+      await removeProject(page, REC_PROJECT);
     }
-  }
+  });
+  await test.step(`2. Add Project → Name=${REC_PROJECT}, Initial Workspace=${REC_WS} → Save (여정 Project 준비·워크스페이스 할당)`, async () => {
+    await page.getByRole('button', { name: /Add Project/ }).or(page.getByRole('link', { name: /Add Project/ })).first().click();
+    const m = page.locator('#modal-project-add');
+    await expect(m).toBeVisible();
+    await m.locator('#add-project-name').fill(REC_PROJECT);
+    await m.locator('#add-project-description').fill(DESC0);
+    const opts = (await m.locator('#add-project-initial-workspace option').allInnerTexts()).map((s) => s.trim());
+    test.info().annotations.push({ type: 'initial-ws-options', description: opts.join(', ') });
+    await m.locator('#add-project-initial-workspace').selectOption({ label: REC_WS });
+    await page.waitForTimeout(1200);
+    await m.getByRole('button', { name: 'Save' }).click();
+    await expect(m).toBeHidden({ timeout: 30_000 });
+    test.info().annotations.push({ type: 'create-toast', description: (await toastTexts(page)).join(' | ') || '(없음)' });
+    await page.goto(PROJECTS_URL);
+    await page.getByRole('gridcell', { name: 'default', exact: true }).first().waitFor({ timeout: 60_000 });
+    await projectsAllRows(page);
+    await expect(projectRow(page, REC_PROJECT), `목록에 ${REC_PROJECT}`).toHaveCount(1, { timeout: 60_000 });
+  });
+  await test.step(`3. ${REC_PROJECT} 행 클릭 → 상세(Assigned Workspaces=${REC_WS}) 표시 → Edit 클릭`, async () => {
+    await selectProject(page, REC_PROJECT);
+    await expect(page.locator('#detail-name')).toHaveText(REC_PROJECT);
+    await expect(page.locator('#assign-list'), `Assigned Workspaces 에 ${REC_WS}`).toContainText(new RegExp(`${REC_WS} \\(id: \\d+\\)`), { timeout: 30_000 });
+    test.info().annotations.push({ type: 'desc-before', description: (await page.locator('#detail-description').innerText()).trim() });
+    await page.locator('#project-detail-panel').getByRole('button', { name: 'Edit', exact: true }).click();
+    await expect(page.locator('#modal-project-edit')).toBeVisible();
+    await expect(page.locator('#edit-project-name')).toHaveValue(REC_PROJECT);
+  });
+  await test.step(`4. Description 을 '${DESC1}' 로 변경 → Save`, async () => {
+    const m = page.locator('#modal-project-edit');
+    await m.locator('#edit-project-description').fill(DESC1);
+    await page.waitForTimeout(1000);
+    await m.getByRole('button', { name: 'Save' }).click();
+    await expect(m, 'Edit 팝업 닫힘').toBeHidden({ timeout: 30_000 });
+    await page.waitForTimeout(800);
+    const t = await toastTexts(page);
+    test.info().annotations.push({ type: 'toast', description: t.join(' | ') || '(없음)' });
+    expect(t.join(' | ')).toMatch(/Project updated/i);
+  });
+  await test.step('5. 상세·목록에 변경된 설명 표시 확인(다시 열어 저장 확인, 상세 끝까지)', async () => {
+    await expect(page.locator('#detail-description')).toHaveText(DESC1, { timeout: 20_000 });
+    await page.goto(PROJECTS_URL);
+    await page.getByRole('gridcell', { name: 'default', exact: true }).first().waitFor({ timeout: 60_000 });
+    await projectsAllRows(page);
+    await expect(projectRow(page, REC_PROJECT).first()).toBeVisible({ timeout: 60_000 });
+    await expect(projectRow(page, REC_PROJECT).first().locator('[tabulator-field="description"]')).toHaveText(DESC1);
+    test.info().annotations.push({ type: 'row', description: (await projectRow(page, REC_PROJECT).first().innerText()).replace(/\s+/g, ' ') });
+    await selectProject(page, REC_PROJECT);
+    await expect(page.locator('#detail-description')).toHaveText(DESC1);
+    await browseDetail(page, page.locator('#project-detail-panel'));
+    await protectedStillThere(page);
+  });
 });
 ````
 
@@ -2103,27 +2133,34 @@ test('TC-IAM-053 프로젝트 수정 (구 IV9_S21)', async ({ page }) => {
 
 ## TC-IAM-054 (구 IV3_S27)
 
-`tests/iam/TC-IAM-054.spec.ts` · 51줄 · 해시 `35451b76` · [시나리오 보기](Test-Scenarios-IV3#iv3_s27)
+`tests/iam/TC-IAM-054.spec.ts` · 59줄 · 해시 `cc6ef3ea` · [시나리오 보기](Test-Scenarios-IV3#iv3_s27)
 
 ````ts
 // TC-IAM-054: Project 할당 해제: Workspace 에서 Project 를 Unassign [공통]  (사용자 지시 2026-10-08)
 // 화면: Workspaces > Projects → 목록 행 선택 → 상세 Assigned Workspaces 의 Unassign
-// 절차: 1.Projects 진입 2.임시 ptmp 행 선택 3.상세 Assigned Workspaces 에서 ws01 Unassign(확인창이 있으면 확인) 4.상세에서 ws01 이 사라지고 목록 Workspaces 수가 0 인지 확인
-//   5.상단 Workspace=ws01 의 Project 선택 목록에서 ptmp 가 사라졌는지 확인
-// 기대결과: ptmp 가 ws01 에서 해제되어 Assigned Workspaces 가 비고 ws01 의 Project 선택 목록에서 사라진다(Project 자체는 목록에 남음)
+// 절차: 1.Projects 진입 2.여정 Project wave1 행 선택(상세 끝까지) 3.상세 Assigned Workspaces 에서 transition Unassign(확인창이 있으면 확인) 4.상세에서 transition 이 사라지고 목록 Workspaces 수가 0 인지 확인
+//   5.상단 Workspace=transition 의 Project 선택 목록에서 wave1 이 사라졌는지 확인
+// 기대결과: wave1 이 transition 에서 해제되어 Assigned Workspaces 가 비고 transition 의 Project 선택 목록에서 사라진다(Project 자체는 목록에 남음)
 import { test, expect } from '../../lib/fixtures';
-import { WORKSPACE } from '../../lib/data';
-import { selectWorkspaceProject, recMemo } from '../../lib/ui';
-import { openProjects, ensureTempProject, selectProject, projectRow, rowWorkspaceCount, protectedStillThere, PROJECTS_URL, TEMP_PROJECT, projectsAllRows } from '../../lib/projects';
+import { selectWorkspaceProject, recMemo, browseDetail } from '../../lib/ui';
+import { REC_WS } from '../../lib/iv9';
+import { openProjects, selectProject, projectRow, rowWorkspaceCount, protectedStillThere, PROJECTS_URL, REC_PROJECT, projectsAllRows } from '../../lib/projects';
+
+// 2026-11-02 여정 기준 이름으로 정리(REVIEW-FLOW #4): 대상 ptmp(ws01, 없으면 생성) → P1 여정 Project wave1(TC-IAM-053 이 transition 에 할당해 만든 것).
+//   wave1 을 transition 에서 Unassign 하고, 상단 Workspace=transition 의 Project 목록에서 사라졌는지 확인한다. wave1 이 없으면 SKIP.
+const TEMP_PROJECT = REC_PROJECT;
+const WORKSPACE = REC_WS;
 
 test('TC-IAM-054 Project 할당 해제: Workspace 에서 Project 를 Unassign (구 IV3_S27)', async ({ page }) => {
   await openProjects(page);
-  await ensureTempProject(page);
+  test.skip(!(await projectRow(page, TEMP_PROJECT).count()), `선행 TC-IAM-053: ${TEMP_PROJECT} 없음`);
   await selectProject(page, TEMP_PROJECT);
+  await browseDetail(page, page.locator('#project-detail-panel'));
   const detail0 = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
   test.info().annotations.push({ type: 'before', description: `Workspaces ${await rowWorkspaceCount(page, TEMP_PROJECT)} / ${detail0.slice(detail0.indexOf('Assigned Workspaces'), detail0.indexOf('Assigned Workspaces') + 100)}` });
   const unassign = page.getByRole('button', { name: 'Unassign', exact: true });
   expect(await unassign.count(), 'Unassign 버튼(할당된 Workspace)').toBeGreaterThan(0);
+  await expect(page.locator('#assign-list'), `할당 대상 ${WORKSPACE}`).toContainText(WORKSPACE);
   for (let i = 0; i < 5 && (await unassign.count()); i++) {
     await unassign.first().click();
     const um = page.locator('.modal.show').last();
@@ -2140,6 +2177,7 @@ test('TC-IAM-054 Project 할당 해제: Workspace 에서 Project 를 Unassign (�
   await expect(projectRow(page, TEMP_PROJECT), 'Project 자체는 목록에 남음').toHaveCount(1, { timeout: 30_000 });
   expect(await rowWorkspaceCount(page, TEMP_PROJECT), '목록 Workspaces 수').toBe(0);
   await selectProject(page, TEMP_PROJECT);
+  await browseDetail(page, page.locator('#project-detail-panel'));
   const detail = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
   test.info().annotations.push({ type: 'after', description: detail.slice(detail.indexOf('Assigned Workspaces'), detail.indexOf('Assigned Workspaces') + 100) });
   expect(await page.getByText(new RegExp(`${WORKSPACE} \\(id: \\d+\\)`)).count(), `Assigned Workspaces 에서 ${WORKSPACE} 사라짐`).toBe(0);
@@ -2198,23 +2236,28 @@ test('TC-IAM-055 Project 삭제 거부: Workspace 에 할당된 Project 는 삭�
 
 ## TC-IAM-056 (구 IV3_S28)
 
-`tests/iam/TC-IAM-056.spec.ts` · 29줄 · 해시 `f4516ac3` · [시나리오 보기](Test-Scenarios-IV3#iv3_s28)
+`tests/iam/TC-IAM-056.spec.ts` · 36줄 · 해시 `03487df8` · [시나리오 보기](Test-Scenarios-IV3#iv3_s28)
 
 ````ts
 // TC-IAM-056: Project 삭제: 할당 해제된 Project 삭제 [공통]  (사용자 지시 2026-10-08)
 // 화면: Workspaces > Projects → 목록 행 선택 → 상세 Delete → 확인 팝업
-// 전제: 임시 ptmp 가 어떤 Workspace 에도 할당되지 않은 상태(TC-IAM-054 완료)
-// 절차: 1.Projects 진입 2.ptmp 행 선택 3.상세 Delete → 확인 팝업(대상 ptmp) Confirm 4.목록에서 ptmp 가 사라지고 default / p1 / system 은 그대로인지 확인
-// 기대결과: 삭제가 성공하고 ptmp 만 목록에서 제거된다
+// 전제: 여정 Project wave1 이 어떤 Workspace 에도 할당되지 않은 상태(TC-IAM-054 완료)
+// 절차: 1.Projects 진입 2.wave1 행 선택(상세 끝까지) 3.상세 Delete → 확인 팝업(대상 wave1) Confirm 4.목록에서 wave1 이 사라지고 default / p1 / system 은 그대로인지 확인
+// 기대결과: 삭제가 성공하고 wave1 만 목록에서 제거된다
 import { test, expect } from '../../lib/fixtures';
-import { openProjects, selectProject, projectRow, rowWorkspaceCount, protectedStillThere, PROJECTS_URL, TEMP_PROJECT } from '../../lib/projects';
+import { openProjects, selectProject, projectRow, rowWorkspaceCount, protectedStillThere, PROJECTS_URL, REC_PROJECT } from '../../lib/projects';
+import { browseDetail } from '../../lib/ui';
+
+// 2026-11-02 여정 기준 이름으로 정리(REVIEW-FLOW #4): 대상 ptmp → P1 여정 Project wave1(053 생성·transition 할당 → 054 할당 해제 다음).
+const TEMP_PROJECT = REC_PROJECT;
 
 test('TC-IAM-056 Project 삭제: 할당 해제된 Project 삭제 (구 IV3_S28)', async ({ page }) => {
   await openProjects(page);
-  test.skip((await projectRow(page, TEMP_PROJECT).count()) === 0, `선행 TC-IAM-055/S27: 임시 ${TEMP_PROJECT} 없음`);
+  test.skip((await projectRow(page, TEMP_PROJECT).count()) === 0, `선행 TC-IAM-053/054: ${TEMP_PROJECT} 없음`);
   const ws = await rowWorkspaceCount(page, TEMP_PROJECT);
   test.skip(ws > 0, `BLOCKED: ${TEMP_PROJECT} 가 아직 Workspace ${ws}개에 할당됨(TC-IAM-054 먼저)`);
   await selectProject(page, TEMP_PROJECT);
+  await browseDetail(page, page.locator('#project-detail-panel'));
   await page.getByRole('button', { name: 'Delete', exact: true }).click();
   const m = page.locator('.modal.show').last();
   await expect(m).toBeVisible();
@@ -2222,12 +2265,14 @@ test('TC-IAM-056 Project 삭제: 할당 해제된 Project 삭제 (구 IV3_S28)',
   test.info().annotations.push({ type: 'confirm', description: msg });
   expect(msg, '삭제 거부 팝업이 아님').not.toMatch(/Cannot Delete Project/i);
   expect(msg, `확인 대상이 ${TEMP_PROJECT}`).toContain(TEMP_PROJECT);
+  await page.waitForTimeout(1500); // 확인 팝업이 영상에 보이도록
   await m.getByRole('button', { name: /Confirm|Delete|OK|Yes/i }).last().click();
   await page.waitForTimeout(4000);
   await page.goto(PROJECTS_URL);
   await page.getByRole('gridcell', { name: 'default', exact: true }).first().waitFor({ timeout: 60_000 });
   await expect(projectRow(page, TEMP_PROJECT), `${TEMP_PROJECT} 삭제됨`).toHaveCount(0, { timeout: 30_000 });
   await protectedStillThere(page);
+  await page.waitForTimeout(2000); // 삭제된 목록에서 머묾(여정 영상)
 });
 ````
 

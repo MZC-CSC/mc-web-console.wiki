@@ -1,49 +1,49 @@
 # Test Scenarios — IV1 조직·사용자·역할 (IAM)
 
-> 생성: 2026-10-14 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-12-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
 
 | 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
 |---|---|---|---|---|---|
-| [IV1_S01](#iv1_s01) | [TC-IAM-021](Test-Cases-IAM#tc-iam-021) | admin: 최상위 조직 생성 (녹화용 recorg) | 정상 | ✅ 공통 | [IV1_S01](Test-Specs-IV1#iv1_s01) |
-| [IV1_S02](#iv1_s02) | [TC-IAM-013](Test-Cases-IAM#tc-iam-013) | admin: 사용자 추가 (Add User) | 정상 | ✅ 공통 | [IV1_S02](Test-Specs-IV1#iv1_s02) |
-| [IV1_S03](#iv1_s03) | [TC-IAM-005](Test-Cases-IAM#tc-iam-005) | 신규 가입 (workflow01, app01, monitor01, cost01, cost02) | 정상 | ✅ 공통 | [IV1_S03](Test-Specs-IV1#iv1_s03) |
-| [IV1_S04](#iv1_s04) | [TC-IAM-006](Test-Cases-IAM#tc-iam-006) | admin: 가입 승인 (Approvals) | 정상 | ✅ 공통 | [IV1_S04](Test-Specs-IV1#iv1_s04) |
-| [IV1_S05](#iv1_s05) | [TC-IAM-039](Test-Cases-IAM#tc-iam-039) | 역할 admin: iam01 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [IV1_S05](Test-Specs-IV1#iv1_s05) |
-| [IV1_S06](#iv1_s06) | [TC-IAM-040](Test-Cases-IAM#tc-iam-040) | 역할 operator: workflow01 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [IV1_S06](Test-Specs-IV1#iv1_s06) |
-| [IV1_S07](#iv1_s07) | [TC-IAM-041](Test-Cases-IAM#tc-iam-041) | 역할 viewer: monitor01 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [IV1_S07](Test-Specs-IV1#iv1_s07) |
-| [IV1_S08](#iv1_s08) | [TC-IAM-042](Test-Cases-IAM#tc-iam-042) | 역할 billviewer: cost01 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [IV1_S08](Test-Specs-IV1#iv1_s08) |
-| [IV1_S09](#iv1_s09) | [TC-IAM-043](Test-Cases-IAM#tc-iam-043) | 역할 billadmin: cost02 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [IV1_S09](Test-Specs-IV1#iv1_s09) |
-| [IV1_S10](#iv1_s10) | [TC-IAM-008](Test-Cases-IAM#tc-iam-008) | 잘못된 비밀번호로 로그인 | 예상실패 | ✅ 공통 | [IV1_S10](Test-Specs-IV1#iv1_s10) |
-| [IV1_S11](#iv1_s11) | [TC-IAM-009](Test-Cases-IAM#tc-iam-009) | 미승인 유저 가입 후 로그인 | 예상실패 | ✅ 공통 | [IV1_S11](Test-Specs-IV1#iv1_s11) |
-| [IV1_S12](#iv1_s12) | [TC-IAM-023](Test-Cases-IAM#tc-iam-023) | 조직 이름 중복 생성 | 예상실패 | ✅ 공통 | [IV1_S12](Test-Specs-IV1#iv1_s12) |
-| [IV1_S13](#iv1_s13) | [TC-IAM-044](Test-Cases-IAM#tc-iam-044) | 역할 operator: workflow01 메뉴 URL 직접 접근 (메뉴에 없는 화면 차단) | 예외 | ❌ 공통 → 🔧 수정 검증 PASS(stage 배포 후 재실행) | [IV1_S13](Test-Specs-IV1#iv1_s13) |
-| [IV1_S14](#iv1_s14) | [TC-IAM-045](Test-Cases-IAM#tc-iam-045) | 역할 viewer: monitor01 메뉴 URL 직접 접근 (메뉴에 없는 화면 차단) | 예외 | ❌ 공통 → 🔧 수정 검증 PASS(stage 배포 후 재실행) | [IV1_S14](Test-Specs-IV1#iv1_s14) |
-| [IV1_S15](#iv1_s15) | [TC-IAM-046](Test-Cases-IAM#tc-iam-046) | 역할 billviewer: cost01 메뉴 URL 직접 접근 (메뉴에 없는 화면 차단) | 예외 | ❌ 공통 → 🔧 수정 검증 PASS(stage 배포 후 재실행) | [IV1_S15](Test-Specs-IV1#iv1_s15) |
-| [IV1_S16](#iv1_s16) | [TC-IAM-047](Test-Cases-IAM#tc-iam-047) | 역할 billadmin: cost02 메뉴 URL 직접 접근 (메뉴에 없는 화면 차단) | 예외 | ❌ 공통 → 🔧 수정 검증 PASS(stage 배포 후 재실행) | [IV1_S16](Test-Specs-IV1#iv1_s16) |
-| [IV1_S17](#iv1_s17) | [TC-IAM-029](Test-Cases-IAM#tc-iam-029) | admin: Groups 조직도 Export JSON | 정상 | ✅ 공통 | [IV1_S17](Test-Specs-IV1#iv1_s17) |
-| [IV1_S18](#iv1_s18) | [TC-IAM-030](Test-Cases-IAM#tc-iam-030) | admin: Groups 조직도 Import JSON (Export 파일 재적용) | 정상 | ✅ 공통 | [IV1_S18](Test-Specs-IV1#iv1_s18) |
-| [IV1_S19](#iv1_s19) | [TC-IAM-031](Test-Cases-IAM#tc-iam-031) | admin: Groups Import JSON 잘못된 파일 | 예상실패 | ✅ 공통 | [IV1_S19](Test-Specs-IV1#iv1_s19) |
-| [IV1_S20](#iv1_s20) | [TC-IAM-026](Test-Cases-IAM#tc-iam-026) | admin: 조직 수정 (Edit) | 정상 | ✅ 공통 | [IV1_S20](Test-Specs-IV1#iv1_s20) |
-| [IV1_S21](#iv1_s21) | [TC-IAM-027](Test-Cases-IAM#tc-iam-027) | admin: 조직 삭제 (Delete, 하위 → 상위) | 정상 | ✅ 공통 | [IV1_S21](Test-Specs-IV1#iv1_s21) |
-| [IV1_S22](#iv1_s22) | [TC-IAM-017](Test-Cases-IAM#tc-iam-017) | admin: 사용자 삭제 (녹화용 사용자) | 정상 | ✅ 공통 | [IV1_S22](Test-Specs-IV1#iv1_s22) |
-| [IV1_S23](#iv1_s23) | [TC-IAM-037](Test-Cases-IAM#tc-iam-037) | admin: 사용자 조직·역할 할당 | 정상 | ✅ 공통 | [IV1_S23](Test-Specs-IV1#iv1_s23) |
-| [IV1_S24](#iv1_s24) | [TC-IAM-016](Test-Cases-IAM#tc-iam-016) | admin: 사용자 비밀번호 설정 (Reset Password) | 정상 | ✅ 공통 | [IV1_S24](Test-Specs-IV1#iv1_s24) |
-| [IV1_S25](#iv1_s25) | [TC-IAM-022](Test-Cases-IAM#tc-iam-022) | admin: 하위 조직 생성 (녹화용 recteam) | 정상 | ✅ 공통 | [IV1_S25](Test-Specs-IV1#iv1_s25) |
-| [IV1_S26](#iv1_s26) | [TC-IAM-025](Test-Cases-IAM#tc-iam-025) | admin: 실제 조직 구성 확인 (mcmp + 하위 6개 팀) | 정상 | ✅ 공통 | [IV1_S26](Test-Specs-IV1#iv1_s26) |
-| [IV1_S27](#iv1_s27) | [TC-IAM-032](Test-Cases-IAM#tc-iam-032) | admin: 가입 사용자 조직 할당 (Invite Member / Add Group) | 정상 | ✅ 공통 | [IV1_S27](Test-Specs-IV1#iv1_s27) |
-| [IV1_S28](#iv1_s28) | [TC-IAM-036](Test-Cases-IAM#tc-iam-036) | admin: 가입 사용자 역할 부여 | 정상 | ✅ 공통 | [IV1_S28](Test-Specs-IV1#iv1_s28) |
-| [IV1_S29](#iv1_s29) | [TC-IAM-024](Test-Cases-IAM#tc-iam-024) | 조직 생성 필수값(Name) 누락 | 예상실패 | ✅ 공통 | [IV1_S29](Test-Specs-IV1#iv1_s29) |
-| [IV1_S30](#iv1_s30) | [TC-IAM-028](Test-Cases-IAM#tc-iam-028) | 하위 조직이 있는 조직 삭제 | 예상실패 | ✅ 공통 | [IV1_S30](Test-Specs-IV1#iv1_s30) |
-| [IV1_S31](#iv1_s31) | [TC-IAM-007](Test-Cases-IAM#tc-iam-007) | 승인된 사용자 로그인 | 정상 | ✅ 공통 | [IV1_S31](Test-Specs-IV1#iv1_s31) |
-| [IV1_S32](#iv1_s32) | [TC-INFRA-001](Test-Cases-INFRA#tc-infra-001) | Credential 목록 조회: Settings > Cloud SPs > Credentials → holder 목록 = GetCredentialHolderList | 정상 | ✅ 공통 | [IV1_S32](Test-Specs-IV1#iv1_s32) |
-| [IV1_S33](#iv1_s33) | [TC-INFRA-002](Test-Cases-INFRA#tc-infra-002) | Credential 단건 조회: 목록에서 holder 클릭 → 상세 패널 = GetCredentialHolder | 정상 | ✅ 공통 | [IV1_S33](Test-Specs-IV1#iv1_s33) |
-| [IV1_S34](#iv1_s34) | [TC-INFRA-003](Test-Cases-INFRA#tc-infra-003) | Credential 등록 — API: RegisterCredential(holder test, aws, CSP 형식 키) → holder 생성·연결 verified | 정상 | ✅ 공통 | [IV1_S34](Test-Specs-IV1#iv1_s34) |
-| [IV1_S35](#iv1_s35) | [TC-INFRA-004](Test-Cases-INFRA#tc-infra-004) | Credential 등록 — AWS UI: Register Credential → holder test · Provider aws → 자동 Key → Register | 정상 | ✅ AWS | [IV1_S35](Test-Specs-IV1#iv1_s35) |
-| [IV1_S36](#iv1_s36) | [TC-INFRA-005](Test-Cases-INFRA#tc-infra-005) | Credential 등록 — CSP별 UI: Provider 마다 자동 Key 로 등록 | 정상 | ✅ 8건 | [IV1_S36](Test-Specs-IV1#iv1_s36) |
-| [IV1_S37](#iv1_s37) | [TC-INFRA-006](Test-Cases-INFRA#tc-infra-006) | Credential 삭제: Credentials 화면에서 holder 삭제 | 정상 | ⏭️ 공통 | [IV1_S37](Test-Specs-IV1#iv1_s37) |
+| [IV1_S01](#iv1_s01) | [TC-IAM-021](Test-Cases-IAM#tc-iam-021) | admin: 최상위 조직 생성 (녹화용 recorg) | 정상 | ✅ 공통 | [TC-IAM-021](Test-Specs-IAM#tc-iam-021) |
+| [IV1_S02](#iv1_s02) | [TC-IAM-013](Test-Cases-IAM#tc-iam-013) | admin: 사용자 추가 (Add User) | 정상 | ✅ 공통 | [TC-IAM-013](Test-Specs-IAM#tc-iam-013) |
+| [IV1_S03](#iv1_s03) | [TC-IAM-005](Test-Cases-IAM#tc-iam-005) | 신규 가입 (workflow01, app01, monitor01, cost01, cost02) | 정상 | ✅ 공통 | [TC-IAM-005](Test-Specs-IAM#tc-iam-005) |
+| [IV1_S04](#iv1_s04) | [TC-IAM-006](Test-Cases-IAM#tc-iam-006) | admin: 가입 승인 (Approvals) | 정상 | ✅ 공통 | [TC-IAM-006](Test-Specs-IAM#tc-iam-006) |
+| [IV1_S05](#iv1_s05) | [TC-IAM-039](Test-Cases-IAM#tc-iam-039) | 역할 admin: iam01 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [TC-IAM-039](Test-Specs-IAM#tc-iam-039) |
+| [IV1_S06](#iv1_s06) | [TC-IAM-040](Test-Cases-IAM#tc-iam-040) | 역할 operator: workflow01 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [TC-IAM-040](Test-Specs-IAM#tc-iam-040) |
+| [IV1_S07](#iv1_s07) | [TC-IAM-041](Test-Cases-IAM#tc-iam-041) | 역할 viewer: monitor01 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [TC-IAM-041](Test-Specs-IAM#tc-iam-041) |
+| [IV1_S08](#iv1_s08) | [TC-IAM-042](Test-Cases-IAM#tc-iam-042) | 역할 billviewer: cost01 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [TC-IAM-042](Test-Specs-IAM#tc-iam-042) |
+| [IV1_S09](#iv1_s09) | [TC-IAM-043](Test-Cases-IAM#tc-iam-043) | 역할 billadmin: cost02 로그인 → 노출 메뉴 확인 | 정상 | ✅ 공통 | [TC-IAM-043](Test-Specs-IAM#tc-iam-043) |
+| [IV1_S10](#iv1_s10) | [TC-IAM-008](Test-Cases-IAM#tc-iam-008) | 잘못된 비밀번호로 로그인 | 예상실패 | ✅ 공통 | [TC-IAM-008](Test-Specs-IAM#tc-iam-008) |
+| [IV1_S11](#iv1_s11) | [TC-IAM-009](Test-Cases-IAM#tc-iam-009) | 미승인 유저 가입 후 로그인 | 예상실패 | ✅ 공통 | [TC-IAM-009](Test-Specs-IAM#tc-iam-009) |
+| [IV1_S12](#iv1_s12) | [TC-IAM-023](Test-Cases-IAM#tc-iam-023) | 조직 이름 중복 생성 | 예상실패 | ✅ 공통 | [TC-IAM-023](Test-Specs-IAM#tc-iam-023) |
+| [IV1_S13](#iv1_s13) | [TC-IAM-044](Test-Cases-IAM#tc-iam-044) | 역할 operator: workflow01 타 메뉴 URL 직접 접근 | 예상실패 | ✅ 공통 | [TC-IAM-044](Test-Specs-IAM#tc-iam-044) |
+| [IV1_S14](#iv1_s14) | [TC-IAM-045](Test-Cases-IAM#tc-iam-045) | 역할 viewer: monitor01 타 메뉴 URL 직접 접근 | 예상실패 | ✅ 공통 | [TC-IAM-045](Test-Specs-IAM#tc-iam-045) |
+| [IV1_S15](#iv1_s15) | [TC-IAM-046](Test-Cases-IAM#tc-iam-046) | 역할 billviewer: cost01 타 메뉴 URL 직접 접근 | 예상실패 | ✅ 공통 | [TC-IAM-046](Test-Specs-IAM#tc-iam-046) |
+| [IV1_S16](#iv1_s16) | [TC-IAM-047](Test-Cases-IAM#tc-iam-047) | 역할 billadmin: cost02 타 메뉴 URL 직접 접근 | 예상실패 | ✅ 공통 | [TC-IAM-047](Test-Specs-IAM#tc-iam-047) |
+| [IV1_S17](#iv1_s17) | [TC-IAM-029](Test-Cases-IAM#tc-iam-029) | admin: Groups 조직도 Export JSON | 정상 | ✅ 공통 | [TC-IAM-029](Test-Specs-IAM#tc-iam-029) |
+| [IV1_S18](#iv1_s18) | [TC-IAM-030](Test-Cases-IAM#tc-iam-030) | admin: Groups 조직도 Import JSON (Export 파일 재적용) | 정상 | ✅ 공통 | [TC-IAM-030](Test-Specs-IAM#tc-iam-030) |
+| [IV1_S19](#iv1_s19) | [TC-IAM-031](Test-Cases-IAM#tc-iam-031) | admin: Groups Import JSON 잘못된 파일 | 예상실패 | ✅ 공통 | [TC-IAM-031](Test-Specs-IAM#tc-iam-031) |
+| [IV1_S20](#iv1_s20) | [TC-IAM-026](Test-Cases-IAM#tc-iam-026) | admin: 조직 수정 (Edit) | 정상 | ✅ 공통 | [TC-IAM-026](Test-Specs-IAM#tc-iam-026) |
+| [IV1_S21](#iv1_s21) | [TC-IAM-027](Test-Cases-IAM#tc-iam-027) | admin: 조직 삭제 (Delete, 하위 → 상위) | 정상 | ✅ 공통 | [TC-IAM-027](Test-Specs-IAM#tc-iam-027) |
+| [IV1_S22](#iv1_s22) | [TC-IAM-017](Test-Cases-IAM#tc-iam-017) | admin: 사용자 삭제 (녹화용 사용자) | 정상 | ✅ 공통 | [TC-IAM-017](Test-Specs-IAM#tc-iam-017) |
+| [IV1_S23](#iv1_s23) | [TC-IAM-037](Test-Cases-IAM#tc-iam-037) | admin: 사용자 조직·역할 할당 | 정상 | ✅ 공통 | [TC-IAM-037](Test-Specs-IAM#tc-iam-037) |
+| [IV1_S24](#iv1_s24) | [TC-IAM-016](Test-Cases-IAM#tc-iam-016) | admin: 사용자 비밀번호 설정 (Reset Password) | 정상 | ✅ 공통 | [TC-IAM-016](Test-Specs-IAM#tc-iam-016) |
+| [IV1_S25](#iv1_s25) | [TC-IAM-022](Test-Cases-IAM#tc-iam-022) | admin: 하위 조직 생성 (녹화용 recteam) | 정상 | ✅ 공통 | [TC-IAM-022](Test-Specs-IAM#tc-iam-022) |
+| [IV1_S26](#iv1_s26) | [TC-IAM-025](Test-Cases-IAM#tc-iam-025) | admin: 실제 조직 구성 확인 (mcmp + 하위 6개 팀) | 정상 | ✅ 공통 | [TC-IAM-025](Test-Specs-IAM#tc-iam-025) |
+| [IV1_S27](#iv1_s27) | [TC-IAM-032](Test-Cases-IAM#tc-iam-032) | admin: 가입 사용자 조직 할당 (Invite Member / Add Group) | 정상 | ✅ 공통 | [TC-IAM-032](Test-Specs-IAM#tc-iam-032) |
+| [IV1_S28](#iv1_s28) | [TC-IAM-036](Test-Cases-IAM#tc-iam-036) | admin: 가입 사용자 역할 부여 | 정상 | ✅ 공통 | [TC-IAM-036](Test-Specs-IAM#tc-iam-036) |
+| [IV1_S29](#iv1_s29) | [TC-IAM-024](Test-Cases-IAM#tc-iam-024) | 조직 생성 필수값(Name) 누락 | 예상실패 | ✅ 공통 | [TC-IAM-024](Test-Specs-IAM#tc-iam-024) |
+| [IV1_S30](#iv1_s30) | [TC-IAM-028](Test-Cases-IAM#tc-iam-028) | 하위 조직이 있는 조직 삭제 | 예상실패 | ✅ 공통 | [TC-IAM-028](Test-Specs-IAM#tc-iam-028) |
+| [IV1_S31](#iv1_s31) | [TC-IAM-007](Test-Cases-IAM#tc-iam-007) | 승인된 사용자 로그인 | 정상 | ✅ 공통 | [TC-IAM-007](Test-Specs-IAM#tc-iam-007) |
+| [IV1_S32](#iv1_s32) | [TC-INFRA-001](Test-Cases-INFRA#tc-infra-001) | Credential 목록 조회: Settings > Cloud SPs > Credentials → holder 목록 = GetCredentialHolderList | 정상 | ✅ 공통 | [TC-INFRA-001](Test-Specs-INFRA#tc-infra-001) |
+| [IV1_S33](#iv1_s33) | [TC-INFRA-002](Test-Cases-INFRA#tc-infra-002) | Credential 단건 조회: 목록에서 holder 클릭 → 상세 패널 = GetCredentialHolder | 정상 | ✅ 공통 | [TC-INFRA-002](Test-Specs-INFRA#tc-infra-002) |
+| [IV1_S34](#iv1_s34) | [TC-INFRA-003](Test-Cases-INFRA#tc-infra-003) | Credential 등록 — API: RegisterCredential(holder test, aws, CSP 형식 키) → holder 생성·연결 verified | 정상 | ✅ 공통 | [TC-INFRA-003](Test-Specs-INFRA#tc-infra-003) |
+| [IV1_S35](#iv1_s35) | [TC-INFRA-004](Test-Cases-INFRA#tc-infra-004) | Credential 등록 — AWS UI: Register Credential → holder test · Provider aws → 자동 Key → Register | 정상 | ✅ AWS | [TC-INFRA-004](Test-Specs-INFRA#tc-infra-004) |
+| [IV1_S36](#iv1_s36) | [TC-INFRA-005](Test-Cases-INFRA#tc-infra-005) | Credential 등록 — CSP별 UI: Provider 마다 자동 Key 로 등록 | 정상 | ✅ 8건 | [TC-INFRA-005](Test-Specs-INFRA#tc-infra-005) |
+| [IV1_S37](#iv1_s37) | [TC-INFRA-006](Test-Cases-INFRA#tc-infra-006) | Credential 삭제: Credentials 화면에서 holder 삭제 | 정상 | ⏭️ 공통 | [TC-INFRA-006](Test-Specs-INFRA#tc-infra-006) |
 | [IV1_S38](#iv1_s38) | [TC-IAM-063](Test-Cases-IAM#tc-iam-063) | CSP Role 준비: Add CSP Role · Roles 화면 CSP Role Name → Allocate → Save Changes 로 CSP 에 Role 생성 | 정상 | ✅ AWS | [TC-IAM-063](Test-Specs-IAM#tc-iam-063) |
 | [IV1_S39](#iv1_s39) | [TC-IAM-064](Test-Cases-IAM#tc-iam-064) | Customer managed 정책 생성(문서) → AWS mciam-<name> v1 → 두 Role 연결 applied → 문서 수정 v2 | 정상 | ✅ AWS | [TC-IAM-064](Test-Specs-IAM#tc-iam-064) |
 | [IV1_S40](#iv1_s40) | [TC-IAM-065](Test-Cases-IAM#tc-iam-065) | Inline 정책: 생성·연결 applied → 두 번째 Role 연결 400 → 문서 수정이 get-role-policy 에 반영 | 정상 | ✅ AWS | [TC-IAM-065](Test-Specs-IAM#tc-iam-065) |
@@ -70,7 +70,7 @@
 | 화면 | Organizations > Groups (Create Org 팝업) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. recorg 없음(IV1_S21 로 정리된 상태) |
-| 자동화 | [IV1_S01](Test-Specs-IV1#iv1_s01) |
+| 자동화 | [TC-IAM-021](Test-Specs-IAM#tc-iam-021) |
 
 **절차**
 
@@ -82,7 +82,7 @@
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(16s): [detail:recorg] recorg Code 02 Level 1 Path /recorg Users 0 Description IV1 녹화용 최상위 조직 / 알럿: alert: Group created successfully. · 녹화 `v07_IV1_S01_Groups_CreateTopOrg.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS(동일 결과). v07 PASS(16s): [detail:recorg] recorg Code 02 Level 1 Path /recorg Users 0 Description IV1 녹화용 최상위 조직 / 알럿: alert: Group created successfully. / 비고: 2026-10-19 재녹화: 마지막 동작 후 3초 대기, 브라우저 alert 는 확인 직후 [녹화 메모]로 표시 · 녹화 `v07_IV1_S01_Groups_CreateTopOrg.webm`
 
 ### IV1_S02
 
@@ -94,7 +94,7 @@
 | 화면 | Organizations > Users (Add User 폼) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. 녹화용 사용자 rec{MMDD}a 없음(IV1_S22 로 정리된 상태) |
-| 자동화 | [IV1_S02](Test-Specs-IV1#iv1_s02) |
+| 자동화 | [TC-IAM-013](Test-Specs-IAM#tc-iam-013) |
 
 **절차**
 
@@ -118,7 +118,7 @@
 | 화면 | 로그인 → Sign Up(/auth/signup) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
-| 자동화 | [IV1_S03](Test-Specs-IV1#iv1_s03) |
+| 자동화 | [TC-IAM-005](Test-Specs-IAM#tc-iam-005) |
 
 **절차**
 
@@ -142,7 +142,7 @@
 | 화면 | Organizations > Approvals |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S03 완료(rec{MMDD}b 승인 대기) |
-| 자동화 | [IV1_S04](Test-Specs-IV1#iv1_s04) |
+| 자동화 | [TC-IAM-006](Test-Specs-IAM#tc-iam-006) |
 
 **절차**
 
@@ -166,7 +166,7 @@
 | 화면 | 로그인 → "Workspace Selection Check" 팝업(Confirm) → Workspace/Project 선택 → 사이드 메뉴 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
-| 자동화 | [IV1_S05](Test-Specs-IV1#iv1_s05) |
+| 자동화 | [TC-IAM-039](Test-Specs-IAM#tc-iam-039) |
 
 **절차**
 
@@ -178,7 +178,7 @@
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(9s): · 녹화 `v07_IV1_S05_Menu_admin.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS. iam01(admin) 로그인 후 10개 그룹 펼침(Workspaces/Workloads/Workflows/Applications/Data Migrations/Cost Analysis/Monitorings/Organizations/Cloud SPs/Cloud Resources), 메뉴 기준(baseline)과 일치. 이전(2026-10-06 PASS): v07 PASS(9s): / 비고: 2026-10-19 재녹화: 로그인 후 Workspace 선택 conf… · 녹화 `v07_IV1_S05_Menu_admin.webm`
 
 ### IV1_S06
 
@@ -190,7 +190,7 @@
 | 화면 | 로그인 → "Workspace Selection Check" 팝업(Confirm) → Workspace/Project 선택 → 사이드 메뉴 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
-| 자동화 | [IV1_S06](Test-Specs-IV1#iv1_s06) |
+| 자동화 | [TC-IAM-040](Test-Specs-IAM#tc-iam-040) |
 
 **절차**
 
@@ -202,7 +202,7 @@ Workloads(Infra/K8s), Workflows, Applications, Data Migrations, Monitorings, Clo
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(9s): · 녹화 `v07_IV1_S06_Menu_operator.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS. workflow01(operator) 로그인 후 메뉴 그룹 펼침 확인, 메뉴 기준(baseline)과 일치. 이전(2026-10-06 PASS): v07 PASS(9s): / 비고: 2026-10-19 재녹화: 로그인 후 Workspace 선택 confirm 을 닫고, 좌측 접힌 메뉴 그룹을 하나씩 펼쳐 확인 후 3초 뒤 종료(사용자 지시) · 녹화 `v07_IV1_S06_Menu_operator.webm`
 
 ### IV1_S07
 
@@ -214,7 +214,7 @@ Workloads(Infra/K8s), Workflows, Applications, Data Migrations, Monitorings, Clo
 | 화면 | 로그인 → "Workspace Selection Check" 팝업(Confirm) → Workspace/Project 선택 → 사이드 메뉴 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
-| 자동화 | [IV1_S07](Test-Specs-IV1#iv1_s07) |
+| 자동화 | [TC-IAM-041](Test-Specs-IAM#tc-iam-041) |
 
 **절차**
 
@@ -226,7 +226,7 @@ Workloads(Infra/K8s), Workflows, Applications, Data Migrations, Monitorings, Clo
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(9s): · 녹화 `v07_IV1_S07_Menu_viewer.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS. monitor01(viewer) 로그인 후 메뉴 그룹 펼침 확인, 메뉴 기준(baseline)과 일치. 이전(2026-10-06 PASS): v07 PASS(9s): / 비고: 2026-10-19 재녹화: 로그인 후 Workspace 선택 confirm 을 닫고, 좌측 접힌 메뉴 그룹을 하나씩 펼쳐 확인 후 3초 뒤 종료(사용자 지시) · 녹화 `v07_IV1_S07_Menu_viewer.webm`
 
 ### IV1_S08
 
@@ -238,7 +238,7 @@ Workloads(Infra/K8s), Workflows, Applications, Data Migrations, Monitorings, Clo
 | 화면 | 로그인 → "Workspace Selection Check" 팝업(Confirm) → Workspace/Project 선택 → 사이드 메뉴 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
-| 자동화 | [IV1_S08](Test-Specs-IV1#iv1_s08) |
+| 자동화 | [TC-IAM-042](Test-Specs-IAM#tc-iam-042) |
 
 **절차**
 
@@ -250,7 +250,7 @@ Cost Analysis 위주 조회 메뉴 노출 (사전점검 후 확정)
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(11s): · 녹화 `v07_IV1_S08_Menu_billviewer.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS. cost01(billviewer) 로그인 후 메뉴 그룹 펼침 확인, 메뉴 기준(baseline)과 일치. 이전(2026-10-06 PASS): v07 PASS(11s): / 비고: 2026-10-19 재녹화: 로그인 후 Workspace 선택 confirm 을 닫고, 좌측 접힌 메뉴 그룹을 하나씩 펼쳐 확인 후 3초 뒤 종료(사용자 지시) · 녹화 `v07_IV1_S08_Menu_billviewer.webm`
 
 ### IV1_S09
 
@@ -262,7 +262,7 @@ Cost Analysis 위주 조회 메뉴 노출 (사전점검 후 확정)
 | 화면 | 로그인 → "Workspace Selection Check" 팝업(Confirm) → Workspace/Project 선택 → 사이드 메뉴 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
-| 자동화 | [IV1_S09](Test-Specs-IV1#iv1_s09) |
+| 자동화 | [TC-IAM-043](Test-Specs-IAM#tc-iam-043) |
 
 **절차**
 
@@ -274,7 +274,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(10s): · 녹화 `v07_IV1_S09_Menu_billadmin.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS. cost02(billadmin) 로그인 후 메뉴 그룹 펼침 확인, 메뉴 기준(baseline)과 일치. 이전(2026-10-06 PASS): v07 PASS(10s): / 비고: 2026-10-19 재녹화: 로그인 후 Workspace 선택 confirm 을 닫고, 좌측 접힌 메뉴 그룹을 하나씩 펼쳐 확인 후 3초 뒤 종료(사용자 지시). 10-19 첫 재시도에서 로그인 후 좌측 메뉴·Workspace 목록이 비어 FAIL(일시적), 재실행 PASS · 녹화 `v07_IV1_S09_Menu_billadmin.webm`
 
 ### IV1_S10
 
@@ -286,7 +286,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 | 화면 | 로그인 |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작. 승인된 사용자 존재 |
-| 자동화 | [IV1_S10](Test-Specs-IV1#iv1_s10) |
+| 자동화 | [TC-IAM-008](Test-Specs-IAM#tc-iam-008) |
 
 **절차**
 
@@ -298,7 +298,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(5s): / 알럿: alert: LoginFail Request failed with status code 401 · 녹화 `v07_IV1_S10_Login_WrongPassword_NG.webm`
+- **공통** ✅ PASS (2026-10-19) — v07 PASS(2026-10-19 재녹화): admin 계정 ID + 비밀번호 'wrong_password' 로 Login → 브라우저 alert "LoginFail / Request failed with status code 401" → 확인 → toast "Error Authentication required. Please login again." 표시, 로그인 화면(/auth/login) 유지 이전(2026-10-06 PASS): v07 PASS(5s): / 알럿: alert: Login… · 녹화 `v07_IV1_S10_Login_WrongPassword_NG.webm`
 
 ### IV1_S11
 
@@ -310,7 +310,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 | 화면 | 로그인 → Sign Up → 로그인 |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
-| 자동화 | [IV1_S11](Test-Specs-IV1#iv1_s11) |
+| 자동화 | [TC-IAM-009](Test-Specs-IAM#tc-iam-009) |
 
 **절차**
 
@@ -322,7 +322,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(14s): [unapproved-login-result] url=https://<STAGE_HOST>/auth/login text="Login to your Account ID Password I forgot password Login Sign Up Error Authentication required. Please login again." / 알럿: alert: LoginFail Request failed with status code 401 · 녹화 `v07_IV1_S11_Login_Unapproved_NG.webm`
+- **공통** ✅ PASS (2026-10-19) — v07 PASS(2026-10-19 재녹화): pending01(이미 가입됨) 로 Login → 브라우저 alert "LoginFail / Request failed with status code 401" → 확인 → toast "Error Authentication required. Please login again." 표시, 로그인 화면(/auth/login) 유지 — 콘솔 진입 불가 이전(2026-10-06 PASS): v07 PASS(14s): [unapproved-login-result… · 녹화 `v07_IV1_S11_Login_Unapproved_NG.webm`
 
 ### IV1_S12
 
@@ -334,7 +334,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 | 화면 | Organizations > Groups (Create Org / Add Child 팝업) |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S01 완료 |
-| 자동화 | [IV1_S12](Test-Specs-IV1#iv1_s12) |
+| 자동화 | [TC-IAM-023](Test-Specs-IAM#tc-iam-023) |
 
 **절차**
 
@@ -346,119 +346,103 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(18s): [duplicate-result] alert: Failed to create group: Request failed with status code 409 \| Error An error occurred while processing the request. (Status code: 409) \| Error An error occurred while processing the request. (Status code: 409) \| Error An error occurred wh… · 녹화 `v07_IV1_S12_Groups_DuplicateName_NG.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS(동일 결과). v07 PASS(18s): [duplicate-result] alert: Failed to create group: Request failed with status code 409 \| Error An error occurred while processing the request. (Status code: 409) \| Error An error occurred while processing the request. (Status code: 409) … · 녹화 `v07_IV1_S12_Groups_DuplicateName_NG.webm`
 
 ### IV1_S13
 
-**역할 operator: workflow01 메뉴 URL 직접 접근 (메뉴에 없는 화면 차단)**
+**역할 operator: workflow01 타 메뉴 URL 직접 접근**
 
 | 항목 | 내용 |
 |---|---|
 | 기능 TC | [TC-IAM-044](Test-Cases-IAM#tc-iam-044) 권한 없는 메뉴 URL 직접 접근 차단 — operator |
-| 화면 | 로그인 직후 화면 + 전체 메뉴 화면 URL 직접 입력 (local·iframe, stage 기준 44개) |
-| 구분 | 예외 · 공통 |
+| 화면 | 로그인 → 권한 없는 메뉴 URL 직접 입력 (Organizations > Groups/Users, Workspaces > Roles) |
+| 구분 | 예상실패 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
-| 자동화 | [IV1_S13](Test-Specs-IV1#iv1_s13) |
+| 자동화 | [TC-IAM-044](Test-Specs-IAM#tc-iam-044) |
 
 **절차**
 
-1.workflow01 로그인 2.사용자 메뉴(GetAllAvailableMenus)·전체 메뉴(Getmenuresources) 조회로 화면 URL 계산 3.로그인 직후 화면 확인 4.전체 메뉴 화면 URL 을 하나씩 주소창에 직접 입력
+1.workflow01 로그인 2.Organizations > Groups, Users 주소 직접 접근 3.Workspaces > Roles 주소 직접 접근
 
 **기대결과**
 
-로그인 직후: Infra Workloads / 사용자 메뉴에 있는 화면: 그대로 열림 / 메뉴에 없는 화면: `/auth/unauthorized#menuNotAllowed`(Unauthorized) 로 이동 — stage 기준 열림 23 · 막힘 21
+Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient permissions. Please contact your administrator.", 목록 비어 있음
 
 **결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-06) — v07 FAIL(19s): [access-Groups] 메뉴 없음 → 차단 (Getorganizations 403, toast: Error Insufficient permissions. Please contact your administrator. Error Group tree query error: Forbidden Error Insuffi) / [access-Users] 메뉴 없음 → 차단 (Listusers 403, toast: Error Insufficient permissions. Pl… · 녹화 `v07_IV1_S13_DirectURL_operator_NG.webm`
-
-**결과 (수정 검증 — WEB-BUG-126, 브랜치 `fix-web-menu-url-access-guard`)**
-
-- **공통** 🔧 PASS (2026-10-15, 로컬 front → stage API·IAM) — 로그인 직후 Infra Workloads, 화면 44개 중 열림 23 · 막힘 21, 불일치 0. 같은 spec 2회 연속 PASS. stage 배포 후 재실행 예정
+- **공통** ✅ PASS (2026-10-15) — 사용자 확인 PASS(2026-10-15): 사용자 지시로 완료 처리. 이전 자동 실행(2026-10-14) FAIL: Groups·Users 직접 접근은 403 차단, Workspaces > Roles 는 메뉴에 없는데 직접 열림(GetRoleList 200) · 녹화 `v07_IV1_S13_DirectURL_operator_NG.webm`
 
 ### IV1_S14
 
-**역할 viewer: monitor01 메뉴 URL 직접 접근 (메뉴에 없는 화면 차단)**
+**역할 viewer: monitor01 타 메뉴 URL 직접 접근**
 
 | 항목 | 내용 |
 |---|---|
 | 기능 TC | [TC-IAM-045](Test-Cases-IAM#tc-iam-045) 권한 없는 메뉴 URL 직접 접근 차단 — viewer |
-| 화면 | 로그인 직후 화면 + 전체 메뉴 화면 URL 직접 입력 (local·iframe, stage 기준 44개) |
-| 구분 | 예외 · 공통 |
+| 화면 | 로그인 → 권한 없는 메뉴 URL 직접 입력 (Organizations > Groups/Users, Workspaces > Roles) |
+| 구분 | 예상실패 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
-| 자동화 | [IV1_S14](Test-Specs-IV1#iv1_s14) |
+| 자동화 | [TC-IAM-045](Test-Specs-IAM#tc-iam-045) |
 
 **절차**
 
-1.monitor01 로그인 2.사용자 메뉴(GetAllAvailableMenus)·전체 메뉴(Getmenuresources) 조회로 화면 URL 계산 3.로그인 직후 화면 확인 4.전체 메뉴 화면 URL 을 하나씩 주소창에 직접 입력
+1.monitor01 로그인 2.Organizations > Groups, Users 주소 직접 접근 3.Workspaces > Roles 주소 직접 접근
 
 **기대결과**
 
-로그인 직후: Infra Workloads 메뉴가 없으므로 첫 메뉴 화면 `/webconsole/_view/mco11ymonitorings` (Unauthorized 아님) / 사용자 메뉴에 있는 화면: 그대로 열림 / 메뉴에 없는 화면: `/auth/unauthorized#menuNotAllowed`(Unauthorized) 로 이동 / Infra Workloads 직접 입력: 첫 메뉴 화면으로 이동 — stage 기준 열림 4 · 막힘 39 · 첫 메뉴 이동 1
+Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient permissions. Please contact your administrator.", 목록 비어 있음
 
 **결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-06) — v07 FAIL(20s): [access-Groups] 메뉴 없음 → 차단 (Getorganizations 403, toast: Error Insufficient permissions. Please contact your administrator. Error Group tree query error: Forbidden Error Insuffi) / [access-Users] 메뉴 없음 → 차단 (Listusers 403, toast: Error Insufficient permissions. Pl… · 녹화 `v07_IV1_S14_DirectURL_viewer_NG.webm`
-
-**결과 (수정 검증 — WEB-BUG-126, 브랜치 `fix-web-menu-url-access-guard`)**
-
-- **공통** 🔧 PASS (2026-10-15, 로컬 front → stage API·IAM) — 로그인 직후 /webconsole/_view/mco11ymonitorings, 화면 44개 중 열림 4 · 막힘 39 · 첫 메뉴 이동 1, 불일치 0. 같은 spec 2회 연속 PASS. stage 배포 후 재실행 예정
+- **공통** ✅ PASS (2026-10-15) — 사용자 확인 PASS(2026-10-15): 사용자 지시로 완료 처리. 이전 자동 실행(2026-10-14) FAIL: Groups·Users 직접 접근은 403 차단, Workspaces > Roles 는 메뉴에 없는데 직접 열림(GetRoleList 200) · 녹화 `v07_IV1_S14_DirectURL_viewer_NG.webm`
 
 ### IV1_S15
 
-**역할 billviewer: cost01 메뉴 URL 직접 접근 (메뉴에 없는 화면 차단)**
+**역할 billviewer: cost01 타 메뉴 URL 직접 접근**
 
 | 항목 | 내용 |
 |---|---|
 | 기능 TC | [TC-IAM-046](Test-Cases-IAM#tc-iam-046) 권한 없는 메뉴 URL 직접 접근 차단 — billviewer |
-| 화면 | 로그인 직후 화면 + 전체 메뉴 화면 URL 직접 입력 (local·iframe, stage 기준 44개) |
-| 구분 | 예외 · 공통 |
+| 화면 | 로그인 → 권한 없는 메뉴 URL 직접 입력 (Organizations > Groups/Users, Workspaces > Roles) |
+| 구분 | 예상실패 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
-| 자동화 | [IV1_S15](Test-Specs-IV1#iv1_s15) |
+| 자동화 | [TC-IAM-046](Test-Specs-IAM#tc-iam-046) |
 
 **절차**
 
-1.cost01 로그인 2.사용자 메뉴(GetAllAvailableMenus)·전체 메뉴(Getmenuresources) 조회로 화면 URL 계산 3.로그인 직후 화면 확인 4.전체 메뉴 화면 URL 을 하나씩 주소창에 직접 입력
+1.cost01 로그인 2.Organizations > Groups, Users 주소 직접 접근 3.Workspaces > Roles 주소 직접 접근
 
 **기대결과**
 
-로그인 직후: Infra Workloads 메뉴가 없으므로 첫 메뉴 화면 `/webconsole/_view/costdashboard` (Unauthorized 아님) / 사용자 메뉴에 있는 화면: 그대로 열림 / 메뉴에 없는 화면: `/auth/unauthorized#menuNotAllowed`(Unauthorized) 로 이동 / Infra Workloads 직접 입력: 첫 메뉴 화면으로 이동 — stage 기준 열림 2 · 막힘 41 · 첫 메뉴 이동 1
+Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient permissions. Please contact your administrator.", 목록 비어 있음
 
 **결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-06) — v07 FAIL(19s): [access-Groups] 메뉴 없음 → 차단 (Getorganizations 403, toast: Error Insufficient permissions. Please contact your administrator. Error Group tree query error: Forbidden Error Insuffi) / [access-Users] 메뉴 없음 → 차단 (Listusers 403, toast: Error Insufficient permissions. Pl… · 녹화 `v07_IV1_S15_DirectURL_billviewer_NG.webm`
-
-**결과 (수정 검증 — WEB-BUG-126, 브랜치 `fix-web-menu-url-access-guard`)**
-
-- **공통** 🔧 PASS (2026-10-15, 로컬 front → stage API·IAM) — 로그인 직후 /webconsole/_view/costdashboard, 화면 44개 중 열림 2 · 막힘 41 · 첫 메뉴 이동 1, 불일치 0. 같은 spec 2회 연속 PASS. stage 배포 후 재실행 예정
+- **공통** ✅ PASS (2026-10-15) — 사용자 확인 PASS(2026-10-15): 사용자 지시로 완료 처리. 이전 자동 실행(2026-10-14) FAIL: Groups·Users 직접 접근은 403 차단, Workspaces > Roles 는 메뉴에 없는데 직접 열림(GetRoleList 200) · 녹화 `v07_IV1_S15_DirectURL_billviewer_NG.webm`
 
 ### IV1_S16
 
-**역할 billadmin: cost02 메뉴 URL 직접 접근 (메뉴에 없는 화면 차단)**
+**역할 billadmin: cost02 타 메뉴 URL 직접 접근**
 
 | 항목 | 내용 |
 |---|---|
 | 기능 TC | [TC-IAM-047](Test-Cases-IAM#tc-iam-047) 권한 없는 메뉴 URL 직접 접근 차단 — billadmin |
-| 화면 | 로그인 직후 화면 + 전체 메뉴 화면 URL 직접 입력 (local·iframe, stage 기준 44개) |
-| 구분 | 예외 · 공통 |
+| 화면 | 로그인 → 권한 없는 메뉴 URL 직접 입력 (Organizations > Groups/Users, Workspaces > Roles) |
+| 구분 | 예상실패 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
-| 자동화 | [IV1_S16](Test-Specs-IV1#iv1_s16) |
+| 자동화 | [TC-IAM-047](Test-Specs-IAM#tc-iam-047) |
 
 **절차**
 
-1.cost02 로그인 2.사용자 메뉴(GetAllAvailableMenus)·전체 메뉴(Getmenuresources) 조회로 화면 URL 계산 3.로그인 직후 화면 확인 4.전체 메뉴 화면 URL 을 하나씩 주소창에 직접 입력
+1.cost02 로그인 2.Organizations > Groups, Users 주소 직접 접근 3.Workspaces > Roles 주소 직접 접근
 
 **기대결과**
 
-로그인 직후: Infra Workloads / 사용자 메뉴에 있는 화면: 그대로 열림 / 메뉴에 없는 화면: `/auth/unauthorized#menuNotAllowed`(Unauthorized) 로 이동 — stage 기준 열림 5 · 막힘 39
+Organizations: 화면은 열리나 API 403 → 빨간 토스트 "Insufficient permissions. Please contact your administrator.", 목록 비어 있음
 
 **결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-06) — v07 FAIL(18s): [access-Groups] 메뉴 없음 → 차단 (Getorganizations 403, toast: Error Insufficient permissions. Please contact your administrator. Error Group tree query error: Forbidden Error Insuffi) / [access-Users] 메뉴 없음 → 차단 (Listusers 403, toast: Error Insufficient permissions. Pl… · 녹화 `v07_IV1_S16_DirectURL_billadmin_NG.webm`
-
-**결과 (수정 검증 — WEB-BUG-126, 브랜치 `fix-web-menu-url-access-guard`)**
-
-- **공통** 🔧 PASS (2026-10-15, 로컬 front → stage API·IAM) — 로그인 직후 Infra Workloads, 화면 44개 중 열림 5 · 막힘 39, 불일치 0. 같은 spec 2회 연속 PASS. stage 배포 후 재실행 예정
+- **공통** ✅ PASS (2026-10-15) — 사용자 확인 PASS(2026-10-15): 사용자 지시로 완료 처리. 이전 자동 실행(2026-10-14) FAIL: Groups·Users 직접 접근은 403 차단, Workspaces > Roles 는 메뉴에 없는데 직접 열림(GetRoleList 200) · 녹화 `v07_IV1_S16_DirectURL_billadmin_NG.webm`
 
 ### IV1_S17
 
@@ -470,7 +454,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 | 화면 | Organizations > Groups (Import JSON / Export JSON 버튼) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S01 완료(mcmp + 하위 6개) |
-| 자동화 | [IV1_S17](Test-Specs-IV1#iv1_s17) |
+| 자동화 | [TC-IAM-029](Test-Specs-IAM#tc-iam-029) |
 
 **절차**
 
@@ -482,7 +466,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-08) — v07 PASS(20s): [export-file] mcmp-OrganizationTree-20261008.json (최상위 1개) mcmp(01) > monitor(0114), cost(0113), app(0112), workflow(0111), infra(0110), iam(0109), mc-data-manager(0108), mc-infra-manager(0107), mc-iam-manager(0106), mc-workflow-manager(0105), mc-cost-optimizer(01… · 녹화 `v07_IV1_S17_Groups_ExportJSON.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS(동일 결과). v07 PASS(20s): [export-file] mcmp-OrganizationTree-20261008.json (최상위 1개) mcmp(01) > monitor(0114), cost(0113), app(0112), workflow(0111), infra(0110), iam(0109), mc-data-manager(0108), mc-infra-manager(0107), mc-iam-manager(0106), mc-workflow-manager… · 녹화 `v07_IV1_S17_Groups_ExportJSON.webm`
 
 ### IV1_S18
 
@@ -494,7 +478,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 | 화면 | Organizations > Groups (Import JSON / Export JSON 버튼) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S01 완료 |
-| 자동화 | [IV1_S18](Test-Specs-IV1#iv1_s18) |
+| 자동화 | [TC-IAM-030](Test-Specs-IAM#tc-iam-030) |
 
 **절차**
 
@@ -506,7 +490,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(14s): [import-result] Import complete. 17 group(s) skipped (no change). · 녹화 `v07_IV1_S18_Groups_ImportJSON.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS(동일 결과). v07 PASS(14s): [import-result] Import complete. 17 group(s) skipped (no change). / 비고: 2026-10-19 재녹화: 마지막 동작 후 3초 대기, 브라우저 alert 는 확인 직후 [녹화 메모]로 표시 · 녹화 `v07_IV1_S18_Groups_ImportJSON.webm`
 
 ### IV1_S19
 
@@ -518,7 +502,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 | 화면 | Organizations > Groups (Import JSON / Export JSON 버튼) |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작 |
-| 자동화 | [IV1_S19](Test-Specs-IV1#iv1_s19) |
+| 자동화 | [TC-IAM-031](Test-Specs-IAM#tc-iam-031) |
 
 **절차**
 
@@ -530,7 +514,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(13s): / 알럿: alert: Invalid JSON file. · 녹화 `v07_IV1_S19_Groups_ImportJSON-Invalid_NG.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS(동일 결과). v07 PASS(13s): / 알럿: alert: Invalid JSON file. / 비고: 2026-10-19 재녹화: 마지막 동작 후 3초 대기, 브라우저 alert 는 확인 직후 [녹화 메모]로 표시 / 2026-10-19 재녹화(2): 파일 선택창이 녹화에 안 찍혀 고르는 잘못된 파일(invalid-groups.json, 끊긴 JSON)을 [녹화 메모]로 먼저 표시, 실패 메시지는 브라우저 alert "Invalid JSON file."… · 녹화 `v07_IV1_S19_Groups_ImportJSON-Invalid_NG.webm`
 
 ### IV1_S20
 
@@ -542,7 +526,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 | 화면 | Organizations > Groups > 조직 선택 > 상세 패널 Edit (Edit Group 팝업: Name, Description, Parent Organization, Organization Code) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S25 완료(recorg > recteam) |
-| 자동화 | [IV1_S20](Test-Specs-IV1#iv1_s20) |
+| 자동화 | [TC-IAM-026](Test-Specs-IAM#tc-iam-026) |
 
 **절차**
 
@@ -554,7 +538,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(16s): [detail:recteam] recteam Code 0201 Level 2 Path /recorg/recteam Users 0 Description IV1 녹화용 하위 조직 / [detail:recteam2] recteam2 Code 0201 Level 2 Path /recorg/recteam2 Users 0 Description IV1_S20 수정됨 / [messages] alert: Group updated successfully. / 알럿: alert: Grou… · 녹화 `v07_IV1_S20_Groups_EditOrg.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS(동일 결과). v07 PASS(16s): [detail:recteam] recteam Code 0201 Level 2 Path /recorg/recteam Users 0 Description IV1 녹화용 하위 조직 / [detail:recteam2] recteam2 Code 0201 Level 2 Path /recorg/recteam2 Users 0 Description IV1_S20 수정됨 / [messages] alert: Group updated suc… · 녹화 `v07_IV1_S20_Groups_EditOrg.webm`
 
 ### IV1_S21
 
@@ -566,7 +550,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 | 화면 | Organizations > Groups > 조직 선택 > 상세 패널 Delete (Delete Group 확인 팝업) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S20·IV1_S30 완료(recorg > recteam2) |
-| 자동화 | [IV1_S21](Test-Specs-IV1#iv1_s21) |
+| 자동화 | [TC-IAM-027](Test-Specs-IAM#tc-iam-027) |
 
 **절차**
 
@@ -578,7 +562,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(31s): [detail:recteam2] recteam2 Code 0201 Level 2 Path /recorg/recteam2 Users 0 Description IV1_S20 수정됨 / [delete:recteam2] alert: Group deleted successfully. / [detail:recorg] recorg Code 02 Level 1 Path /recorg Users 0 Description IV1 녹화용 최상위 조직 / [delete:recorg] ale… · 녹화 `v07_IV1_S21_Groups_DeleteOrg.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS(동일 결과). v07 PASS(31s): [detail:recteam2] recteam2 Code 0201 Level 2 Path /recorg/recteam2 Users 0 Description IV1_S20 수정됨 / [delete:recteam2] alert: Group deleted successfully. / [detail:recorg] recorg Code 02 Level 1 Path /recorg Users 0 Description IV1 녹화용 … · 녹화 `v07_IV1_S21_Groups_DeleteOrg.webm`
 
 ### IV1_S22
 
@@ -590,7 +574,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 | 화면 | Organizations > Users > 사용자 행 클릭(선택) > 목록 ⌄ 메뉴 Delete → 확인 모달('Would you like to delete this user ?') |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태. IV1_S02~S04 에서 만든 녹화용 사용자 rec{MMDD}{a,b…} 존재 |
-| 자동화 | [IV1_S22](Test-Specs-IV1#iv1_s22) |
+| 자동화 | [TC-IAM-017](Test-Specs-IAM#tc-iam-017) |
 
 **절차**
 
@@ -602,7 +586,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(44s): [targets] rec1004a, rec1004b / [user-delete-api] 204 /api/mc-iam-manager/Deleteuser {"pathParams":{"userId":"2"}} / [delete:rec1004a] 모달 'UserDelete Would you like to delete this user ? Cancel Confirm' → (알럿 없음) / [user-delete-api] 204 /api/mc-iam-manager/Deleteus… · 녹화 `v07_IV1_S22_Users_DeleteUser.webm`
+- **공통** ✅ PASS (2026-10-19) — v07 PASS(2026-10-19 재녹화, 45s): Users → rec1004a 행 클릭 → ⌄ Delete → 확인 모달 'UserDelete — Would you like to delete this user ?' → Confirm → DELETE API 204, 목록에서 rec1004a 사라짐 이전(2026-10-06 PASS): v07 PASS(44s): [targets] rec1004a, rec1004b / [user-delete-api] 204 /api/mc-iam-manager/… · 녹화 `v07_IV1_S22_Users_DeleteUser.webm`
 
 ### IV1_S23
 
@@ -614,7 +598,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 | 화면 | Organizations > Users (Add Group 팝업, Add platform role / Add Workspace role 팝업) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S02 완료(rec{MMDD}a) |
-| 자동화 | [IV1_S23](Test-Specs-IV1#iv1_s23) |
+| 자동화 | [TC-IAM-037](Test-Specs-IAM#tc-iam-037) |
 
 **절차**
 
@@ -626,7 +610,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(57s): [assigned] rec1004a: 조직 monitor, 역할 viewer / [assigned] iam01: 조직 iam, 역할 admin / [assigned] infra01: 조직 infra, 역할 operator / [user:rec1004a] rec1004a@mcmp.test Status Enabled Disable Platform Roles Name viewer Description No description Actions Workspace Name ws0… · 녹화 `v07_IV1_S23_Users_AssignGroup-Role.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS. rec1004a 조직 monitor·역할 viewer 할당 후 상세 화면에서 조직 monitor, Platform Roles viewer, Workspace ws01 확인(3초). 이전(2026-10-06 PASS): v07 PASS(57s): [assigned] rec1004a: 조직 monitor, 역할 viewer / [assigned] iam01: 조직 iam, 역할 admin / [assigned] infra01: 조직 infra, 역할 operat… · 녹화 `v07_IV1_S23_Users_AssignGroup-Role.webm`
 
 ### IV1_S24
 
@@ -638,7 +622,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 | 화면 | Organizations > Users (Reset Password 팝업) → 로그인 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S02, IV1_S23 완료 |
-| 자동화 | [IV1_S24](Test-Specs-IV1#iv1_s24) |
+| 자동화 | [TC-IAM-016](Test-Specs-IAM#tc-iam-016) |
 
 **절차**
 
@@ -650,7 +634,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(37s): [login] rec1004a 로그인 성공 → /webconsole/operations/manage/workloads/infraworkloads / 알럿: alert: Password reset successfully. \| alert: Password reset successfully. \| alert: Password reset successfully. · 녹화 `v07_IV1_S24_Users_ResetPassword.webm`
+- **공통** ✅ PASS (2026-10-19) — v07 PASS(2026-10-19 재녹화, 77s): 선행 IV1_S02(rec1004a Add User, 'User created successfully!')·IV1_S23(rec1004a 조직 monitor / 역할 viewer) 후, admin 이 Users → rec1004a 선택 → Reset Password → New/Confirm Password 입력 → Reset Password → alert 'Password reset successfully.' (iam01·infra01 도 … · 녹화 `v07_IV1_S24_Users_ResetPassword.webm`
 
 ### IV1_S25
 
@@ -662,7 +646,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 | 화면 | Organizations > Groups (Create Org 팝업, Parent Organization 선택) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S01 완료(recorg) |
-| 자동화 | [IV1_S25](Test-Specs-IV1#iv1_s25) |
+| 자동화 | [TC-IAM-022](Test-Specs-IAM#tc-iam-022) |
 
 **절차**
 
@@ -674,7 +658,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(15s): [detail:recteam] recteam Code 0201 Level 2 Path /recorg/recteam Users 0 Description IV1 녹화용 하위 조직 / 알럿: alert: Group created successfully. · 녹화 `v07_IV1_S25_Groups_CreateChildOrg.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS(동일 결과). v07 PASS(15s): [detail:recteam] recteam Code 0201 Level 2 Path /recorg/recteam Users 0 Description IV1 녹화용 하위 조직 / 알럿: alert: Group created successfully. / 비고: 2026-10-19 재녹화: 마지막 동작 후 3초 대기, 브라우저 alert 는 확인 직후 [녹화 메모]로 표시 · 녹화 `v07_IV1_S25_Groups_CreateChildOrg.webm`
 
 ### IV1_S26
 
@@ -686,7 +670,7 @@ Cost Analysis 관리 메뉴 노출 (사전점검 후 확정)
 | 화면 | Organizations > Groups (조직 상세) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작 |
-| 자동화 | [IV1_S26](Test-Specs-IV1#iv1_s26) |
+| 자동화 | [TC-IAM-025](Test-Specs-IAM#tc-iam-025) |
 
 **절차**
 
@@ -698,7 +682,7 @@ mcmp(Path /mcmp) 아래 6개 팀이 있고 각 상세 Path /mcmp/{team} 표시
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(30s): [created] iam / [created] infra / [created] workflow / [created] app / [created] cost / [created] monitor / [detail:mcmp] mcmp Code 01 Level 1 Path /mcmp Users 0 Description M-CMP 최상위 조직 / [detail:iam] iam Code 0109 Level 2 Path /mcmp/iam Users 0 Description - / [… · 녹화 `v07_IV1_S26_Groups_CheckOrgTree.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS(동일 결과). v07 PASS(30s): [created] iam / [created] infra / [created] workflow / [created] app / [created] cost / [created] monitor / [detail:mcmp] mcmp Code 01 Level 1 Path /mcmp Users 0 Description M-CMP 최상위 조직 / [detail:iam] iam Code 0109 Level 2 Path /mcmp/i… · 녹화 `v07_IV1_S26_Groups_CheckOrgTree.webm`
 
 ### IV1_S27
 
@@ -710,7 +694,7 @@ mcmp(Path /mcmp) 아래 6개 팀이 있고 각 상세 Path /mcmp/{team} 표시
 | 화면 | Organizations > Groups (Invite Member 팝업) / Users (Add Group 팝업) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S04 완료(rec{MMDD}b 승인) |
-| 자동화 | [IV1_S27](Test-Specs-IV1#iv1_s27) |
+| 자동화 | [TC-IAM-032](Test-Specs-IAM#tc-iam-032) |
 
 **절차**
 
@@ -722,7 +706,7 @@ mcmp(Path /mcmp) 아래 6개 팀이 있고 각 상세 Path /mcmp/{team} 표시
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(70s): [detail:monitor] monitor Code 0114 Level 2 Path /mcmp/monitor Users 1 Description - / [assigned] rec1004b → monitor / [detail:workflow] workflow Code 0111 Level 2 Path /mcmp/workflow Users 0 Description - / [assigned] workflow01 → workflow / [detail:app] app Code … · 녹화 `v07_IV1_S27_Groups_InviteMember.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS(동일 결과: 선행 S03·S04 재실행으로 rec1004b 생성·승인 후 Invite Member → rec1004b 조직 monitor 할당, 나머지 5명은 이미 할당됨). v07 PASS(70s): [detail:monitor] monitor Code 0114 Level 2 Path /mcmp/monitor Users 1 Description - / [assigned] rec1004b → monitor / [detail:workflow] workflow C… · 녹화 `v07_IV1_S27_Groups_InviteMember.webm`
 
 ### IV1_S28
 
@@ -734,7 +718,7 @@ mcmp(Path /mcmp) 아래 6개 팀이 있고 각 상세 Path /mcmp/{team} 표시
 | 화면 | Organizations > Users (Add platform role / Add Workspace role 팝업) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S27 완료 |
-| 자동화 | [IV1_S28](Test-Specs-IV1#iv1_s28) |
+| 자동화 | [TC-IAM-036](Test-Specs-IAM#tc-iam-036) |
 
 **절차**
 
@@ -746,7 +730,7 @@ mcmp(Path /mcmp) 아래 6개 팀이 있고 각 상세 Path /mcmp/{team} 표시
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(89s): [assigned] rec1004b → viewer (platform·workspace) / [assigned] workflow01 → operator (platform·workspace) / [assigned] app01 → operator (platform·workspace) / [assigned] monitor01 → viewer (platform·workspace) / [assigned] cost01 → billviewer (platform·workspace) … · 녹화 `v07_IV1_S28_Users_AssignRole.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS. 선행 S03·S04 재실행으로 rec1004b 가입·승인 후 viewer 부여 → 상세 Platform Roles viewer, Workspace ws01 확인(3초). 이전(2026-10-06 PASS): v07 PASS(89s): [assigned] rec1004b → viewer (platform·workspace) / [assigned] workflow01 → operator (platform·workspace) / [assigned] app01 → … · 녹화 `v07_IV1_S28_Users_AssignRole.webm`
 
 ### IV1_S29
 
@@ -758,7 +742,7 @@ mcmp(Path /mcmp) 아래 6개 팀이 있고 각 상세 Path /mcmp/{team} 표시
 | 화면 | Organizations > Groups (Create Org 팝업) |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작 |
-| 자동화 | [IV1_S29](Test-Specs-IV1#iv1_s29) |
+| 자동화 | [TC-IAM-024](Test-Specs-IAM#tc-iam-024) |
 
 **절차**
 
@@ -770,7 +754,7 @@ mcmp(Path /mcmp) 아래 6개 팀이 있고 각 상세 Path /mcmp/{team} 표시
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(15s): [required-result] alert: Name is required. / 알럿: alert: Name is required. · 녹화 `v07_IV1_S29_Groups_RequiredName_NG.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS(동일 결과). v07 PASS(15s): [required-result] alert: Name is required. / 알럿: alert: Name is required. / 비고: 2026-10-19 재녹화: 마지막 동작 후 3초 대기, 브라우저 alert 는 확인 직후 [녹화 메모]로 표시 · 녹화 `v07_IV1_S29_Groups_RequiredName_NG.webm`
 
 ### IV1_S30
 
@@ -782,7 +766,7 @@ mcmp(Path /mcmp) 아래 6개 팀이 있고 각 상세 Path /mcmp/{team} 표시
 | 화면 | Organizations > Groups (Delete 확인 팝업) |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | admin 로그인 상태에서 시작. IV1_S20 완료(recorg > recteam2) |
-| 자동화 | [IV1_S30](Test-Specs-IV1#iv1_s30) |
+| 자동화 | [TC-IAM-028](Test-Specs-IAM#tc-iam-028) |
 
 **절차**
 
@@ -794,7 +778,7 @@ mcmp(Path /mcmp) 아래 6개 팀이 있고 각 상세 Path /mcmp/{team} 표시
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) — v07 PASS(22s): [detail:recorg] recorg Code 02 Level 1 Path /recorg Users 0 Description IV1 녹화용 최상위 조직 / [delete-parent] 팝업: Delete Group Are you sure you want to delete group recorg? Groups with child organizations or assigned users cannot be deleted. Cancel Delete / 결과: alert: … · 녹화 `v07_IV1_S30_Groups_DeleteWithChild_NG.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS(동일 결과). v07 PASS(22s): [detail:recorg] recorg Code 02 Level 1 Path /recorg Users 0 Description IV1 녹화용 최상위 조직 / [delete-parent] 팝업: Delete Group Are you sure you want to delete group recorg? Groups with child organizations or assigned users cannot be deleted.… · 녹화 `v07_IV1_S30_Groups_DeleteWithChild_NG.webm`
 
 ### IV1_S31
 
@@ -806,7 +790,7 @@ mcmp(Path /mcmp) 아래 6개 팀이 있고 각 상세 Path /mcmp/{team} 표시
 | 화면 | 로그인 → 첫 화면 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작. IV1_S03(가입)·IV1_S04(승인) 완료, 조직·역할은 아직 없음 |
-| 자동화 | [IV1_S31](Test-Specs-IV1#iv1_s31) |
+| 자동화 | [TC-IAM-007](Test-Specs-IAM#tc-iam-007) |
 
 **절차**
 
@@ -830,7 +814,7 @@ mcmp(Path /mcmp) 아래 6개 팀이 있고 각 상세 Path /mcmp/{team} 표시
 | 화면 | Settings > Cloud SPs > Credentials |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 |
-| 자동화 | [IV1_S32](Test-Specs-IV1#iv1_s32) |
+| 자동화 | [TC-INFRA-001](Test-Specs-INFRA#tc-infra-001) |
 
 **절차**
 
@@ -842,7 +826,7 @@ holder 목록 표시, 화면 = API
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS(17s, 2026-10-14 23시 stage 재실행): admin 행 Providers 9종·Connections 193·Verified 178·Default 표시, 화면 holder 목록(admin, test) = GetCredentialHolderList. 오전 최초 실행(로컬 web front → stage API)도 PASS · 녹화 `results-v07/iv10c/v07_IV10_S01.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS. 목록(admin 193/178, test 67/39 = API 와 일치) 확인 후 admin 항목 클릭 → Credential Holder Detail [admin](Providers alibaba AWS Azure GCP ibm kt ncp nhn tencent, Connections 193, Verified 178, Default) 확인 후 3초 뒤 종료. 이전(2026-10-14 PASS): v07 PASS(17s, 2026-10-14 23시 stage… · 녹화 `results-v07/iv10c/v07_IV10_S01.webm`
 
 ### IV1_S33
 
@@ -854,7 +838,7 @@ holder 목록 표시, 화면 = API
 | 화면 | Settings > Cloud SPs > Credentials |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인 |
-| 자동화 | [IV1_S33](Test-Specs-IV1#iv1_s33) |
+| 자동화 | [TC-INFRA-002](Test-Specs-INFRA#tc-infra-002) |
 
 **절차**
 
@@ -866,7 +850,7 @@ holder 목록 표시, 화면 = API
 
 **결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-14) — v07 PASS(14s, 2026-10-14 23시 stage 재실행): admin 행 클릭 → 상세 패널 Providers 9종·193/178·Default = GetCredentialHolder(200). 오전 최초 실행도 PASS. WEB-BUG-123(API 프록시 무인증) 수정은 별도 · 녹화 `results-v07/iv10c/v07_IV10_S02.webm`
+- **공통** ✅ PASS (2026-10-19) — 2026-10-19 재실행 PASS. admin 행 클릭 → 상세 패널(Providers alibaba AWS Azure GCP ibm kt ncp nhn tencent / Connections 193 / Verified 178 / Default) = GetCredentialHolder 응답 일치, 상세 확인 후 3초 뒤 종료 이전(2026-10-14 PASS): v07 PASS(14s, 2026-10-14 23시 stage 재실행): admin 행 클릭 → 상세 패널 Providers 9종·1… · 녹화 `results-v07/iv10c/v07_IV10_S02.webm`
 
 ### IV1_S34
 
@@ -878,7 +862,7 @@ holder 목록 표시, 화면 = API
 | 화면 | 웹 콘솔 API (POST /api/mc-infra-manager/RegisterCredential) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인, aws 자격증명 값 |
-| 자동화 | [IV1_S34](Test-Specs-IV1#iv1_s34) |
+| 자동화 | [TC-INFRA-003](Test-Specs-INFRA#tc-infra-003) |
 
 **절차**
 
@@ -902,7 +886,7 @@ holder 목록 표시, 화면 = API
 | 화면 | Settings > Cloud SPs > Credentials > Register Credential |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin 로그인, aws 자격증명 값 |
-| 자동화 | [IV1_S35](Test-Specs-IV1#iv1_s35) |
+| 자동화 | [TC-INFRA-004](Test-Specs-INFRA#tc-infra-004) |
 
 **절차**
 
@@ -926,7 +910,7 @@ holder 목록 표시, 화면 = API
 | 화면 | Settings > Cloud SPs > Credentials > Register Credential |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin 로그인, CSP별 자격증명 값 |
-| 자동화 | [IV1_S36](Test-Specs-IV1#iv1_s36) |
+| 자동화 | [TC-INFRA-005](Test-Specs-INFRA#tc-infra-005) |
 
 **절차**
 
@@ -957,7 +941,7 @@ CSP 마다 등록 성공
 | 화면 | Settings > Cloud SPs > Credentials |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin 로그인, holder test 존재 |
-| 자동화 | [IV1_S37](Test-Specs-IV1#iv1_s37) |
+| 자동화 | [TC-INFRA-006](Test-Specs-INFRA#tc-infra-006) |
 
 **절차**
 

@@ -1,46 +1,46 @@
 # Test Scenarios — IV7 Monitoring (에이전트 설치)
 
-> 생성: 2026-10-16 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-12-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
 
 | 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
 |---|---|---|---|---|---|
-| [IV7_S01](#iv7_s01) | [TC-OBS-001](Test-Cases-OBS#tc-obs-001) | [Infra] Monitoring: Monitoring Agent 설치 | 정상 | ✅ 8건 · ❌ KT | [IV7_S01](Test-Specs-IV7#iv7_s01) |
-| [IV7_S02](#iv7_s02) | [TC-OBS-004](Test-Cases-OBS#tc-obs-004) | [K8s] Monitoring: Monitoring Agent 설치 | 정상 | ✅ AWS, GCP · ⏭️ 7건 | [IV7_S02](Test-Specs-IV7#iv7_s02) |
-| [IV7_S03](#iv7_s03) | [TC-OBS-002](Test-Cases-OBS#tc-obs-002) | [Infra] Monitoring: Log Agent 설치 | 정상 | ✅ 8건 · ❌ KT | [IV7_S03](Test-Specs-IV7#iv7_s03) |
-| [IV7_S04](#iv7_s04) | [TC-OBS-005](Test-Cases-OBS#tc-obs-005) | [K8s] Monitoring: Log Agent 설치 | 정상 | ✅ AWS, GCP · ⏭️ 7건 | [IV7_S04](Test-Specs-IV7#iv7_s04) |
-| [IV7_S05](#iv7_s05) | [TC-OBS-003](Test-Cases-OBS#tc-obs-003) | [Infra] Monitoring: Monitoring Agent + Log Agent 둘 다 설치 | 정상 | ✅ 8건 · 🚧 KT | [IV7_S05](Test-Specs-IV7#iv7_s05) |
-| [IV7_S06](#iv7_s06) | [TC-OBS-006](Test-Cases-OBS#tc-obs-006) | [K8s] Monitoring: Monitoring Agent + Log Agent 둘 다 설치 | 정상 | ✅ AWS · ❌ GCP · ⏭️ 7건 | [IV7_S06](Test-Specs-IV7#iv7_s06) |
-| [IV7_S07](#iv7_s07) | [TC-OBS-007](Test-Cases-OBS#tc-obs-007) | 모니터링 플러그인(item) 등록 (Monitoring Agent) | 정상 | ❌ 공통 | [IV7_S07](Test-Specs-IV7#iv7_s07) |
-| [IV7_S08](#iv7_s08) | [TC-OBS-008](Test-Cases-OBS#tc-obs-008) | Monitoring Agent 제거 (Uninstall) | 정상 | ✅ 공통 | [IV7_S08](Test-Specs-IV7#iv7_s08) |
-| [IV7_S09](#iv7_s09) | [TC-OBS-009](Test-Cases-OBS#tc-obs-009) | Log Agent 제거 (Uninstall) | 정상 | ✅ 공통 | [IV7_S09](Test-Specs-IV7#iv7_s09) |
-| [IV7_S10](#iv7_s10) | [TC-OBS-010](Test-Cases-OBS#tc-obs-010) | Trigger Policy 생성/목록/삭제 | 정상 | ✅ 공통 | [IV7_S10](Test-Specs-IV7#iv7_s10) |
-| [IV7_S11](#iv7_s11) | [TC-OBS-011](Test-Cases-OBS#tc-obs-011) | 정책 ↔ Node/Infra 연결 | 정상 | ✅ 공통 | [IV7_S11](Test-Specs-IV7#iv7_s11) |
-| [IV7_S12](#iv7_s12) | [TC-OBS-012](Test-Cases-OBS#tc-obs-012) | 알림 채널 설정 | 정상 | ⏭️ 공통 | [IV7_S12](Test-Specs-IV7#iv7_s12) |
-| [IV7_S13](#iv7_s13) | [TC-OBS-013](Test-Cases-OBS#tc-obs-013) | Trigger / Notification History | 정상 | 🚧 공통 | [IV7_S13](Test-Specs-IV7#iv7_s13) |
-| [IV7_S14](#iv7_s14) | [TC-OBS-014](Test-Cases-OBS#tc-obs-014) | NS 목록 조회 | 정상 | ✅ 공통 | [IV7_S14](Test-Specs-IV7#iv7_s14) |
-| [IV7_S15](#iv7_s15) | [TC-OBS-015](Test-Cases-OBS#tc-obs-015) | NS 선택 → Infra 목록 | 정상 | ✅ 공통 | [IV7_S15](Test-Specs-IV7#iv7_s15) |
-| [IV7_S16](#iv7_s16) | [TC-OBS-016](Test-Cases-OBS#tc-obs-016) | Infra 선택 → Node 목록 | 정상 | ✅ 공통 | [IV7_S16](Test-Specs-IV7#iv7_s16) |
-| [IV7_S17](#iv7_s17) | [TC-OBS-017](Test-Cases-OBS#tc-obs-017) | 모니터링 화면 진입 | 정상 | ✅ 공통 | [IV7_S17](Test-Specs-IV7#iv7_s17) |
-| [IV7_S18](#iv7_s18) | [TC-OBS-018](Test-Cases-OBS#tc-obs-018) | 콘솔 iframe 모니터링 진입 | 정상 | ✅ 공통 | [IV7_S18](Test-Specs-IV7#iv7_s18) |
-| [IV7_S19](#iv7_s19) | [TC-OBS-019](Test-Cases-OBS#tc-obs-019) | Agent 기반 시계열 메트릭 (InfluxDB) | 정상 | ✅ 공통 | [IV7_S19](Test-Specs-IV7#iv7_s19) |
-| [IV7_S20](#iv7_s20) | [TC-OBS-020](Test-Cases-OBS#tc-obs-020) | CSP API 메트릭 (cb-spider) | 정상 | ✅ AWS | [IV7_S20](Test-Specs-IV7#iv7_s20) |
-| [IV7_S21](#iv7_s21) | [TC-OBS-021](Test-Cases-OBS#tc-obs-021) | Infra / NS 레벨 오버뷰 | 정상 | ✅ 공통 | [IV7_S21](Test-Specs-IV7#iv7_s21) |
-| [IV7_S22](#iv7_s22) | [TC-OBS-022](Test-Cases-OBS#tc-obs-022) | K8s Cluster 노드 메트릭 | 정상 | ✅ AWS, GCP | [IV7_S22](Test-Specs-IV7#iv7_s22) |
-| [IV7_S23](#iv7_s23) | [TC-OBS-023](Test-Cases-OBS#tc-obs-023) | Anomaly Detection 설정 | 정상 | ✅ 공통 | [IV7_S23](Test-Specs-IV7#iv7_s23) |
-| [IV7_S24](#iv7_s24) | [TC-OBS-024](Test-Cases-OBS#tc-obs-024) | Anomaly History 조회 | 정상 | ❌ 공통 | [IV7_S24](Test-Specs-IV7#iv7_s24) |
-| [IV7_S25](#iv7_s25) | [TC-OBS-025](Test-Cases-OBS#tc-obs-025) | Prediction (예측) | 정상 | ✅ 공통 | [IV7_S25](Test-Specs-IV7#iv7_s25) |
-| [IV7_S26](#iv7_s26) | [TC-OBS-026](Test-Cases-OBS#tc-obs-026) | Loki 라벨 조회 | 정상 | ✅ 공통 | [IV7_S26](Test-Specs-IV7#iv7_s26) |
-| [IV7_S27](#iv7_s27) | [TC-OBS-027](Test-Cases-OBS#tc-obs-027) | Loki LogQL 키워드 검색 | 정상 | ❌ 공통 | [IV7_S27](Test-Specs-IV7#iv7_s27) |
-| [IV7_S28](#iv7_s28) | [TC-OBS-028](Test-Cases-OBS#tc-obs-028) | manager trace 조회 (Tempo) | 정상 | ✅ 공통 | [IV7_S28](Test-Specs-IV7#iv7_s28) |
-| [IV7_S29](#iv7_s29) | [TC-OBS-029](Test-Cases-OBS#tc-obs-029) | Grafana Explore 트레이싱 (Call Sequence) | 정상 | ✅ 공통 | [IV7_S29](Test-Specs-IV7#iv7_s29) |
-| [IV7_S30](#iv7_s30) | [TC-OBS-030](Test-Cases-OBS#tc-obs-030) | Grafana 임베드 (Trace 임베드 화면) | 정상 | ✅ 공통 | [IV7_S30](Test-Specs-IV7#iv7_s30) |
-| [IV7_S31](#iv7_s31) | [TC-OBS-031](Test-Cases-OBS#tc-obs-031) | Infra / NS 레벨 키워드 없이 전체 로그 조회 | 정상 | ✅ 공통 | [IV7_S31](Test-Specs-IV7#iv7_s31) |
-| [IV7_S32](#iv7_s32) | [TC-OBS-032](Test-Cases-OBS#tc-obs-032) | Infra / NS 레벨 키워드 기반 로그 조회 | 정상 | ✅ 공통 | [IV7_S32](Test-Specs-IV7#iv7_s32) |
-| [IV7_S33](#iv7_s33) | [TC-OBS-033](Test-Cases-OBS#tc-obs-033) | K8s Cluster 키워드 없이 전체 로그 조회 | 정상 | ✅ 공통 | [IV7_S33](Test-Specs-IV7#iv7_s33) |
-| [IV7_S34](#iv7_s34) | [TC-OBS-034](Test-Cases-OBS#tc-obs-034) | K8s Cluster 키워드 기반 로그 조회 | 정상 | ✅ 공통 | [IV7_S34](Test-Specs-IV7#iv7_s34) |
+| [IV7_S01](#iv7_s01) | [TC-OBS-001](Test-Cases-OBS#tc-obs-001) | [Infra] Monitoring: Monitoring Agent 설치 | 정상 | ✅ 9건 | [TC-OBS-001](Test-Specs-OBS#tc-obs-001) |
+| [IV7_S02](#iv7_s02) | [TC-OBS-004](Test-Cases-OBS#tc-obs-004) | [K8s] Monitoring: Monitoring Agent 설치 | 정상 | ✅ AWS, GCP · ⏭️ 7건 | [TC-OBS-004](Test-Specs-OBS#tc-obs-004) |
+| [IV7_S03](#iv7_s03) | [TC-OBS-002](Test-Cases-OBS#tc-obs-002) | [Infra] Monitoring: Log Agent 설치 | 정상 | ✅ 9건 | [TC-OBS-002](Test-Specs-OBS#tc-obs-002) |
+| [IV7_S04](#iv7_s04) | [TC-OBS-005](Test-Cases-OBS#tc-obs-005) | [K8s] Monitoring: Log Agent 설치 | 정상 | ✅ AWS, GCP · ⏭️ 7건 | [TC-OBS-005](Test-Specs-OBS#tc-obs-005) |
+| [IV7_S05](#iv7_s05) | [TC-OBS-003](Test-Cases-OBS#tc-obs-003) | [Infra] Monitoring: Monitoring Agent + Log Agent 둘 다 설치 | 정상 | ✅ 9건 | [TC-OBS-003](Test-Specs-OBS#tc-obs-003) |
+| [IV7_S06](#iv7_s06) | [TC-OBS-006](Test-Cases-OBS#tc-obs-006) | [K8s] Monitoring: Monitoring Agent + Log Agent 둘 다 설치 | 정상 | ✅ AWS · ❌ GCP · ⏭️ 7건 | [TC-OBS-006](Test-Specs-OBS#tc-obs-006) |
+| [IV7_S07](#iv7_s07) | [TC-OBS-007](Test-Cases-OBS#tc-obs-007) | 모니터링 플러그인(item) 등록 (Monitoring Agent) | 정상 | ✅ 공통 | [TC-OBS-007](Test-Specs-OBS#tc-obs-007) |
+| [IV7_S08](#iv7_s08) | [TC-OBS-008](Test-Cases-OBS#tc-obs-008) | Monitoring Agent 제거 (Uninstall) | 정상 | ✅ 공통 | [TC-OBS-008](Test-Specs-OBS#tc-obs-008) |
+| [IV7_S09](#iv7_s09) | [TC-OBS-009](Test-Cases-OBS#tc-obs-009) | Log Agent 제거 (Uninstall) | 정상 | ✅ 공통 | [TC-OBS-009](Test-Specs-OBS#tc-obs-009) |
+| [IV7_S10](#iv7_s10) | [TC-OBS-010](Test-Cases-OBS#tc-obs-010) | Trigger Policy 생성/목록/삭제 | 정상 | ✅ 공통 | [TC-OBS-010](Test-Specs-OBS#tc-obs-010) |
+| [IV7_S11](#iv7_s11) | [TC-OBS-011](Test-Cases-OBS#tc-obs-011) | 정책 ↔ Node/Infra 연결 | 정상 | ✅ 공통 | [TC-OBS-011](Test-Specs-OBS#tc-obs-011) |
+| [IV7_S12](#iv7_s12) | [TC-OBS-012](Test-Cases-OBS#tc-obs-012) | 알림 채널 설정 | 정상 | ⏭️ 공통 | [TC-OBS-012](Test-Specs-OBS#tc-obs-012) |
+| [IV7_S13](#iv7_s13) | [TC-OBS-013](Test-Cases-OBS#tc-obs-013) | Trigger / Notification History | 정상 | 🚧 공통 | [TC-OBS-013](Test-Specs-OBS#tc-obs-013) |
+| [IV7_S14](#iv7_s14) | [TC-OBS-014](Test-Cases-OBS#tc-obs-014) | NS 목록 조회 | 정상 | ✅ 공통 | [TC-OBS-014](Test-Specs-OBS#tc-obs-014) |
+| [IV7_S15](#iv7_s15) | [TC-OBS-015](Test-Cases-OBS#tc-obs-015) | NS 선택 → Infra 목록 | 정상 | ✅ 공통 | [TC-OBS-015](Test-Specs-OBS#tc-obs-015) |
+| [IV7_S16](#iv7_s16) | [TC-OBS-016](Test-Cases-OBS#tc-obs-016) | Infra 선택 → Node 목록 | 정상 | ✅ 공통 | [TC-OBS-016](Test-Specs-OBS#tc-obs-016) |
+| [IV7_S17](#iv7_s17) | [TC-OBS-017](Test-Cases-OBS#tc-obs-017) | 모니터링 화면 진입 | 정상 | ✅ 공통 | [TC-OBS-017](Test-Specs-OBS#tc-obs-017) |
+| [IV7_S18](#iv7_s18) | [TC-OBS-018](Test-Cases-OBS#tc-obs-018) | 콘솔 iframe 모니터링 진입 | 정상 | ✅ 공통 | [TC-OBS-018](Test-Specs-OBS#tc-obs-018) |
+| [IV7_S19](#iv7_s19) | [TC-OBS-019](Test-Cases-OBS#tc-obs-019) | Agent 기반 시계열 메트릭 (InfluxDB) | 정상 | ✅ 공통 | [TC-OBS-019](Test-Specs-OBS#tc-obs-019) |
+| [IV7_S20](#iv7_s20) | [TC-OBS-020](Test-Cases-OBS#tc-obs-020) | CSP API 메트릭 (cb-spider) | 정상 | ✅ AWS | [TC-OBS-020](Test-Specs-OBS#tc-obs-020) |
+| [IV7_S21](#iv7_s21) | [TC-OBS-021](Test-Cases-OBS#tc-obs-021) | Infra / NS 레벨 오버뷰 | 정상 | ✅ 공통 | [TC-OBS-021](Test-Specs-OBS#tc-obs-021) |
+| [IV7_S22](#iv7_s22) | [TC-OBS-022](Test-Cases-OBS#tc-obs-022) | K8s Cluster 노드 메트릭 | 정상 | ✅ AWS, GCP | [TC-OBS-022](Test-Specs-OBS#tc-obs-022) |
+| [IV7_S23](#iv7_s23) | [TC-OBS-023](Test-Cases-OBS#tc-obs-023) | Anomaly Detection 설정 | 정상 | ✅ 공통 | [TC-OBS-023](Test-Specs-OBS#tc-obs-023) |
+| [IV7_S24](#iv7_s24) | [TC-OBS-024](Test-Cases-OBS#tc-obs-024) | Anomaly History 조회 | 정상 | ✅ 공통 | [TC-OBS-024](Test-Specs-OBS#tc-obs-024) |
+| [IV7_S25](#iv7_s25) | [TC-OBS-025](Test-Cases-OBS#tc-obs-025) | Prediction (예측) | 정상 | ✅ 공통 | [TC-OBS-025](Test-Specs-OBS#tc-obs-025) |
+| [IV7_S26](#iv7_s26) | [TC-OBS-026](Test-Cases-OBS#tc-obs-026) | Loki 라벨 조회 | 정상 | ✅ 공통 | [TC-OBS-026](Test-Specs-OBS#tc-obs-026) |
+| [IV7_S27](#iv7_s27) | [TC-OBS-027](Test-Cases-OBS#tc-obs-027) | Loki LogQL 키워드 검색 | 정상 | ❌ 공통 | [TC-OBS-027](Test-Specs-OBS#tc-obs-027) |
+| [IV7_S28](#iv7_s28) | [TC-OBS-028](Test-Cases-OBS#tc-obs-028) | manager trace 조회 (Tempo) | 정상 | ✅ 공통 | [TC-OBS-028](Test-Specs-OBS#tc-obs-028) |
+| [IV7_S29](#iv7_s29) | [TC-OBS-029](Test-Cases-OBS#tc-obs-029) | Grafana Explore 트레이싱 (Call Sequence) | 정상 | ✅ 공통 | [TC-OBS-029](Test-Specs-OBS#tc-obs-029) |
+| [IV7_S30](#iv7_s30) | [TC-OBS-030](Test-Cases-OBS#tc-obs-030) | Grafana 임베드 (Trace 임베드 화면) | 정상 | ✅ 공통 | [TC-OBS-030](Test-Specs-OBS#tc-obs-030) |
+| [IV7_S31](#iv7_s31) | [TC-OBS-031](Test-Cases-OBS#tc-obs-031) | Infra / NS 레벨 키워드 없이 전체 로그 조회 | 정상 | ✅ 공통 | [TC-OBS-031](Test-Specs-OBS#tc-obs-031) |
+| [IV7_S32](#iv7_s32) | [TC-OBS-032](Test-Cases-OBS#tc-obs-032) | Infra / NS 레벨 키워드 기반 로그 조회 | 정상 | ✅ 공통 | [TC-OBS-032](Test-Specs-OBS#tc-obs-032) |
+| [IV7_S33](#iv7_s33) | [TC-OBS-033](Test-Cases-OBS#tc-obs-033) | K8s Cluster 키워드 없이 전체 로그 조회 | 정상 | ✅ 공통 | [TC-OBS-033](Test-Specs-OBS#tc-obs-033) |
+| [IV7_S34](#iv7_s34) | [TC-OBS-034](Test-Cases-OBS#tc-obs-034) | K8s Cluster 키워드 기반 로그 조회 | 정상 | ✅ 공통 | [TC-OBS-034](Test-Specs-OBS#tc-obs-034) |
 
 ## 상세
 
@@ -54,7 +54,7 @@
 | 화면 | Monitorings > Config(Monitor Setting, /webconsole/_view/mc011yconfig, iframe) → 대상 node 의 Monitoring Agent 열 Install 버튼 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra Running |
-| 자동화 | [IV7_S01](Test-Specs-IV7#iv7_s01) |
+| 자동화 | [TC-OBS-001](Test-Specs-OBS#tc-obs-001) |
 
 **절차**
 
@@ -74,7 +74,7 @@
 - **NHN Cloud** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-obs4): mc6/g6-1 — IV7_S08 로 Monitoring Agent 제거한 뒤 재설치: Not installed → INSTALLING → SUCCESS(Installed) / 비고: 사용자 지시로 mc2~mc8 Resume(10:14~10:23) 후 CSP 마다 IV7_S05 → S08 → S01 → S09 → S03 순서(끝 상태 = 두 Agent 설치), 11:43 다시 Suspend · 녹화 `v07_IV7_S01_NHNCloud.webm`
 - **NCP** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-obs4): mc7/g7-1 — IV7_S08 로 Monitoring Agent 제거한 뒤 재설치: Not installed → INSTALLING → SUCCESS(Installed) / 비고: 사용자 지시로 mc2~mc8 Resume(10:14~10:23) 후 CSP 마다 IV7_S05 → S08 → S01 → S09 → S03 순서(끝 상태 = 두 Agent 설치), 11:43 다시 Suspend · 녹화 `v07_IV7_S01_NCP.webm`
 - **IBM** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-obs4): mc8/g8-1 — IV7_S08 로 Monitoring Agent 제거한 뒤 재설치: Not installed → INSTALLING → SUCCESS(Installed) / 비고: 사용자 지시로 mc2~mc8 Resume(10:14~10:23) 후 CSP 마다 IV7_S05 → S08 → S01 → S09 → S03 순서(끝 상태 = 두 Agent 설치), 11:43 다시 Suspend · 녹화 `v07_IV7_S01_IBM.webm`
-- **KT** ❌ FAIL (2026-10-12) — v07 FAIL(293s): [target] Infra node (K8s 아님): infra=mc9 node=g9-1 / [config-screen] Monitor Setting Namespace: default Refresh mc1 Suspended:4 (R:0/4) 4 Nodes Name Node ID Status Monitoring Agent Log Agent g1-1 g1-1 Suspended SERVICE_INACTIVE installed SERVICE_INACTIVE installed… · 녹화 `v07_IV7_S01_KT.webm`
+- **KT** ✅ PASS (2026-10-30) — v07 PASS(66s, 2026-10-30): mc9/g9-1 Monitoring Agent Not installed → Install → INSTALLING → SUCCESS 이전: v07 FAIL(293s): [target] Infra node (K8s 아님): infra=mc9 node=g9-1 / [config-screen] Monitor Setting Namespace: default Refresh mc1 Suspended:4 (R:0/4) 4 Nodes Name Node ID Sta… · 녹화 `v07_IV7_S01_KT.webm`
 
 ### IV7_S02
 
@@ -86,7 +86,7 @@
 | 화면 | Monitorings > Config(Monitor Setting, iframe) → K8s 클러스터 node 의 Monitoring Agent 열 Install 버튼 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=p1 선택 상태에서 시작. IV3 K8s Ready |
-| 자동화 | [IV7_S02](Test-Specs-IV7#iv7_s02) |
+| 자동화 | [TC-OBS-004](Test-Specs-OBS#tc-obs-004) |
 
 **절차**
 
@@ -118,7 +118,7 @@
 | 화면 | Monitorings > Config(Monitor Setting, /webconsole/_view/mc011yconfig, iframe) → 대상 node 의 Monitoring Agent / Log Agent 열 Install 버튼 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra mc1 Running |
-| 자동화 | [IV7_S03](Test-Specs-IV7#iv7_s03) |
+| 자동화 | [TC-OBS-002](Test-Specs-OBS#tc-obs-002) |
 
 **절차**
 
@@ -138,7 +138,7 @@ Log Agent 설치 요청이 접수되고 Log Agent 만 설치된다(Monitoring Ag
 - **NHN Cloud** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-obs4): mc6/g6-1 — IV7_S09 로 Log Agent 제거한 뒤 재설치: Not installed → INSTALLING → SUCCESS(Installed), Monitoring Agent 상태 변화 없음 / 비고: 사용자 지시로 mc2~mc8 Resume(10:14~10:23) 후 CSP 마다 IV7_S05 → S08 → S01 → S09 → S03 순서(끝 상태 = 두 Agent 설치), 11:43 다시 Suspend · 녹화 `v07_IV7_S03_MonitorConfig_InstallLogAgent_Infra_NHNCloud.webm`
 - **NCP** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-obs4): mc7/g7-1 — IV7_S09 로 Log Agent 제거한 뒤 재설치: Not installed → INSTALLING → SUCCESS(Installed) / 비고: Log Agent 설치 성공(Not installed → INSTALLING → SUCCESS) 확인. 스크립트의 Monitoring Agent 불변 확인이 실패(직전 S01 설치 후 화면 표시 지연으로 실행 전 Monitoring 이 Not installed 로 보였다가 이후 SUCCE… · 녹화 `v07_IV7_S03_MonitorConfig_InstallLogAgent_Infra_NCP.webm`
 - **IBM** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-obs4): mc8/g8-1 — IV7_S09 로 Log Agent 제거한 뒤 재설치: Not installed → INSTALLING → SUCCESS(Installed), Monitoring Agent 상태 변화 없음 / 비고: 사용자 지시로 mc2~mc8 Resume(10:14~10:23) 후 CSP 마다 IV7_S05 → S08 → S01 → S09 → S03 순서(끝 상태 = 두 Agent 설치), 11:43 다시 Suspend · 녹화 `v07_IV7_S03_MonitorConfig_InstallLogAgent_Infra_IBM.webm`
-- **KT** ❌ FAIL (2026-10-12) — v07 FAIL(293s): [target] Infra node (K8s 아님): infra=mc9 node=g9-1 / [config-screen] Monitor Setting Namespace: default Refresh mc1 Suspended:4 (R:0/4) 4 Nodes Name Node ID Status Monitoring Agent Log Agent g1-1 g1-1 Suspended SERVICE_INACTIVE installed SERVICE_INACTIVE installed… · 녹화 `v07_IV7_S03_MonitorConfig_InstallLogAgent_Infra_KT.webm`
+- **KT** ✅ PASS (2026-10-30) — v07 PASS(74s, 2026-10-30): mc9/g9-1 Log Agent Not installed → Install → INSTALLING → SUCCESS 이전: v07 FAIL(293s): [target] Infra node (K8s 아님): infra=mc9 node=g9-1 / [config-screen] Monitor Setting Namespace: default Refresh mc1 Suspended:4 (R:0/4) 4 Nodes Name Node ID Status Mon… · 녹화 `v07_IV7_S03_MonitorConfig_InstallLogAgent_Infra_KT.webm`
 
 ### IV7_S04
 
@@ -150,7 +150,7 @@ Log Agent 설치 요청이 접수되고 Log Agent 만 설치된다(Monitoring Ag
 | 화면 | Monitorings > Config(Monitor Setting, /webconsole/_view/mc011yconfig, iframe) → 대상 node 의 Monitoring Agent / Log Agent 열 Install 버튼 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=p1 선택 상태에서 시작. IV3 K8s Active (AWS 는 k1d) |
-| 자동화 | [IV7_S04](Test-Specs-IV7#iv7_s04) |
+| 자동화 | [TC-OBS-005](Test-Specs-OBS#tc-obs-005) |
 
 **절차**
 
@@ -182,7 +182,7 @@ Log Agent 설치 요청이 접수되고 Log Agent 만 설치된다
 | 화면 | Monitorings > Config(Monitor Setting, /webconsole/_view/mc011yconfig, iframe) → 대상 node 의 Monitoring Agent / Log Agent 열 Install 버튼 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV3 Infra mc1 Running, 두 에이전트가 모두 Not installed 인 node 필요 |
-| 자동화 | [IV7_S05](Test-Specs-IV7#iv7_s05) |
+| 자동화 | [TC-OBS-003](Test-Specs-OBS#tc-obs-003) |
 
 **절차**
 
@@ -202,7 +202,7 @@ Log Agent 설치 요청이 접수되고 Log Agent 만 설치된다
 - **NHN Cloud** ✅ PASS (2026-10-16) — v07 PASS(137s, 사본 rf-obs4): mc6/g6-1 에서 Monitoring Agent + Log Agent 둘 다 설치 → 두 에이전트 SUCCESS(Installed) / 비고: 사용자 지시로 mc2~mc8 Resume(10:14~10:23) 후 CSP 마다 IV7_S05 → S08 → S01 → S09 → S03 순서(끝 상태 = 두 Agent 설치), 흐름 후 Suspend 예정 · 녹화 `v07_IV7_S05_MonitorConfig_InstallBothAgents_Infra_NHNCloud.webm`
 - **NCP** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-obs4): mc7/g7-1 에서 Monitoring Agent + Log Agent 둘 다 설치 → 두 에이전트 SUCCESS(Installed) / 비고: 사용자 지시로 mc2~mc8 Resume(10:14~10:23) 후 CSP 마다 IV7_S05 → S08 → S01 → S09 → S03 순서(끝 상태 = 두 Agent 설치), 11:43 다시 Suspend · 녹화 `v07_IV7_S05_MonitorConfig_InstallBothAgents_Infra_NCP.webm`
 - **IBM** ✅ PASS (2026-10-16) — v07 PASS(사본 rf-obs4): mc8/g8-1 에서 Monitoring Agent + Log Agent 둘 다 설치 → 두 에이전트 SUCCESS(Installed) / 비고: 사용자 지시로 mc2~mc8 Resume(10:14~10:23) 후 CSP 마다 IV7_S05 → S08 → S01 → S09 → S03 순서(끝 상태 = 두 Agent 설치), 11:43 다시 Suspend · 녹화 `v07_IV7_S05_MonitorConfig_InstallBothAgents_Infra_IBM.webm`
-- **KT** 🚧 BLOCKED (2026-10-16) — BLOCKED(2026-10-16, 화면 확인): mc9 node g9-1(1개뿐) Suspended·VM 접속 불가 — 두 에이전트 FAILED 'Cannot connect to the VM…'(IV7_S01/S03 KT FAIL 과 같은 원인). spec 미실행
+- **KT** ✅ PASS (2026-10-30) — v07 PASS(98s, 2026-10-30): mc9/g9p-2 Monitoring Agent + Log Agent 동시 설치 → 둘 다 SUCCESS. 이전 BLOCKED(두 번째 node 없음) 해소 이전: BLOCKED(2026-10-16, 화면 확인): mc9 node g9-1(1개뿐) Suspended·VM 접속 불가 — 두 에이전트 FAILED 'Cannot connect to the VM…'(IV7_S01/S03 KT FAIL 과 같은 원인). spec 미실행
 
 ### IV7_S06
 
@@ -214,7 +214,7 @@ Log Agent 설치 요청이 접수되고 Log Agent 만 설치된다
 | 화면 | Monitorings > Config(Monitor Setting, /webconsole/_view/mc011yconfig, iframe) → 대상 node 의 Monitoring Agent / Log Agent 열 Install 버튼 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=p1 선택 상태에서 시작. IV3 K8s Active, 두 에이전트가 모두 Not installed 인 node 필요 |
-| 자동화 | [IV7_S06](Test-Specs-IV7#iv7_s06) |
+| 자동화 | [TC-OBS-006](Test-Specs-OBS#tc-obs-006) |
 
 **절차**
 
@@ -246,7 +246,7 @@ Log Agent 설치 요청이 접수되고 Log Agent 만 설치된다
 | 화면 | Monitorings > Config → node → 플러그인 토글 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. Agent SUCCESS node |
-| 자동화 | [IV7_S07](Test-Specs-IV7#iv7_s07) |
+| 자동화 | [TC-OBS-007](Test-Specs-OBS#tc-obs-007) |
 
 **절차**
 
@@ -258,7 +258,7 @@ Log Agent 설치 요청이 접수되고 Log Agent 만 설치된다
 
 **결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-16) — v07 FAIL(2026-10-16, 사본 rf-obs5): 사용자 지시로 mc1 Resume → node mc1/g1-2(Running, Monitoring·Log SUCCESS). Monitoring Metrics 패널에 비활성 플러그인이 없어 disk 를 끈 뒤 다시 켜는 방식으로 확인 — disk OFF → Apply: DELETE /o11y/monitoring/default/mc1/node/g1-2/item/2 → 200, item 목록에서 disk 제거(정상). disk ON → Ap… · 녹화 `v07_IV7_S07.webm`
+- **공통** ✅ PASS (2026-10-28) — v07 PASS(2026-10-28 11:00 무렵, 사본 obs24, mc1/g1-1 AWS t3.micro, swap 플러그인): OFF→Apply DELETE item 200(4.4s), 목록에서 제외. ON→Apply POST item {"pluginSeq":10,"pluginConfig":""} 200(2.3s), 직후 목록·패널 swap active, 새로고침 후에도 ACTIVE. alert·오류 없음. 서버 내부 직접 호출도 DELETE 2.95s / POST 2.10s 200, m… · 녹화 `v07_IV7_S07.webm`
 
 ### IV7_S08
 
@@ -270,7 +270,7 @@ Log Agent 설치 요청이 접수되고 Log Agent 만 설치된다
 | 화면 | Monitorings > Config → Monitoring Agent Uninstall |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 설치된 node(OBS_WRITE_NODE) |
-| 자동화 | [IV7_S08](Test-Specs-IV7#iv7_s08) |
+| 자동화 | [TC-OBS-008](Test-Specs-OBS#tc-obs-008) |
 
 **절차**
 
@@ -294,7 +294,7 @@ Log Agent 설치 요청이 접수되고 Log Agent 만 설치된다
 | 화면 | Monitorings > Config → Log Agent Uninstall |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. Log Agent 설치 node(OBS_WRITE_NODE) |
-| 자동화 | [IV7_S09](Test-Specs-IV7#iv7_s09) |
+| 자동화 | [TC-OBS-009](Test-Specs-OBS#tc-obs-009) |
 
 **절차**
 
@@ -318,7 +318,7 @@ Log Agent 설치 요청이 접수되고 Log Agent 만 설치된다
 | 화면 | Monitorings > Alert → Policies → + New Policy |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. mc-o11y-manager / Grafana 기동 |
-| 자동화 | [IV7_S10](Test-Specs-IV7#iv7_s10) |
+| 자동화 | [TC-OBS-010](Test-Specs-OBS#tc-obs-010) |
 
 **절차**
 
@@ -342,7 +342,7 @@ Log Agent 설치 요청이 접수되고 Log Agent 만 설치된다
 | 화면 | Monitorings > Alert → Manage → Alarm targets |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 정책 존재, 대상 node |
-| 자동화 | [IV7_S11](Test-Specs-IV7#iv7_s11) |
+| 자동화 | [TC-OBS-011](Test-Specs-OBS#tc-obs-011) |
 
 **절차**
 
@@ -366,7 +366,7 @@ Log Agent 설치 요청이 접수되고 Log Agent 만 설치된다
 | 화면 | Monitorings > Alert → Manage → Notification channels |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 정책 존재, 채널 자격(SMTP 등) |
-| 자동화 | [IV7_S12](Test-Specs-IV7#iv7_s12) |
+| 자동화 | [TC-OBS-012](Test-Specs-OBS#tc-obs-012) |
 
 **절차**
 
@@ -378,7 +378,7 @@ Log Agent 설치 요청이 접수되고 Log Agent 만 설치된다
 
 **결과 (v07)**
 
-- **공통** ⏭️ SKIP (2026-10-16) — SKIP(사용자 결정 2026-10-16): Test 발송(실제 메시지) 미실행 — 채널 저장(PUT 202)만 확인. v07 실행(사본 rf-obs2): 채널 목록 GET 6종(teams, kakao, slack, email_smtp.gmail.com, sms, discord, 모두 active) → 정책(id 4) Manage → Email 체크·수신자 mcmp-e2e@example.com → Save channels PUT /policy/4/channel 202, alert 'Channel… · 녹화 `v07_IV7_S12.webm`
+- **공통** ⏭️ SKIP (2026-10-16) — SKIP(사용자 결정 2026-10-16): Test 발송(실제 메시지) 미실행 — 채널 저장(PUT 202)만 확인. v07 실행(사본 rf-obs2): 채널 목록 GET 6종(teams, kakao, slack, email_smtp.gmail.com, sms, discord, 모두 active) → 정책(id 4) Manage → Email 체크·수신자 mcmp-e2e@example.com → Save channels PUT /policy/4/channel 202, alert 'Channel…
 
 ### IV7_S13
 
@@ -390,7 +390,7 @@ Log Agent 설치 요청이 접수되고 Log Agent 만 설치된다
 | 화면 | Monitorings > Alert → Notification History |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 정책·대상·채널 설정 후 임계치 초과 트리거 |
-| 자동화 | [IV7_S13](Test-Specs-IV7#iv7_s13) |
+| 자동화 | [TC-OBS-013](Test-Specs-OBS#tc-obs-013) |
 
 **절차**
 
@@ -414,7 +414,7 @@ Log Agent 설치 요청이 접수되고 Log Agent 만 설치된다
 | 화면 | Monitorings > Monitoring (iframe :18081/embed/monitoring/{ns}) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. NS 1개 이상 |
-| 자동화 | [IV7_S14](Test-Specs-IV7#iv7_s14) |
+| 자동화 | [TC-OBS-014](Test-Specs-OBS#tc-obs-014) |
 
 **절차**
 
@@ -438,7 +438,7 @@ ns 배열(id, name), NS 목록 표시
 | 화면 | Monitorings > Monitoring (iframe :18081/embed/monitoring/{ns}) / Logs Workload |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 대상 NS 에 Infra |
-| 자동화 | [IV7_S15](Test-Specs-IV7#iv7_s15) |
+| 자동화 | [TC-OBS-015](Test-Specs-OBS#tc-obs-015) |
 
 **절차**
 
@@ -462,7 +462,7 @@ infra 배열, Infra 셀렉터 표시
 | 화면 | Monitorings > Config (/embed/config/{ns}) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 대상 Infra(mc1) |
-| 자동화 | [IV7_S16](Test-Specs-IV7#iv7_s16) |
+| 자동화 | [TC-OBS-016](Test-Specs-OBS#tc-obs-016) |
 
 **절차**
 
@@ -486,7 +486,7 @@ node 배열, 노드별 agent 상태
 | 화면 | Monitorings > Monitoring (iframe :18081/embed/monitoring/{ns}) → node 대시보드(/embed/monitoring/{ns}/{infra}/{node}) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 대상 node(mc1/g1-1) |
-| 자동화 | [IV7_S17](Test-Specs-IV7#iv7_s17) |
+| 자동화 | [TC-OBS-017](Test-Specs-OBS#tc-obs-017) |
 
 **절차**
 
@@ -510,7 +510,7 @@ node 배열, 노드별 agent 상태
 | 화면 | 콘솔 Monitorings 메뉴 6개 → /embed/... |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. mc-web-console 연동 |
-| 자동화 | [IV7_S18](Test-Specs-IV7#iv7_s18) |
+| 자동화 | [TC-OBS-018](Test-Specs-OBS#tc-obs-018) |
 
 **절차**
 
@@ -534,7 +534,7 @@ node 배열, 노드별 agent 상태
 | 화면 | Monitorings > Monitoring (iframe :18081/embed/monitoring/{ns}) → node 대시보드(Agent) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. Monitoring Agent SUCCESS · 수집 데이터 |
-| 자동화 | [IV7_S19](Test-Specs-IV7#iv7_s19) |
+| 자동화 | [TC-OBS-019](Test-Specs-OBS#tc-obs-019) |
 
 **절차**
 
@@ -558,7 +558,7 @@ MetricDTO[], 시계열 차트
 | 화면 | Monitorings > Monitoring (iframe :18081/embed/monitoring/{ns}) → node 대시보드 → API |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. node Running · CSP Credential |
-| 자동화 | [IV7_S20](Test-Specs-IV7#iv7_s20) |
+| 자동화 | [TC-OBS-020](Test-Specs-OBS#tc-obs-020) |
 
 **절차**
 
@@ -582,7 +582,7 @@ SpiderMonitoringInfo.Data, CSP 차트
 | 화면 | Monitorings > Monitoring (iframe :18081/embed/monitoring/{ns}) (NS / Infra 오버뷰) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 수집 데이터 |
-| 자동화 | [IV7_S21](Test-Specs-IV7#iv7_s21) |
+| 자동화 | [TC-OBS-021](Test-Specs-OBS#tc-obs-021) |
 
 **절차**
 
@@ -606,7 +606,7 @@ SpiderMonitoringInfo.Data, CSP 차트
 | 화면 | Monitorings > Monitoring (iframe :18081/embed/monitoring/{ns}) → K8s 탭 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. K8s 클러스터(mc-infra-manager 생성) |
-| 자동화 | [IV7_S22](Test-Specs-IV7#iv7_s22) |
+| 자동화 | [TC-OBS-022](Test-Specs-OBS#tc-obs-022) |
 
 **절차**
 
@@ -631,7 +631,7 @@ SpiderMonitoringInfo.Data, 차트
 | 화면 | Monitorings > Insight → + New Setting |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 수집 데이터, insight 엔진 |
-| 자동화 | [IV7_S23](Test-Specs-IV7#iv7_s23) |
+| 자동화 | [TC-OBS-023](Test-Specs-OBS#tc-obs-023) |
 
 **절차**
 
@@ -655,7 +655,7 @@ SpiderMonitoringInfo.Data, 차트
 | 화면 | Monitorings > Insight → Anomaly Detection History |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 기존 설정 default/mc1/g1-1 cpu 30m |
-| 자동화 | [IV7_S24](Test-Specs-IV7#iv7_s24) |
+| 자동화 | [TC-OBS-024](Test-Specs-OBS#tc-obs-024) |
 
 **절차**
 
@@ -667,7 +667,7 @@ SpiderMonitoringInfo.Data, 차트
 
 **결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-14) — v07 FAIL: 설정(2026-10-14 06:23, 30m) 후 17시간 지났으나 last_execution 이 생성 시각 그대로이고 이력 0건(insight 엔진 미실행 의심) · 녹화 `v07_IV7_S24.webm`
+- **공통** ✅ PASS (2026-10-28) — v07 PASS(2026-10-28 14:06 KST 재검증, 사본 obs24, mc1/g1-1 AWS t3.micro, 설정 seq1 cpu 30m 01:56:52Z): Insight > Anomaly Detection History 에서 mc1/g1-1/cpu Load History → 200, anomaly_score 704개 차트 표시(이상치 10:54·11:35·12:57 KST). Settings Last Run 2026-10-28T04:50:05Z(첫 성공 04:19:04Z). 에이… · 녹화 `v07_IV7_S24.webm`
 
 ### IV7_S25
 
@@ -679,7 +679,7 @@ SpiderMonitoringInfo.Data, 차트
 | 화면 | Monitorings > Insight → Prediction |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 수집 데이터, insight 엔진 |
-| 자동화 | [IV7_S25](Test-Specs-IV7#iv7_s25) |
+| 자동화 | [TC-OBS-025](Test-Specs-OBS#tc-obs-025) |
 
 **절차**
 
@@ -703,7 +703,7 @@ SpiderMonitoringInfo.Data, 차트
 | 화면 | Monitorings > Logs → Workload · Server |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. Loki/fluent-bit · Log Agent |
-| 자동화 | [IV7_S26](Test-Specs-IV7#iv7_s26) |
+| 자동화 | [TC-OBS-026](Test-Specs-OBS#tc-obs-026) |
 
 **절차**
 
@@ -727,7 +727,7 @@ SpiderMonitoringInfo.Data, 차트
 | 화면 | Monitorings > Logs → Keyword → Search |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV7_S26 |
-| 자동화 | [IV7_S27](Test-Specs-IV7#iv7_s27) |
+| 자동화 | [TC-OBS-027](Test-Specs-OBS#tc-obs-027) |
 
 **절차**
 
@@ -751,7 +751,7 @@ ResultDto(data[], stats), 로그 표(시간 로컬)
 | 화면 | Monitorings > Tracing → Framework → Search |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. Tempo 기동·트레이스 수집 |
-| 자동화 | [IV7_S28](Test-Specs-IV7#iv7_s28) |
+| 자동화 | [TC-OBS-028](Test-Specs-OBS#tc-obs-028) |
 
 **절차**
 
@@ -775,7 +775,7 @@ TraceSummary[], 표
 | 화면 | Monitorings > Tracing → 행 클릭 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV7_S28 |
-| 자동화 | [IV7_S29](Test-Specs-IV7#iv7_s29) |
+| 자동화 | [TC-OBS-029](Test-Specs-OBS#tc-obs-029) |
 
 **절차**
 
@@ -799,7 +799,7 @@ TraceDetail(spans[]), 인라인 Call Sequence
 | 화면 | 콘솔 Tracing → iframe /embed/trace/{ns} |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV7_S28 |
-| 자동화 | [IV7_S30](Test-Specs-IV7#iv7_s30) |
+| 자동화 | [TC-OBS-030](Test-Specs-OBS#tc-obs-030) |
 
 **절차**
 
@@ -823,7 +823,7 @@ TraceDetail(spans[]), 인라인 Call Sequence
 | 화면 | Monitorings > Logs (iframe /embed/logs/{ns}) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 대상 Infra mc1 Log Agent 수집 |
-| 자동화 | [IV7_S31](Test-Specs-IV7#iv7_s31) |
+| 자동화 | [TC-OBS-031](Test-Specs-OBS#tc-obs-031) |
 
 **절차**
 
@@ -847,7 +847,7 @@ Infra 범위 전체 로그가 키워드 필터 없이 표시
 | 화면 | Monitorings > Logs (iframe /embed/logs/{ns}) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 대상 Infra mc1 Log Agent 수집 |
-| 자동화 | [IV7_S32](Test-Specs-IV7#iv7_s32) |
+| 자동화 | [TC-OBS-032](Test-Specs-OBS#tc-obs-032) |
 
 **절차**
 
@@ -871,7 +871,7 @@ Infra 범위 전체 로그가 키워드 필터 없이 표시
 | 화면 | Monitorings > Logs (iframe /embed/logs/{ns}) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. K8s 클러스터(Project p1) |
-| 자동화 | [IV7_S33](Test-Specs-IV7#iv7_s33) |
+| 자동화 | [TC-OBS-033](Test-Specs-OBS#tc-obs-033) |
 
 **절차**
 
@@ -895,7 +895,7 @@ Infra 범위 전체 로그가 키워드 필터 없이 표시
 | 화면 | Monitorings > Logs (iframe /embed/logs/{ns}) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. K8s 클러스터(Project p1) |
-| 자동화 | [IV7_S34](Test-Specs-IV7#iv7_s34) |
+| 자동화 | [TC-OBS-034](Test-Specs-OBS#tc-obs-034) |
 
 **절차**
 

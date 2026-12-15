@@ -1,6 +1,6 @@
 # Test Specs — APP (mc-application-manager)
 
-> 생성: 2026-10-26 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-12-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 mc-application-manager 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절마다 앵커는 `#<TC-ID 소문자>`(예: `#tc-app-001`)이고, 제목 끝 `(구 …)` 는 이전 시나리오 번호입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
@@ -21,7 +21,7 @@ mc-application-manager 기능 TC 의 Playwright(TypeScript) spec 소스입니다
 | [TC-APP-012](#tc-app-012) | IV5_S19 | `tests/app/TC-APP-012.spec.ts` | 42 | c29466bd |
 | [TC-APP-013](#tc-app-013) | IV5_S01 | `tests/app/TC-APP-013.spec.ts` | 32 | ebeef288 |
 | [TC-APP-014](#tc-app-014) | IV5_S03 | `tests/app/TC-APP-014.spec.ts` | 28 | 941ccff8 |
-| [TC-APP-015](#tc-app-015) | IV5_S23 | `tests/app/TC-APP-015.spec.ts` | 79 | ec7d341d |
+| [TC-APP-015](#tc-app-015) | IV5_S23 | `tests/app/TC-APP-015.spec.ts` | 111 | f9dd3ee7 |
 | [TC-APP-016](#tc-app-016) | IV5_S02 | `tests/app/TC-APP-016.spec.ts` | 42 | cc8f24ab |
 | [TC-APP-017](#tc-app-017) | IV5_S21 | `tests/app/TC-APP-017.spec.ts` | 42 | 962a6f23 |
 | [TC-APP-018](#tc-app-018) | IV5_S22 | `tests/app/TC-APP-018.spec.ts` | 53 | e25783ab |
@@ -702,7 +702,7 @@ for (const c of activeCsps()) {
 
 ## TC-APP-015 (구 IV5_S23)
 
-`tests/app/TC-APP-015.spec.ts` · 79줄 · 해시 `ec7d341d` · [시나리오 보기](Test-Scenarios-IV5#iv5_s23)
+`tests/app/TC-APP-015.spec.ts` · 111줄 · 해시 `f9dd3ee7` · [시나리오 보기](Test-Scenarios-IV5#iv5_s23)
 
 ````ts
 // TC-APP-015 VM 다중 배포 (Clustering) [정상, AWS]
@@ -721,7 +721,8 @@ for (const c of activeCsps()) {
 //   Clustering 에서 #vm-name 은 선택한 VM 이 칩(X)으로 쌓이고 목록에서 빠짐(2026-10-16 프로브). 정리: multi-csp-vm-cleanup(INFRA_ID_LIST=mwc1)
 
 import { test, expect } from '../../lib/fixtures';
-import { loginAsAdmin } from '../../lib/ui';
+import { loginAsAdmin, recClipStart } from '../../lib/ui';
+import { appStatus, appAction, waitUninstalled } from '../../lib/iv5';
 import { gotoApp, CATALOG_URL, STATUS_URL, collectToasts } from '../../lib/iv5-app';
 import { WORKSPACE, DEFAULT_PROJECT } from '../../lib/data';
 
@@ -731,8 +732,22 @@ const NS = process.env.WF_CLUSTER_NS ?? DEFAULT_PROJECT;
 test('TC-APP-015_AWS TC-APP-015 VM 다중 배포 (Clustering) (구 IV5_S23)', async ({ page }) => {
   test.setTimeout(40 * 60_000);
   test.skip(!INFRA, 'WF_CLUSTER_INFRA 미지정 — VM 2대 이상 MCI 준비 전 실행 보류(사용자 결정 2026-10-14)');
+  // 2026-11-02 여정 재녹화: 같은 대상(INFRA 의 node)에 Elasticsearch 가 남아 있으면 먼저 Uninstall 하고 다시 시도(이름 고정 원칙).
+  //   정리 장면은 녹화 구간(REC_CLIP) 밖에서 한다 → 정리 뒤 recClipStart
+  const clip = process.env.REC_CLIP; process.env.REC_CLIP = '0';
   await loginAsAdmin(page);
+  process.env.REC_CLIP = clip;
+  for (const vm of (process.env.WF_CLUSTER_VMS ?? '').split(',').filter(Boolean)) {
+    const t = { key: `/ ${INFRA} / ${vm})`, project: NS };
+    const s0 = await appStatus(page, t, 'Elasticsearch', 1);
+    if (s0 && !/uninstalled/i.test(s0)) {
+      await appAction(page, t, 'Elasticsearch', 'Uninstall');
+      const r = await waitUninstalled(page, t, 'Elasticsearch', 5 * 60_000);
+      test.info().annotations.push({ type: 'pre-clean', description: `${vm} Elasticsearch ${s0} → ${r.seen.join(' → ')}` });
+    }
+  }
   const f = await gotoApp(page, CATALOG_URL, /swcatalog/);
+  await recClipStart(page);
   const m = f.locator('#install-form');
   await test.step('1~2. Deploy → VM · Namespace · Infra ID', async () => {
     await f.getByRole('button', { name: 'Deploy', exact: true }).click();
@@ -766,7 +781,13 @@ test('TC-APP-015_AWS TC-APP-015 VM 다중 배포 (Clustering) (구 IV5_S23)', as
     ]);
     test.info().annotations.push({ type: 'submit', description: `${sub.status()} ${(await sub.text()).slice(0, 300)}` });
     expect(sub.status()).toBeLessThan(300);
-    await expect(m.getByText('Deployment completed.')).toBeVisible({ timeout: 30 * 60_000 });
+    // 2026-11-02: mc1(t3.micro×2) 실행에서 상태가 PARTIAL_SUCCESS('Only some targets completed. Open Apps Status for individual results.')로 끝났는데
+    //   'Deployment completed.' 만 30분 기다려 영상이 정지 화면이 됨 → 최종 상태 문구(성공·부분 성공·실패)를 기다려 보여 주고 7단계에서 판정
+    const fin = m.getByText(/Deployment completed\.|Only some targets completed|Deployment failed|All targets failed/i).first();
+    await expect(fin, '배포 최종 상태 문구').toBeVisible({ timeout: 30 * 60_000 });
+    await fin.scrollIntoViewIfNeeded().catch(() => {});
+    test.info().annotations.push({ type: 'deploy-final', description: (await fin.innerText()).replace(/\s+/g, ' ') });
+    await page.waitForTimeout(3000);
   });
   await test.step('7. App Status: 선택 VM 들의 Elasticsearch Running', async () => {
     // 2026-10-16: 배포 직후 상태는 SUCCESS(배포 완료) → 이후 RUNNING/STOPPED 로 바뀜. 1차 실행에서 SUCCESS 를 바로 읽고 판정 → 최대 5분 재조회
@@ -777,8 +798,19 @@ test('TC-APP-015_AWS TC-APP-015 VM 다중 배포 (Clustering) (구 IV5_S23)', as
       const groups = ((await (await resP).json())?.data ?? []) as any[];
       es = groups.filter((g) => /Elasticsearch/.test(g.applicationName) && g.mciId === INFRA);
       test.info().annotations.push({ type: `status-${i}`, description: es.map((g) => `${g.vmId}:${g.status}`).join(', ') });
-      if (es.length && es.every((g) => /RUNNING|STOPPED|FAIL/i.test(g.status))) break;
+      if (es.length && es.every((g) => /RUNNING|STOPPED|FAIL|SUCCESS/i.test(g.status))) break; // 2026-11-02: 그룹 상태가 SUCCESS 로 머무는 경우(최종) 포함 — 5분 헛대기 방지
       await page.waitForTimeout(50_000);
+    }
+    // 2026-11-02 판정 보강: 2026-10-28 실행에서 App Status 가 배포 직후 RUNNING 을 보인 뒤 약 1분 후 컨테이너 Exited(78)→Stopped 로 바뀌었는데
+    //   첫 RUNNING 을 읽고 가짜 PASS 로 끝났다 → 최종 상태가 나온 뒤 2분 기다려 다시 조회한 값으로 판정
+    await page.waitForTimeout(120_000);
+    {
+      const resP = page.waitForResponse((r) => /\/api\/applications\/status\/groups/.test(r.url()), { timeout: 90_000 });
+      await gotoApp(page, STATUS_URL, /status/, NS);
+      const groups = ((await (await resP).json())?.data ?? []) as any[];
+      es = groups.filter((g) => /Elasticsearch/.test(g.applicationName) && g.mciId === INFRA);
+      test.info().annotations.push({ type: 'status-final', description: es.map((g) => `${g.vmId}:${g.status}`).join(', ') });
+      await page.waitForTimeout(3000); // 최종 App Status 화면을 녹화에 남김
     }
     expect(es.filter((g) => /RUNNING/i.test(g.status)).length).toBeGreaterThanOrEqual(2);
   });

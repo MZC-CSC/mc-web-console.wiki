@@ -1,32 +1,32 @@
 # Test Scenarios — IV8 Data Migrations
 
-> 생성: 2026-10-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-12-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
 
 | 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
 |---|---|---|---|---|---|
-| [IV8_S01](#iv8_s01) | [TC-DATA-002](Test-Cases-DATA#tc-data-002) | Data Migrations 진입 (iframe 핸드셰이크) | 정상 | ✅ 공통 | [IV8_S01](Test-Specs-IV8#iv8_s01) |
-| [IV8_S02](#iv8_s02) | [TC-DATA-003](Test-Cases-DATA#tc-data-003) | 미로그인 상태에서 Data Migrations 직접 접근 | 예상실패 | ✅ 공통 | [IV8_S02](Test-Specs-IV8#iv8_s02) |
-| [IV8_S03](#iv8_s03) | [TC-DATA-016](Test-Cases-DATA#tc-data-016) | Object Storage: Bucket 생성 → Bucket List 표시 | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S03](Test-Specs-IV8#iv8_s03) |
-| [IV8_S04](#iv8_s04) | [TC-DATA-004](Test-Cases-DATA#tc-data-004) | Object Storage: 샘플 데이터 생성 (Generate) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S04](Test-Specs-IV8#iv8_s04) |
-| [IV8_S05](#iv8_s05) | [TC-DATA-005](Test-Cases-DATA#tc-data-005) | Object Storage 마이그레이션 (Migration) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S05](Test-Specs-IV8#iv8_s05) |
-| [IV8_S06](#iv8_s06) | [TC-DATA-006](Test-Cases-DATA#tc-data-006) | Object Storage 백업 (Back Up) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S06](Test-Specs-IV8#iv8_s06) |
-| [IV8_S07](#iv8_s07) | [TC-DATA-007](Test-Cases-DATA#tc-data-007) | Object Storage 복구 (Restore) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S07](Test-Specs-IV8#iv8_s07) |
-| [IV8_S08](#iv8_s08) | [TC-DATA-017](Test-Cases-DATA#tc-data-017) | Object Storage: Bucket 삭제 (테스트 자원 정리) | 정상 | ✅ 8건 · ⏭️ Azure | [IV8_S08](Test-Specs-IV8#iv8_s08) |
-| [IV8_S09](#iv8_s09) | [TC-DATA-018](Test-Cases-DATA#tc-data-018) | SQL Database: RDBMS 인스턴스 생성 → Instance List 표시 | 정상 | ✅ AWS, GCP, NCP, Alibaba | [IV8_S09](Test-Specs-IV8#iv8_s09) |
-| [IV8_S10](#iv8_s10) | [TC-DATA-019](Test-Cases-DATA#tc-data-019) | SQL Database: RDBMS 인스턴스 삭제 (테스트 자원 정리) | 정상 | ✅ AWS, GCP, NCP, Alibaba | [IV8_S10](Test-Specs-IV8#iv8_s10) |
-| [IV8_S11](#iv8_s11) | [TC-DATA-008](Test-Cases-DATA#tc-data-008) | SQL Database: RDBMS 샘플 데이터 생성 (Generate) | 정상 | ✅ AWS, GCP, NCP, Alibaba | [IV8_S11](Test-Specs-IV8#iv8_s11) |
-| [IV8_S12](#iv8_s12) | [TC-DATA-009](Test-Cases-DATA#tc-data-009) | SQL Database: RDBMS 마이그레이션 (Migration) | 정상 | ✅ AWS, GCP, NCP, Alibaba | [IV8_S12](Test-Specs-IV8#iv8_s12) |
-| [IV8_S13](#iv8_s13) | [TC-DATA-010](Test-Cases-DATA#tc-data-010) | SQL Database: RDBMS 백업 (Back Up) | 정상 | ✅ AWS, GCP, NCP, Alibaba | [IV8_S13](Test-Specs-IV8#iv8_s13) |
-| [IV8_S14](#iv8_s14) | [TC-DATA-011](Test-Cases-DATA#tc-data-011) | SQL Database: RDBMS 복구 (Restore, AWS 백업 → GCP) | 정상 | ✅ 5건 | [IV8_S14](Test-Specs-IV8#iv8_s14) |
-| [IV8_S15](#iv8_s15) | [TC-DATA-020](Test-Cases-DATA#tc-data-020) | No-SQL: NRDB 인스턴스 생성 → Instance List 표시 | 정상 | ✅ GCP, Alibaba, NCP | [IV8_S15](Test-Specs-IV8#iv8_s15) |
-| [IV8_S16](#iv8_s16) | [TC-DATA-012](Test-Cases-DATA#tc-data-012) | No-SQL: NRDBMS 샘플 데이터 생성 (Generate) | 정상 | ✅ GCP, AWS, Alibaba, NCP | [IV8_S16](Test-Specs-IV8#iv8_s16) |
-| [IV8_S17](#iv8_s17) | [TC-DATA-013](Test-Cases-DATA#tc-data-013) | No-SQL: NRDBMS 마이그레이션 (Migration) | 정상 | ✅ GCP, AWS, Alibaba, NCP | [IV8_S17](Test-Specs-IV8#iv8_s17) |
-| [IV8_S18](#iv8_s18) | [TC-DATA-014](Test-Cases-DATA#tc-data-014) | No-SQL: NRDBMS 백업 (Back Up) | 정상 | ✅ GCP, AWS, Alibaba, NCP | [IV8_S18](Test-Specs-IV8#iv8_s18) |
-| [IV8_S19](#iv8_s19) | [TC-DATA-015](Test-Cases-DATA#tc-data-015) | No-SQL: NRDBMS 복구 (Restore, GCP 백업 → AWS) | 정상 | ✅ 5건 | [IV8_S19](Test-Specs-IV8#iv8_s19) |
-| [IV8_S20](#iv8_s20) | [TC-DATA-021](Test-Cases-DATA#tc-data-021) | No-SQL: NRDB 인스턴스 삭제 (테스트 자원 정리) | 정상 | ✅ GCP, Alibaba, NCP | [IV8_S20](Test-Specs-IV8#iv8_s20) |
+| [IV8_S01](#iv8_s01) | [TC-DATA-002](Test-Cases-DATA#tc-data-002) | Data Migrations 진입 (iframe 핸드셰이크) | 정상 | ✅ 공통 | [TC-DATA-002](Test-Specs-DATA#tc-data-002) |
+| [IV8_S02](#iv8_s02) | [TC-DATA-003](Test-Cases-DATA#tc-data-003) | 미로그인 상태에서 Data Migrations 직접 접근 | 예상실패 | ✅ 공통 | [TC-DATA-003](Test-Specs-DATA#tc-data-003) |
+| [IV8_S03](#iv8_s03) | [TC-DATA-016](Test-Cases-DATA#tc-data-016) | Object Storage: Bucket 생성 → Bucket List 표시 | 정상 | ✅ 8건 · ⏭️ Azure | [TC-DATA-016](Test-Specs-DATA#tc-data-016) |
+| [IV8_S04](#iv8_s04) | [TC-DATA-004](Test-Cases-DATA#tc-data-004) | Object Storage: 샘플 데이터 생성 (Generate) | 정상 | ✅ 8건 · ⏭️ Azure | [TC-DATA-004](Test-Specs-DATA#tc-data-004) |
+| [IV8_S05](#iv8_s05) | [TC-DATA-005](Test-Cases-DATA#tc-data-005) | Object Storage 마이그레이션 (Migration) | 정상 | ✅ 8건 · ⏭️ Azure | [TC-DATA-005](Test-Specs-DATA#tc-data-005) |
+| [IV8_S06](#iv8_s06) | [TC-DATA-006](Test-Cases-DATA#tc-data-006) | Object Storage 백업 (Back Up) | 정상 | ✅ 8건 · ⏭️ Azure | [TC-DATA-006](Test-Specs-DATA#tc-data-006) |
+| [IV8_S07](#iv8_s07) | [TC-DATA-007](Test-Cases-DATA#tc-data-007) | Object Storage 복구 (Restore) | 정상 | ✅ 8건 · ⏭️ Azure | [TC-DATA-007](Test-Specs-DATA#tc-data-007) |
+| [IV8_S08](#iv8_s08) | [TC-DATA-017](Test-Cases-DATA#tc-data-017) | Object Storage: Bucket 삭제 (테스트 자원 정리) | 정상 | ✅ 8건 · ⏭️ Azure | [TC-DATA-017](Test-Specs-DATA#tc-data-017) |
+| [IV8_S09](#iv8_s09) | [TC-DATA-018](Test-Cases-DATA#tc-data-018) | SQL Database: RDBMS 인스턴스 생성 → Instance List 표시 | 정상 | ✅ AWS, GCP, NCP, Alibaba | [TC-DATA-018](Test-Specs-DATA#tc-data-018) |
+| [IV8_S10](#iv8_s10) | [TC-DATA-019](Test-Cases-DATA#tc-data-019) | SQL Database: RDBMS 인스턴스 삭제 (테스트 자원 정리) | 정상 | ✅ AWS, GCP, NCP, Alibaba | [TC-DATA-019](Test-Specs-DATA#tc-data-019) |
+| [IV8_S11](#iv8_s11) | [TC-DATA-008](Test-Cases-DATA#tc-data-008) | SQL Database: RDBMS 샘플 데이터 생성 (Generate) | 정상 | ✅ AWS, GCP, NCP, Alibaba | [TC-DATA-008](Test-Specs-DATA#tc-data-008) |
+| [IV8_S12](#iv8_s12) | [TC-DATA-009](Test-Cases-DATA#tc-data-009) | SQL Database: RDBMS 마이그레이션 (Migration) | 정상 | ✅ AWS, GCP, NCP, Alibaba | [TC-DATA-009](Test-Specs-DATA#tc-data-009) |
+| [IV8_S13](#iv8_s13) | [TC-DATA-010](Test-Cases-DATA#tc-data-010) | SQL Database: RDBMS 백업 (Back Up) | 정상 | ✅ AWS, GCP, NCP, Alibaba | [TC-DATA-010](Test-Specs-DATA#tc-data-010) |
+| [IV8_S14](#iv8_s14) | [TC-DATA-011](Test-Cases-DATA#tc-data-011) | SQL Database: RDBMS 복구 (Restore, AWS 백업 → GCP) | 정상 | ✅ 5건 | [TC-DATA-011](Test-Specs-DATA#tc-data-011) |
+| [IV8_S15](#iv8_s15) | [TC-DATA-020](Test-Cases-DATA#tc-data-020) | No-SQL: NRDB 인스턴스 생성 → Instance List 표시 | 정상 | ✅ GCP, Alibaba, NCP | [TC-DATA-020](Test-Specs-DATA#tc-data-020) |
+| [IV8_S16](#iv8_s16) | [TC-DATA-012](Test-Cases-DATA#tc-data-012) | No-SQL: NRDBMS 샘플 데이터 생성 (Generate) | 정상 | ✅ GCP, AWS, Alibaba, NCP | [TC-DATA-012](Test-Specs-DATA#tc-data-012) |
+| [IV8_S17](#iv8_s17) | [TC-DATA-013](Test-Cases-DATA#tc-data-013) | No-SQL: NRDBMS 마이그레이션 (Migration) | 정상 | ✅ GCP, AWS, Alibaba, NCP | [TC-DATA-013](Test-Specs-DATA#tc-data-013) |
+| [IV8_S18](#iv8_s18) | [TC-DATA-014](Test-Cases-DATA#tc-data-014) | No-SQL: NRDBMS 백업 (Back Up) | 정상 | ✅ GCP, AWS, Alibaba, NCP | [TC-DATA-014](Test-Specs-DATA#tc-data-014) |
+| [IV8_S19](#iv8_s19) | [TC-DATA-015](Test-Cases-DATA#tc-data-015) | No-SQL: NRDBMS 복구 (Restore, GCP 백업 → AWS) | 정상 | ✅ 5건 | [TC-DATA-015](Test-Specs-DATA#tc-data-015) |
+| [IV8_S20](#iv8_s20) | [TC-DATA-021](Test-Cases-DATA#tc-data-021) | No-SQL: NRDB 인스턴스 삭제 (테스트 자원 정리) | 정상 | ✅ GCP, Alibaba, NCP | [TC-DATA-021](Test-Specs-DATA#tc-data-021) |
 
 ## 상세
 
@@ -40,7 +40,7 @@
 | 화면 | Data Migrations(iframe) |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
-| 자동화 | [IV8_S01](Test-Specs-IV8#iv8_s01) |
+| 자동화 | [TC-DATA-002](Test-Specs-DATA#tc-data-002) |
 
 **절차**
 
@@ -64,7 +64,7 @@
 | 화면 | Data Migrations URL 직접 접근 → 로그인 |
 | 구분 | 예상실패 · 공통 |
 | 사전 조건 | 로그아웃 상태에서 시작 |
-| 자동화 | [IV8_S02](Test-Specs-IV8#iv8_s02) |
+| 자동화 | [TC-DATA-003](Test-Specs-DATA#tc-data-003) |
 
 **절차**
 
@@ -88,7 +88,7 @@
 | 화면 | Data Migrations > Generate > Object Storage (+ Bucket) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작 |
-| 자동화 | [IV8_S03](Test-Specs-IV8#iv8_s03) |
+| 자동화 | [TC-DATA-016](Test-Specs-DATA#tc-data-016) |
 
 **절차**
 
@@ -120,7 +120,7 @@ Bucket 이 생성되어 Bucket List 와 Target Bucket 드롭다운에 표시된�
 | 화면 | Data Migrations > Generate > Object Storage |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S03_AWS 로 bucket mcmp-e2e-v07-os1 생성됨 |
-| 자동화 | [IV8_S04](Test-Specs-IV8#iv8_s04) |
+| 자동화 | [TC-DATA-004](Test-Specs-DATA#tc-data-004) |
 
 **절차**
 
@@ -152,7 +152,7 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 | 화면 | Data Migrations > Migration > Object Storage (1 Source → 2 Diagnose → 3 Target → 4 Diagnose) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S04_AWS 로 mcmp-e2e-v07-os1 에 샘플 데이터 있음. 대상 bucket mcmp-e2e-v07-os4m(GCP) 준비(없으면 + Bucket 으로 생성) |
-| 자동화 | [IV8_S05](Test-Specs-IV8#iv8_s05) |
+| 자동화 | [TC-DATA-005](Test-Specs-DATA#tc-data-005) |
 
 **절차**
 
@@ -184,7 +184,7 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 | 화면 | Data Migrations > Back Up > Object Storage |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S04_AWS 로 mcmp-e2e-v07-os1 에 샘플 데이터 있음 |
-| 자동화 | [IV8_S06](Test-Specs-IV8#iv8_s06) |
+| 자동화 | [TC-DATA-006](Test-Specs-DATA#tc-data-006) |
 
 **절차**
 
@@ -216,7 +216,7 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 | 화면 | Data Migrations > Restore > Object Storage |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S06_AWS 백업 있음 |
-| 자동화 | [IV8_S07](Test-Specs-IV8#iv8_s07) |
+| 자동화 | [TC-DATA-007](Test-Specs-DATA#tc-data-007) |
 
 **절차**
 
@@ -248,7 +248,7 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 | 화면 | Data Migrations > Generate > Object Storage (Bucket List Delete) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S03~S07_AWS 에서 만든 bucket·백업 있음 |
-| 자동화 | [IV8_S08](Test-Specs-IV8#iv8_s08) |
+| 자동화 | [TC-DATA-017](Test-Specs-DATA#tc-data-017) |
 
 **절차**
 
@@ -280,7 +280,7 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 | 화면 | Data Migrations > Generate > SQL Database 탭 (+ Instance 팝업, Instance List) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. mcmp-e2e-v07-rdb1aws 인스턴스 없음 |
-| 자동화 | [IV8_S09](Test-Specs-IV8#iv8_s09) |
+| 자동화 | [TC-DATA-018](Test-Specs-DATA#tc-data-018) |
 
 **절차**
 
@@ -307,7 +307,7 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 | 화면 | Data Migrations > Generate > SQL Database 탭 (Instance List Delete, 삭제 확인 팝업) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S09_AWS 에서 만든 인스턴스 존재 |
-| 자동화 | [IV8_S10](Test-Specs-IV8#iv8_s10) |
+| 자동화 | [TC-DATA-019](Test-Specs-DATA#tc-data-019) |
 
 **절차**
 
@@ -334,7 +334,7 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 | 화면 | Data Migrations > Generate > SQL Database 탭 (Sample Data 패널) / Back Up > SQL Database (Load Databases) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S09_AWS(mcmp-e2e-v07-rdb1aws available) |
-| 자동화 | [IV8_S11](Test-Specs-IV8#iv8_s11) |
+| 자동화 | [TC-DATA-008](Test-Specs-DATA#tc-data-008) |
 
 **절차**
 
@@ -361,7 +361,7 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 | 화면 | Data Migrations > Migration > SQL Database 탭 (4단계 accordion) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S09_AWS(rdb1aws·rdb3aws), IV8_S11_AWS(rdb1aws 샘플 데이터) |
-| 자동화 | [IV8_S12](Test-Specs-IV8#iv8_s12) |
+| 자동화 | [TC-DATA-009](Test-Specs-DATA#tc-data-009) |
 
 **절차**
 
@@ -388,7 +388,7 @@ Generate 가 완료되고 bucket 에 샘플 객체가 생성된다. Log Manageme
 | 화면 | Data Migrations > Back Up > SQL Database 탭 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S11_AWS(rdb1aws 샘플 데이터). 같은 이름 백업 없음 |
-| 자동화 | [IV8_S13](Test-Specs-IV8#iv8_s13) |
+| 자동화 | [TC-DATA-010](Test-Specs-DATA#tc-data-010) |
 
 **절차**
 
@@ -415,7 +415,7 @@ Backup List 에 생성된 백업이 표시된다(completed)
 | 화면 | Data Migrations > Restore > SQL Database 탭 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S13_AWS(bk2), IV8_S09_GCP(rdb2gpc) |
-| 자동화 | [IV8_S14](Test-Specs-IV8#iv8_s14) |
+| 자동화 | [TC-DATA-011](Test-Specs-DATA#tc-data-011) |
 
 **절차**
 
@@ -443,7 +443,7 @@ Backup List 에 생성된 백업이 표시된다(completed)
 | 화면 | Data Migrations > Generate > No-SQL 탭 (+ Instance 패널) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. 같은 이름 인스턴스 없음. GCP 서비스 계정에 Firestore 권한(TC-DATA-001 사전 준비) |
-| 자동화 | [IV8_S15](Test-Specs-IV8#iv8_s15) |
+| 자동화 | [TC-DATA-020](Test-Specs-DATA#tc-data-020) |
 
 **절차**
 
@@ -469,7 +469,7 @@ Backup List 에 생성된 백업이 표시된다(completed)
 | 화면 | Data Migrations > Generate > No-SQL 탭 (Sample Data 패널) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S15_GCP(nrdb1gcp) |
-| 자동화 | [IV8_S16](Test-Specs-IV8#iv8_s16) |
+| 자동화 | [TC-DATA-012](Test-Specs-DATA#tc-data-012) |
 
 **절차**
 
@@ -496,7 +496,7 @@ Backup List 에 생성된 백업이 표시된다(completed)
 | 화면 | Data Migrations > Migration > No-SQL 탭 (4단계 accordion) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S15_GCP(nrdb1gcp·nrdb2gcp), IV8_S16_GCP |
-| 자동화 | [IV8_S17](Test-Specs-IV8#iv8_s17) |
+| 자동화 | [TC-DATA-013](Test-Specs-DATA#tc-data-013) |
 
 **절차**
 
@@ -523,7 +523,7 @@ Backup List 에 생성된 백업이 표시된다(completed)
 | 화면 | Data Migrations > Back Up > No-SQL 탭 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S16_GCP. 같은 이름 백업 없음 |
-| 자동화 | [IV8_S18](Test-Specs-IV8#iv8_s18) |
+| 자동화 | [TC-DATA-014](Test-Specs-DATA#tc-data-014) |
 
 **절차**
 
@@ -550,7 +550,7 @@ Backup List 에 생성된 백업이 표시된다(completed)
 | 화면 | Data Migrations > Restore > No-SQL 탭 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S18_GCP(bk3) |
-| 자동화 | [IV8_S19](Test-Specs-IV8#iv8_s19) |
+| 자동화 | [TC-DATA-015](Test-Specs-DATA#tc-data-015) |
 
 **절차**
 
@@ -578,7 +578,7 @@ Backup List 에 생성된 백업이 표시된다(completed)
 | 화면 | Data Migrations > Restore > No-SQL (Backup List) / Generate > No-SQL (Instance List) |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV8_S15·S18 자원 존재 |
-| 자동화 | [IV8_S20](Test-Specs-IV8#iv8_s20) |
+| 자동화 | [TC-DATA-021](Test-Specs-DATA#tc-data-021) |
 
 **절차**
 

@@ -1,14 +1,14 @@
 # Test Scenarios — CL 정리 (자원 삭제)
 
-> 생성: 2026-10-22 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-12-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 ## 요약
 
 | 시나리오 | 기능 TC | 제목 | 유형 | 결과 (CSP별) | spec |
 |---|---|---|---|---|---|
-| [CL_S01](#cl_s01) | [TC-INFRA-059](Test-Cases-INFRA#tc-infra-059) | CSP 테스트 자원 전체 삭제 (비용 방지, 녹화 선택) | 정상 | ✅ 5건 · ⬜ Tencent, NHN Cloud, NCP, KT | [CL_S01](Test-Specs-CL#cl_s01) |
-| [CL_S02](#cl_s02) | [TC-INFRA-056](Test-Cases-INFRA#tc-infra-056) | 멀티 CSP Infra mc10 삭제 (비용 방지, 녹화 선택) | 정상 | ✅ 공통 | [CL_S02](Test-Specs-CL#cl_s02) |
+| [CL_S01](#cl_s01) | [TC-INFRA-059](Test-Cases-INFRA#tc-infra-059) | CSP 테스트 자원 전체 삭제 (비용 방지, 녹화 선택) | 정상 | ✅ 8건 · ⏭️ KT | [TC-INFRA-059](Test-Specs-INFRA#tc-infra-059) |
+| [CL_S02](#cl_s02) | [TC-INFRA-056](Test-Cases-INFRA#tc-infra-056) | 멀티 CSP Infra mc10 삭제 (비용 방지, 녹화 선택) | 정상 | ✅ 공통 | [TC-INFRA-056](Test-Specs-INFRA#tc-infra-056) |
 | [CL_S03](#cl_s03) | — | v07 테스트 자원 정리 ① NLB 삭제 | 정상 | ✅ 5건 · ❌ 공통, 공통, 공통 | [CL_S03](Test-Specs-CL#cl_s03) |
 | [CL_S04](#cl_s04) | — | 콘솔 밖 고아 CSP 서버 등록(Resource Sync) | 정상 | ✅ NCP, NCP · ❌ NCP | [CL_S04](Test-Specs-CL#cl_s04) |
 
@@ -24,7 +24,7 @@
 | 화면 | 각 목록(NLB, MyImages, Disks, Infra, K8s, Projects, SSH Keys, Security Groups, Networks) → 삭제 확인 팝업 |
 | 구분 | 정상 · CSP별 |
 | 사전 조건 | admin 로그인 상태, Workspace=ws01 / Project=default 선택 상태에서 시작. IV 종료 |
-| 자동화 | [CL_S01](Test-Specs-CL#cl_s01) |
+| 자동화 | [TC-INFRA-059](Test-Specs-INFRA#tc-infra-059) |
 
 **절차**
 
@@ -37,10 +37,14 @@
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-15) — [2026-10-15~16 p1] K8s 클러스터 삭제: k1s(NodeGroup g1u 먼저 IV4_S13/S14 로 삭제 후 CL_S01), 시험 클러스터 k1d·k1f·k1-aws 도 삭제 → 목록에서 제거, EKS 0개(boto3 확인), spider Launch Template(cb-spider-eks-*) 잔여 0 · 녹화 `v07_CL_S01_AWS.webm`
-- **Azure** ✅ PASS (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] K8s 단계만(k2e, p2). 기존 CL_S01 은 2회 모두 "k2e 목록에 없음 → 건너뜀"으로 통과 처리(실제 k2e 존재) — lib/k8s waitList 가 로딩 전 "No Data" 에서 통과하는 스크립트 문제(수정 필요). 같은 삭제 함수에 행 표시 대기를 넣은 IV5 작업 스크립트로 실행: Confirm 후 35초에 목록에서 제거, 재조회로 No Data 확인. k2e 의 Nginx(IV5_S02_Azure) 함께 제거 · 녹화 `v07_CL_S01_Azure.webm`
+- **Azure** ✅ PASS (2026-10-27) — v07 PASS(2026-10-27 12:19, default ns, CL_K8S=k2s, 38s, 사본 iv4k8s): 목록 action → Delete → 'PmkDelete Would you like to delete K8s ?' Confirm → 3s 뒤 목록에서 행 사라짐(실제 삭제는 진행 중). API 확인: 12:22 GetK8sCluster 504 → 12:24:47 목록 k2s:Inactive·단건 504 → 12:25 404 "not exist", k8s-all default … · 녹화 `v07_CL_S01_Azure.webm`
 - **Alibaba** ✅ PASS (2026-10-06) — [IV5 세션 수행, 2026-10-06 사용자 지시] K8s 단계만(CL_K8S=k3, p3): 목록에서 k3 선택 → ⌄ Delete → "Would you like to delete K8s ?" Confirm → 5초 후 목록에서 제거. k3 에 배포한 Nginx(IV5_S02) 도 함께 제거. 다른 정리 단계는 미구현 · 녹화 `v07_CL_S01_Alibaba.webm`
 - **GCP** ✅ PASS (2026-10-16) — [2026-10-15~16 p4] K8s 클러스터 삭제: k4s(CL_S01) → 목록 제거, API Inactive(GKE 삭제 진행) 후 제거. 시험 클러스터 k4e·k4f 도 삭제. 참고: 목록 첫 GetAllK8sCluster 응답이 빈 배열(Project 선택 전)이라 유틸이 행 없음으로 오판한 적 있음 · 녹화 `v07_CL_S01_GCP.webm`
+- **Tencent** ✅ PASS (2026-10-13) — v07 PASS(2026-10-13 14:43, IV5 세션 사본 iv5b, p5, K8s 단계만): k5(Active, NodeGroup 0 — g5 는 IV4_S13 으로 먼저 삭제, Tencent 는 node 가 있으면 클러스터 삭제 거부) 목록 action → Delete → Confirm → 'K8s delete: k5 — in progress' → '— completed', 목록 No Data. 10-13 IV5 K8s 확장 후 정리 단계 실행분으로 판정 미기록이었음 → 2026-10… · 녹화 `v07_CL_S01_Tencent.webm`
+- **NHN Cloud** ✅ PASS (2026-10-13) — v07 PASS(2026-10-13 16:35, IV5 세션 사본 iv5b, default Project, K8s 단계만): k6(Active, NodeGroup 1) 목록 action → Delete → Confirm → 'K8s delete: k6 — in progress' → 목록에서 제거(약 11초). NHN 은 마지막 NodeGroup 삭제 거부라 클러스터 삭제로 정리. 10-13 정리 단계 실행분으로 판정 미기록이었음 → 2026-10-28 녹화 재검토로 기록 · 녹화 `v07_CL_S01_NHNCloud.webm`
+- **NCP** ✅ PASS (2026-10-27) — v07 PASS(2026-10-27 10:13, default ns, CL_K8S=k7e, 27s): 목록 action → Delete → 확인 Confirm → 3s 뒤 목록에서 행 사라짐(실제 삭제는 진행 중). API 확인: GetK8sCluster 10:15·10:19 504(삭제 진행 중) → 10:20:40 404 "not exist". InspectResources ncp-kr node 0건, 클러스터 SG 411195 삭제. 남은 공유 자원(삭제 안 함): vNet default-… · 녹화 `v07_CL_S01_NCP.webm`
 - **IBM** ✅ PASS (2026-10-20) — v07 PASS(2026-10-20): UI 로 클러스터 k8f(16:25)·k8g(18:01) 삭제 요청 → API 상 삭제 확인(k8f 16:38, k8g 18:07). 삭제 API 응답은 nginx 504 였지만 실제 삭제는 진행됨 · 녹화 `v07_CL_S01_IBM.webm`
+- **KT** ⏭️ SKIP (2026-10-27) — SKIP(2026-10-27): KT 는 K8s API 부재로 비대상(사용자 결정). stage tumblebug 0.13.6 assets/k8sclusterinfo.yaml 에 kt 없음
 
 ### CL_S02
 
@@ -52,7 +56,7 @@
 | 화면 | Infra 목록 → 삭제 확인 팝업 |
 | 구분 | 정상 · 공통 |
 | 사전 조건 | admin(mcmp) 로그인 상태, Workspace=ws01 / Project=default 선택된 상태에서 시작. IV 종료 |
-| 자동화 | [CL_S02](Test-Specs-CL#cl_s02) |
+| 자동화 | [TC-INFRA-056](Test-Specs-INFRA#tc-infra-056) |
 
 **절차**
 

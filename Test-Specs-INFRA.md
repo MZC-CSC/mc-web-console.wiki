@@ -1,6 +1,6 @@
 # Test Specs — INFRA (mc-infra-manager)
 
-> 생성: 2026-10-27 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-12-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 mc-infra-manager 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절마다 앵커는 `#<TC-ID 소문자>`(예: `#tc-infra-001`)이고, 제목 끝 `(구 …)` 는 이전 시나리오 번호입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
@@ -9,7 +9,7 @@ mc-infra-manager 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절�
 |---|---|---|---|---|
 | [TC-INFRA-001](#tc-infra-001) | IV1_S32 | `tests/infra/TC-INFRA-001.spec.ts` | 43 | 570b7724 |
 | [TC-INFRA-002](#tc-infra-002) | IV1_S33 | `tests/infra/TC-INFRA-002.spec.ts` | 37 | 943b86f7 |
-| [TC-INFRA-003](#tc-infra-003) | IV1_S34 | `tests/infra/TC-INFRA-003.spec.ts` | 38 | 4df18b08 |
+| [TC-INFRA-003](#tc-infra-003) | IV1_S34 | `tests/infra/TC-INFRA-003.spec.ts` | 54 | f457f922 |
 | [TC-INFRA-004](#tc-infra-004) | IV1_S35 | `tests/infra/TC-INFRA-004.spec.ts` | 6 | 453bb238 |
 | [TC-INFRA-005](#tc-infra-005) | IV1_S36 | `tests/infra/TC-INFRA-005.spec.ts` | 7 | b81b7662 |
 | [TC-INFRA-006](#tc-infra-006) | IV1_S37 | `tests/infra/TC-INFRA-006.spec.ts` | 26 | 6359a5b8 |
@@ -17,8 +17,8 @@ mc-infra-manager 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절�
 | [TC-INFRA-008](#tc-infra-008) | IV2_S02 | `tests/infra/TC-INFRA-008.spec.ts` | 15 | 7f343e71 |
 | [TC-INFRA-009](#tc-infra-009) | IV2_S03 | `tests/infra/TC-INFRA-009.spec.ts` | 15 | b0d7c96c |
 | [TC-INFRA-010](#tc-infra-010) | IV2_S04 | `tests/infra/TC-INFRA-010.spec.ts` | 15 | 0fdd971f |
-| [TC-INFRA-011](#tc-infra-011) | IV3_S14 | `tests/infra/TC-INFRA-011.spec.ts` | 22 | 397e54cb |
-| [TC-INFRA-012](#tc-infra-012) | IV2_S05 | `tests/infra/TC-INFRA-012.spec.ts` | 53 | 86ce2448 |
+| [TC-INFRA-011](#tc-infra-011) | IV3_S14 | `tests/infra/TC-INFRA-011.spec.ts` | 25 | 5dff3c2e |
+| [TC-INFRA-012](#tc-infra-012) | IV2_S05 | `tests/infra/TC-INFRA-012.spec.ts` | 76 | c1c82cf7 |
 | [TC-INFRA-013](#tc-infra-013) | IV2_S06 | `tests/infra/TC-INFRA-013.spec.ts` | 88 | cd199bab |
 | [TC-INFRA-014](#tc-infra-014) | IV2_S07 | `tests/infra/TC-INFRA-014.spec.ts` | 31 | c29d28a2 |
 | [TC-INFRA-015](#tc-infra-015) | IV2_S08 | `tests/infra/TC-INFRA-015.spec.ts` | 41 | aad427f0 |
@@ -28,47 +28,47 @@ mc-infra-manager 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절�
 | [TC-INFRA-019](#tc-infra-019) | IV3_S10 | `tests/infra/TC-INFRA-019.spec.ts` | 59 | 3fa7747d |
 | [TC-INFRA-020](#tc-infra-020) | IV3_S48 | `tests/infra/TC-INFRA-020.spec.ts` | 52 | 18ee2632 |
 | [TC-INFRA-021](#tc-infra-021) | IV3_S49 | `tests/infra/TC-INFRA-021.spec.ts` | 60 | 9d12e7a1 |
-| [TC-INFRA-022](#tc-infra-022) | IV3_S17 | `tests/infra/TC-INFRA-022.spec.ts` | 41 | b959578d |
+| [TC-INFRA-022](#tc-infra-022) | IV3_S17 | `tests/infra/TC-INFRA-022.spec.ts` | 46 | ba26e0e2 |
 | [TC-INFRA-023](#tc-infra-023) | IV3_S18 | `tests/infra/TC-INFRA-023.spec.ts` | 89 | 61fac58a |
 | [TC-INFRA-024](#tc-infra-024) | IV3_S19 | `tests/infra/TC-INFRA-024.spec.ts` | 74 | fb63c883 |
 | [TC-INFRA-025](#tc-infra-025) | IV3_S22 | `tests/infra/TC-INFRA-025.spec.ts` | 49 | 2fb58861 |
 | [TC-INFRA-026](#tc-infra-026) | IV4_S17 | `tests/infra/TC-INFRA-026.spec.ts` | 34 | 23d0a6f5 |
 | [TC-INFRA-027](#tc-infra-027) | IV4_S18 | `tests/infra/TC-INFRA-027.spec.ts` | 46 | 7e9300c4 |
 | [TC-INFRA-028](#tc-infra-028) | IV4_S06 | `tests/infra/TC-INFRA-028.spec.ts` | 116 | fa75b7e3 |
-| [TC-INFRA-029](#tc-infra-029) | IV4_S12 | `tests/infra/TC-INFRA-029.spec.ts` | 85 | d4d1812e |
-| [TC-INFRA-030](#tc-infra-030) | IV3_S03 | `tests/infra/TC-INFRA-030.spec.ts` | 120 | 585a380c |
+| [TC-INFRA-029](#tc-infra-029) | IV4_S12 | `tests/infra/TC-INFRA-029.spec.ts` | 95 | f274059c |
+| [TC-INFRA-030](#tc-infra-030) | IV3_S03 | `tests/infra/TC-INFRA-030.spec.ts` | 126 | acc433b3 |
 | [TC-INFRA-031](#tc-infra-031) | IV4_S07 | `tests/infra/TC-INFRA-031.spec.ts` | 133 | eb17a0ad |
 | [TC-INFRA-032](#tc-infra-032) | IV4_S08 | `tests/infra/TC-INFRA-032.spec.ts` | 213 | 4c0f579f |
 | [TC-INFRA-033](#tc-infra-033) | IV3_S21 | `tests/infra/TC-INFRA-033.spec.ts` | 68 | 7c7cd882 |
-| [TC-INFRA-034](#tc-infra-034) | IV3_S20 | `tests/infra/TC-INFRA-034.spec.ts` | 75 | 33060571 |
-| [TC-INFRA-035](#tc-infra-035) | IV4_S02 | `tests/infra/TC-INFRA-035.spec.ts` | 112 | 57fa168e |
-| [TC-INFRA-036](#tc-infra-036) | IV4_S16 | `tests/infra/TC-INFRA-036.spec.ts` | 115 | 2ebbf848 |
+| [TC-INFRA-034](#tc-infra-034) | IV3_S20 | `tests/infra/TC-INFRA-034.spec.ts` | 75 | 11d22bf2 |
+| [TC-INFRA-035](#tc-infra-035) | IV4_S02 | `tests/infra/TC-INFRA-035.spec.ts` | 140 | f8bf00a1 |
+| [TC-INFRA-036](#tc-infra-036) | IV4_S16 | `tests/infra/TC-INFRA-036.spec.ts` | 146 | 18a4db51 |
 | [TC-INFRA-037](#tc-infra-037) | IV4_S19 | `tests/infra/TC-INFRA-037.spec.ts` | 40 | 14d82df3 |
 | [TC-INFRA-038](#tc-infra-038) | IV4_S20 | `tests/infra/TC-INFRA-038.spec.ts` | 51 | db0341b7 |
-| [TC-INFRA-039](#tc-infra-039) | IV3_S04 | `tests/infra/TC-INFRA-039.spec.ts` | 39 | 8248bd85 |
-| [TC-INFRA-040](#tc-infra-040) | IV3_S05 | `tests/infra/TC-INFRA-040.spec.ts` | 69 | d901b41a |
-| [TC-INFRA-041](#tc-infra-041) | IV3_S15 | `tests/infra/TC-INFRA-041.spec.ts` | 36 | 1b8c88f7 |
-| [TC-INFRA-042](#tc-infra-042) | IV3_S25 | `tests/infra/TC-INFRA-042.spec.ts` | 40 | 8613766f |
-| [TC-INFRA-043](#tc-infra-043) | IV3_S16 | `tests/infra/TC-INFRA-043.spec.ts` | 37 | d05c2a38 |
-| [TC-INFRA-044](#tc-infra-044) | IV3_S30 | `tests/infra/TC-INFRA-044.spec.ts` | 54 | 925bbe7a |
+| [TC-INFRA-039](#tc-infra-039) | IV3_S04 | `tests/infra/TC-INFRA-039.spec.ts` | 44 | c0ad3c2d |
+| [TC-INFRA-040](#tc-infra-040) | IV3_S05 | `tests/infra/TC-INFRA-040.spec.ts` | 73 | 1c956c31 |
+| [TC-INFRA-041](#tc-infra-041) | IV3_S15 | `tests/infra/TC-INFRA-041.spec.ts` | 40 | 568d046d |
+| [TC-INFRA-042](#tc-infra-042) | IV3_S25 | `tests/infra/TC-INFRA-042.spec.ts` | 44 | 7a795697 |
+| [TC-INFRA-043](#tc-infra-043) | IV3_S16 | `tests/infra/TC-INFRA-043.spec.ts` | 41 | 7ccd272d |
+| [TC-INFRA-044](#tc-infra-044) | IV3_S30 | `tests/infra/TC-INFRA-044.spec.ts` | 59 | 23b7fe0a |
 | [TC-INFRA-045](#tc-infra-045) | IV3_S07 | `tests/infra/TC-INFRA-045.spec.ts` | 106 | beac3479 |
 | [TC-INFRA-046](#tc-infra-046) | IV3_S29 | `tests/infra/TC-INFRA-046.spec.ts` | 75 | 58991e43 |
 | [TC-INFRA-047](#tc-infra-047) | IV3_S06 | `tests/infra/TC-INFRA-047.spec.ts` | 61 | fd4a89ec |
-| [TC-INFRA-048](#tc-infra-048) | IV4_S01 | `tests/infra/TC-INFRA-048.spec.ts` | 81 | d6a97563 |
+| [TC-INFRA-048](#tc-infra-048) | IV4_S01 | `tests/infra/TC-INFRA-048.spec.ts` | 85 | 7895b27c |
 | [TC-INFRA-049](#tc-infra-049) | IV4_S03 | `tests/infra/TC-INFRA-049.spec.ts` | 74 | aecc1c77 |
 | [TC-INFRA-050](#tc-infra-050) | IV4_S04 | `tests/infra/TC-INFRA-050.spec.ts` | 52 | 3db39bca |
 | [TC-INFRA-051](#tc-infra-051) | IV4_S15 | `tests/infra/TC-INFRA-051.spec.ts` | 48 | 9d164aef |
 | [TC-INFRA-052](#tc-infra-052) | IV4_S05 | `tests/infra/TC-INFRA-052.spec.ts` | 52 | f5b71cf2 |
-| [TC-INFRA-053](#tc-infra-053) | IV4_S09 | `tests/infra/TC-INFRA-053.spec.ts` | 75 | a9be5aa1 |
-| [TC-INFRA-054](#tc-infra-054) | IV4_S10 | `tests/infra/TC-INFRA-054.spec.ts` | 72 | 9e10892d |
+| [TC-INFRA-053](#tc-infra-053) | IV4_S09 | `tests/infra/TC-INFRA-053.spec.ts` | 78 | 2d6a9a72 |
+| [TC-INFRA-054](#tc-infra-054) | IV4_S10 | `tests/infra/TC-INFRA-054.spec.ts` | 75 | bda2e02f |
 | [TC-INFRA-055](#tc-infra-055) | IV4_S11 | `tests/infra/TC-INFRA-055.spec.ts` | 154 | 7ad92c1a |
 | [TC-INFRA-056](#tc-infra-056) | CL_S02 | `tests/infra/TC-INFRA-056.spec.ts` | 60 | 1513f6c6 |
 | [TC-INFRA-057](#tc-infra-057) | IV4_S13 | `tests/infra/TC-INFRA-057.spec.ts` | 95 | 8db74c20 |
 | [TC-INFRA-058](#tc-infra-058) | IV4_S14 | `tests/infra/TC-INFRA-058.spec.ts` | 67 | 2c770bbb |
-| [TC-INFRA-059](#tc-infra-059) | CL_S01 | `tests/infra/TC-INFRA-059.spec.ts` | 49 | 008f7027 |
-| [TC-INFRA-060](#tc-infra-060) | IV3_S31 | `tests/infra/TC-INFRA-060.spec.ts` | 70 | a3271353 |
+| [TC-INFRA-059](#tc-infra-059) | CL_S01 | `tests/infra/TC-INFRA-059.spec.ts` | 55 | 5dbef08b |
+| [TC-INFRA-060](#tc-infra-060) | IV3_S31 | `tests/infra/TC-INFRA-060.spec.ts` | 77 | 10d1cade |
 | [TC-INFRA-061](#tc-infra-061) | IV3_S32 | `tests/infra/TC-INFRA-061.spec.ts` | 48 | 57484512 |
-| [TC-INFRA-062](#tc-infra-062) | IV3_S47 | `tests/infra/TC-INFRA-062.spec.ts` | 95 | dfcd896e |
+| [TC-INFRA-062](#tc-infra-062) | IV3_S47 | `tests/infra/TC-INFRA-062.spec.ts` | 100 | 7401b0f8 |
 | [TC-INFRA-065](#tc-infra-065) | IV4_S21 | `tests/infra/TC-INFRA-065.spec.ts` | 97 | 5316e184 |
 | [TC-INFRA-066](#tc-infra-066) | IV4_S22 | `tests/infra/TC-INFRA-066.spec.ts` | 90 | cb14d9f6 |
 
@@ -172,12 +172,13 @@ test('TC-INFRA-002 Credential 단건 조회 (구 IV1_S33)', async ({ page }) => 
 
 ## TC-INFRA-003 (구 IV1_S34)
 
-`tests/infra/TC-INFRA-003.spec.ts` · 38줄 · 해시 `4df18b08` · [시나리오 보기](Test-Scenarios-IV1#iv1_s34)
+`tests/infra/TC-INFRA-003.spec.ts` · 54줄 · 해시 `f457f922` · [시나리오 보기](Test-Scenarios-IV1#iv1_s34)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
-import { loginAsAdmin } from '../../lib/ui';
-import { gotoCredentials, consoleApi, credValues, getHolder, scrub, TEST_HOLDER } from '../../lib/credentials';
+import { browseDetail, loginAsAdmin, recMemo } from '../../lib/ui';
+import { gotoCredentials, consoleApi, credValues, getHolder, holderRow, scrub, TEST_HOLDER } from '../../lib/credentials';
+// 2026-10-30 여정 재녹화(영상 없던 단계): API 호출은 화면에 안 보이므로 [녹화 메모] 띠로 요청·응답을 보여주고, 끝에 등록된 holder 상세를 열어 스크롤
 
 // TC-INFRA-003 Credential 등록 — API (웹 콘솔 API POST /api/mc-infra-manager/RegisterCredential, 평문 → API 서버가 암호화)
 // 출처: 위키 Test-Specs-IV10 의 IV10_S03(다른 세션 작성, 2026-10-14). 같은 날 IV1(플랫폼 온보딩)로 편입하며 번호만 바꿈
@@ -192,8 +193,12 @@ test('TC-INFRA-003 Credential 등록 (API) (구 IV1_S34)', async ({ page }) => {
   await test.step('1. admin 로그인 후 Credentials 이동', async () => { await loginAsAdmin(page); await gotoCredentials(page); });
 
   await test.step(`2. RegisterCredential API 호출 — holder ${TEST_HOLDER}, provider ${CSP}, CSP 형식 키`, async () => {
+    await recMemo(page, `[녹화 메모] 웹 콘솔 API 호출: POST /api/mc-infra-manager/RegisterCredential\nholder=${TEST_HOLDER}, provider=${CSP}, keys=aws_access_key_id / aws_secret_access_key (값은 표시하지 않음)`);
+    await page.waitForTimeout(3000);
     const r = await consoleApi(page, 'RegisterCredential', { request: { credentialHolder: TEST_HOLDER, providerName: CSP, credentialKeyValueList: kv } });
     const text = scrub(JSON.stringify(r.data ?? {}), v);
+    await recMemo(page, `[녹화 메모] RegisterCredential 응답: HTTP ${r.status}`);
+    await page.waitForTimeout(3000);
     test.info().annotations.push({ type: 'register', description: `HTTP ${r.status}: ${text.slice(0, 300)}` });
     expect(r.status, text.slice(0, 200)).toBe(200);
   });
@@ -201,6 +206,8 @@ test('TC-INFRA-003 Credential 등록 (API) (구 IV1_S34)', async ({ page }) => {
   await test.step(`3. GetCredentialHolder(${TEST_HOLDER}) → ${CSP} 포함, 연결·verified 생성`, async () => {
     const h = await getHolder(page, TEST_HOLDER);
     test.info().annotations.push({ type: 'holder', description: JSON.stringify(h.info) });
+    await recMemo(page, `[녹화 메모] GetCredentialHolder(${TEST_HOLDER}): HTTP ${h.status}, providers=${(h.info.providers ?? []).join(',')}, connections=${h.info.connectionCount ?? 0}, verified=${h.info.verifiedConnectionCount ?? 0}`);
+    await page.waitForTimeout(3000);
     expect(h.status).toBe(200);
     expect(h.info.providers ?? []).toContain(CSP);
     expect(h.info.connectionCount ?? 0).toBeGreaterThan(0);
@@ -210,6 +217,15 @@ test('TC-INFRA-003 Credential 등록 (API) (구 IV1_S34)', async ({ page }) => {
   await test.step(`4. 목록 새로고침 → ${TEST_HOLDER} 행 표시`, async () => {
     await gotoCredentials(page);
     await expect(page.locator('#credential-table [tabulator-field="credentialHolder"]', { hasText: TEST_HOLDER })).toBeVisible();
+  });
+
+  await test.step(`5. ${TEST_HOLDER} 행 클릭 → 상세 패널을 끝까지 스크롤`, async () => {
+    await holderRow(page, TEST_HOLDER).click();
+    await expect(page.locator('#detail-holder-id')).toHaveText(TEST_HOLDER, { timeout: 20_000 });
+    await page.waitForTimeout(1500);
+    await browseDetail(page, page.locator('#detail-holder-id'));
+    test.info().annotations.push({ type: 'detail', description: (await page.locator('#credential-detail-panel').innerText()).replace(/\s+/g, ' ').slice(0, 400) });
+    await page.waitForTimeout(2000);
   });
 });
 ````
@@ -373,7 +389,7 @@ for (const c of activeCsps()) {
 
 ## TC-INFRA-011 (구 IV3_S14)
 
-`tests/infra/TC-INFRA-011.spec.ts` · 22줄 · 해시 `397e54cb` · [시나리오 보기](Test-Scenarios-IV3#iv3_s14)
+`tests/infra/TC-INFRA-011.spec.ts` · 25줄 · 해시 `5dff3c2e` · [시나리오 보기](Test-Scenarios-IV3#iv3_s14)
 
 ````ts
 // TC-INFRA-011: Data Disk 생성 [정상, CSP별] — Disk 테스트 3분리(CreateDisk / AttachDisk / DetachDisk) 중 1 (사용자 지시 2026-10-05)
@@ -384,7 +400,8 @@ import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
 
-import { DISK_TARGET, createDisk, diskTargetBlocker, waitDiskState } from '../../lib/infra';
+// 2026-10-30 여정 재녹화: zone 지정(node 와 같은 AZ) + 상세 화면 스크롤(browseNodeInfo / browseDiskDetail)
+import { DISK_TARGET, browseDiskDetail, createDisk, diskTargetBlocker, waitDiskState } from '../../lib/infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
   test(`${tid("TC-INFRA-011", c)} ` + "Data Disk 생성 (CreateDisk) (구 IV3_S14)", async ({ page }) => {
@@ -392,9 +409,11 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     test.skip(!!why, why);
     const tg = DISK_TARGET[c.code]!;
     await loginAsAdmin(page);
-    await createDisk(page, c.infra.conn, tg.diskSplit, tg.size, tg.diskType);
+    await createDisk(page, c.infra.conn, tg.diskSplit, tg.size, tg.diskType, tg.zone);
     const cells = await waitDiskState(page, tg.diskSplit, 'available');
     expect(cells._attachedTo ?? '-', '미연결').toBe('-');
+    const detail = await browseDiskDetail(page, tg.diskSplit);
+    if (tg.zone) expect(detail, `Zone ${tg.zone}`).toContain(tg.zone);
   });
 }
 ````
@@ -403,7 +422,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-012 (구 IV2_S05)
 
-`tests/infra/TC-INFRA-012.spec.ts` · 53줄 · 해시 `86ce2448` · [시나리오 보기](Test-Scenarios-IV2#iv2_s05)
+`tests/infra/TC-INFRA-012.spec.ts` · 76줄 · 해시 `c1c82cf7` · [시나리오 보기](Test-Scenarios-IV2#iv2_s05)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
@@ -428,7 +447,9 @@ test('TC-INFRA-012 8종 목록 통합 조회 (멀티클라우드) → CSP 필터
   const links = (await menuSnapshot(page)).map((l) => l.split(' -> ')).filter(([, href]) => href?.includes('/cloudresources/') || /serverspecs|serverimages|nlbs/.test(href ?? ''));
   test.info().annotations.push({ type: 'menu', description: links.map(([t, h]) => `${t}=${h}`).join(', ') });
 
-  for (const name of CLOUD_RESOURCES) {
+  // TC012_ONLY=Images 처럼 일부 목록만 다시 녹화할 때(2026-11-03, 기존 영상의 해당 구간만 교체용)
+  const only = (process.env.TC012_ONLY ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+  for (const name of CLOUD_RESOURCES.filter((n) => !only.length || only.includes(n))) {
     const hit = links.find(([t]) => norm(t) === norm(name));
     expect(hit, `Cloud Resources 메뉴에 ${name} 존재`).toBeTruthy();
     await page.goto(hit![1]);
@@ -448,6 +469,27 @@ test('TC-INFRA-012 8종 목록 통합 조회 (멀티클라우드) → CSP 필터
     }).catch(() => [] as string[][]);
     const uniq = [...new Set(rows.map((r) => r[1]).filter(Boolean))];
     test.info().annotations.push({ type: `list:${name}`, description: `${status} / Provider: ${uniq.join(',') || '-'}` });
+
+    if (name === 'Images') {
+      // 2026-11-03 사용자 지시: Images 는 이미지가 너무 많아(system ns 17만+) Provider 를 골라 조회해야 한다
+      // → filter 영역 펼치기(접혀 있을 때만, 펼쳐진 상태에서 누르면 접힘) → Provider ncp → Search → 결과 확인
+      const provSel = page.locator('#search-provider');
+      if (!(await provSel.isVisible())) {
+        await page.locator('[data-bs-target="#filter-body"]').first().click();
+        await expect(provSel, 'Images filter 영역 펼침').toBeVisible();
+      }
+      await provSel.selectOption('ncp');
+      await page.locator('#search-image-btn').click();
+      await page.getByText(/Showing \d+-\d+ of \d+ rows/).first().waitFor({ timeout: 120_000 });
+      await page.waitForTimeout(1500);
+      const provs = await page.locator('.tabulator .tabulator-row .tabulator-cell[tabulator-field="provider"], .tabulator .tabulator-row').evaluateAll((rs) =>
+        rs.map((r) => (r.querySelector('.tabulator-cell[tabulator-field*="rovider"]')?.textContent ?? r.textContent ?? '').trim().toLowerCase()));
+      const shown = await page.getByText(/Showing \d+-\d+ of \d+ rows/).first().innerText();
+      test.info().annotations.push({ type: 'images:ncp', description: `${shown} / 첫 행들: ${provs.slice(0, 3).join(' | ').slice(0, 300)}` });
+      expect(provs.length, 'Images ncp 조회 결과 행').toBeGreaterThan(0);
+      expect(provs.every((t) => /ncp/.test(t)), 'Images 조회 결과가 ncp 만').toBe(true);
+      await page.waitForTimeout(3000); // 조회 결과가 영상에 보이도록
+    }
 
     if (MULTI.includes(name)) {
       expect(uniq.length, `${name}: 2개 이상 CSP 자원이 함께 표시`).toBeGreaterThanOrEqual(2);
@@ -995,7 +1037,7 @@ test('TC-INFRA-021_NHNCloud TC-INFRA-021 K8s 이미지 선택 (이미지 지정 
 
 ## TC-INFRA-022 (구 IV3_S17)
 
-`tests/infra/TC-INFRA-022.spec.ts` · 41줄 · 해시 `b959578d` · [시나리오 보기](Test-Scenarios-IV3#iv3_s17)
+`tests/infra/TC-INFRA-022.spec.ts` · 46줄 · 해시 `ba26e0e2` · [시나리오 보기](Test-Scenarios-IV3#iv3_s17)
 
 ````ts
 // TC-INFRA-022: K8s 직접 생성 타입 A: Cluster 생성 요청 → 목록에서 Creating 확인 (K8s Workloads) [정상, CSP별]
@@ -1006,16 +1048,17 @@ test('TC-INFRA-021_NHNCloud TC-INFRA-021 K8s 이미지 선택 (이미지 지정 
 
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid, k8sProject } from '../../lib/data';
-import { loginAsAdmin } from '../../lib/ui';
-import { clusterCells, deployCluster, fillCreateCluster, gotoK8s, waitClusterStatus } from '../../lib/iv3-k8s';
+import { browseDetail, loginAsAdmin } from '../../lib/ui';
+import { clusterCells, deployCluster, fillCreateCluster, gotoK8s, openCluster, waitClusterStatus } from '../../lib/iv3-k8s';
 
 const INPUT: Record<string, { name: string; provider: string; conn: string; version?: string } | undefined> = {
-  AWS: { name: 'k1d', provider: 'AWS', conn: 'aws-ap-northeast-2' },
+  // 2026-10-30 여정 기준 이름으로 정리(journeys/P2.json): k1d → k1s (이후 K8s 단계 영상이 모두 k1s)
+  AWS: { name: process.env.K8S_CLUSTER ?? 'k1s', provider: 'AWS', conn: 'aws-ap-northeast-2' },
   // Azure(2026-10-06): 기본 폼에 NodeGroup 입력란이 나타나는 타입 B — 입력란을 비우고 Cluster 만 요청해 허용/거부를 기록(사용자 지시)
   Azure: { name: 'k2d', provider: 'AZURE', conn: 'azure-koreacentral' },
   // 2026-10-19 미실행 CSP(사용자 지시): 타입 A(기본 폼 NodeGroup 입력란 없음) Alibaba·Tencent. Version 은 허용값만(Alibaba aliyun 접미사)
   Alibaba: { name: 'k3d', provider: 'ALIBABA', conn: 'alibaba-ap-northeast-2', version: '1.35.7-aliyun.1' },
-  Tencent: { name: 'k5d', provider: 'TENCENT', conn: 'tencent-ap-seoul', version: '1.34.1' },
+  Tencent: { name: process.env.K8S_CLUSTER ?? 'k5d', provider: 'TENCENT', conn: 'tencent-ap-seoul', version: '1.34.1' },
 };
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
@@ -1036,6 +1079,10 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     expect(toasts.find((t) => /fail|error|invalid/i.test(t)), 'Deploy 직후 오류 토스트 없음').toBeUndefined();
     const cells = await waitClusterStatus(page, prj, inp!.name, /creat|provision|pending|progress/i, 5 * 60_000);
     test.info().annotations.push({ type: 'result', description: `${inp!.name} 목록 상태: ${cells.status}` });
+    // 2026-10-30 여정 재녹화: 생성 요청된 클러스터 상세(Cluster Info)를 열어 끝까지 스크롤
+    const info = await openCluster(page, inp!.name);
+    test.info().annotations.push({ type: 'cluster-info', description: info.slice(0, 500) });
+    await browseDetail(page, page.getByText('Cluster Info').first());
   });
 }
 ````
@@ -1500,7 +1547,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-029 (구 IV4_S12)
 
-`tests/infra/TC-INFRA-029.spec.ts` · 85줄 · 해시 `d4d1812e` · [시나리오 보기](Test-Scenarios-IV4#iv4_s12)
+`tests/infra/TC-INFRA-029.spec.ts` · 95줄 · 해시 `f274059c` · [시나리오 보기](Test-Scenarios-IV4#iv4_s12)
 
 ````ts
 // TC-INFRA-029: Terminal 파일 전송 (Public IP Terminal) [정상, CSP별]
@@ -1519,6 +1566,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid, infraName, infraNodegroups, ADMIN } from '../../lib/data';
 import { loginAndSettle } from '../../lib/ui';
+import { browseNodeInfo } from '../../lib/infra';
 import { gotoInfraList, waitInfraListed, openInfraDetail, nodeNames, readNodeInfo, openNodeTerminal, termRun, termTransferFile } from '../../lib/iv4-infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) { // 엑셀에 있는 CSP: AWS, Azure, Alibaba, GCP, Tencent, NHN Cloud, NCP, IBM, KT
@@ -1537,6 +1585,8 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     await openInfraDetail(page, name);
     expect(await nodeNames(page), `${node} 존재`).toContain(node);
     const info = await readNodeInfo(page, ng, node);
+    // 2026-11-02 사용자 지적: Node 클릭 후 Node Info 를 끝까지 스크롤해 보여 준다(REC_NODEINFO_BROWSE=0 이면 끔)
+    if (process.env.REC_NODEINFO_BROWSE !== '0') { await browseNodeInfo(page); await page.waitForTimeout(1500); } // 되돌아오는 스크롤이 끝난 뒤 Terminal 클릭
     expect(info.csp.toLowerCase(), `${node} 의 CSP 가 ${c.code} 여야 함 → TC_VARIANT 지정`).toContain(c.code.toLowerCase().replace('nhncloud', 'nhn'));
     expect(info.status, `${node} Running`).toMatch(/^Running/i);
     const publicIp = (await page.locator('#server_info_public_ip').innerText()).trim();
@@ -1560,7 +1610,11 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     }
     if (!pub) { pub = (await termRun(page, 'curl -s -m 8 ifconfig.me')).match(/\d+\.\d+\.\d+\.\d+/)?.[0] ?? ''; src = 'ifconfig.me'; }
     test.info().annotations.push({ type: 'public-ip-check', description: `${src}: ${pub || '(확인 실패)'} / Node Info ${publicIp}` });
-    expect(pub, `node 의 공인 IP(${src}) = Node Info Public IP`).toBe(publicIp);
+    // KT 는 inbound(PortForwarding) 공인 IP 와 outbound(SNAT) 공인 IP 가 따로라 ifconfig.me 가 Node Info Public IP 와 다르다(2026-10-30 확인).
+    // 접속 node 확인은 위 hostname -I(Private IP) 로 충분하므로 KT 는 기록만 남긴다
+    if (c.code === 'KT' && pub !== publicIp) test.info().annotations.push({ type: 'public-ip-note', description: `KT outbound SNAT IP ${pub || '?'} ≠ PF IP ${publicIp} — 판정 제외` });
+    else expect(pub, `node 의 공인 IP(${src}) = Node Info Public IP`).toBe(publicIp);
+    test.info().annotations.push({ type: 'ls-before', description: await termRun(page, 'ls -alt /tmp/ | head -n 12') }); // 전체 ls 는 화면(.xterm-rows)보다 길어 끝 표시가 밀림 → 최신 12줄만
 
     // 4~5. Transfer a file → /tmp/ → Result 1/1
     const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
@@ -1579,6 +1633,9 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     }
     // 터미널 폭 때문에 출력이 줄바꿈될 수 있어 공백·줄바꿈을 빼고 비교
     const squash = (s: string) => s.replace(/\s+/g, '');
+    const lsAll = await termRun(page, 'ls -alt /tmp/ | head -n 12');
+    test.info().annotations.push({ type: 'ls-after', description: lsAll });
+    expect(squash(lsAll), `ls -al /tmp/ 목록에 ${fileName}`).toContain(fileName);
     const ls = await termRun(page, `ls -l /tmp/${fileName}`);
     expect(squash(ls), `/tmp/${fileName} 존재`).toContain(fileName);
     expect(ls).not.toMatch(/No such file/i);
@@ -1593,7 +1650,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-030 (구 IV3_S03)
 
-`tests/infra/TC-INFRA-030.spec.ts` · 120줄 · 해시 `585a380c` · [시나리오 보기](Test-Scenarios-IV3#iv3_s03)
+`tests/infra/TC-INFRA-030.spec.ts` · 126줄 · 해시 `acc433b3` · [시나리오 보기](Test-Scenarios-IV3#iv3_s03)
 
 ````ts
 // TC-INFRA-030: 생성한 Infra에 nodegroup 추가 [정상, CSP별]
@@ -1608,7 +1665,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 import { test, expect } from '../../lib/fixtures';
 import { CSPS, activeCsps, tid, infraName, infraNodegroups } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
-import { INFRA_INPUT, addNodeGroupToInfra, gotoInfraList, infraInputBlocker, infraRow, nodeField, openInfraDetail, openNodeInfo, rowCells, waitInfraNodes } from '../../lib/infra';
+import { INFRA_INPUT, browseNodeInfo, addNodeGroupToInfra, gotoInfraList, infraInputBlocker, infraRow, nodeField, openInfraDetail, openNodeInfo, rowCells, waitInfraNodes } from '../../lib/infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
   test(`${tid("TC-INFRA-030", c)} ` + "생성한 Infra에 nodegroup 추가 (구 IV3_S03)", async ({ page }) => {
@@ -1616,7 +1673,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     test.skip(!!why, why);
     const inp = INFRA_INPUT[c.code]!;
     const name = infraName(c);
-    const [ng, ngB] = infraNodegroups(c);
+    const [ng, ngB0] = infraNodegroups(c); const ngB = process.env.NG_B ?? ngB0; // NG_B=<이름> 으로 추가 NodeGroup 이름 지정(2026-10-30 KT g9p)
     await loginAsAdmin(page);
     await gotoInfraList(page);
     test.skip(!(await infraRow(page, name).count()), `선행 TC-INFRA-018 의 ${name} 없음`);
@@ -1668,7 +1725,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 // TC-INFRA-030_AWS-GCP: 같은 시나리오로 AWS Infra mc1 에 provider=gcp nodegroup g1c(node 2개) 추가 → 멀티 CSP Infra (사용자 지시 2026-10-05)
 // 절차: mc1 선택 → Add server → + Node: g1c(GCP e2-small, Ubuntu 22.04, size 2) → Done → Deploy → mc1 노드 +2 Running 대기
-//   → Group 탭 g1, g1b, g1c 표시 → g1c-1, g1c-2 Node Info(CSP gcp, Running, Spec, Image ID, Connection, IP)
+//   → Group 탭 g1, g1c 표시(2026-11-02 여정 기준: g1b 없음) → g1c-1, g1c-2 Node Info(CSP gcp, Running, Spec, Image ID, Connection, IP)
 if (activeCsps(['AWS']).length) {
   test('TC-INFRA-030_AWS-GCP 생성한 Infra에 다른 CSP(GCP) nodegroup 추가 (구 IV3_S03)', async ({ page }) => {
     const aws = CSPS.find((x) => x.code === 'AWS')!;
@@ -1685,7 +1742,7 @@ if (activeCsps(['AWS']).length) {
 
     await openInfraDetail(page, name);
     let expectNodes = Number(before['statusCount.countTotal']);
-    if (await page.locator(`#server_status_icon_${ngC}-1`).count()) {
+    if (await page.locator(`[id^="server_status_icon_${ngC}-"]`).count()) { // 2026-11-02: node 번호가 -1 이 아닐 수 있음
       test.info().annotations.push({ type: 'preexisting', description: `${ngC} 이미 존재 → 추가 건너뜀` });
     } else {
       await addNodeGroupToInfra(page, gcp, name, ngC, size);
@@ -1696,15 +1753,21 @@ if (activeCsps(['AWS']).length) {
 
     await openInfraDetail(page, name);
     await page.getByText('Group', { exact: true }).first().click();
-    for (const g of infraNodegroups(aws).concat(ngC)) {
+    for (const g of [infraNodegroups(aws)[0], ngC]) { // 2026-11-02 여정 기준 이름으로 정리: g1b 는 여정에 없음 → g1, g1c 만 확인
       await expect(page.getByText(new RegExp(`^${g}\\(\\d+\\)$`)).first(), `nodegroup ${g} 표시`).toBeVisible({ timeout: 30_000 });
     }
     await expect(page.getByText(`${ngC}(${size})`).first(), `${ngC} 노드 ${size}개`).toBeVisible();
 
     await page.getByText('Default', { exact: true }).first().click();
-    for (let k = 1; k <= size; k++) {
-      const info = await openNodeInfo(page, ngC, `${ngC}-${k}`);
-      test.info().annotations.push({ type: `node-info:${ngC}-${k}`, description: info.slice(0, 900) });
+    // 2026-11-02: tumblebug v0.13.6 은 추가 NodeGroup 의 node 번호를 Infra 전체 번호에 이어 매긴다(mc1 g1-1·g1-2 뒤 → g1c-3·g1c-4) → 카드 id 로 찾는다
+    await page.locator(`[id^="server_status_icon_${ngC}-"]`).first().waitFor({ state: 'visible', timeout: 60_000 });
+    const nodeIds = (await page.locator(`[id^="server_status_icon_${ngC}-"]`).evaluateAll((els) => els.map((e) => e.id.replace('server_status_icon_', ''))));
+    test.info().annotations.push({ type: 'node-ids', description: `${ngC}: ${nodeIds.join(', ')}` });
+    expect(nodeIds.length, `${ngC} node ${size}개`).toBe(size);
+    for (const nid of nodeIds) {
+      const info = await openNodeInfo(page, ngC, nid);
+      test.info().annotations.push({ type: `node-info:${nid}`, description: info.slice(0, 900) });
+      await browseNodeInfo(page); // 2026-11-02 상세 끝까지 스크롤
       expect(nodeField(info, 'CSP'), 'CSP').toBe(inp.provider);
       expect(nodeField(info, 'Node Status'), 'Node Status').toBe('Running');
       expect(nodeField(info, 'Node Spec'), 'Node Spec').toBe(inp.spec);
@@ -2159,7 +2222,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-034 (구 IV3_S20)
 
-`tests/infra/TC-INFRA-034.spec.ts` · 75줄 · 해시 `33060571` · [시나리오 보기](Test-Scenarios-IV3#iv3_s20)
+`tests/infra/TC-INFRA-034.spec.ts` · 75줄 · 해시 `11d22bf2` · [시나리오 보기](Test-Scenarios-IV3#iv3_s20)
 
 ````ts
 // TC-INFRA-034: K8s NodeGroup 추가 요청 → Creating 확인 (타입 A, Cluster Active 상태에서 시작) [정상, CSP별]
@@ -2193,7 +2256,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     const inp = INPUT[c.code];
     test.skip(!inp, `${c.name}: 입력값 미지정`);
     test.skip(process.env.K8S_DEPLOY_OK !== '1', 'Deploy 전 사용자 확인 필요(K8S_DEPLOY_OK=1)');
-    const prj = k8sProject(c);
+    const prj = process.env.K8S_PROJECT || k8sProject(c); // K8S_PROJECT: stage 재설치 후 p{n} 없음(2026-10-27 Azure default/k2s 재측정)
     await loginAsAdmin(page);
     await gotoK8s(page, prj);
     // 목록 행이 늦게 그려지면 {} 로 읽혀 TypeError(2026-10-20 IBM·NHN) → 행이 나올 때까지 최대 3분 재조회
@@ -2242,7 +2305,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-035 (구 IV4_S02)
 
-`tests/infra/TC-INFRA-035.spec.ts` · 112줄 · 해시 `57fa168e` · [시나리오 보기](Test-Scenarios-IV4#iv4_s02)
+`tests/infra/TC-INFRA-035.spec.ts` · 140줄 · 해시 `f8bf00a1` · [시나리오 보기](Test-Scenarios-IV4#iv4_s02)
 
 ````ts
 // TC-INFRA-035: [K8s] K8s NodeGroup(K8s node) Scale out (1→2) [정상, CSP별]  (Scale in 은 TC-INFRA-036 으로 분리, 사용자 지시 2026-10-07)
@@ -2254,12 +2317,13 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, k8sProject } from '../../lib/data';
-import { loginAsAdmin } from '../../lib/ui';
+import { browseDetail, loginAsAdmin } from '../../lib/ui';
 import { editScaling, gotoK8s, selectNodeGroup } from '../../lib/iv3-k8s';
 import { scaleWorkload } from '../../lib/iv4-scale-workload';
 
 const INPUT: Record<string, { cluster: string; ng: string } | undefined> = {
-  AWS: { cluster: process.env.K8S_CLUSTER ?? 'k1d', ng: process.env.K8S_NG ?? 'g1d' },
+  // 2026-11-02 여정 기준 이름으로 정리(journeys/P2-4.json): k1d/g1d → k1s/g1w (TC-INFRA-034 에서 추가한 NodeGroup 을 scale, 흐름 점검 #8)
+  AWS: { cluster: process.env.K8S_CLUSTER ?? 'k1s', ng: process.env.K8S_NG ?? 'g1w' },
   GCP: { cluster: process.env.K8S_CLUSTER ?? 'k4s', ng: process.env.K8S_NG ?? 'g4s' },
   // 2026-10-19 미실행 CSP: 타입 A 는 k{n}d/g{n}d, 타입 B 는 k{n}f/g{n}f
   Alibaba: { cluster: process.env.K8S_CLUSTER ?? 'k3d', ng: process.env.K8S_NG ?? 'g3d' },
@@ -2274,26 +2338,39 @@ const INPUT: Record<string, { cluster: string; ng: string } | undefined> = {
 // K8S_SCALE_MODE=autoscaler (2026-10-20 사용자 지시, NHN·IBM): 노드 수를 직접 바꾸는 경로가 없어(SPIDER-TECH-001) UI Edit Scaling 으로
 //   autoscaling on + 범위를 지정하고, 노드당 1개만 뜨는 워크로드(lib/iv4-scale-workload)로 필요한 노드 수를 만든 뒤 UI Node List 의 node 수로 판정
 // 같은 클러스터 행을 다시 클릭하면 선택이 풀려 상세(NodeGroup Info)가 닫힌다(2026-10-20 NHN) → 항상 목록 재진입 후 선택
-async function freshNodeGroup(page: import('@playwright/test').Page, prj: string, cluster: string, ng: string) {
+// 2026-10-27 IBM 재측정: 30분 넘는 대기 중 로그인 세션이 만료돼 로그인 화면으로 돌아감(TC-INFRA-035 1616s 이후) → 만료되면 다시 로그인 후 진입
+async function gotoK8sAuth(page: import('@playwright/test').Page, prj: string) {
+  const ok = await gotoK8s(page, prj).then(() => true, () => false);
+  if (ok && !(await page.getByText('Login to your Account').isVisible().catch(() => false))) return;
+  test.info().annotations.push({ type: 'relogin', description: `${new Date().toISOString().slice(11, 19)} 세션 만료 → 재로그인` });
+  await loginAsAdmin(page);
   await gotoK8s(page, prj);
+}
+async function freshNodeGroup(page: import('@playwright/test').Page, prj: string, cluster: string, ng: string) {
+  await gotoK8sAuth(page, prj);
   return selectNodeGroup(page, cluster, ng);
 }
 async function waitNodes(page: import('@playwright/test').Page, prj: string, cluster: string, ng: string, n: number, min: number, label: string) {
   let st = await freshNodeGroup(page, prj, cluster, ng);
-  const t0 = Date.now();
-  await expect.poll(async () => { await gotoK8s(page, prj); st = await selectNodeGroup(page, cluster, ng); return st.nodes.length; },
-    { message: `${ng} node 수 ${n}`, timeout: min * 60_000, intervals: [30_000] }).toBe(n);
+  const t0 = Date.now(); const timeline: string[] = [];
+  // 2026-10-27 IBM 재측정: 경과 시간별 node 수·Desired·Status·Auto Scaling 표시를 기록(K8S_SCALE_WAIT_MIN 으로 대기 시간 지정)
+  await expect.poll(async () => { await gotoK8sAuth(page, prj); st = await selectNodeGroup(page, cluster, ng);
+    timeline.push(`${Math.round((Date.now() - t0) / 1000)}s node=${st.nodes.length} desired=${st.desired} status=${st.info.match(/Status (\S+)/)?.[1] ?? '?'} autoscaling=${st.info.match(/Auto ?Scaling (\S+)/i)?.[1] ?? '?'} minmax=${st.info.match(/Min[^0-9]{0,30}(\d+)[^0-9]{1,30}(\d+)/)?.slice(1).join('/') ?? '?'}`);
+    return st.nodes.length; },
+    { message: `${ng} node 수 ${n}`, timeout: Number(process.env.K8S_SCALE_WAIT_MIN || min) * 60_000, intervals: [30_000] }).toBe(n).finally(() => {
+    test.info().annotations.push({ type: 'timeline', description: timeline.join(' | ').slice(0, 2900) });
+  });
   test.info().annotations.push({ type: label, description: `node ${st.nodes.length}개(${Math.round((Date.now() - t0) / 1000)}s) / ${st.info.slice(0, 300)}` });
   return st;
 }
 async function waitActive(page: import('@playwright/test').Page, prj: string, cluster: string, ng: string) {
-  await expect.poll(async () => { await gotoK8s(page, prj); return (await selectNodeGroup(page, cluster, ng)).info.match(/Status (\S+)/)?.[1] ?? '?'; },
+  await expect.poll(async () => { await gotoK8sAuth(page, prj); return (await selectNodeGroup(page, cluster, ng)).info.match(/Status (\S+)/)?.[1] ?? '?'; },
     { message: 'NodeGroup Active', timeout: 20 * 60_000, intervals: [30_000] }).toBe('Active');
 }
 
 async function scaleTo(page: import('@playwright/test').Page, prj: string, cluster: string, ng: string, target: number) {
   await loginAsAdmin(page);
-  await gotoK8s(page, prj);
+  await gotoK8sAuth(page, prj);
   const before = await selectNodeGroup(page, cluster, ng);
   test.info().annotations.push({ type: 'before', description: `${before.info.slice(0, 400)} / nodes=${before.nodes.join(',')}` });
   expect(before.info, 'NodeGroup Active').toMatch(/Status Active/i);
@@ -2318,7 +2395,7 @@ async function scaleTo(page: import('@playwright/test').Page, prj: string, clust
   const t0 = Date.now(); const timeline: string[] = [];
   const waitMin = Number(process.env.K8S_SCALE_WAIT_MIN || 15);
   await expect.poll(async () => {
-    await gotoK8s(page, prj); st = await selectNodeGroup(page, cluster, ng);
+    await gotoK8sAuth(page, prj); st = await selectNodeGroup(page, cluster, ng);
     timeline.push(`${Math.round((Date.now() - t0) / 1000)}s node=${st.nodes.length} desired=${st.desired} status=${st.info.match(/Status (\S+)/)?.[1] ?? '?'}`);
     return st.nodes.length;
   }, { message: `${ng} node 수 ${target}`, timeout: waitMin * 60_000, intervals: [30_000] }).toBe(target).finally(() => {
@@ -2327,8 +2404,10 @@ async function scaleTo(page: import('@playwright/test').Page, prj: string, clust
   test.info().annotations.push({ type: 'desired-display', description: `Desired Node Size 표시 ${st.desired} / node ${st.nodes.length}개` });
   test.info().annotations.push({ type: 'after', description: `${st.info.slice(0, 400)} / nodes=${st.nodes.join(',')}` });
   // GKE 는 node 수가 바뀐 뒤에도 NodeGroup 이 한동안 Updating(2026-10-15) — Active 복귀까지 최대 20분 재조회
-    await expect.poll(async () => { if (/Status Active/i.test(st.info)) return 'Active'; await page.waitForTimeout(30_000); await gotoK8s(page, prj); st = await selectNodeGroup(page, cluster, ng); return st.info.match(/Status (\S+)/)?.[1] ?? '?'; },
+    await expect.poll(async () => { if (/Status Active/i.test(st.info)) return 'Active'; await page.waitForTimeout(30_000); await gotoK8sAuth(page, prj); st = await selectNodeGroup(page, cluster, ng); return st.info.match(/Status (\S+)/)?.[1] ?? '?'; },
       { message: 'NodeGroup Active 복귀', timeout: 20 * 60_000, intervals: [1000] }).toBe('Active');
+  // 2026-11-02 여정 재녹화: 결과 NodeGroup Info·Node List 를 끝까지 스크롤
+  await browseDetail(page, page.getByText('NodeGroup Info').first()).catch(() => {});
 }
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
@@ -2341,14 +2420,26 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     if (process.env.K8S_SCALE_MODE === 'autoscaler') {
       test.setTimeout(60 * 60_000);
       await loginAsAdmin(page);
-      await gotoK8s(page, prj);
+      await gotoK8sAuth(page, prj);
       await waitActive(page, prj, inp!.cluster, inp!.ng);
       const st0 = await freshNodeGroup(page, prj, inp!.cluster, inp!.ng);
       const n0 = st0.nodes.length;
       const target = Number(process.env.K8S_SCALE_TARGET ?? n0 + 1);
       const max = Number(process.env.K8S_SCALE_MAX ?? target);
       test.info().annotations.push({ type: 'mode', description: `autoscaler 경유: node ${n0} → ${target}, Edit Scaling autoscaling on / min 1 / max ${max} + 워크로드 ${target}개(노드당 1개) / ${st0.info.slice(0, 250)}` });
+      // 2026-10-27 IBM 재측정: 콘솔이 보내는 요청 순서(①크기 변경 ②autoscaling on)와 응답 본문 기록
+      const api: string[] = [];
+      const onResp = async (r: import('@playwright/test').Response) => {
+        if (!/NodeGroup|Autoscale|Scale/i.test(r.url()) || /GetAll|GetK8s/i.test(r.url())) return;
+        api.push(`${new Date().toISOString().slice(11, 19)} ${r.status()} ${r.url().split('/api/')[1] ?? r.url()} req=${(r.request().postData() ?? '').slice(0, 400)} res=${(await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 500)}`);
+      };
+      page.on('response', onResp);
       await editScaling(page, Number.isFinite(st0.desired) ? st0.desired : n0, { autoscaling: true, min: 1, max });
+      await page.waitForTimeout(15_000);
+      page.off('response', onResp);
+      test.info().annotations.push({ type: 'scale-api', description: api.join(' || ').slice(0, 2900) || '(요청 미수집)' });
+      const st1 = await freshNodeGroup(page, prj, inp!.cluster, inp!.ng);
+      test.info().annotations.push({ type: 'after-apply', description: st1.info.slice(0, 500) });
       await scaleWorkload(page, prj, inp!.cluster, target);
       await waitNodes(page, prj, inp!.cluster, inp!.ng, target, 25, 'after');
       return;
@@ -2362,7 +2453,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-036 (구 IV4_S16)
 
-`tests/infra/TC-INFRA-036.spec.ts` · 115줄 · 해시 `2ebbf848` · [시나리오 보기](Test-Scenarios-IV4#iv4_s16)
+`tests/infra/TC-INFRA-036.spec.ts` · 146줄 · 해시 `18a4db51` · [시나리오 보기](Test-Scenarios-IV4#iv4_s16)
 
 ````ts
 // TC-INFRA-036: [K8s] K8s NodeGroup(K8s node) Scale in (2→1) [정상, CSP별]  (TC-INFRA-035 Scale out 의 후속, 사용자 지시 2026-10-07)
@@ -2374,12 +2465,13 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, k8sProject } from '../../lib/data';
-import { loginAsAdmin } from '../../lib/ui';
+import { browseDetail, loginAsAdmin } from '../../lib/ui';
 import { editScaling, gotoK8s, selectNodeGroup } from '../../lib/iv3-k8s';
 import { scaleWorkload } from '../../lib/iv4-scale-workload';
 
 const INPUT: Record<string, { cluster: string; ng: string } | undefined> = {
-  AWS: { cluster: process.env.K8S_CLUSTER ?? 'k1d', ng: process.env.K8S_NG ?? 'g1d' },
+  // 2026-11-02 여정 기준 이름으로 정리(journeys/P2-4.json): k1d/g1d → k1s/g1w (TC-INFRA-034 에서 추가한 NodeGroup 을 scale, 흐름 점검 #8)
+  AWS: { cluster: process.env.K8S_CLUSTER ?? 'k1s', ng: process.env.K8S_NG ?? 'g1w' },
   GCP: { cluster: process.env.K8S_CLUSTER ?? 'k4s', ng: process.env.K8S_NG ?? 'g4s' },
   // 2026-10-19 미실행 CSP: 타입 A 는 k{n}d/g{n}d, 타입 B 는 k{n}f/g{n}f
   Alibaba: { cluster: process.env.K8S_CLUSTER ?? 'k3d', ng: process.env.K8S_NG ?? 'g3d' },
@@ -2393,20 +2485,34 @@ const INPUT: Record<string, { cluster: string; ng: string } | undefined> = {
 // K8S_SCALE_MODE=autoscaler (2026-10-20 사용자 지시, NHN·IBM): 노드 수를 직접 바꾸는 경로가 없어(SPIDER-TECH-001) UI Edit Scaling 으로
 //   autoscaling on + 범위를 지정하고, 노드당 1개만 뜨는 워크로드(lib/iv4-scale-workload)로 필요한 노드 수를 만든 뒤 UI Node List 의 node 수로 판정
 // 같은 클러스터 행을 다시 클릭하면 선택이 풀려 상세(NodeGroup Info)가 닫힌다(2026-10-20 NHN) → 항상 목록 재진입 후 선택
-async function freshNodeGroup(page: import('@playwright/test').Page, prj: string, cluster: string, ng: string) {
+// 2026-10-27 IBM 재측정: 30분 넘는 대기 중 로그인 세션이 만료돼 로그인 화면으로 돌아감(TC-INFRA-035 1616s 이후) → 만료되면 다시 로그인 후 진입
+async function gotoK8sAuth(page: import('@playwright/test').Page, prj: string) {
+  const ok = await gotoK8s(page, prj).then(() => true, () => false);
+  if (ok && !(await page.getByText('Login to your Account').isVisible().catch(() => false))) return;
+  test.info().annotations.push({ type: 'relogin', description: `${new Date().toISOString().slice(11, 19)} 세션 만료 → 재로그인` });
+  await loginAsAdmin(page);
   await gotoK8s(page, prj);
+}
+async function freshNodeGroup(page: import('@playwright/test').Page, prj: string, cluster: string, ng: string) {
+  await gotoK8sAuth(page, prj);
   return selectNodeGroup(page, cluster, ng);
 }
 async function waitNodes(page: import('@playwright/test').Page, prj: string, cluster: string, ng: string, n: number, min: number, label: string) {
   let st = await freshNodeGroup(page, prj, cluster, ng);
-  const t0 = Date.now();
-  await expect.poll(async () => { await gotoK8s(page, prj); st = await selectNodeGroup(page, cluster, ng); return st.nodes.length; },
-    { message: `${ng} node 수 ${n}`, timeout: min * 60_000, intervals: [30_000] }).toBe(n);
+  const t0 = Date.now(); const timeline: string[] = [];
+  // 2026-10-27 IBM 재측정: 경과 시간별 node 수·Desired·Status·Auto Scaling 기록, 대기 시간 K8S_SCALE_WAIT_MIN(판정 단계만, 준비 단계 prep 은 기본값)
+  const waitMin = label === 'after' && process.env.K8S_SCALE_WAIT_MIN ? Number(process.env.K8S_SCALE_WAIT_MIN) : min;
+  await expect.poll(async () => { await gotoK8sAuth(page, prj); st = await selectNodeGroup(page, cluster, ng);
+    timeline.push(`${Math.round((Date.now() - t0) / 1000)}s node=${st.nodes.length} desired=${st.desired} status=${st.info.match(/Status (\S+)/)?.[1] ?? '?'} autoscaling=${st.info.match(/Auto ?Scaling (\S+)/i)?.[1] ?? '?'}`);
+    return st.nodes.length; },
+    { message: `${ng} node 수 ${n}`, timeout: waitMin * 60_000, intervals: [30_000] }).toBe(n).finally(() => {
+    test.info().annotations.push({ type: `timeline-${label}`, description: timeline.join(' | ').slice(0, 2900) });
+  });
   test.info().annotations.push({ type: label, description: `node ${st.nodes.length}개(${Math.round((Date.now() - t0) / 1000)}s) / ${st.info.slice(0, 300)}` });
   return st;
 }
 async function waitActive(page: import('@playwright/test').Page, prj: string, cluster: string, ng: string) {
-  await expect.poll(async () => { await gotoK8s(page, prj); return (await selectNodeGroup(page, cluster, ng)).info.match(/Status (\S+)/)?.[1] ?? '?'; },
+  await expect.poll(async () => { await gotoK8sAuth(page, prj); return (await selectNodeGroup(page, cluster, ng)).info.match(/Status (\S+)/)?.[1] ?? '?'; },
     { message: 'NodeGroup Active', timeout: 20 * 60_000, intervals: [30_000] }).toBe('Active');
 }
 
@@ -2414,14 +2520,14 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
   const inp = INPUT[c.code];
   const prj = process.env.K8S_PROJECT || k8sProject(c); // 2026-10-27
   test(`TC-INFRA-036_K8sWorkloads_EditScaling-ScaleIn_${c.code} [K8s] K8s NodeGroup scale in 2→1 (K8s node) (구 IV4_S16)`, async ({ page }) => {
-    test.setTimeout(60 * 60_000);
+    test.setTimeout(Number(process.env.K8S_TEST_TIMEOUT_MIN || 60) * 60_000); // 2026-10-27: 준비(3개)+축소 대기 합이 60분을 넘을 수 있어 지정 가능
     test.skip(!inp, `${c.name}: 대상 미지정`);
     test.info().annotations.push({ type: 'target', description: `K8s NodeGroup (Infra 아님): cluster=${inp!.cluster}, nodegroup=${inp!.ng}` });
     if (process.env.K8S_SCALE_MODE === 'autoscaler') {
       // NHN·IBM 은 2→1 이 구조상 불가(시스템 파드·ALB, SPIDER-TECH-001 실측) → 사용자 지시로 3→2 측정(2026-10-20)
       const from = Number(process.env.K8S_SCALE_FROM ?? 3), to = Number(process.env.K8S_SCALE_TO ?? 2);
       await loginAsAdmin(page);
-      await gotoK8s(page, prj);
+      await gotoK8sAuth(page, prj);
       let st = await selectNodeGroup(page, inp!.cluster, inp!.ng);
       test.info().annotations.push({ type: 'mode', description: `autoscaler 경유: node ${from} → ${to}(시작 node ${st.nodes.length}개) / ${st.info.slice(0, 250)}` });
       if (st.nodes.length !== from) { // 준비: node 를 from 개로(워크로드 from 개)
@@ -2434,14 +2540,24 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
       await waitActive(page, prj, inp!.cluster, inp!.ng);
       st = await freshNodeGroup(page, prj, inp!.cluster, inp!.ng);
       // Scale in: Edit Scaling 으로 autoscaling on·범위(min 1/max from) 확인 후 워크로드를 to 개로 줄여 autoscaler 회수 대기(최대 30분)
+      // 2026-10-27 IBM 재측정: 콘솔 요청·응답 본문 기록
+      const api: string[] = [];
+      const onResp = async (r: import('@playwright/test').Response) => {
+        if (!/NodeGroup|Autoscale|Scale/i.test(r.url()) || /GetAll|GetK8s/i.test(r.url())) return;
+        api.push(`${new Date().toISOString().slice(11, 19)} ${r.status()} ${r.url().split('/api/')[1] ?? r.url()} req=${(r.request().postData() ?? '').slice(0, 400)} res=${(await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 500)}`);
+      };
+      page.on('response', onResp);
       await editScaling(page, Number.isFinite(st.desired) ? st.desired : st.nodes.length, { autoscaling: true, min: 1, max: from });
+      await page.waitForTimeout(15_000);
+      page.off('response', onResp);
+      test.info().annotations.push({ type: 'scale-api', description: api.join(' || ').slice(0, 2900) || '(요청 미수집 — Apply 생략 포함)' });
       await scaleWorkload(page, prj, inp!.cluster, to);
       try { await waitNodes(page, prj, inp!.cluster, inp!.ng, to, 30, 'after'); }
       finally { await scaleWorkload(page, prj, inp!.cluster, 'delete'); }
       return;
     }
     await loginAsAdmin(page);
-    await gotoK8s(page, prj);
+    await gotoK8sAuth(page, prj);
     let before = await selectNodeGroup(page, inp!.cluster, inp!.ng);
     // K8S_SCALE_FROM/TO(2026-10-27 사용자 지시, Azure 3→2): 일반 모드에서도 시작·목표 node 수 지정. FROM 과 다르면 먼저 콘솔 Edit Scaling 으로 FROM 까지 늘린다(준비)
     const from = Number(process.env.K8S_SCALE_FROM ?? 2), to = Number(process.env.K8S_SCALE_TO ?? 1);
@@ -2452,7 +2568,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
       await editScaling(page, from);
       for (let i = 0; i < 6; i++) { await grabToasts(); await page.waitForTimeout(5000); }
       const tp = Date.now(); const tl: string[] = [];
-      await expect.poll(async () => { await gotoK8s(page, prj); before = await selectNodeGroup(page, inp!.cluster, inp!.ng); tl.push(`${Math.round((Date.now() - tp) / 1000)}s node=${before.nodes.length} desired=${before.desired}`); return before.nodes.length; },
+      await expect.poll(async () => { await gotoK8sAuth(page, prj); before = await selectNodeGroup(page, inp!.cluster, inp!.ng); tl.push(`${Math.round((Date.now() - tp) / 1000)}s node=${before.nodes.length} desired=${before.desired}`); return before.nodes.length; },
         { message: `준비: ${inp!.ng} node 수 ${from}`, timeout: 20 * 60_000, intervals: [30_000] }).toBe(from).finally(() => {
         test.info().annotations.push({ type: 'prepare-timeline', description: tl.join(' | ').slice(0, 1200) });
         test.info().annotations.push({ type: 'prepare-toasts', description: toasts0.join(' || ').slice(0, 1200) || '(없음)' });
@@ -2464,19 +2580,25 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     const t0 = Date.now();
     for (let i = 0; i < 5 && before.desired !== before.nodes.length; i++) {
       await page.waitForTimeout(60_000);
-      await gotoK8s(page, prj);
+      await gotoK8sAuth(page, prj);
       before = await selectNodeGroup(page, inp!.cluster, inp!.ng);
     }
     test.info().annotations.push({ type: 'before', description: `Desired 표시 ${before.desired} / node ${before.nodes.length}개 (표시 확인 ${Math.round((Date.now() - t0) / 1000)}s) ${before.info.slice(0, 300)}` });
+    // 2026-11-06 여정 재구성(사용자 지시): Edit Scaling 전에 현재 NodeGroup Info(Desired)·Node List 를 끝까지 스크롤해 보여준다
+    await browseDetail(page, page.getByText('NodeGroup Info').first()).catch(() => {});
     await editScaling(page, to);
     let st = before;
-    await expect.poll(async () => { await gotoK8s(page, prj); st = await selectNodeGroup(page, inp!.cluster, inp!.ng); return st.nodes.length; },
+    await expect.poll(async () => { await gotoK8sAuth(page, prj); st = await selectNodeGroup(page, inp!.cluster, inp!.ng); return st.nodes.length; },
       // AWS K8s Scale in 은 node 가 줄어드는 데 14분 이상 걸린다(2026-10-07: 15분 한도 초과로 실패, 이후 1개 확인) → 40분까지 대기
       { message: `${inp!.ng} node 수 ${to}`, timeout: 40 * 60_000, intervals: [30_000] }).toBe(to);
     test.info().annotations.push({ type: 'after', description: `Desired 표시 ${st.desired} / node ${st.nodes.length}개 / ${st.info.slice(0, 300)}` });
     // GKE 는 node 수가 바뀐 뒤에도 NodeGroup 이 한동안 Updating(2026-10-15) — Active 복귀까지 최대 20분 재조회
-    await expect.poll(async () => { if (/Status Active/i.test(st.info)) return 'Active'; await page.waitForTimeout(30_000); await gotoK8s(page, prj); st = await selectNodeGroup(page, inp!.cluster, inp!.ng); return st.info.match(/Status (\S+)/)?.[1] ?? '?'; },
+    await expect.poll(async () => { if (/Status Active/i.test(st.info)) return 'Active'; await page.waitForTimeout(30_000); await gotoK8sAuth(page, prj); st = await selectNodeGroup(page, inp!.cluster, inp!.ng); return st.info.match(/Status (\S+)/)?.[1] ?? '?'; },
       { message: 'NodeGroup Active 복귀', timeout: 20 * 60_000, intervals: [1000] }).toBe('Active');
+    // 2026-11-02 여정 재녹화: 결과 NodeGroup Info·Node List 를 끝까지 스크롤
+    // 2026-11-06 여정 재구성(사용자 지시): 정상(Active) 표시 확인 → 상세를 스크롤해 Node List 에서 node 가 줄어든 것까지 보여 주고(되돌아가지 않음) 2초 뒤 종료
+    await browseDetail(page, page.getByText('NodeGroup Info').first(), { back: false }).catch(() => {});
+    await page.waitForTimeout(2000);
   });
 }
 ````
@@ -2592,7 +2714,7 @@ for (const c of activeCsps(['AWS', 'Azure', 'Alibaba', 'GCP', 'Tencent', 'NHN Cl
 
 ## TC-INFRA-039 (구 IV3_S04)
 
-`tests/infra/TC-INFRA-039.spec.ts` · 39줄 · 해시 `8248bd85` · [시나리오 보기](Test-Scenarios-IV3#iv3_s04)
+`tests/infra/TC-INFRA-039.spec.ts` · 44줄 · 해시 `c0ad3c2d` · [시나리오 보기](Test-Scenarios-IV3#iv3_s04)
 
 ````ts
 // TC-INFRA-039: Disk attach/detach — Infra 상세(Node Info)에서 [정상, CSP별] (생성→attach→detach 통합. 개별 동작은 TC-INFRA-011~S16)
@@ -2604,7 +2726,8 @@ for (const c of activeCsps(['AWS', 'Azure', 'Alibaba', 'GCP', 'Tencent', 'NHN Cl
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
-import { DISK_TARGET, attachExistingDisk, blockDevice, createDisk, detachDisk, diskTargetBlocker, openInfraDetail, openNodeInfo, pickRunningNode, waitDiskState } from '../../lib/infra';
+// 2026-10-30 여정 재녹화: zone 지정(node 와 같은 AZ) + 상세 화면 스크롤(browseNodeInfo / browseDiskDetail)
+import { DISK_TARGET, attachExistingDisk, blockDevice, browseDiskDetail, browseNodeInfo, createDisk, detachDisk, diskTargetBlocker, openInfraDetail, openNodeInfo, pickRunningNode, waitDiskState } from '../../lib/infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
   test(`${tid("TC-INFRA-039", c)} ` + "Disk attach/detach: Infra 상세에서 (구 IV3_S04)", async ({ page }) => {
@@ -2612,24 +2735,28 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     test.skip(!!why, why);
     const tg = DISK_TARGET[c.code]!;
     await loginAsAdmin(page);
-    await createDisk(page, c.infra.conn, tg.disk, tg.size, tg.diskType);
+    await createDisk(page, c.infra.conn, tg.disk, tg.size, tg.diskType, tg.zone);
     await waitDiskState(page, tg.disk, 'available');
+    await browseDiskDetail(page, tg.disk);
 
     const node = await pickRunningNode(page, tg.infra, tg.node);
     const ng = node.replace(/-\d+$/, '');
     let info = await openNodeInfo(page, ng, node);
+    await browseNodeInfo(page);
     expect(blockDevice(info), '시작 시 disk 미연결').not.toContain(tg.disk);
     const target = await attachExistingDisk(page, tg.disk);
     expect(target, '대상 노드 표시').toContain(node);
     await waitDiskState(page, tg.disk, 'attached', node);
     await openInfraDetail(page, tg.infra);
     info = await openNodeInfo(page, ng, node);
+    await browseNodeInfo(page);
     expect(blockDevice(info), 'Block Device 에 disk 표시').toContain(tg.disk);
 
     await detachDisk(page, tg.disk);
     await waitDiskState(page, tg.disk, 'available');
     await openInfraDetail(page, tg.infra);
     info = await openNodeInfo(page, ng, node);
+    await browseNodeInfo(page);
     expect(blockDevice(info), 'Block Device 에서 disk 해제').not.toContain(tg.disk);
   });
 }
@@ -2639,7 +2766,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-040 (구 IV3_S05)
 
-`tests/infra/TC-INFRA-040.spec.ts` · 69줄 · 해시 `d901b41a` · [시나리오 보기](Test-Scenarios-IV3#iv3_s05)
+`tests/infra/TC-INFRA-040.spec.ts` · 73줄 · 해시 `1c956c31` · [시나리오 보기](Test-Scenarios-IV3#iv3_s05)
 
 ````ts
 // TC-INFRA-040: Disk attach/detach: Disks 화면 action item에서 [정상, CSP별] — Disk 테스트 (Infra 상세에서 하는 S04 와 구분)
@@ -2653,7 +2780,8 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin, toasts } from '../../lib/ui';
-import { DISK_TARGET, createDisk, diskCells, diskRow, diskTargetBlocker, gotoDisks, nodeField, openNodeInfo, pickRunningNode, waitDiskState } from '../../lib/infra';
+// 2026-10-30 여정 재녹화: zone 지정(node 와 같은 AZ) + 상세 화면 스크롤(browseNodeInfo / browseDiskDetail)
+import { DISK_TARGET, browseDiskDetail, browseNodeInfo, createDisk, diskCells, diskRow, diskTargetBlocker, gotoDisks, nodeField, openNodeInfo, pickRunningNode, waitDiskState } from '../../lib/infra';
 
 // disk 이름: CSP 별 disk{n}b (2026-10-19: 'disk1b' 고정이라 Alibaba 에서 AWS 의 disk1b 를 집어 attach 모달 선택 실패). node 와 같은 AZ 의 disk 로 바꿀 때 TARGET_DISK_B 지정(2026-10-12)
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
@@ -2663,10 +2791,11 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     const tg = DISK_TARGET[c.code]!;
     const DISK_B = process.env.TARGET_DISK_B ?? `disk${c.n}b`;
     await loginAsAdmin(page);
-    await createDisk(page, c.infra.conn, DISK_B, tg.size, tg.diskType);
+    await createDisk(page, c.infra.conn, DISK_B, tg.size, tg.diskType, tg.zone);
     const node = await pickRunningNode(page, tg.infra, tg.node);
     const ng = node.replace(/-\d+$/, '');
     const info = await openNodeInfo(page, ng, node);
+    await browseNodeInfo(page);
     test.info().annotations.push({ type: 'node-zone', description: `${node}: Zone ${nodeField(info, 'Zone')}` });
 
     // 3. Disks 목록에서 행 선택 → Attach selected Data Disk
@@ -2696,6 +2825,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     test.info().annotations.push({ type: 'attach', description: `target=${tg.infra} / ${node} disk=${DISK_B} / ${t1.join(' | ').slice(0, 300) || '(토스트 없음)'}` });
     await waitDiskState(page, DISK_B, 'attached');
     test.info().annotations.push({ type: 'disk-attached', description: JSON.stringify(await diskCells(page, DISK_B)) });
+    await browseDiskDetail(page, DISK_B);
 
     // 5. detach: 행 선택 → Data Disk Detail 의 Detach → Confirm
     await diskRow(page, DISK_B).first().click();
@@ -2708,6 +2838,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     await m2.getByRole('button', { name: /Confirm|Detach|OK/ }).last().click();
     await waitDiskState(page, DISK_B, 'available');
     test.info().annotations.push({ type: 'disk-detached', description: JSON.stringify(await diskCells(page, DISK_B)) });
+    await browseDiskDetail(page, DISK_B);
   });
 }
 ````
@@ -2716,7 +2847,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-041 (구 IV3_S15)
 
-`tests/infra/TC-INFRA-041.spec.ts` · 36줄 · 해시 `1b8c88f7` · [시나리오 보기](Test-Scenarios-IV3#iv3_s15)
+`tests/infra/TC-INFRA-041.spec.ts` · 40줄 · 해시 `568d046d` · [시나리오 보기](Test-Scenarios-IV3#iv3_s15)
 
 ````ts
 // TC-INFRA-041: Data Disk attach — Infra 상세(Node Info)에서 [정상, CSP별] — Disk 테스트 3분리 중 2 (선행 TC-INFRA-011)
@@ -2727,7 +2858,8 @@ import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
 
-import { DISK_TARGET, attachExistingDisk, blockDevice, diskCells, diskTargetBlocker, openInfraDetail, openNodeInfo, pickRunningNode, waitDiskState } from '../../lib/infra';
+// 2026-10-30 여정 재녹화: zone 지정(node 와 같은 AZ) + 상세 화면 스크롤(browseNodeInfo / browseDiskDetail)
+import { DISK_TARGET, attachExistingDisk, blockDevice, browseDiskDetail, browseNodeInfo, diskCells, diskTargetBlocker, openInfraDetail, openNodeInfo, pickRunningNode, waitDiskState } from '../../lib/infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
   test(`${tid("TC-INFRA-041", c)} ` + "Data Disk attach (AttachDisk) (구 IV3_S15)", async ({ page }) => {
@@ -2741,6 +2873,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     const node = await pickRunningNode(page, tg.infra, tg.node);
     const ng = node.replace(/-\d+$/, '');
     let info = await openNodeInfo(page, ng, node);
+    await browseNodeInfo(page);
     if (/attached/i.test(before.status ?? '')) {
       test.info().annotations.push({ type: 'preexisting', description: `${tg.diskSplit} 이미 attach: ${before._attachedTo}` });
     } else {
@@ -2750,8 +2883,10 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     await waitDiskState(page, tg.diskSplit, 'attached');
     await openInfraDetail(page, tg.infra);
     info = await openNodeInfo(page, ng, node);
+    await browseNodeInfo(page);
     test.info().annotations.push({ type: 'block', description: blockDevice(info) });
     expect(blockDevice(info), 'Block Device 에 disk 표시').toContain(tg.diskSplit);
+    await browseDiskDetail(page, tg.diskSplit);
   });
 }
 ````
@@ -2760,7 +2895,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-042 (구 IV3_S25)
 
-`tests/infra/TC-INFRA-042.spec.ts` · 40줄 · 해시 `8613766f` · [시나리오 보기](Test-Scenarios-IV3#iv3_s25)
+`tests/infra/TC-INFRA-042.spec.ts` · 44줄 · 해시 `7a795697` · [시나리오 보기](Test-Scenarios-IV3#iv3_s25)
 
 ````ts
 // TC-INFRA-042: Data Disk attach — Create New (node 와 같은 AZ 에 새 disk 를 만들어 attach) [정상, CSP별]
@@ -2772,7 +2907,8 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
-import { DISK_TARGET, attachNewDisk, blockDevice, diskCells, diskTargetBlocker, nodeField, openInfraDetail, openNodeInfo, pickRunningNode, waitDiskState } from '../../lib/infra';
+// 2026-11-02 여정 재녹화: Node Info·Disk 상세 끝까지 스크롤
+import { DISK_TARGET, attachNewDisk, blockDevice, browseDiskDetail, browseNodeInfo, diskCells, diskTargetBlocker, nodeField, openInfraDetail, openNodeInfo, pickRunningNode, waitDiskState } from '../../lib/infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
   test(`${tid("TC-INFRA-042", c)} ` + "Data Disk attach — Create New (node 와 같은 AZ) (구 IV3_S25)", async ({ page }) => {
@@ -2786,6 +2922,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     const node = await pickRunningNode(page, tg.infra, tg.node);
     const ng = node.replace(/-\d+$/, '');
     let info = await openNodeInfo(page, ng, node);
+    await browseNodeInfo(page);
     test.info().annotations.push({ type: 'node-zone', description: `${node}: Zone ${nodeField(info, 'Zone')}` });
     if (/attached/i.test(before.status ?? '')) {
       test.info().annotations.push({ type: 'preexisting', description: `${disk} 이미 attach: ${before._attachedTo}` });
@@ -2799,7 +2936,9 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     await openInfraDetail(page, tg.infra);
     info = await openNodeInfo(page, ng, node);
     test.info().annotations.push({ type: 'block', description: blockDevice(info) });
+    await browseNodeInfo(page);
     expect(blockDevice(info), 'Block Device 에 disk 표시').toContain(disk);
+    await browseDiskDetail(page, disk);
   });
 }
 ````
@@ -2808,7 +2947,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-043 (구 IV3_S16)
 
-`tests/infra/TC-INFRA-043.spec.ts` · 37줄 · 해시 `d05c2a38` · [시나리오 보기](Test-Scenarios-IV3#iv3_s16)
+`tests/infra/TC-INFRA-043.spec.ts` · 41줄 · 해시 `7ccd272d` · [시나리오 보기](Test-Scenarios-IV3#iv3_s16)
 
 ````ts
 // TC-INFRA-043: Data Disk detach — Infra 상세(Node Info)에서 [정상, CSP별] — Disk 테스트 3분리 중 3 (선행 TC-INFRA-041)
@@ -2819,7 +2958,8 @@ import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin } from '../../lib/ui';
 
-import { DISK_TARGET, blockDevice, detachDisk, diskCells, diskTargetBlocker, openInfraDetail, openNodeInfo, waitDiskState } from '../../lib/infra';
+// 2026-11-02 여정 재녹화: 041 에서 붙인 disk1d 를 detach, Node Info·Disk 상세 끝까지 스크롤
+import { DISK_TARGET, blockDevice, browseDiskDetail, browseNodeInfo, detachDisk, diskCells, diskTargetBlocker, openInfraDetail, openNodeInfo, waitDiskState } from '../../lib/infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) {
   test(`${tid("TC-INFRA-043", c)} ` + "Data Disk detach (DetachDisk) (구 IV3_S16)", async ({ page }) => {
@@ -2838,13 +2978,16 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     const ng = node.replace(/-\d+$/, '');
     await openInfraDetail(page, tg.infra);
     let info = await openNodeInfo(page, ng, node);
+    await browseNodeInfo(page);
     expect(blockDevice(info), '시작 시 Block Device 에 disk').toContain(disk);
     await detachDisk(page, disk);
     await waitDiskState(page, disk, 'available');
     await openInfraDetail(page, tg.infra);
     info = await openNodeInfo(page, ng, node);
     test.info().annotations.push({ type: 'block', description: blockDevice(info) });
+    await browseNodeInfo(page);
     expect(blockDevice(info), 'Block Device 에서 disk 해제').not.toContain(disk);
+    await browseDiskDetail(page, disk);
   });
 }
 ````
@@ -2853,7 +2996,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-044 (구 IV3_S30)
 
-`tests/infra/TC-INFRA-044.spec.ts` · 54줄 · 해시 `925bbe7a` · [시나리오 보기](Test-Scenarios-IV3#iv3_s30)
+`tests/infra/TC-INFRA-044.spec.ts` · 59줄 · 해시 `23b7fe0a` · [시나리오 보기](Test-Scenarios-IV3#iv3_s30)
 
 ````ts
 // TC-INFRA-044: Disks 화면에서 Data Disk Detach (Data Disk Detail 의 Detach) [정상, AWS]  (사용자 지시 2026-10-08)
@@ -2864,7 +3007,9 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin, toasts } from '../../lib/ui';
-import { DISK_TARGET, attachExistingDisk, attachNewDisk, diskCells, diskRow, diskTargetBlocker, gotoDisks, openNodeInfo, pickRunningNode, waitDiskState } from '../../lib/infra';
+import { browseDetail } from '../../lib/ui';
+// 2026-11-02 여정 재녹화: Data Disk Detail 끝까지 스크롤(detach 전·후)
+import { DISK_TARGET, attachExistingDisk, attachNewDisk, browseDiskDetail, diskCells, diskRow, diskTargetBlocker, gotoDisks, openNodeInfo, pickRunningNode, waitDiskState } from '../../lib/infra';
 
 for (const c of activeCsps(['AWS'])) {
   test(`${tid('TC-INFRA-044', c)} Disks 화면에서 Data Disk Detach (Data Disk Detail 의 Detach) (구 IV3_S30)`, async ({ page }) => {
@@ -2891,6 +3036,8 @@ for (const c of activeCsps(['AWS'])) {
     await gotoDisks(page);
     await diskRow(page, disk).first().locator('[tabulator-field="name"]').click();
     await page.waitForTimeout(2000);
+    await expect(page.locator('#detail-disk-zone'), `${disk} Data Disk Detail`).toBeVisible({ timeout: 20_000 });
+    await browseDetail(page, page.locator('#detail-disk-zone'));
     const detail = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
     test.info().annotations.push({ type: 'detail', description: detail.slice(detail.indexOf('Data Disk Detail'), detail.indexOf('Data Disk Detail') + 220) });
     const det = page.locator('#detail-detach-btn');
@@ -2907,6 +3054,7 @@ for (const c of activeCsps(['AWS'])) {
     const after = await diskCells(page, disk);
     test.info().annotations.push({ type: 'after', description: JSON.stringify(after) });
     expect(after.status).toMatch(/available/i);
+    await browseDiskDetail(page, disk);
   });
 }
 ````
@@ -3181,7 +3329,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-048 (구 IV4_S01)
 
-`tests/infra/TC-INFRA-048.spec.ts` · 81줄 · 해시 `d6a97563` · [시나리오 보기](Test-Scenarios-IV4#iv4_s01)
+`tests/infra/TC-INFRA-048.spec.ts` · 85줄 · 해시 `7895b27c` · [시나리오 보기](Test-Scenarios-IV4#iv4_s01)
 
 ````ts
 // TC-INFRA-048: Infra Node 라이프사이클 ①: 상세(nodegroup·node) 확인 → Node Reboot [정상, CSP별]
@@ -3201,13 +3349,16 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid, infraName, infraNodegroups, ADMIN } from '../../lib/data';
 import { loginAndSettle } from '../../lib/ui';
+import { browseNodeInfo } from '../../lib/infra'; // 2026-11-02 여정 재녹화: Node Info 끝까지 스크롤
 import { gotoInfraList, infraRow, infraRowText, waitInfraListed, openInfraDetail, infraInfoStatus, nodeNames, readNodeInfo, nodeMenuAction, waitAsyncRequest, watchInfraStatus } from '../../lib/iv4-infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) { // 엑셀에 있는 CSP: AWS, Azure, Alibaba, GCP, Tencent, NHN Cloud, NCP, IBM, KT
   test(`${tid("TC-INFRA-048", c)} ` + "Infra Node 라이프사이클 ①: 상세(nodegroup·node) 확인 → Node Reboot (구 IV4_S01)", async ({ page }) => {
     test.setTimeout(20 * 60_000);
     const name = infraName(c);
-    const [ng0, ngB] = infraNodegroups(c);
+    const ng0 = infraNodegroups(c)[0];
+    // 2026-11-02 여정 기준 이름으로 정리: 추가 nodegroup 은 TC-INFRA-030 으로 만든 g{n}c (g{n}b 는 여정에 생성 단계 없음). IV4_NG_B 로 지정 가능
+    const ngB = process.env.IV4_NG_B || `${ng0}c`;
     // IV4_POWER_NG=<nodegroup>: 대상 nodegroup 지정(TC-INFRA-055 의 IV4_NG=삭제 대상과 구분)(2026-10-19 Azure: g2-1 일반화로 삭제 → MyImage 로 추가한 g2b 로 진행)
     const ng = process.env.IV4_POWER_NG || ng0;
 
@@ -3243,6 +3394,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     const node = nodes.includes(`${ng}-1`) ? `${ng}-1` : nodes.find((n) => n.startsWith(`${ng}-`))!;
     expect(node, `nodegroup ${ng} 의 node`).toBeTruthy();
     const info = await readNodeInfo(page, ng, node);
+    await browseNodeInfo(page);
     expect(info.csp.toLowerCase(), 'Node Info CSP').toContain(c.code.toLowerCase().replace('nhncloud', 'nhn'));
     expect(info.region, 'Node Info Region').not.toBe('');
     expect(info.spec, 'Node Info Node Spec').not.toBe('');
@@ -3528,7 +3680,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-053 (구 IV4_S09)
 
-`tests/infra/TC-INFRA-053.spec.ts` · 75줄 · 해시 `a9be5aa1` · [시나리오 보기](Test-Scenarios-IV4#iv4_s09)
+`tests/infra/TC-INFRA-053.spec.ts` · 78줄 · 해시 `2d6a9a72` · [시나리오 보기](Test-Scenarios-IV4#iv4_s09)
 
 ````ts
 // TC-INFRA-053: Infra Node 라이프사이클 ③: Node Terminate [정상, CSP별]
@@ -3548,6 +3700,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid, infraName, infraNodegroups, ADMIN } from '../../lib/data';
 import { loginAndSettle } from '../../lib/ui';
+import { browseNodeInfo } from '../../lib/infra'; // 2026-11-02 여정 재녹화: Node Info 끝까지 스크롤
 import { gotoInfraList, waitInfraListed, openInfraDetail, nodeNames, readNodeInfo, nodeMenuAction, waitAsyncRequest, waitNodeStatus, infraCounts } from '../../lib/iv4-infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) { // 엑셀에 있는 CSP: AWS, Azure, Alibaba, GCP, Tencent, NHN Cloud, NCP, IBM, KT
@@ -3582,6 +3735,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     // 대상 외 node 는 '영향 없음' = Terminate 전후 상태 동일(Running 이어야 한다는 가정은 하지 않는다: 앞 시나리오에서 Suspended 일 수 있음, 2026-10-07)
     const keepBefore = nodes.includes(keep) ? (await readNodeInfo(page, ngOf(keep), keep)).status : '';
     const info = await readNodeInfo(page, ngOf(target), target);
+    await browseNodeInfo(page);
     test.info().annotations.push({ type: 'target', description: `${target} 시작 상태=${info.status}${forced ? ' (IV4_TARGET_NODE 지정)' : ''} / 대상 외=${keep}:${keepBefore}` });
     if (!forced) expect(info.status, `${target} 시작 Node Status`).toMatch(/^Running/i);
 
@@ -3592,6 +3746,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
     // 5. Terminated
     expect(await waitNodeStatus(page, name, ngOf(target), target, /^Terminated/i), `${target} Terminated`).toMatch(/^Terminated/i);
+    await browseNodeInfo(page); // waitNodeStatus 가 연 Terminated 상태 Node Info 를 끝까지 보여 줌
     const c1 = await infraCounts(page, name);
     test.info().annotations.push({ type: 'list-after', description: c1.cells });
     expect(c1.terminated, '목록 Terminated 열 +1').toBe(c0.terminated + 1);
@@ -3611,7 +3766,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-054 (구 IV4_S10)
 
-`tests/infra/TC-INFRA-054.spec.ts` · 72줄 · 해시 `9e10892d` · [시나리오 보기](Test-Scenarios-IV4#iv4_s10)
+`tests/infra/TC-INFRA-054.spec.ts` · 75줄 · 해시 `bda2e02f` · [시나리오 보기](Test-Scenarios-IV4#iv4_s10)
 
 ````ts
 // TC-INFRA-054: Infra Node 라이프사이클 ④: Terminated Node Delete [정상, CSP별]
@@ -3630,6 +3785,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid, infraName, infraNodegroups, ADMIN } from '../../lib/data';
 import { loginAndSettle } from '../../lib/ui';
+import { browseNodeInfo } from '../../lib/infra'; // 2026-11-02 여정 재녹화: Node Info 끝까지 스크롤
 import { gotoInfraList, waitInfraListed, openInfraDetail, nodeNames, readNodeInfo, nodeMenuAction, waitAsyncRequest, waitNodeStatus, infraCounts } from '../../lib/iv4-infra';
 
 for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud","NCP","IBM","KT"])) { // 엑셀에 있는 CSP: AWS, Azure, Alibaba, GCP, Tencent, NHN Cloud, NCP, IBM, KT
@@ -3661,6 +3817,8 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
       }
     }
     expect(target, '선행: TC-INFRA-053 로 Terminated 된 node 존재').not.toBe('');
+    await readNodeInfo(page, ngOf(target), target);
+    await browseNodeInfo(page); // 삭제 전 Terminated node 상세를 끝까지 보여 줌
     // 대상 외 node 는 '영향 없음' = Delete 전후 상태 동일(Running 이어야 한다는 가정은 하지 않는다, 2026-10-07)
     const keepBefore = nodes.includes(keep) ? (await readNodeInfo(page, ngOf(keep), keep)).status : '';
 
@@ -4099,12 +4257,14 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-059 (구 CL_S01)
 
-`tests/infra/TC-INFRA-059.spec.ts` · 49줄 · 해시 `008f7027` · [시나리오 보기](Test-Scenarios-CL#cl_s01)
+`tests/infra/TC-INFRA-059.spec.ts` · 55줄 · 해시 `5dbef08b` · [시나리오 보기](Test-Scenarios-CL#cl_s01)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid, k8sName, k8sProject } from '../../lib/data';
 import { openK8sList, deleteClusterFromList, clusterRow, waitList } from '../../lib/k8s';
+import { openCluster } from '../../lib/iv3-k8s';
+import { browseDetail } from '../../lib/ui';
 
 // TC-INFRA-059 : CSP 테스트 자원 전체 삭제 (비용 방지, 녹화 선택) [CSP별]
 // **현재는 5번(Project p{n} 의 K8s 삭제)만 구현**: 다른 단계(NLB/MyImages/Disks/Infra/Projects/SSH Key/SG/vNet)는 미구현.
@@ -4132,6 +4292,10 @@ for (const c of activeCsps()) {
         test.info().annotations.push({ type: 'skip-not-found', description: `${name} 목록에 없음 → 건너뜀(존재하는 것만 삭제)` });
         continue;
       }
+      // 2026-10-30 여정 재녹화: 삭제 전 클러스터 상세(Cluster Info·NodeGroup)를 열어 끝까지 스크롤
+      const info = await openCluster(page, name).catch((e) => `상세 열기 실패: ${String(e).slice(0, 120)}`);
+      test.info().annotations.push({ type: 'cluster-info-before', description: info.slice(0, 500) });
+      await browseDetail(page, page.getByText('Cluster Info').first()).catch(() => {});
       await deleteClusterFromList(page, name); // action item → Delete → 확인 팝업 Confirm (요청 직후 상태는 어노테이션)
       // 삭제 요청 후 행이 사라지거나 삭제 진행 상태(Deleting 등)로 바뀔 때까지 최대 ~2분 확인.
       // 목록은 자동 갱신되지 않아 사이드 메뉴로 다시 진입(Workspace/Project 선택 유지)해서 본다.
@@ -4156,7 +4320,7 @@ for (const c of activeCsps()) {
 
 ## TC-INFRA-060 (구 IV3_S31)
 
-`tests/infra/TC-INFRA-060.spec.ts` · 70줄 · 해시 `a3271353` · [시나리오 보기](Test-Scenarios-IV3#iv3_s31)
+`tests/infra/TC-INFRA-060.spec.ts` · 77줄 · 해시 `10d1cade` · [시나리오 보기](Test-Scenarios-IV3#iv3_s31)
 
 ````ts
 // TC-INFRA-060: Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (예상실패) [AWS] — 사용자 지시 2026-10-12
@@ -4168,10 +4332,12 @@ for (const c of activeCsps()) {
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin, toasts, watchToasts } from '../../lib/ui';
-import { blockDevice, diskCells, nodeField, openInfraDetail, openNodeInfo } from '../../lib/infra';
+// 2026-10-30 여정 재녹화: 대상 disk 를 disk1(P2-06 TC-INFRA-010 이 만든 connection 기본 zone 2a 디스크)로, node 는 mc1/g1-1(2d). 상세 화면 스크롤 추가
+import { blockDevice, browseDiskDetail, browseNodeInfo, diskCells, nodeField, openInfraDetail, openNodeInfo } from '../../lib/infra';
 
 const INPUT: Record<string, { infra: string; ng: string; node: string; disk: string } | undefined> = {
-  AWS: { infra: 'mt1', ng: 'g1', node: 'g1-1', disk: process.env.TARGET_DISK ?? 'disk1c' },
+  // 2026-10-30 여정 기준 이름으로 정리(journeys/P2.json): infra mt1 → mc1
+  AWS: { infra: process.env.TARGET_INFRA ?? 'mc1', ng: 'g1', node: process.env.TARGET_NODE ?? 'g1-1', disk: process.env.TARGET_DISK ?? 'disk1' },
 };
 
 for (const c of activeCsps(["AWS"])) {
@@ -4189,8 +4355,10 @@ for (const c of activeCsps(["AWS"])) {
     const before = await diskCells(page, inp!.disk);
     test.info().annotations.push({ type: 'disk-before', description: `${JSON.stringify(before)} zone(API)=${diskZone}` });
     expect(before.status, `${inp!.disk} Available`).toMatch(/available/i);
+    await browseDiskDetail(page, inp!.disk);
     await openInfraDetail(page, inp!.infra);
     let info = await openNodeInfo(page, inp!.ng, inp!.node);
+    await browseNodeInfo(page);
     const nodeZone = nodeField(info, 'Zone');
     test.info().annotations.push({ type: 'zones', description: `node ${inp!.node}=${nodeZone} (Node Status ${nodeField(info, 'Node Status')}) / disk ${inp!.disk}=${diskZone}` });
     // Attach 요청 응답 기록(2026-10-14): 화면에 오류가 없어도 서버가 무엇을 돌려주는지 남긴다
@@ -4220,10 +4388,13 @@ for (const c of activeCsps(["AWS"])) {
 
     const after = await diskCells(page, inp!.disk);
     test.info().annotations.push({ type: 'disk-after', description: JSON.stringify(after) });
+    await browseDiskDetail(page, inp!.disk);
     expect(after.status, 'attach 거부 → disk Available 유지').toMatch(/available/i);
     await openInfraDetail(page, inp!.infra);
     info = await openNodeInfo(page, inp!.ng, inp!.node);
-    expect(blockDevice(info), 'Block Device 에 disk 없음').not.toContain(inp!.disk);
+    await browseNodeInfo(page);
+    // 이름 일치로 비교(2026-10-30: disk1 이 attach 된 disk1d 에 부분 일치해 오판)
+    expect(blockDevice(info), 'Block Device 에 disk 없음').not.toMatch(new RegExp(`(^|[\\s/])${inp!.disk}(?![\\w-])`));
     // 기대: 사용자에게 오류 표시(AZ 불일치). 표시가 없으면 FAIL(제품 개선 필요)
     expect(msgs.join(' ') + modalText, '거부 사유(오류) 표시').toMatch(/fail|error|zone|availability|AZ|오류|실패/i);
   });
@@ -4290,7 +4461,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-INFRA-062 (구 IV3_S47)
 
-`tests/infra/TC-INFRA-062.spec.ts` · 95줄 · 해시 `dfcd896e` · [시나리오 보기](Test-Scenarios-IV3#iv3_s47)
+`tests/infra/TC-INFRA-062.spec.ts` · 100줄 · 해시 `7401b0f8` · [시나리오 보기](Test-Scenarios-IV3#iv3_s47)
 
 ````ts
 // TC-INFRA-062: Disks 화면 action item 에서 Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 (예상실패) [AWS] — 사용자 지시 2026-10-14
@@ -4304,11 +4475,13 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 import { test, expect } from '../../lib/fixtures';
 import { activeCsps, tid } from '../../lib/data';
 import { loginAsAdmin, toasts, watchToasts } from '../../lib/ui';
-import { diskCells, diskRow, gotoDisks } from '../../lib/infra';
+// 2026-10-30 여정 재녹화: 대상 disk 를 disk1(connection 기본 zone 2a)로, Infra mc1/g1-1(2d). 상세 화면 스크롤 추가
+import { browseDiskDetail, browseNodeInfo, diskCells, diskRow, gotoDisks } from '../../lib/infra';
 import { gotoInfraList, waitInfraListed, openInfraDetail, readNodeInfo, nodeMenuAction, waitAsyncRequest, waitNodeStatus } from '../../lib/iv4-infra';
 
 const INPUT: Record<string, { infra: string; ng: string; node: string; disk: string } | undefined> = {
-  AWS: { infra: 'mt1', ng: 'g1', node: 'g1-1', disk: process.env.TARGET_DISK ?? 'disk1c' },
+  // 2026-10-30 여정 기준 이름으로 정리(journeys/P2.json): infra mt1 → mc1
+  AWS: { infra: process.env.TARGET_INFRA ?? 'mc1', ng: 'g1', node: process.env.TARGET_NODE ?? 'g1-1', disk: process.env.TARGET_DISK ?? 'disk1' },
 };
 
 for (const c of activeCsps(["AWS"])) {
@@ -4334,6 +4507,7 @@ for (const c of activeCsps(["AWS"])) {
     expect(await waitInfraListed(page, infra), `Infra ${infra} 존재`).toBeTruthy();
     await openInfraDetail(page, infra);
     const n0 = await readNodeInfo(page, ng, node);
+    await browseNodeInfo(page);
     test.info().annotations.push({ type: 'node-before', description: `${node}: ${n0.status} / Zone ${n0.zone ?? ''}` });
     let resumed = false;
     if (!/^Running/i.test(n0.status)) {
@@ -4348,6 +4522,7 @@ for (const c of activeCsps(["AWS"])) {
       const before = await diskCells(page, disk);
       test.info().annotations.push({ type: 'disk-before', description: `${JSON.stringify(before)} zone(API)=${diskZone}` });
       expect(before.status, `${disk} Available`).toMatch(/available/i);
+      await browseDiskDetail(page, disk);
       await gotoDisks(page);
       await diskRow(page, disk).first().getByRole('checkbox').check();
       await page.locator('[title="Attach selected Data Disk"], [data-bs-original-title="Attach selected Data Disk"]').first().click();
@@ -4373,6 +4548,7 @@ for (const c of activeCsps(["AWS"])) {
       // 4. disk 는 Available 유지 + 거부 사유 표시
       const after = await diskCells(page, disk);
       test.info().annotations.push({ type: 'disk-after', description: JSON.stringify(after) });
+      await browseDiskDetail(page, disk);
       expect(after.status, 'attach 거부 → disk Available 유지').toMatch(/available/i);
       expect(msgs.join(' '), '거부 사유(오류) 표시').toMatch(/fail|error|zone|availability|오류|실패/i);
     } finally {

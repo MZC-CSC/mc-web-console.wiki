@@ -1,9 +1,9 @@
 # Test Cases — mc-cost-optimizer (TC-COST)
 
-> 생성: 2026-10-16 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
+> 생성: 2026-12-15 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 20개 · 테스트 시나리오 있음 20 · ✅ PASS 12 · ❌ FAIL 1 · ⏭️ SKIP 7
+TC 20개 · 테스트 시나리오 있음 20 · ✅ PASS 14 · ❌ FAIL 1 · ⏭️ SKIP 5
 
 ## 목록
 
@@ -14,7 +14,7 @@ TC 20개 · 테스트 시나리오 있음 20 · ✅ PASS 12 · ❌ FAIL 1 · ⏭
 | [TC-COST-003](#tc-cost-003) | Azure 비용 수집 확인 (VM, K8S, Object Storage, Others) | 정상 | C9 클라우드 비용(사용량) 확인 / Test를 위한 설정 | [IV6_S08](Test-Scenarios-IV6#iv6_s08) | ✅ PASS | 1/1 | ✅ Azure |
 | [TC-COST-004](#tc-cost-004) | GCP 비용 수집 확인 (VM, K8S, Object Storage, Others) | 정상 | C9 클라우드 비용(사용량) 확인 / Test를 위한 설정 | [IV6_S09](Test-Scenarios-IV6#iv6_s09) | ✅ PASS | 1/1 | ✅ GCP |
 | [TC-COST-005](#tc-cost-005) | 알림 채널 설정 (Gmail / Slack) | 정상 | C9 클라우드 비용(사용량) 확인 / Test를 위한 설정 | [IV6_S10](Test-Scenarios-IV6#iv6_s10) | ⏭️ SKIP | 0/1 | ⏭️ 공통 |
-| [TC-COST-006](#tc-cost-006) | LLM API 키 등록과 자원 추천 실행 (Gemini) | 정상 | C9 클라우드 비용(사용량) 확인 / Test를 위한 설정 | [IV6_S11](Test-Scenarios-IV6#iv6_s11) | ⏭️ SKIP | 0/1 | ⏭️ 공통 |
+| [TC-COST-006](#tc-cost-006) | LLM API 키 등록과 자원 추천 실행 (Gemini) | 정상 | C9 클라우드 비용(사용량) 확인 / Test를 위한 설정 | [IV6_S11](Test-Scenarios-IV6#iv6_s11) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-COST-007](#tc-cost-007) | Cost Analysis: Infra/K8s 비용 항목 확인 | 정상 | C9 클라우드 비용(사용량) 확인 / Operation | [IV6_S01](Test-Scenarios-IV6#iv6_s01) | ✅ PASS | 4/9 | ✅ AWS, Azure, GCP, NCP · ⏭️ 5건 |
 | [TC-COST-008](#tc-cost-008) | Billing Report: Base Info·Monthly Overview·Invoices 표시 | 정상 | C9 클라우드 비용(사용량) 확인 / Operation | [IV6_S03](Test-Scenarios-IV6#iv6_s03) | ✅ PASS | 2/9 | ✅ AWS, GCP · ⏭️ 7건 |
 | [TC-COST-009](#tc-cost-009) | Dash Board(Home): Billing Summary·Top 5 Services·Accumulated cost by Service 표시 | 정상 | C9 클라우드 비용(사용량) 확인 / Operation | [IV6_S04](Test-Scenarios-IV6#iv6_s04) | ✅ PASS | 1/1 | ✅ 공통 |
@@ -25,7 +25,7 @@ TC 20개 · 테스트 시나리오 있음 20 · ✅ PASS 12 · ❌ FAIL 1 · ⏭
 | [TC-COST-014](#tc-cost-014) | 비용 아카이브 (Archive) | 정상 | C9 클라우드 비용(사용량) 확인 / Operation | [IV6_S14](Test-Scenarios-IV6#iv6_s14) | ⏭️ SKIP | 0/1 | ⏭️ 공통 |
 | [TC-COST-015](#tc-cost-015) | Budget 예산 설정 저장 | 정상 | C9 클라우드 비용(사용량) 확인 / Operation | [IV6_S15](Test-Scenarios-IV6#iv6_s15) | ❌ FAIL | 1/1 | ❌ 공통 |
 | [TC-COST-016](#tc-cost-016) | 리소스 추천 요청 (LLM Recommend) | 정상 | C9 클라우드 비용(사용량) 확인 / Operation | [IV6_S16](Test-Scenarios-IV6#iv6_s16) | ⏭️ SKIP | 0/1 | ⏭️ 공통 |
-| [TC-COST-017](#tc-cost-017) | API Key 삭제 | 정상 | C9 클라우드 비용(사용량) 확인 / Operation | [IV6_S17](Test-Scenarios-IV6#iv6_s17) | ⏭️ SKIP | 0/1 | ⏭️ 공통 |
+| [TC-COST-017](#tc-cost-017) | API Key 삭제 | 정상 | C9 클라우드 비용(사용량) 확인 / Operation | [IV6_S17](Test-Scenarios-IV6#iv6_s17) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-COST-018](#tc-cost-018) | API Key 미등록 상태 추천 요청 | 예외 | C9 클라우드 비용(사용량) 확인 / Operation | [IV6_S18](Test-Scenarios-IV6#iv6_s18) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-COST-019](#tc-cost-019) | 추천 이력 조회 (History) | 정상 | C9 클라우드 비용(사용량) 확인 / Operation | [IV6_S19](Test-Scenarios-IV6#iv6_s19) | ⏭️ SKIP | 0/1 | ⏭️ 공통 |
 | [TC-COST-020](#tc-cost-020) | 비용 데이터 없는 프로젝트 조회 | 예외 | C9 클라우드 비용(사용량) 확인 / Operation | [IV6_S20](Test-Scenarios-IV6#iv6_s20) | ✅ PASS | 1/1 | ✅ 공통 |
@@ -48,13 +48,13 @@ TC 20개 · 테스트 시나리오 있음 20 · ✅ PASS 12 · ❌ FAIL 1 · ⏭
 **Provider 결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-14) · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_AWS.webm`
-- **Azure** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_Azure.webm`
-- **Alibaba** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_Alibaba.webm`
+- **Azure** ⏭️ SKIP (2026-10-14)
+- **Alibaba** ⏭️ SKIP (2026-10-14)
 - **GCP** ✅ PASS (2026-10-14) · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_GCP.webm`
-- **Tencent** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_Tencent.webm`
-- **NHN Cloud** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_NHNCloud.webm`
-- **NCP** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_NCP.webm`
-- **IBM** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_IBM.webm`
+- **Tencent** ⏭️ SKIP (2026-10-14)
+- **NHN Cloud** ⏭️ SKIP (2026-10-14)
+- **NCP** ⏭️ SKIP (2026-10-14)
+- **IBM** ⏭️ SKIP (2026-10-14)
 - **KT** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S02_BillingReport_CostSetupTab_KT.webm`
 
 ### TC-COST-002
@@ -123,7 +123,7 @@ TC 20개 · 테스트 시나리오 있음 20 · ✅ PASS 12 · ❌ FAIL 1 · ⏭
 
 **Provider 결과 (v07)**
 
-- **공통** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S10.webm`
+- **공통** ⏭️ SKIP (2026-10-14)
 
 ### TC-COST-006
 
@@ -136,11 +136,11 @@ TC 20개 · 테스트 시나리오 있음 20 · ✅ PASS 12 · ❌ FAIL 1 · ⏭
 | 테스트 시나리오 | [IV6_S11](Test-Scenarios-IV6#iv6_s11) Alarm: LLM 채널 설정 (Gemini) → Recommendation |
 | spec | [IV6_S11](Test-Specs-IV6#iv6_s11) |
 | v0.6 TC-ID | TC-COSTOPT-INIT-06 |
-| 판정 · 커버리지 | ⏭️ SKIP · 0/1 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
 
 **Provider 결과 (v07)**
 
-- **공통** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S11.webm`
+- **공통** ✅ PASS (2026-10-29)
 
 ### TC-COST-007
 
@@ -159,13 +159,13 @@ TC 20개 · 테스트 시나리오 있음 20 · ✅ PASS 12 · ❌ FAIL 1 · ⏭
 
 - **AWS** ✅ PASS (2026-10-14) · 녹화 `v07_IV6_S01_AWS.webm`
 - **Azure** ✅ PASS (2026-10-14) · 녹화 `v07_IV6_S01_Azure.webm`
-- **Alibaba** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S01_Alibaba.webm`
+- **Alibaba** ⏭️ SKIP (2026-10-14)
 - **GCP** ✅ PASS (2026-10-14) · 녹화 `v07_IV6_S01_GCP.webm`
-- **Tencent** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S01_Tencent.webm`
-- **NHN Cloud** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S01_NHNCloud.webm`
+- **Tencent** ⏭️ SKIP (2026-10-14)
+- **NHN Cloud** ⏭️ SKIP (2026-10-14)
 - **NCP** ✅ PASS (2026-10-14) · 녹화 `v07_IV6_S01_NCP.webm`
-- **IBM** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S01_IBM.webm`
-- **KT** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S01_KT.webm`
+- **IBM** ⏭️ SKIP (2026-10-14)
+- **KT** ⏭️ SKIP (2026-10-14)
 
 ### TC-COST-008
 
@@ -183,13 +183,13 @@ TC 20개 · 테스트 시나리오 있음 20 · ✅ PASS 12 · ❌ FAIL 1 · ⏭
 **Provider 결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-14) · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_AWS.webm`
-- **Azure** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_Azure.webm`
-- **Alibaba** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_Alibaba.webm`
+- **Azure** ⏭️ SKIP (2026-10-14)
+- **Alibaba** ⏭️ SKIP (2026-10-14)
 - **GCP** ✅ PASS (2026-10-14) · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_GCP.webm`
-- **Tencent** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_Tencent.webm`
-- **NHN Cloud** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_NHNCloud.webm`
-- **NCP** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_NCP.webm`
-- **IBM** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_IBM.webm`
+- **Tencent** ⏭️ SKIP (2026-10-14)
+- **NHN Cloud** ⏭️ SKIP (2026-10-14)
+- **NCP** ⏭️ SKIP (2026-10-14)
+- **IBM** ⏭️ SKIP (2026-10-14)
 - **KT** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S03_BillingReport_BaseInfo_KT.webm`
 
 ### TC-COST-009
@@ -258,7 +258,7 @@ TC 20개 · 테스트 시나리오 있음 20 · ✅ PASS 12 · ❌ FAIL 1 · ⏭
 
 **Provider 결과 (v07)**
 
-- **공통** ⏭️ SKIP (2026-10-14) · 녹화 `v07_IV6_S12.webm`
+- **공통** ⏭️ SKIP (2026-10-14)
 
 ### TC-COST-013
 
@@ -292,7 +292,7 @@ TC 20개 · 테스트 시나리오 있음 20 · ✅ PASS 12 · ❌ FAIL 1 · ⏭
 
 **Provider 결과 (v07)**
 
-- **공통** ⏭️ SKIP (2026-10-16) · 녹화 `v07_IV6_S14.webm`
+- **공통** ⏭️ SKIP (2026-10-16)
 
 ### TC-COST-015
 
@@ -309,7 +309,7 @@ TC 20개 · 테스트 시나리오 있음 20 · ✅ PASS 12 · ❌ FAIL 1 · ⏭
 
 **Provider 결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-16) · 녹화 `v07_IV6_S15.webm`
+- **공통** ❌ FAIL (2026-10-19) · 녹화 `v07_IV6_S15.webm`
 
 ### TC-COST-016
 
@@ -326,7 +326,7 @@ TC 20개 · 테스트 시나리오 있음 20 · ✅ PASS 12 · ❌ FAIL 1 · ⏭
 
 **Provider 결과 (v07)**
 
-- **공통** ⏭️ SKIP (2026-10-16) · 녹화 `v07_IV6_S16.webm`
+- **공통** ⏭️ SKIP (2026-10-16)
 
 ### TC-COST-017
 
@@ -339,11 +339,11 @@ TC 20개 · 테스트 시나리오 있음 20 · ✅ PASS 12 · ❌ FAIL 1 · ⏭
 | 테스트 시나리오 | [IV6_S17](Test-Scenarios-IV6#iv6_s17) API Key 삭제 |
 | spec | [IV6_S17](Test-Specs-IV6#iv6_s17) |
 | v0.6 TC-ID | — |
-| 판정 · 커버리지 | ⏭️ SKIP · 0/1 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
 
 **Provider 결과 (v07)**
 
-- **공통** ⏭️ SKIP (2026-10-16) · 녹화 `v07_IV6_S17.webm`
+- **공통** ✅ PASS (2026-10-29)
 
 ### TC-COST-018
 
@@ -377,7 +377,7 @@ TC 20개 · 테스트 시나리오 있음 20 · ✅ PASS 12 · ❌ FAIL 1 · ⏭
 
 **Provider 결과 (v07)**
 
-- **공통** ⏭️ SKIP (2026-10-16) · 녹화 `v07_IV6_S19.webm`
+- **공통** ⏭️ SKIP (2026-10-16)
 
 ### TC-COST-020
 

@@ -1,19 +1,19 @@
 # Test Specs — OBS (mc-observability)
 
-> 생성: 2026-10-26 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-12-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 mc-observability 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절마다 앵커는 `#<TC-ID 소문자>`(예: `#tc-obs-001`)이고, 제목 끝 `(구 …)` 는 이전 시나리오 번호입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
 
 | TC | 구 번호 | 파일 | 줄 | 해시 |
 |---|---|---|---|---|
-| [TC-OBS-001](#tc-obs-001) | IV7_S01 | `tests/obs/TC-OBS-001.spec.ts` | 47 | 57557cc7 |
+| [TC-OBS-001](#tc-obs-001) | IV7_S01 | `tests/obs/TC-OBS-001.spec.ts` | 50 | f065070b |
 | [TC-OBS-002](#tc-obs-002) | IV7_S03 | `tests/obs/TC-OBS-002.spec.ts` | 40 | 07e85501 |
 | [TC-OBS-003](#tc-obs-003) | IV7_S05 | `tests/obs/TC-OBS-003.spec.ts` | 33 | a4271f8b |
 | [TC-OBS-004](#tc-obs-004) | IV7_S02 | `tests/obs/TC-OBS-004.spec.ts` | 26 | 2f662e00 |
 | [TC-OBS-005](#tc-obs-005) | IV7_S04 | `tests/obs/TC-OBS-005.spec.ts` | 53 | 1de5a4b6 |
 | [TC-OBS-006](#tc-obs-006) | IV7_S06 | `tests/obs/TC-OBS-006.spec.ts` | 57 | 58a83a31 |
-| [TC-OBS-007](#tc-obs-007) | IV7_S07 | `tests/obs/TC-OBS-007.spec.ts` | 65 | 12e1c6ac |
+| [TC-OBS-007](#tc-obs-007) | IV7_S07 | `tests/obs/TC-OBS-007.spec.ts` | 76 | 22b57df6 |
 | [TC-OBS-008](#tc-obs-008) | IV7_S08 | `tests/obs/TC-OBS-008.spec.ts` | 30 | 1542da28 |
 | [TC-OBS-009](#tc-obs-009) | IV7_S09 | `tests/obs/TC-OBS-009.spec.ts` | 28 | 7317322d |
 | [TC-OBS-010](#tc-obs-010) | IV7_S10 | `tests/obs/TC-OBS-010.spec.ts` | 46 | 539b86d8 |
@@ -46,7 +46,7 @@ mc-observability 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절�
 
 ## TC-OBS-001 (구 IV7_S01)
 
-`tests/obs/TC-OBS-001.spec.ts` · 47줄 · 해시 `57557cc7` · [시나리오 보기](Test-Scenarios-IV7#iv7_s01)
+`tests/obs/TC-OBS-001.spec.ts` · 50줄 · 해시 `f065070b` · [시나리오 보기](Test-Scenarios-IV7#iv7_s01)
 
 ````ts
 // TC-OBS-001: Monitoring: Infra Monitoring Agent 설치 [정상, CSP별]
@@ -59,6 +59,9 @@ mc-observability 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절�
 // 기대결과: 설치 요청 접수, Monitoring Agent 가 설치된다
 // 2026-10-12: 화면의 '첫 Install 버튼' 이 아니라 대상 node({ng}-1, MON_NODE 로 변경 가능)의 Monitoring Agent 칸을 지정해 누른다 — 다른 Infra/CSP 의 node 를 잘못 누르지 않도록(KT mc9 추가).
 //   이미 설치돼 있으면(preexisting) 설치 단계는 건너뛰고 상태만 기록한다.
+// 2026-11-05: preexisting 은 SUCCESS(서비스 실행 중)일 때만 인정한다. SERVICE_INACTIVE 는 '서비스 확인 실패'일 뿐 설치 여부를 보장하지 않는다
+//   (KT mc9 재생성 시 mc-observability 에 남은 이전 mc9 기록 때문에 agent 가 없는 VM 이 SERVICE_INACTIVE 로 표시되어 설치 없이 PASS 됨).
+//   SERVICE_INACTIVE·FAILED 는 Uninstall 로 정리한 뒤 다시 설치하고, 설치 결과도 SUCCESS 만 PASS 로 본다.
 // 선행 Infra 가 Config 화면에 없으면 BLOCKED 로 skip 한다.
 
 import { test, expect } from '../../lib/fixtures';
@@ -77,14 +80,14 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     const monBefore = await settleAgent(page, fr, node, 'Monitoring');
     const logBefore = await cellText(fr, node, 'Log');
     test.info().annotations.push({ type: 'before', description: `Monitoring: ${monBefore} / Log: ${logBefore}` });
-    if (classify(monBefore) === 'installed' || classify(monBefore) === 'inactive') {
-      test.info().annotations.push({ type: 'preexisting', description: `Monitoring Agent 이미 설치됨(${monBefore}) → 설치 단계 건너뜀` });
+    if (classify(monBefore) === 'installed') {
+      test.info().annotations.push({ type: 'preexisting', description: `Monitoring Agent 이미 설치·실행 중(${monBefore}) → 설치 단계 건너뜀` });
       return;
     }
-    expect(classify(monBefore), `시작: Monitoring Agent Not installed(현재 ${monBefore})`).toMatch(/not-installed|failed/);
-    if (classify(monBefore) === 'failed') { // 이전 시도 흔적(FAILED)은 Uninstall 로 정리한 뒤 다시 설치
+    expect(classify(monBefore), `시작: Monitoring Agent Not installed(현재 ${monBefore})`).toMatch(/not-installed|failed|inactive/);
+    if (classify(monBefore) === 'failed' || classify(monBefore) === 'inactive') { // FAILED·SERVICE_INACTIVE 는 Uninstall 로 정리한 뒤 다시 설치
       const u = await agentAction(page, fr, dialogs, node, 'Monitoring', 'Uninstall');
-      test.info().annotations.push({ type: 'precondition', description: `Monitoring Agent(failed) Uninstall → ${u.state}` });
+      test.info().annotations.push({ type: 'precondition', description: `Monitoring Agent(${classify(monBefore)}) Uninstall → ${u.state}` });
       expect(u.done, `Monitoring Agent Uninstall 후 Not installed — 마지막 상태: ${u.state}`).toBe(true);
     }
     const r = await agentAction(page, fr, dialogs, node, 'Monitoring', 'Install');
@@ -92,7 +95,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
     const logAfter = await cellText(fr, node, 'Log');
     test.info().annotations.push({ type: 'after', description: `Monitoring: ${r.state} / Log: ${logAfter}` });
     expect.soft(logAfter, 'Log Agent 상태 변화 없음').toBe(logBefore);
-    expect(r.done, `Monitoring Agent 설치 완료(Installed) — 마지막 상태: ${r.state}`).toBe(true);
+    expect(r.cls, `Monitoring Agent 설치 완료(SUCCESS, 서비스 실행 중) — 마지막 상태: ${r.state}`).toBe('installed');
   });
 }
 ````
@@ -350,7 +353,7 @@ for (const c of activeCsps(["AWS","Azure","Alibaba","GCP","Tencent","NHN Cloud",
 
 ## TC-OBS-007 (구 IV7_S07)
 
-`tests/obs/TC-OBS-007.spec.ts` · 65줄 · 해시 `12e1c6ac` · [시나리오 보기](Test-Scenarios-IV7#iv7_s07)
+`tests/obs/TC-OBS-007.spec.ts` · 76줄 · 해시 `22b57df6` · [시나리오 보기](Test-Scenarios-IV7#iv7_s07)
 
 ````ts
 // TC-OBS-007 모니터링 플러그인(item) 등록 (Monitoring Agent) [정상, 공통]
@@ -385,7 +388,18 @@ test('TC-OBS-007 모니터링 플러그인(item) 등록 (구 IV7_S07)', async ({
   const before: any[] = items.filter((i) => i.method === 'GET').at(-1)!.json?.data ?? [];
   test.info().annotations.push({ type: 'items-before', description: JSON.stringify(before).slice(0, 600) });
   const boxes = f.locator('label').filter({ has: f.locator('input[type="checkbox"]') });
-  const names = (await boxes.allInnerTexts()).map((s) => s.trim());
+  // 2026-11-02: 라벨 텍스트가 'cpu active' 처럼 상태 문구를 포함 → 첫 단어만 이름으로(이전에는 '^cpu$' 제외가 안 걸려 cpu 를 껐음)
+  const names = (await boxes.allInnerTexts()).map((s) => s.trim().split(/\s+/)[0]);
+  // 2026-11-02: 패널이 늦게 한 번 더 그려지며 방금 바꾼 체크를 되돌리는 경우가 있음(입력 1초 대기 중 관찰) → 바꾼 뒤 상태를 확인하고 다시 맞춘다
+  const setBox = async (i: number, on: boolean) => {
+    for (let k = 0; k < 4; k++) {
+      await boxes.nth(i).locator('input').setChecked(on);
+      await page.waitForTimeout(1500);
+      if ((await boxes.nth(i).locator('input').isChecked()) === on) return;
+      test.info().annotations.push({ type: 'checkbox-reset', description: `${names[i]} ${on ? 'ON' : 'OFF'} 이 다시 그려지며 되돌아감 → 재시도 ${k + 1}` });
+    }
+    throw new Error(`${names[i]} 체크 상태를 ${on} 으로 유지하지 못함`);
+  };
   const checked = await boxes.locator('input[type="checkbox"]').evaluateAll((els) => els.map((e) => (e as HTMLInputElement).checked));
   const apply = async (label: string) => {
     const n0 = items.length;
@@ -400,12 +414,12 @@ test('TC-OBS-007 모니터링 플러그인(item) 등록 (구 IV7_S07)', async ({
   if (offIdx < 0) {
     offIdx = names.findIndex((n) => !/nvidia/.test(n) && !/^cpu$/i.test(n)); // cpu 는 기본 수집이라 피함
     expect(offIdx, '끄고 다시 켤 플러그인').toBeGreaterThanOrEqual(0);
-    await boxes.nth(offIdx).locator('input').uncheck();
+    await setBox(offIdx, false);
     await apply('pre-off');
     restoreOff = false;
   }
   const name = names[offIdx];
-  await boxes.nth(offIdx).locator('input').check();
+  await setBox(offIdx, true);
   await apply('register');
   // 등록 확인: item 목록을 다시 읽어 그 플러그인이 있는지
   await f.locator('tr').filter({ has: f.locator('td', { hasText: new RegExp(`^${node}$`) }) }).first().locator('td').first().click();
@@ -413,7 +427,7 @@ test('TC-OBS-007 모니터링 플러그인(item) 등록 (구 IV7_S07)', async ({
     { message: `item 목록에 ${name}`, timeout: 60_000 }).toBe(true);
   test.info().annotations.push({ type: 'items-after', description: JSON.stringify(items.filter((i) => i.method === 'GET').at(-1)?.json?.data ?? []).slice(0, 600) });
   if (restoreOff) { // (원복) 원래 꺼져 있던 플러그인은 다시 끔
-    await boxes.nth(offIdx).locator('input').uncheck();
+    await setBox(offIdx, false);
     await apply('restore-off');
   }
 });

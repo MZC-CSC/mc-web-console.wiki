@@ -1,21 +1,21 @@
 # Test Cases — mc-observability (TC-OBS)
 
-> 생성: 2026-10-16 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
+> 생성: 2026-12-15 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 34개 · 테스트 시나리오 있음 34 · ✅ PASS 26 · ❌ FAIL 6 · 🚧 BLOCKED 1 · ⏭️ SKIP 1
+TC 34개 · 테스트 시나리오 있음 34 · ✅ PASS 30 · ❌ FAIL 2 · 🚧 BLOCKED 1 · ⏭️ SKIP 1
 
 ## 목록
 
 | TC-ID | 기능명 | 유형 | 분류 | 테스트 시나리오 | 판정 | 커버리지 | Provider 결과 |
 |---|---|---|---|---|---|---|---|
-| [TC-OBS-001](#tc-obs-001) | Infra node Monitoring Agent 설치 | 정상 | C6 모니터링 사전 설정 / Agent — Infra node | [IV7_S01](Test-Scenarios-IV7#iv7_s01) | ❌ FAIL | 9/9 | ✅ 8건 · ❌ KT |
-| [TC-OBS-002](#tc-obs-002) | Infra node Log Agent 설치 (Monitoring Agent 상태 변화 없음) | 정상 | C6 모니터링 사전 설정 / Agent — Infra node | [IV7_S03](Test-Scenarios-IV7#iv7_s03) | ❌ FAIL | 9/9 | ✅ 8건 · ❌ KT |
-| [TC-OBS-003](#tc-obs-003) | Infra node Monitoring Agent + Log Agent 동시 설치 | 정상 | C6 모니터링 사전 설정 / Agent — Infra node | [IV7_S05](Test-Scenarios-IV7#iv7_s05) | ✅ PASS | 8/9 | ✅ 8건 · 🚧 KT |
+| [TC-OBS-001](#tc-obs-001) | Infra node Monitoring Agent 설치 | 정상 | C6 모니터링 사전 설정 / Agent — Infra node | [IV7_S01](Test-Scenarios-IV7#iv7_s01) | ✅ PASS | 9/9 | ✅ 9건 |
+| [TC-OBS-002](#tc-obs-002) | Infra node Log Agent 설치 (Monitoring Agent 상태 변화 없음) | 정상 | C6 모니터링 사전 설정 / Agent — Infra node | [IV7_S03](Test-Scenarios-IV7#iv7_s03) | ✅ PASS | 9/9 | ✅ 9건 |
+| [TC-OBS-003](#tc-obs-003) | Infra node Monitoring Agent + Log Agent 동시 설치 | 정상 | C6 모니터링 사전 설정 / Agent — Infra node | [IV7_S05](Test-Scenarios-IV7#iv7_s05) | ✅ PASS | 9/9 | ✅ 9건 |
 | [TC-OBS-004](#tc-obs-004) | K8s node Monitoring Agent 설치 | 정상 | C6 모니터링 사전 설정 / Agent — K8s node | [IV7_S02](Test-Scenarios-IV7#iv7_s02) | ✅ PASS | 2/9 | ✅ AWS, GCP · ⏭️ 7건 |
 | [TC-OBS-005](#tc-obs-005) | K8s node Log Agent 설치 (Monitoring Agent 상태 변화 없음) | 정상 | C6 모니터링 사전 설정 / Agent — K8s node | [IV7_S04](Test-Scenarios-IV7#iv7_s04) | ✅ PASS | 2/9 | ✅ AWS, GCP · ⏭️ 7건 |
 | [TC-OBS-006](#tc-obs-006) | K8s node Monitoring Agent + Log Agent 동시 설치 | 정상 | C6 모니터링 사전 설정 / Agent — K8s node | [IV7_S06](Test-Scenarios-IV7#iv7_s06) | ❌ FAIL | 2/9 | ✅ AWS · ❌ GCP · ⏭️ 7건 |
-| [TC-OBS-007](#tc-obs-007) | 모니터링 플러그인(item) 등록 (Monitoring Agent) | 정상 | C6 모니터링 사전 설정 / Agent — 공통 | [IV7_S07](Test-Scenarios-IV7#iv7_s07) | ❌ FAIL | 1/1 | ❌ 공통 |
+| [TC-OBS-007](#tc-obs-007) | 모니터링 플러그인(item) 등록 (Monitoring Agent) | 정상 | C6 모니터링 사전 설정 / Agent — 공통 | [IV7_S07](Test-Scenarios-IV7#iv7_s07) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-OBS-008](#tc-obs-008) | Monitoring Agent 제거 (Uninstall) | 정상 | C6 모니터링 사전 설정 / Agent — 공통 | [IV7_S08](Test-Scenarios-IV7#iv7_s08) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-OBS-009](#tc-obs-009) | Log Agent 제거 (Uninstall) | 정상 | C6 모니터링 사전 설정 / Agent — 공통 | [IV7_S09](Test-Scenarios-IV7#iv7_s09) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-OBS-010](#tc-obs-010) | Trigger Policy 생성/목록/삭제 | 정상 | C6 모니터링 사전 설정 / Trigger·알림 | [IV7_S10](Test-Scenarios-IV7#iv7_s10) | ✅ PASS | 1/1 | ✅ 공통 |
@@ -32,7 +32,7 @@ TC 34개 · 테스트 시나리오 있음 34 · ✅ PASS 26 · ❌ FAIL 6 · �
 | [TC-OBS-021](#tc-obs-021) | Infra / NS 레벨 오버뷰 | 정상 | C6 모니터링 / NS·Infra·Node | [IV7_S21](Test-Scenarios-IV7#iv7_s21) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-OBS-022](#tc-obs-022) | K8s Cluster 노드 메트릭 | 정상 | C6 모니터링 / K8s | [IV7_S22](Test-Scenarios-IV7#iv7_s22) | ✅ PASS | 2/2 | ✅ AWS, GCP |
 | [TC-OBS-023](#tc-obs-023) | Anomaly Detection 설정 | 정상 | C6 인사이트 / 이상 탐지·예측 | [IV7_S23](Test-Scenarios-IV7#iv7_s23) | ✅ PASS | 1/1 | ✅ 공통 |
-| [TC-OBS-024](#tc-obs-024) | Anomaly History 조회 | 정상 | C6 인사이트 / 이상 탐지·예측 | [IV7_S24](Test-Scenarios-IV7#iv7_s24) | ❌ FAIL | 1/1 | ❌ 공통 |
+| [TC-OBS-024](#tc-obs-024) | Anomaly History 조회 | 정상 | C6 인사이트 / 이상 탐지·예측 | [IV7_S24](Test-Scenarios-IV7#iv7_s24) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-OBS-025](#tc-obs-025) | Prediction (예측) | 정상 | C6 인사이트 / 이상 탐지·예측 | [IV7_S25](Test-Scenarios-IV7#iv7_s25) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-OBS-026](#tc-obs-026) | Loki 라벨 조회 | 정상 | C6 트레이싱/로깅 / 로깅 | [IV7_S26](Test-Scenarios-IV7#iv7_s26) | ✅ PASS | 1/1 | ✅ 공통 |
 | [TC-OBS-027](#tc-obs-027) | Loki LogQL 키워드 검색 | 정상 | C6 트레이싱/로깅 / 로깅 | [IV7_S27](Test-Scenarios-IV7#iv7_s27) | ❌ FAIL | 1/1 | ❌ 공통 |
@@ -57,7 +57,7 @@ TC 34개 · 테스트 시나리오 있음 34 · ✅ PASS 26 · ❌ FAIL 6 · �
 | 테스트 시나리오 | [IV7_S01](Test-Scenarios-IV7#iv7_s01) [Infra] Monitoring: Monitoring Agent 설치 |
 | spec | [IV7_S01](Test-Specs-IV7#iv7_s01) |
 | v0.6 TC-ID | TC-OBS-AGENT-02, TC-OBS-AGENT-01, TC-OBS-AGENT-03 |
-| 판정 · 커버리지 | ❌ FAIL · 9/9 |
+| 판정 · 커버리지 | ✅ PASS · 9/9 |
 
 **Provider 결과 (v07)**
 
@@ -69,7 +69,7 @@ TC 34개 · 테스트 시나리오 있음 34 · ✅ PASS 26 · ❌ FAIL 6 · �
 - **NHN Cloud** ✅ PASS (2026-10-16) · 녹화 `v07_IV7_S01_NHNCloud.webm`
 - **NCP** ✅ PASS (2026-10-16) · 녹화 `v07_IV7_S01_NCP.webm`
 - **IBM** ✅ PASS (2026-10-16) · 녹화 `v07_IV7_S01_IBM.webm`
-- **KT** ❌ FAIL (2026-10-12) · 녹화 `v07_IV7_S01_KT.webm`
+- **KT** ✅ PASS (2026-10-30) · 녹화 `v07_IV7_S01_KT.webm`
 
 ### TC-OBS-002
 
@@ -82,7 +82,7 @@ TC 34개 · 테스트 시나리오 있음 34 · ✅ PASS 26 · ❌ FAIL 6 · �
 | 테스트 시나리오 | [IV7_S03](Test-Scenarios-IV7#iv7_s03) [Infra] Monitoring: Log Agent 설치 |
 | spec | [IV7_S03](Test-Specs-IV7#iv7_s03) |
 | v0.6 TC-ID | TC-OBS-AGENT-02, TC-OBS-AGENT-03 |
-| 판정 · 커버리지 | ❌ FAIL · 9/9 |
+| 판정 · 커버리지 | ✅ PASS · 9/9 |
 
 **Provider 결과 (v07)**
 
@@ -94,7 +94,7 @@ TC 34개 · 테스트 시나리오 있음 34 · ✅ PASS 26 · ❌ FAIL 6 · �
 - **NHN Cloud** ✅ PASS (2026-10-16) · 녹화 `v07_IV7_S03_MonitorConfig_InstallLogAgent_Infra_NHNCloud.webm`
 - **NCP** ✅ PASS (2026-10-16) · 녹화 `v07_IV7_S03_MonitorConfig_InstallLogAgent_Infra_NCP.webm`
 - **IBM** ✅ PASS (2026-10-16) · 녹화 `v07_IV7_S03_MonitorConfig_InstallLogAgent_Infra_IBM.webm`
-- **KT** ❌ FAIL (2026-10-12) · 녹화 `v07_IV7_S03_MonitorConfig_InstallLogAgent_Infra_KT.webm`
+- **KT** ✅ PASS (2026-10-30) · 녹화 `v07_IV7_S03_MonitorConfig_InstallLogAgent_Infra_KT.webm`
 
 ### TC-OBS-003
 
@@ -107,7 +107,7 @@ TC 34개 · 테스트 시나리오 있음 34 · ✅ PASS 26 · ❌ FAIL 6 · �
 | 테스트 시나리오 | [IV7_S05](Test-Scenarios-IV7#iv7_s05) [Infra] Monitoring: Monitoring Agent + Log Agent 둘 다 설치 |
 | spec | [IV7_S05](Test-Specs-IV7#iv7_s05) |
 | v0.6 TC-ID | TC-OBS-AGENT-02, TC-OBS-AGENT-01, TC-OBS-AGENT-03 |
-| 판정 · 커버리지 | ✅ PASS · 8/9 |
+| 판정 · 커버리지 | ✅ PASS · 9/9 |
 
 **Provider 결과 (v07)**
 
@@ -119,7 +119,7 @@ TC 34개 · 테스트 시나리오 있음 34 · ✅ PASS 26 · ❌ FAIL 6 · �
 - **NHN Cloud** ✅ PASS (2026-10-16) · 녹화 `v07_IV7_S05_MonitorConfig_InstallBothAgents_Infra_NHNCloud.webm`
 - **NCP** ✅ PASS (2026-10-16) · 녹화 `v07_IV7_S05_MonitorConfig_InstallBothAgents_Infra_NCP.webm`
 - **IBM** ✅ PASS (2026-10-16) · 녹화 `v07_IV7_S05_MonitorConfig_InstallBothAgents_Infra_IBM.webm`
-- **KT** 🚧 BLOCKED (2026-10-16)
+- **KT** ✅ PASS (2026-10-30)
 
 ### TC-OBS-004
 
@@ -207,11 +207,11 @@ TC 34개 · 테스트 시나리오 있음 34 · ✅ PASS 26 · ❌ FAIL 6 · �
 | 테스트 시나리오 | [IV7_S07](Test-Scenarios-IV7#iv7_s07) 모니터링 플러그인(item) 등록 (Monitoring Agent) |
 | spec | [IV7_S07](Test-Specs-IV7#iv7_s07) |
 | v0.6 TC-ID | TC-OBS-AGENT-04 |
-| 판정 · 커버리지 | ❌ FAIL · 1/1 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
 
 **Provider 결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-16) · 녹화 `v07_IV7_S07.webm`
+- **공통** ✅ PASS (2026-10-28) · 녹화 `v07_IV7_S07.webm`
 
 ### TC-OBS-008
 
@@ -296,7 +296,7 @@ TC 34개 · 테스트 시나리오 있음 34 · ✅ PASS 26 · ❌ FAIL 6 · �
 
 **Provider 결과 (v07)**
 
-- **공통** ⏭️ SKIP (2026-10-16) · 녹화 `v07_IV7_S12.webm`
+- **공통** ⏭️ SKIP (2026-10-16)
 
 ### TC-OBS-013
 
@@ -497,11 +497,11 @@ TC 34개 · 테스트 시나리오 있음 34 · ✅ PASS 26 · ❌ FAIL 6 · �
 | 테스트 시나리오 | [IV7_S24](Test-Scenarios-IV7#iv7_s24) Anomaly History 조회 |
 | spec | [IV7_S24](Test-Specs-IV7#iv7_s24) |
 | v0.6 TC-ID | TC-OBS-INSIGHT-02 |
-| 판정 · 커버리지 | ❌ FAIL · 1/1 |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
 
 **Provider 결과 (v07)**
 
-- **공통** ❌ FAIL (2026-10-14) · 녹화 `v07_IV7_S24.webm`
+- **공통** ✅ PASS (2026-10-28) · 녹화 `v07_IV7_S24.webm`
 
 ### TC-OBS-025
 

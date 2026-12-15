@@ -1,6 +1,6 @@
 # Test Specs — Common (lib · 헬퍼 · 설정)
 
-> 생성: 2026-10-26 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-12-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 여정별 spec 이 공통으로 쓰는 코드입니다. 실행 방법은 아래 요약을 참고하세요.
@@ -17,40 +17,44 @@
 | [lib/cleanup.ts](#libcleanupts) | 108 | 82dfc46e |
 | [lib/cost.ts](#libcostts) | 139 | b64642c9 |
 | [lib/credentials.ts](#libcredentialsts) | 119 | f97073b8 |
+| [lib/csp-policy.ts](#libcsp-policyts) | 444 | 3499cde6 |
+| [lib/custom-roles.ts](#libcustom-rolests) | 330 | 2edbe600 |
 | [lib/data.ts](#libdatats) | 138 | 3345b80b |
-| [lib/fixtures.ts](#libfixturests) | 86 | 300cd11b |
+| [lib/fixtures.ts](#libfixturests) | 96 | e217b310 |
 | [lib/forms.ts](#libformsts) | 186 | 8acc8305 |
-| [lib/groups.ts](#libgroupsts) | 207 | 2f131f6e |
+| [lib/groups.ts](#libgroupsts) | 237 | cbe25e0c |
 | [lib/iam-api.ts](#libiam-apits) | 40 | 41291db8 |
-| [lib/infra.ts](#libinfrats) | 516 | 1223146e |
+| [lib/infra.ts](#libinfrats) | 560 | 49fda767 |
 | [lib/iv10.ts](#libiv10ts) | 80 | 70b1e63c |
-| [lib/iv3-k8s.ts](#libiv3-k8sts) | 329 | 98ee6fd2 |
+| [lib/iv3-k8s.ts](#libiv3-k8sts) | 358 | 3ad8e6d7 |
 | [lib/iv3-mc10.ts](#libiv3-mc10ts) | 149 | a3e3fa89 |
 | [lib/iv3-wf.ts](#libiv3-wfts) | 314 | 475b2fb4 |
 | [lib/iv4-infra.ts](#libiv4-infrats) | 465 | b2dc84f8 |
-| [lib/iv4-k8s.ts](#libiv4-k8sts) | 84 | 79088a81 |
+| [lib/iv4-k8s.ts](#libiv4-k8sts) | 85 | 4fe42de8 |
 | [lib/iv4-kubectl.ts](#libiv4-kubectlts) | 54 | 91f5fbf6 |
 | [lib/iv4-scale-workload.ts](#libiv4-scale-workloadts) | 36 | 9cf40692 |
 | [lib/iv4-ssh.ts](#libiv4-sshts) | 44 | 3e96ff5b |
 | [lib/iv5-app.ts](#libiv5-appts) | 166 | bd68488f |
 | [lib/iv5-objstore.ts](#libiv5-objstorets) | 238 | 1628bbee |
-| [lib/iv5.ts](#libiv5ts) | 280 | 7ae5fb5b |
+| [lib/iv5.ts](#libiv5ts) | 283 | 9f89dd50 |
 | [lib/iv7-obs-logs.ts](#libiv7-obs-logsts) | 24 | 88c75bad |
 | [lib/iv7-obs.ts](#libiv7-obsts) | 111 | ad7aa6e1 |
 | [lib/iv8-nrdb.ts](#libiv8-nrdbts) | 225 | d4d2856a |
 | [lib/iv8-os.ts](#libiv8-osts) | 245 | 93c3f995 |
 | [lib/iv8-rdb.ts](#libiv8-rdbts) | 327 | 0da9732e |
-| [lib/iv9.ts](#libiv9ts) | 237 | dc57737b |
+| [lib/iv9.ts](#libiv9ts) | 245 | de661939 |
 | [lib/k8s.ts](#libk8sts) | 75 | 30879d5b |
-| [lib/projects.ts](#libprojectsts) | 63 | 511e5237 |
+| [lib/local-mock.ts](#liblocal-mockts) | 132 | 43ec6295 |
+| [lib/pacing.ts](#libpacingts) | 44 | 5d751bc2 |
+| [lib/projects.ts](#libprojectsts) | 106 | 36af6198 |
 | [lib/reco.ts](#librecots) | 76 | fcb92183 |
 | [lib/resources.ts](#libresourcests) | 229 | 6de70ee9 |
-| [lib/roles.ts](#librolests) | 129 | 715aed48 |
+| [lib/roles.ts](#librolests) | 129 | b72ef08a |
 | [lib/runtag.ts](#libruntagts) | 7 | d6bac09c |
 | [lib/sync.ts](#libsyncts) | 128 | 2fae36b9 |
-| [lib/tc-map.ts](#libtc-mapts) | 1604 | 561ec990 |
-| [lib/ui.ts](#libuits) | 190 | 0d6a702c |
-| [lib/workflow.ts](#libworkflowts) | 164 | c7d75f31 |
+| [lib/tc-map.ts](#libtc-mapts) | 1694 | 590f43a2 |
+| [lib/ui.ts](#libuits) | 282 | 97585256 |
+| [lib/workflow.ts](#libworkflowts) | 171 | f7f43298 |
 | [tests/obs/monitoring.ts](#testsobsmonitoringts) | 168 | 49f1153a |
 | [tests/admin/_cli.ts](#testsadmin_clits) | 180 | 1754fd79 |
 | [playwright.config.ts](#playwrightconfigts) | 33 | 4d3a401d |
@@ -440,6 +444,792 @@ export function uiRegisterTest(id: string, oldId: string, provider: string) {
 export const PROVIDER: Record<string, string> = { AWS: 'aws', Azure: 'azure', Alibaba: 'alibaba', GCP: 'gcp', Tencent: 'tencent', NHNCloud: 'nhn', NCP: 'ncp', IBM: 'ibm', KT: 'kt' };
 ````
 
+## lib/csp-policy.ts
+
+해시 `3499cde6` · 444줄
+
+````ts
+import type { Locator, Page } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
+import { test, expect } from './fixtures';
+import { loginAsAdmin, dismissWorkspaceCheck, recMemo, browseDetail } from './ui';
+import { VARIANT } from './data';
+
+// CSP Role 정책 관리 기능 TC(TC-IAM-063~071) 공용 헬퍼 — Workspaces > CSP Roles 화면, 정책 3종(inline / AWS managed / Customer managed)
+//  - 기준 동작: mc-iam-manager IAM-BUG-044(#218) + IAM-TECH-052(정책 정의·AWS 반영), mc-web-console WEB-BUG-147(CSP Roles 화면 정책 API 정합)
+//    stage 반영 전에는 BASE_URL 로 dev(IAM 0.7.3-052a + web worktree fix-web-csproles-policy-api) 를 지정한다.
+//  - 셀렉터 출처: mcmp-e2e/mc-web-console/specs/web-bug-147-csproles-policy-api.spec.ts(2026-11-23 dev 실행) + 사용자 dev 수동 실측(2026-11-24)
+//  - 안전 규칙: AWS 에 쓰는 리소스는 이 TC 의 접두사 mciam-t045-<TC_SUFFIX>-* Role·정책만. 공유 Role(mciam-admin 등)·IAM 밖 정책·
+//    다른 사람의 mciam-t045-* 리소스는 조회만 한다. aws CLI 는 읽기 + 자기 접두사 생성·삭제만. 12자리 계정 번호는 화면·로그에서 가린다.
+//  - 녹화: 입력·선택 뒤 1초(fixtures inputPacing), Attach·Save·Create 등 확정 버튼 클릭 전 1초(아래 CLICK_PAUSE_RE), 상세 패널은 끝까지 스크롤.
+
+export const SUFFIX = (process.env.TC_SUFFIX ?? 'e2e').trim() || 'e2e';
+export const PFX = `mciam-t045-${SUFFIX}`; // 이 TC 가 만드는 모든 리소스 이름의 접두사
+export const ROLE1 = `${PFX}-r1`; // CSP Roles > Add CSP Role 로 준비
+export const ROLE2_INPUT = `t045-${SUFFIX}-r2`; // Roles 화면 CSP Role Name 입력(mciam- 은 자동으로 붙음)
+export const ROLE2 = `${PFX}-r2`;
+export const PLATFORM_ROLE = `${PFX}-p1`; // ROLE2 를 매핑하는 플랫폼 역할(Workspaces > Roles)
+export const CUSTOM_INPUT = `t045-${SUFFIX}-c1`; // Customer managed 새로 만들기 입력 이름 → AWS 에 mciam-<name>
+export const CUSTOM = `${PFX}-c1`;
+export const CUSTOM_RENAMED = `${PFX}-c1-renamed`;
+export const INLINE = `${PFX}-i1`;
+export const MANAGED = `${PFX}-m1`;
+export const MANAGED_BAD_ARN = `arn:aws:iam::aws:policy/${PFX}-NoSuchPolicy`;
+export const MANAGED_FIX_ARN = 'arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess';
+export const EXT = `${PFX}-ext`; // Customer managed ARN 등록(처음엔 AWS 에 없음)
+export const ADMIN_POLICY = `${PFX}-admin`;
+export const ADMIN_ARN = 'arn:aws:iam::aws:policy/AdministratorAccess';
+export const STAR_INPUT = `t045-${SUFFIX}-star`;
+
+export const DOC_V1 = { Version: '2012-10-17', Statement: [{ Effect: 'Allow', Action: 's3:ListAllMyBuckets', Resource: '*' }] };
+export const DOC_V2 = { Version: '2012-10-17', Statement: [{ Effect: 'Allow', Action: ['s3:ListAllMyBuckets', 's3:GetBucketLocation'], Resource: '*' }] };
+export const INLINE_V1 = { Version: '2012-10-17', Statement: [{ Effect: 'Allow', Action: 'ec2:DescribeRegions', Resource: '*' }] };
+export const INLINE_V2 = { Version: '2012-10-17', Statement: [{ Effect: 'Allow', Action: ['ec2:DescribeRegions', 'ec2:DescribeAvailabilityZones'], Resource: '*' }] };
+export const STAR_DOC = { Version: '2012-10-17', Statement: [{ Effect: 'Allow', Action: '*', Resource: '*' }] };
+
+export const URL_CSPROLES = '/webconsole/operations/manage/workspaces/csproles';
+export const URL_ROLES = '/webconsole/operations/manage/workspaces/roles';
+
+/** 이 TC 들은 AWS 전용(IAM 정책 연동이 AWS 만 지원). TC_VARIANT 가 다른 CSP 면 0건 */
+export const skipIfNotAws = () => test.skip(!!VARIANT && VARIANT !== 'aws', `TC_VARIANT=${VARIANT}: AWS 전용 TC`);
+
+/** 알려진 제품 동작 차이 — 현재 동작으로 단정하고 annotation 으로 남긴다 */
+export const KNOWN = {
+  // 2026-11-24 IAM 0.7.3-052b·web 255c650b 로 해소되어 뺀 항목: managed 결과 모달 Retry 안내(IAM-BUG-058 로 failed 연결은 ARN 수정 가드에서 제외 → 안내대로 동작),
+  //   document 404 errorCode 누락(052b 에서 errorCode 추가), CSP Role 삭제 오알림(255c650b 에서 HTTP 상태로 판정)
+  renameRules: 'known-issue(IAM-BUG-059 planned): 이름 변경 규칙이 타입마다 다르다 — inline 은 연결(applied) 중 409, Customer managed 는 연결과 관계없이 400("AWS policies cannot be renamed"), AWS managed 는 연결 중에도 200(DB 이름만 바뀜)',
+};
+export const known = (k: keyof typeof KNOWN) => test.info().annotations.push({ type: 'known-issue', description: KNOWN[k] });
+
+// ---------------------------------------------------------------- AWS CLI (읽기 + 자기 접두사 생성·삭제)
+const AWS_ENV = { ...process.env, PATH: `${process.env.HOME}/.local/bin:${process.env.PATH}`, AWS_PAGER: '' };
+export const maskAcct = (s: string) => s.replace(/\d{12}/g, '<ACCT>');
+export const mask = (v: unknown) => maskAcct(JSON.stringify(v, null, 2));
+function guardWrite(args: string[]) {
+  const write = /^(create|delete|attach|detach|put|update|tag|untag|set)-/.test(args[1] ?? '');
+  if (!write) return;
+  const target = args.join(' ');
+  if (!target.includes(PFX)) throw new Error(`aws 쓰기 금지(자기 접두사 ${PFX} 아님): ${maskAcct(target)}`);
+}
+export function aws(args: string[], allowFail = false): any {
+  guardWrite(args);
+  try {
+    const out = execFileSync('aws', [...args, '--output', 'json'], { env: AWS_ENV, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    return out.trim() ? JSON.parse(out) : {};
+  } catch (e: any) {
+    if (allowFail) return { __error: maskAcct(String(e.stderr || e.message)).trim() };
+    throw e;
+  }
+}
+let ACCT = '';
+const account = () => (ACCT ||= aws(['sts', 'get-caller-identity']).Account);
+export const customArn = (name: string) => `arn:aws:iam::${account()}:policy/${name}`;
+export const awsRole = (role: string) => aws(['iam', 'get-role', '--role-name', role], true);
+export const attachedPolicies = (role: string): string[] => (aws(['iam', 'list-attached-role-policies', '--role-name', role], true).AttachedPolicies || []).map((p: any) => p.PolicyName);
+export const inlinePolicies = (role: string): string[] => aws(['iam', 'list-role-policies', '--role-name', role], true).PolicyNames || [];
+export const awsPolicy = (name: string) => aws(['iam', 'get-policy', '--policy-arn', customArn(name)], true);
+export function awsLeftovers() {
+  const roles = aws(['iam', 'list-roles', '--query', `Roles[?starts_with(RoleName,'${PFX}')].RoleName`]) as string[];
+  const policies = aws(['iam', 'list-policies', '--scope', 'Local', '--query', `Policies[?starts_with(PolicyName,'${PFX}')].PolicyName`]) as string[];
+  return { roles, policies };
+}
+/** 화면 정리가 중간에 실패했을 때만 쓰는 AWS 직접 정리(자기 접두사만). IAM DB 레코드는 남을 수 있다 */
+export function awsForceCleanup(): string[] {
+  const log: string[] = [];
+  const { roles, policies } = awsLeftovers();
+  for (const r of roles) {
+    for (const p of aws(['iam', 'list-attached-role-policies', '--role-name', r], true).AttachedPolicies || []) {
+      // AWS 관리형(AmazonS3ReadOnlyAccess 등)은 자기 Role 에서 떼기만 한다
+      aws(['iam', 'detach-role-policy', '--role-name', r, '--policy-arn', p.PolicyArn], true); log.push(`detach ${p.PolicyName} from ${r}`);
+    }
+    for (const p of inlinePolicies(r)) { aws(['iam', 'delete-role-policy', '--role-name', r, '--policy-name', p], true); log.push(`delete inline ${p} on ${r}`); }
+    const d = aws(['iam', 'delete-role', '--role-name', r], true); log.push(`delete role ${r}${d.__error ? ' ✗ ' + d.__error : ''}`);
+  }
+  for (const n of policies) {
+    const arn = customArn(n);
+    for (const v of aws(['iam', 'list-policy-versions', '--policy-arn', arn], true).Versions || []) if (!v.IsDefaultVersion) aws(['iam', 'delete-policy-version', '--policy-arn', arn, '--version-id', v.VersionId], true);
+    const d = aws(['iam', 'delete-policy', '--policy-arn', arn], true); log.push(`delete policy ${n}${d.__error ? ' ✗ ' + d.__error : ''}`);
+  }
+  return log;
+}
+
+// ---------------------------------------------------------------- 화면 표시(녹화용)
+export const hold = (page: Page, ms = 1500) => page.waitForTimeout(ms);
+/** 녹화 하단 띠: 지금 하는 조작 */
+export async function banner(page: Page, text: string) {
+  await recMemo(page, text);
+}
+/** AWS 확인 결과를 화면 오른쪽 위에 잠깐 띄운다(계정 번호 가림) */
+export async function showBox(page: Page, title: string, payload: unknown, ok = true, holdMs = 3500) {
+  const body = typeof payload === 'string' ? maskAcct(payload) : mask(payload);
+  test.info().annotations.push({ type: 'aws', description: `${title}: ${body.replace(/\s+/g, ' ').slice(0, 400)}` });
+  await page.evaluate(({ t, p, c }) => {
+    document.querySelectorAll('.tc-result-box').forEach((e) => e.remove());
+    const el = document.createElement('div');
+    el.className = 'tc-result-box';
+    el.style.cssText = `position:fixed;top:70px;right:16px;z-index:99999;background:#0f172a;color:${c};padding:14px;font:12px monospace;border:2px solid ${c};border-radius:8px;max-width:760px;max-height:70vh;overflow:auto;white-space:pre-wrap;pointer-events:none;`;
+    el.textContent = t + '\n\n' + p;
+    document.body.appendChild(el);
+  }, { t: title, p: body, c: ok ? '#22c55e' : '#ef4444' });
+  await page.waitForTimeout(holdMs);
+  await page.evaluate(() => document.querySelectorAll('.tc-result-box').forEach((e) => e.remove()));
+}
+
+// 확정 버튼(Attach·Create·Save·Unbind·Retry·Delete·Import·Allocate) 클릭 전 1초 — lib/pacing.ts 의 기본 패턴(apply|add role|save)에 더한다
+const CLICK_PAUSE = Number(process.env.REC_CLICK_PAUSE ?? 1000);
+const CLICK_PAUSE_RE = /attach|create|unbind|retry|delete|import|sync|allocate|submit|confirm/i;
+const pausedPages = new WeakSet<object>();
+function patchClickPause(page: Page) {
+  if (CLICK_PAUSE <= 0) return;
+  const lp: any = Object.getPrototypeOf(page.locator('body'));
+  if (lp.__cspPolicyPause) return;
+  lp.__cspPolicyPause = true;
+  const orig = lp.click;
+  lp.click = async function (this: any, ...args: any[]) {
+    const s = String(this);
+    if (CLICK_PAUSE_RE.test(s) && !/apply|add role|save/i.test(s)) await this.page().waitForTimeout(CLICK_PAUSE).catch(() => {});
+    return orig.apply(this, args);
+  };
+  pausedPages.add(page);
+}
+
+// ---------------------------------------------------------------- CSP Roles 화면
+/** admin 로그인(ws01/default) → Workspaces > CSP Roles. 목록이 그려질 때까지 기다린다 */
+export async function openCspRoles(page: Page) {
+  patchClickPause(page);
+  await loginAsAdmin(page);
+  await page.goto(URL_CSPROLES);
+  await dismissWorkspaceCheck(page);
+  await expect(page.locator('#csp-roles-table .tabulator-row').first()).toBeVisible({ timeout: 30_000 });
+  await hold(page, 1000);
+}
+export const cspRoleRow = (page: Page, name: string) =>
+  page.locator('#csp-roles-table .tabulator-row', { has: page.locator(`.tabulator-cell[tabulator-field="name"]:text-is("${name}")`) });
+
+/** 목록 필터(name)를 이 값으로 맞춘다 — 목록이 페이지로 나뉘고 직전 필터가 남아 있으므로 존재 확인 전에 항상 부른다 */
+export async function filterCspRoles(page: Page, name: string) {
+  if (!(await page.locator('#filterbody').isVisible().catch(() => false))) {
+    await page.locator('a[data-bs-target="#filterbody"]').click();
+    await expect(page.locator('#filterbody')).toBeVisible();
+  }
+  await page.locator('#filter-field').selectOption('name').catch(() => {});
+  await page.locator('#filter-value').fill(name);
+  await page.locator('#filter-value').press('Enter');
+  await hold(page, 1000);
+}
+/** CSP Role 이 목록에 있는지(필터로 찾음). 2026-11-24 dev: 직전 필터가 남아 다른 Role 을 '없음'으로 본 스크립트 오류를 고침 */
+export async function cspRoleExists(page: Page, name: string) {
+  await filterCspRoles(page, name);
+  return (await cspRoleRow(page, name).count()) > 0;
+}
+
+/** 목록 필터로 Role 을 찾아 선택 → Policies 탭 */
+export async function selectRole(page: Page, name: string, tab: 'policies' | 'details' = 'policies') {
+  await filterCspRoles(page, name);
+  const row = cspRoleRow(page, name).first();
+  await expect(row).toBeVisible({ timeout: 15_000 });
+  // 이미 선택된 행을 다시 누르면 정보 영역이 닫히므로 열려 있으면 그대로 둔다
+  const infoText = await page.locator('#csp_role_info_text').textContent().catch(() => '');
+  const infoVisible = await page.locator('#csp_role_info').isVisible().catch(() => false);
+  if (!(infoVisible && (infoText || '').includes(name))) await row.locator('.tabulator-cell[tabulator-field="name"]').click();
+  await expect(page.locator('#csp_role_info')).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator('#csp_role_info_text')).toContainText(name);
+  await page.locator(tab === 'policies' ? 'a[href="#tabs-csprole-policies"]' : 'a[href="#tabs-csprole-details"]').click();
+  await expect(page.locator(tab === 'policies' ? '#tabs-csprole-policies' : '#tabs-csprole-details')).toBeVisible();
+  await hold(page, 1500);
+}
+
+/** 선행 Role(ROLE1·ROLE2)이 없으면 BLOCKED(skip) */
+export async function requireRoles(page: Page, names: string[] = [ROLE1, ROLE2]) {
+  await page.locator('#csp-roles-table .tabulator-row').first().waitFor({ timeout: 30_000 });
+  const missing: string[] = [];
+  for (const n of names) if (!(await cspRoleExists(page, n))) missing.push(n);
+  test.skip(missing.length > 0, `BLOCKED: 선행 CSP Role 없음(${missing.join(', ')}) — TC-IAM-063 먼저`);
+}
+
+export async function policyAction(page: Page, itemId: string) {
+  const toggle = page.locator(`#tabs-csprole-policies .dropdown:has(#${itemId}) > a.btn-action`);
+  await toggle.scrollIntoViewIfNeeded();
+  await toggle.click();
+  await page.locator(`#${itemId}`).click();
+}
+export const policyRow = (page: Page, name: string) =>
+  page.locator('#csp_role_policies_list .tabulator-row', { has: page.locator(`.tabulator-cell[tabulator-field="name"]:text-is("${name}")`) });
+export async function rolePolicyNames(page: Page): Promise<string[]> {
+  return (await page.locator('#csp_role_policies_list .tabulator-row .tabulator-cell[tabulator-field="name"]').allInnerTexts()).map((s) => s.trim()).filter(Boolean);
+}
+export async function selectPolicyRow(page: Page, name: string) {
+  const cb = policyRow(page, name).locator('input[type=checkbox]');
+  await cb.scrollIntoViewIfNeeded();
+  if (!(await cb.isChecked())) await cb.click();
+  await expect(cb).toBeChecked();
+  await hold(page, 500);
+}
+/** AWS Status 배지(applied / failed / detach_failed / 빈 값) 확인 + 툴팁(last_error) 보이기 */
+export async function expectStatus(page: Page, name: string, status: string) {
+  const badge = policyRow(page, name).locator('.policy-aws-status');
+  await expect(badge).toHaveAttribute('data-status', status, { timeout: 30_000 });
+  await policyRow(page, name).scrollIntoViewIfNeeded();
+  await badge.hover();
+  await hold(page, 1200);
+}
+
+// 결과 표시: web 255c650b(2026-11-24)부터 alert·페이지 전용 모달 대신 공통 토스트(#toast-container)와 공통 결과 모달(#commonResultModal, resultModal.js)
+export const RESULT_MODAL = '#commonResultModal';
+/** 공통 결과 모달 문구를 읽고 닫는다 */
+export async function readResult(page: Page): Promise<string> {
+  const modal = page.locator(RESULT_MODAL);
+  await expect(modal).toBeVisible({ timeout: 60_000 });
+  await hold(page, 1500);
+  await browseDetail(page, modal.locator('.modal-body'), { holdMs: 1000 }).catch(() => 0);
+  const text = (await modal.locator('.modal-content').innerText()).trim();
+  await modal.locator('#commonResultCloseBtn').click();
+  await expect(modal).toBeHidden();
+  return text;
+}
+/** 결과 모달 또는 모달 안 오류 박스(#createPolicyError, #policyEditorError) 중 먼저 나오는 쪽 */
+export async function readOutcome(page: Page): Promise<string> {
+  const which = await Promise.race([
+    page.locator(`${RESULT_MODAL}.show`).waitFor({ timeout: 60_000 }).then(() => 'modal'),
+    // 모달 안 오류 박스는 문서 로드 오류(web d3e92772)와 섞이지 않게 HTTP 상태가 적힌 문구가 나올 때까지 기다린다
+    page.locator('#createPolicyError', { hasText: /HTTP \d{3}/ }).waitFor({ state: 'visible', timeout: 60_000 }).then(() => 'create'),
+    page.locator('#policyEditorError', { hasText: /HTTP \d{3}/ }).waitFor({ state: 'visible', timeout: 60_000 }).then(() => 'editor'),
+  ]);
+  if (which === 'modal') return readResult(page);
+  const el = page.locator(which === 'create' ? '#createPolicyError' : '#policyEditorError');
+  await el.scrollIntoViewIfNeeded();
+  await hold(page, 2500);
+  return `[${which} modal error] ` + (await el.innerText()).trim();
+}
+/** 공통 결과 모달 제목(항목별 결과가 없는 성공은 토스트만 뜬다) */
+export const resultTitle = (page: Page) => page.locator('#commonResultTitle');
+/** 지정 시간 동안 이 문구의 토스트가 하나도 없는지 */
+export async function noToast(page: Page, re: RegExp, ms = 3000) {
+  await page.waitForTimeout(ms);
+  return (await page.locator('#toast-container .toast', { hasText: re }).count()) === 0;
+}
+export async function waitToast(page: Page, re: RegExp) {
+  const t = page.locator('#toast-container .toast', { hasText: re }).last();
+  await expect(t).toBeVisible({ timeout: 60_000 });
+  return ((await t.innerText().catch(() => '')) || '').trim();
+}
+
+export type CreateOpts = { type: 'inline' | 'managed' | 'custom'; mode?: 'new' | 'arn'; name?: string; arn?: string; doc?: object; description?: string; attach: boolean };
+/** Policies ⌄ → Create Policy 모달: 계정(첫 항목) · 타입 · (custom) 새로 만들기/ARN 등록 · 이름 · ARN · 문서 · 생성 후 연결 */
+export async function createPolicy(page: Page, o: CreateOpts) {
+  await policyAction(page, 'policy-action-create');
+  const modal = page.locator('#createPolicyModal');
+  await expect(modal).toBeVisible();
+  await expect(page.locator('#createPolicyAccount option').first()).not.toHaveText(/Loading/, { timeout: 15_000 });
+  await page.locator('#createPolicyType').selectOption(o.type);
+  if (o.type === 'custom') await page.locator(o.mode === 'arn' ? '#createPolicyCustomModeArn' : '#createPolicyCustomModeNew').check();
+  if (o.name !== undefined) await page.locator('#createPolicyName').fill(o.name);
+  if (o.arn) await page.locator('#createPolicyArn').fill(o.arn);
+  await page.locator('#createPolicyDescription').fill(o.description || `TC-IAM CSP policy (${SUFFIX})`);
+  if (o.doc) await page.locator('#createPolicyDocument').fill(JSON.stringify(o.doc, null, 2));
+  await page.locator('#createPolicyAttachAfter').setChecked(o.attach);
+  await page.locator('#createPolicySubmitBtn').click();
+}
+export async function closeCreateModalIfOpen(page: Page) {
+  if (await page.locator('#createPolicyModal.show').isVisible().catch(() => false)) await page.locator('#createPolicyModal button:has-text("Cancel")').click();
+  await expect(page.locator('#createPolicyModal')).toBeHidden();
+}
+/** Policies ⌄ → Attach Policy 모달에서 이름으로 찾아 고른다(Attach 는 누르지 않음) */
+export async function pickInAttachModal(page: Page, name: string) {
+  await policyAction(page, 'policy-action-attach');
+  await expect(page.locator('#addPolicyModal')).toBeVisible();
+  await page.locator('#addPolicySearch').fill(name);
+  const item = page.locator(`#availablePoliciesList label.policy-item[data-policy-name="${name}"]`);
+  await expect(item).toBeVisible({ timeout: 15_000 });
+  await item.locator('input[type=radio]').check();
+}
+export async function attachExisting(page: Page, name: string) {
+  await pickInAttachModal(page, name);
+  await page.locator('#addPolicyAttachBtn').click();
+}
+export async function openPolicyDetail(page: Page, name: string) {
+  await policyRow(page, name).locator('.tabulator-cell[tabulator-field="name"]').click();
+  const panel = page.locator('#policy-detail-panel');
+  await expect(panel).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator('#policy-detail-name')).toHaveText(name);
+  await hold(page, 800);
+  await browseDetail(page, panel);
+}
+export async function openEditor(page: Page, name: string) {
+  await openPolicyDetail(page, name);
+  await page.locator('#policy-detail-panel a:has-text("Edit Policy")').click();
+  await expect(page.locator('#policyEditorModal')).toBeVisible();
+  await expect(page.locator('#policyEditorName')).toHaveValue(name, { timeout: 15_000 });
+  await hold(page, 1000);
+}
+export const saveEditor = (page: Page) => page.locator('#policyEditorModal button:has-text("Save Changes")').click();
+export async function closeEditor(page: Page) {
+  await page.locator('#policyEditorModal button:has-text("Close")').click();
+  await expect(page.locator('#policyEditorModal')).toBeHidden();
+}
+/** 편집기 문서(읽기 전용이면 value) */
+export const editorDocument = (page: Page) => page.locator('#policyEditorDocument').inputValue();
+
+/** 선택한 행 Unbind → 결과 모달 문구 */
+export async function unbindSelected(page: Page, names: string[]) {
+  for (const n of names) await selectPolicyRow(page, n);
+  await policyAction(page, 'policy-action-unbind');
+  return readResult(page);
+}
+
+// ---------------------------------------------------------------- Add CSP Role / Roles 화면 매핑
+export async function addCspRole(page: Page, name: string) {
+  await page.locator('a:has-text("Add CSP Role")').first().click();
+  await expect(page.locator('#addCspRoleModal')).toBeVisible();
+  await expect(page.locator('#addCspType option[value="aws"]')).toHaveCount(1, { timeout: 15_000 });
+  await page.locator('#addCspType').selectOption('aws');
+  await page.locator('#addCspRoleName').fill(name);
+  await page.locator('#addCspAuthMethod').selectOption('OIDC');
+  await page.locator('#addCspRoleDescription').fill(`TC-IAM CSP policy test role (${SUFFIX})`);
+  await page.locator('#addCspRoleModal button:has-text("Add")').last().click();
+  await waitToast(page, /CSP Role added successfully/);
+  await expect(page.locator('#addCspRoleModal')).toBeHidden({ timeout: 60_000 });
+}
+/** 상세(Details) 탭 값 + Edit CSP Role 모달의 IAM Role ID(가려서 반환) */
+export async function cspRoleDetails(page: Page, name: string) {
+  await selectRole(page, name, 'details');
+  await browseDetail(page, page.locator('#csp_role_info'));
+  const v = async (id: string) => ((await page.locator(`#${id}`).innerText().catch(() => '')) || '').trim();
+  const d = { provider: await v('csp_role_info_provider'), name: await v('csp_role_info_name'), id: await v('csp_role_info_id'), platformRole: await v('csp_role_info_platform_role'), iamRoleId: '' };
+  const edit = page.locator('#tabs-csprole-details a, #csp_role_info a').filter({ hasText: 'Edit CSP Role' }).first();
+  if (await edit.isVisible().catch(() => false)) {
+    await edit.click();
+    const m = page.locator('#editCspRoleModal');
+    if (await m.isVisible({ timeout: 10_000 }).catch(() => false)) {
+      await hold(page, 1500);
+      // IAM Role ID(AROA…) 는 앞 4자 + 길이만 남긴다
+      const rid = maskAcct(await page.locator('#editCspIamRoleId').inputValue().catch(() => ''));
+      d.iamRoleId = rid ? `${rid.slice(0, 4)}…(${rid.length}자)` : '';
+      await m.locator('button[data-bs-dismiss="modal"]').first().click();
+      await expect(m).toBeHidden();
+    }
+  }
+  return d;
+}
+
+// Workspaces > Roles 의 Create New Role (lib/custom-roles.ts 와 같은 셀렉터 — mcmp-e2e 에서도 이 파일만으로 돌도록 여기 둔다)
+export async function openCreateRole(page: Page) {
+  await page.getByRole('link', { name: 'Add Role' }).click();
+  await expect(page.locator('#create_role')).toBeVisible();
+  await expect(page.getByText('Create New Role')).toBeVisible();
+}
+export async function enableWorkspaceAccess(page: Page) {
+  const body = page.locator('#workspace-menu-create-body');
+  if (!(await body.evaluate((e) => e.classList.contains('show')))) await page.locator('#workspace-header-create .card-title').click();
+  await expect(body).toHaveClass(/show/, { timeout: 10_000 });
+  const sw = page.locator('#workspace-toggle-create-inner');
+  if (!(await sw.isChecked())) await sw.check();
+  await expect(sw).toBeChecked();
+}
+export const roleRow = (page: Page, name: string) => page.locator('#roles-table .tabulator-row').filter({ has: page.getByRole('gridcell', { name, exact: true }) });
+export async function gotoRolesPage(page: Page) {
+  await page.goto(URL_ROLES);
+  await dismissWorkspaceCheck(page);
+  // 목록은 정렬·페이지(기본 5행)가 바뀔 수 있어 첫 행만 기다리고 페이지 크기를 최대로 바꾼다(2026-11-24 dev: admin 이 2쪽에 있어 대기 실패)
+  await expect(page.locator('#roles-table .tabulator-row').first()).toBeVisible({ timeout: 60_000 });
+  const sizeSel = page.locator('select.tabulator-page-size').first();
+  if (await sizeSel.count()) {
+    const vals = (await sizeSel.locator('option').evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value))).filter((v) => /^\d+$/.test(v));
+    const max = vals.sort((a, b) => Number(b) - Number(a))[0];
+    if (max) await sizeSel.selectOption(max);
+  }
+  await hold(page, 1000);
+}
+export async function openPlatformRole(page: Page, name: string) {
+  await roleRow(page, name).first().getByRole('gridcell', { name, exact: true }).click();
+  await expect(page.locator('#role-detail-rolename-text')).toHaveText(name, { timeout: 20_000 });
+}
+/** 선택된 역할 → Edit → CSP Role 카드 펼침 */
+export async function openRoleEditCsp(page: Page) {
+  await page.locator('a[href="#edit_role"]').click();
+  await expect(page.locator('#edit_role')).toBeVisible({ timeout: 15_000 });
+  const body = page.locator('#csp-role-mapping-edit-body');
+  if (!(await body.evaluate((e) => e.classList.contains('show')))) await page.locator('#csp-header-edit .card-title').click();
+  await expect(body).toHaveClass(/show/, { timeout: 10_000 });
+  await body.scrollIntoViewIfNeeded();
+}
+export async function selectEditProviderAws(page: Page) {
+  const sel = page.locator('#edit-csp-provider-select');
+  await expect(sel.locator('option[value="aws"]')).toHaveCount(1, { timeout: 15_000 });
+  await sel.selectOption('aws');
+  await expect(page.locator('#edit-csp-role-name-select')).toBeEnabled({ timeout: 10_000 });
+}
+export const editMappingTable = (page: Page) => page.locator('#csp-role-mapping-edit-table');
+/** 플랫폼 역할 삭제 — 자기 접두사만 허용 */
+export async function deletePlatformRole(page: Page, name: string) {
+  if (!name.startsWith(PFX)) throw new Error(`삭제 금지 Role: ${name}`);
+  await gotoRolesPage(page);
+  if (!(await roleRow(page, name).count())) return false;
+  await openPlatformRole(page, name);
+  const card = page.locator('.card').filter({ has: page.locator('#roles-table') }).first();
+  const dd = card.locator('.dropdown').filter({ has: page.locator('.dropdown-item', { hasText: /^\s*Delete\s*$/ }) }).first();
+  await dd.locator('[data-bs-toggle="dropdown"]').first().click();
+  await dd.locator('.dropdown-item', { hasText: /^\s*Delete\s*$/ }).first().click();
+  const modal = page.locator('#commonDefaultModal');
+  await expect(modal).toBeVisible();
+  await expect(page.locator('#role-detail-rolename-text')).toHaveText(name);
+  await modal.locator('#commonDefaultModal-confirm-btn').click();
+  await expect(roleRow(page, name)).toHaveCount(0, { timeout: 30_000 });
+  return true;
+}
+/** CSP Role 삭제 — 자기 접두사만. 오알림(known-issue)이 떠도 목록에서 사라졌는지로 판정 */
+export async function deleteCspRoleUi(page: Page, name: string) {
+  if (!name.startsWith(PFX)) throw new Error(`삭제 금지 CSP Role: ${name}`);
+  await selectRole(page, name, 'details');
+  await page.locator('.dropdown:has(a.dropdown-item[onclick*="CspRoleDelete"]) > a.btn-action').click();
+  await page.locator('a.dropdown-item[onclick*="CspRoleDelete"]').click();
+  await expect(page.locator('#commonDefaultModal')).toBeVisible();
+  await page.locator('#commonDefaultModal-confirm-btn').click();
+  // web 255c650b: HTTP 상태로 판정 → 성공 토스트 'CSP Role deleted: <이름>'(예전 오알림 "Error deleting CSP Role occurred." 해소)
+  const t = await waitToast(page, new RegExp(`CSP Role deleted: ${name}`));
+  await hold(page, 1500);
+  return t;
+}
+
+export type { Locator };
+````
+
+## lib/custom-roles.ts
+
+해시 `2edbe600` · 330줄
+
+````ts
+import type { Page, Response } from '@playwright/test';
+import { test, expect } from './fixtures';
+import type { TestUser } from './data';
+import { URL_USERS, URL_APPROVALS, URL_ROLES } from './forms';
+import { gotoRoles, openRole, roleRow } from './iv9';
+import { gotoGroups, gotoUsersAll, treeItem } from './groups';
+import { recMemo, toasts } from './ui';
+
+/**
+ * 관리자 정의 역할(TC-IAM-057·060·061·062) 공용 헬퍼. 셀렉터는 2026-10-30 stage(mc-web-console v0.7.2) 프로브로 확인.
+ *  - Roles > Add Role > Create New Role
+ *      Platform access 카드: 머리글 #platform-header-create 클릭으로 펼침(펼친 상태여야 저장 시 메뉴가 포함됨, roles.js saveRole)
+ *        메뉴 트리 #platform-menu-create-tree (jstree checkbox, three_state) — 노드 id = 메뉴 id, 앵커 id = {메뉴 id}_anchor
+ *        그룹 노드(예: workflows)를 체크하면 하위 메뉴가 모두 체크되고 상위(manage/operations)는 '일부 선택'이 된다.
+ *        저장 값(menuIds) = 완전히 체크된 노드(get_checked) → 그룹 노드 + 하위 메뉴
+ *      Workspace access 카드: 머리글 #workspace-header-create 클릭 → 스위치 #workspace-toggle-create-inner
+ *      Save Role #save-create-role-btn → 브라우저 alert 'role created successfully'
+ *  - Role Detail: Platform access 머리글 #platform-header → #platform-menu-tree(three_state 아님, 저장된 menuIds 가 aria-selected=true)
+ *      Workspace access 상태 #workspace-menu-status('Workspace access available')
+ *  - Groups 상세: Platform Roles 카드 #group-platform-roles-list, '+ Assign Platform Role' #btn-assign-platform-role
+ *      → #assign-platform-role-modal (#assign-role-select 옵션 '역할명 — 설명', #assign-role-submit 'Assign')
+ *      → confirm('Assign this platform role to "..."?') → alert('Platform role assigned. ...')
+ *      Members 카드 '+ Invite Member' #btn-invite-member → #invite-member-modal (.invite-user-row 체크 → Invite)
+ *  - Users > 사용자 선택 > Workspace 카드 + (Add Workspace role) → Add Role Mapping(Role Type=Workspace Role, Role) → Add Role
+ *      Workspace 는 화면 상단에서 선택된 Workspace(ws01)로 들어간다(users.js submitUserRoleMapping).
+ */
+
+export type CustomRoleKey = 'workflowmanager' | 'applicationmanager' | 'datamanager';
+
+export interface CustomRole {
+  key: CustomRoleKey;
+  description: string;
+  /** Add Role 트리에서 체크하는 그룹 노드 id */
+  groups: string[];
+  /** 저장 후 Role Detail 에서 선택돼 있어야 하는 노드 id(그룹 + 하위 메뉴) */
+  ids: string[];
+  /** 좌측 메뉴에 보여야 하는 하위 메뉴 이름(=menuSnapshot 의 텍스트) */
+  menus: string[];
+  /** 메뉴 그룹 표시 이름(영상·주석용) */
+  label: string;
+}
+
+export const CUSTOM_ROLES: Record<CustomRoleKey, CustomRole> = {
+  workflowmanager: {
+    key: 'workflowmanager',
+    description: 'Workflow manager - Workflows (Workflows, Event Listeners)',
+    groups: ['workflows'],
+    ids: ['workflows', 'mcworkflows', 'mceventlistener'],
+    menus: ['Workflows', 'Event Listeners'],
+    label: 'Workflows (Workflows, Event Listeners)',
+  },
+  applicationmanager: {
+    key: 'applicationmanager',
+    description: 'Application manager - Applications + Workloads',
+    groups: ['applications', 'workloads'],
+    ids: ['applications', 'swcatalogs', 'appstatus', 'apprepository', 'workloads', 'infraworkloads', 'k8sworkloads'],
+    menus: ['SW Catalogs', 'App Status', 'Repository', 'Infra Workloads', 'K8s Workloads'],
+    label: 'Applications (SW Catalogs, App Status, Repository) + Workloads (Infra Workloads, K8s Workloads)',
+  },
+  datamanager: {
+    key: 'datamanager',
+    description: 'Data manager - Data Migrations',
+    groups: ['mcdatamanager'],
+    ids: ['mcdatamanager', 'mcdatagenerate', 'mcdatamigration', 'mcdatabackup', 'mcdatarestore', 'mcdatalogmanager'],
+    menus: ['Generate', 'Migration', 'Back Up', 'Restore', 'Log Management'],
+    label: 'Data Migrations (Generate, Migration, Back Up, Restore, Log Management)',
+  },
+};
+
+/** 상위 노드(일부 선택 상태) — 저장값에 들어가도 범위 밖으로 보지 않는다 */
+const ANCESTORS = new Set(['operations', 'manage']);
+
+/** 관리자 정의 역할을 받는 테스트 사용자(가입 → 승인, 직접 플랫폼 역할 없음). 비밀번호 {id}_password */
+export interface MgrUser { id: string; first: string; last: string; email: string; org: string; role: CustomRoleKey }
+const mgr = (id: string, first: string, org: string, role: CustomRoleKey): MgrUser => ({ id, first, last: '01', email: `${id}@mcmp.test`, org, role });
+export const MGR_USERS: MgrUser[] = [
+  mgr('wfmgr01', 'wfmgr', 'workflow', 'workflowmanager'),
+  mgr('appmgr01', 'appmgr', 'app', 'applicationmanager'),
+  mgr('datamgr01', 'datamgr', 'data', 'datamanager'),
+];
+export const mgrUser = (id: string) => MGR_USERS.find((u) => u.id === id)!;
+export const mgrOfOrg = (org: string) => MGR_USERS.find((u) => u.org === org)!;
+/** forms.ts 헬퍼(signUp 등)에 넘기기 위한 TestUser 형태 */
+export const asTestUser = (u: MgrUser) => ({ id: u.id, first: u.first, last: u.last, email: u.email, team: u.org, role: u.role, via: 'signup' }) as unknown as TestUser;
+
+/** 표시용 잠깐 멈춤(영상 증적) */
+export const hold = (page: Page, ms = 2000) => page.waitForTimeout(ms);
+
+// ---------------------------------------------------------------- Roles
+
+export async function openCreateRole(page: Page) {
+  await page.getByRole('link', { name: 'Add Role' }).click();
+  await expect(page.locator('#create_role')).toBeVisible();
+  await expect(page.getByText('Create New Role')).toBeVisible();
+}
+
+const createTree = (page: Page) => page.locator('#platform-menu-create-tree');
+const anchorIn = (tree: ReturnType<Page['locator']>, id: string) => tree.locator(`a.jstree-anchor[id="${id}_anchor"]`);
+
+/** Platform access 카드를 펼치고 그룹 노드만 체크 → 체크된 노드 id 목록 반환 */
+export async function selectPlatformMenus(page: Page, r: CustomRole) {
+  const body = page.locator('#platform-menu-create-body');
+  if (!(await body.evaluate((e) => e.classList.contains('show')))) await page.locator('#platform-header-create .card-title').click();
+  await expect(body).toHaveClass(/show/, { timeout: 10_000 });
+  const tree = createTree(page);
+  await expect(anchorIn(tree, 'operations')).toBeVisible({ timeout: 20_000 });
+  // 이미 체크된 노드가 없어야 한다(새 역할)
+  expect(await tree.locator('a.jstree-anchor[aria-selected="true"]').count(), '트리 초기 상태: 체크 없음').toBe(0);
+  for (const g of r.groups) {
+    const a = anchorIn(tree, g);
+    await a.scrollIntoViewIfNeeded();
+    await a.locator('i.jstree-checkbox').click();
+    await expect(a, `${g} 체크됨`).toHaveAttribute('aria-selected', 'true');
+    await hold(page, 1200);
+  }
+  const checked = await selectedIds(tree);
+  test.info().annotations.push({ type: 'create-checked', description: checked.join(', ') });
+  return checked;
+}
+
+async function selectedIds(tree: ReturnType<Page['locator']>) {
+  return (await tree.locator('a.jstree-anchor[aria-selected="true"]').evaluateAll((as) => as.map((a) => a.id.replace(/_anchor$/, ''))));
+}
+
+/** Workspace access 카드를 펼치고 스위치 On */
+export async function enableWorkspaceAccess(page: Page) {
+  const body = page.locator('#workspace-menu-create-body');
+  if (!(await body.evaluate((e) => e.classList.contains('show')))) await page.locator('#workspace-header-create .card-title').click();
+  await expect(body).toHaveClass(/show/, { timeout: 10_000 });
+  const sw = page.locator('#workspace-toggle-create-inner');
+  if (!(await sw.isChecked())) await sw.check();
+  await expect(sw).toBeChecked();
+}
+
+/** Role Detail 의 Platform access 펼침 → 선택 노드 id, Workspace access 상태 문구 */
+export async function roleDetailAccess(page: Page) {
+  const body = page.locator('#platform-menu-body');
+  if (!(await body.evaluate((e) => e.classList.contains('show')))) await page.locator('#platform-header .card-title').click();
+  await expect(body).toHaveClass(/show/, { timeout: 10_000 });
+  const tree = page.locator('#platform-menu-tree');
+  await expect(anchorIn(tree, 'operations')).toBeVisible({ timeout: 20_000 });
+  await page.waitForTimeout(1500); // 저장된 권한 반영(비동기)
+  const ids = await selectedIds(tree);
+  const ws = (await page.locator('#workspace-menu-status').innerText().catch(() => '')).replace(/\s+/g, ' ').trim();
+  const wsVisible = await page.locator('#workspace-menu-status').isVisible().catch(() => false);
+  const pf = (await page.locator('#platform-menu-status').innerText().catch(() => '')).replace(/\s+/g, ' ').trim();
+  return { ids, workspaceStatus: wsVisible ? ws : '(표시 없음)', platformStatus: pf };
+}
+
+/** 저장된 Platform access 가 기대 메뉴와 같은지 검사(상위 operations/manage 는 허용) */
+export function expectPlatformMatches(r: CustomRole, ids: string[]) {
+  const extra = ids.filter((i) => !r.ids.includes(i) && !ANCESTORS.has(i));
+  const missing = r.ids.filter((i) => !ids.includes(i));
+  test.info().annotations.push({ type: 'detail-platform', description: `선택됨: ${ids.join(', ') || '(없음)'} / 누락: ${missing.join(', ') || '-'} / 범위 밖: ${extra.join(', ') || '-'}` });
+  expect(missing, `${r.key}: Platform access 누락 메뉴`).toEqual([]);
+  expect(extra, `${r.key}: Platform access 범위 밖 메뉴`).toEqual([]);
+}
+
+/** Roles 목록 행 텍스트(Platform access / Workspace access Y/N) */
+export async function roleRowFlags(page: Page, name: string) {
+  const t = ((await roleRow(page, name).first().innerText().catch(() => '')) || '').replace(/\s+/g, ' ').trim();
+  const m = t.replace(/\s+/g, "").match(/([YN])([YN])([YN])$/);
+  return { text: t, platform: m?.[1], workspace: m?.[2], csp: m?.[3] };
+}
+
+export { gotoRoles, openRole, roleRow, URL_ROLES };
+
+// ---------------------------------------------------------------- Users / 가입·승인
+
+/** Users 목록(전체 페이지)에서 사용자 행 텍스트. 없으면 '' */
+export async function userRowText(page: Page, u: MgrUser) {
+  await gotoUsersAll(page);
+  return ((await page.getByRole('row').filter({ hasText: u.email }).first().innerText().catch(() => '')) || '').replace(/\s+/g, ' ').trim();
+}
+
+/** 행 텍스트 '… Enabled Y N N' → {platform, workspace, csp} */
+export const rowFlags = (text: string) => {
+  const m = text.match(/(Enabled|Disabled)\s*([YN])\s*([YN])\s*([YN])/);
+  return { status: m?.[1], platform: m?.[2], workspace: m?.[3], csp: m?.[4] };
+};
+
+/** Approvals 에서 대기 사용자 승인(대기 행이 없으면 false) */
+export async function approveIfPending(page: Page, u: MgrUser, dialogs: string[], waitMs = 30_000) {
+  await page.goto(URL_APPROVALS);
+  const row = page.getByRole('row', { name: new RegExp(u.email) }).first();
+  if (!(await row.waitFor({ timeout: waitMs }).then(() => true, () => false))) return false;
+  await hold(page, 1500);
+  const before = dialogs.length;
+  await row.getByRole('button', { name: 'Approve' }).click();
+  await expect(page.getByRole('row', { name: new RegExp(u.email) }), `${u.id} 승인 후 대기 목록에서 사라짐`).toHaveCount(0, { timeout: 30_000 });
+  test.info().annotations.push({ type: 'approved', description: `${u.id} / ${dialogs.slice(before).join(' | ') || '(알럿 없음)'}` });
+  return true;
+}
+
+/** Users 화면에서 사용자 선택 → User Info 의 Platform Roles / Workspace / Assigned Groups 텍스트 */
+export async function userInfo(page: Page, u: MgrUser) {
+  await gotoUsersAll(page);
+  await page.getByRole('row').filter({ hasText: u.email }).first().getByRole('gridcell', { name: `${u.first} ${u.last}`, exact: true }).click();
+  await expect(page.getByText(`[${u.first} ${u.last}]`).first(), 'User Info 표시').toBeVisible({ timeout: 20_000 });
+  await page.waitForTimeout(3000); // Workspace / 그룹 카드는 별도 요청으로 채워진다
+  const txt = async (sel: string) => ((await page.locator(sel).innerText().catch(() => '')) || '').split('\n').map((s) => s.trim()).filter((s) => s && s !== '-');
+  const platform = await txt('#platform-roles-names');
+  const workspaces = await txt('#workspace-roles-names');
+  const groups = ((await page.locator('#user-groups-list').innerText().catch(() => '')) || '').replace(/\s+/g, ' ').trim();
+  test.info().annotations.push({ type: `user-info:${u.id}`, description: `Platform Roles: ${platform.join(', ') || '-'} / Workspace: ${workspaces.join(', ') || '-'} / Groups: ${groups.slice(0, 200)}` });
+  return { platform, workspaces, groups };
+}
+
+// ---------------------------------------------------------------- Groups
+
+/** 조직이 없으면 mcmp 아래에 생성. 생성했으면 true */
+export async function ensureOrg(page: Page, org: string, dialogs: string[]) {
+  await gotoGroups(page);
+  if (await treeItem(page, org).count()) return false;
+  const before = dialogs.length;
+  await page.getByRole('button', { name: 'Create Org' }).click();
+  const dlg = page.getByRole('dialog');
+  await dlg.locator('#group-name').fill(org);
+  await dlg.locator('#group-description').fill(`${org} team (custom role test)`);
+  const sel = dlg.locator('#group-parent-select');
+  await expect.poll(async () => sel.locator('option').count(), { timeout: 15_000 }).toBeGreaterThan(1);
+  const label = (await sel.locator('option').allTextContents()).map((s) => s.trim()).find((s) => s === 'mcmp' || s.startsWith('mcmp ('));
+  if (!label) throw new Error('상위 조직 mcmp 옵션 없음');
+  await sel.selectOption({ label });
+  await hold(page, 1500);
+  await dlg.getByRole('button', { name: 'Save' }).click();
+  await expect.poll(() => dialogs.slice(before).join(' | '), { timeout: 30_000 }).not.toBe('');
+  test.info().annotations.push({ type: 'org-created', description: `${org}: ${dialogs.slice(before).join(' | ')}` });
+  await expect(treeItem(page, org).first(), `트리에 ${org} 표시`).toBeVisible({ timeout: 30_000 });
+  return true;
+}
+
+/** 조직 선택 → 상세(Path /mcmp/{org}) 대기 */
+export async function selectOrg(page: Page, org: string) {
+  await treeItem(page, org).first().click();
+  await expect(page.getByText(`/mcmp/${org}`, { exact: true }), `상세 Path /mcmp/${org}`).toBeVisible({ timeout: 20_000 });
+  await page.waitForTimeout(2000); // Platform Roles / Members 비동기 로딩
+}
+
+export const orgPlatformRoles = async (page: Page) =>
+  ((await page.locator('#group-platform-roles-list').innerText().catch(() => '')) || '').replace(/\s+/g, ' ').trim();
+
+const hasRoleName = (text: string, role: string) => new RegExp(`(^|\\s)${role}(\\s|$)`).test(text);
+
+/** + Assign Platform Role → 역할 선택 → Assign. 이미 배정돼 있으면 false */
+export async function assignOrgPlatformRole(page: Page, role: string, dialogs: string[]) {
+  const list = page.locator('#group-platform-roles-list');
+  await expect(list).not.toContainText('Loading', { timeout: 20_000 }).catch(() => {});
+  if (hasRoleName(await orgPlatformRoles(page), role)) return false;
+  const modal = page.locator('#assign-platform-role-modal');
+  for (let i = 1; ; i++) {
+    await page.locator('#btn-assign-platform-role').click();
+    if (await modal.waitFor({ state: 'visible', timeout: 5_000 }).then(() => true, () => false)) break;
+    if (i >= 3) await expect(modal, 'Assign Platform Role 팝업').toBeVisible();
+    await page.waitForTimeout(1500);
+  }
+  const sel = modal.locator('#assign-role-select');
+  await expect(sel).toBeEnabled({ timeout: 20_000 });
+  const opts = (await sel.locator('option').allTextContents()).map((s) => s.trim());
+  test.info().annotations.push({ type: 'assign-role-options', description: opts.join(' / ') });
+  const label = opts.find((s) => s === role || s.startsWith(`${role} — `) || s.startsWith(`${role} -`));
+  if (!label) throw new Error(`Assign Platform Role 목록에 ${role} 없음: ${opts.join(' / ')}`);
+  await sel.selectOption({ label });
+  await expect(modal.locator('#assign-role-impact')).toBeVisible();
+  test.info().annotations.push({ type: 'assign-impact', description: (await modal.locator('#assign-role-impact').innerText()).replace(/\s+/g, ' ').trim() });
+  await hold(page, 2500); // 상속 영향 안내가 영상에 보이도록
+  const before = dialogs.length;
+  const resp = page.waitForResponse((r) => /platform-?role|PlatformRole/i.test(r.url()) && r.request().method() !== 'GET' && r.request().method() !== 'OPTIONS', { timeout: 30_000 }).catch(() => null);
+  await modal.locator('#assign-role-submit').click();
+  const r = await resp;
+  if (r) test.info().annotations.push({ type: 'assign-api', description: `${r.status()} ${r.request().method()} ${r.url().replace(/^https?:\/\/[^/]+/, '')}` });
+  await expect.poll(() => dialogs.slice(before).filter((d) => d.startsWith('alert')).join(' | '), { timeout: 30_000 }).not.toBe('');
+  const msgs = dialogs.slice(before).join(' | ');
+  test.info().annotations.push({ type: 'assign-dialogs', description: msgs });
+  await recMemo(page, `[녹화 메모] ${msgs.replace(/\n+/g, ' ')}`);
+  return true;
+}
+
+/** + Invite Member → 사용자 체크 → Invite. 이미 멤버면 false */
+export async function inviteOrgMember(page: Page, u: MgrUser) {
+  const modal = page.locator('#invite-member-modal');
+  for (let i = 1; ; i++) {
+    await page.locator('#btn-invite-member').click();
+    if (await modal.waitFor({ state: 'visible', timeout: 5_000 }).then(() => true, () => false)) break;
+    if (i >= 3) await expect(modal, 'Invite Member 팝업').toBeVisible();
+    await page.waitForTimeout(1500);
+  }
+  const cb = modal.locator('.invite-user-row').filter({ hasText: u.email }).getByRole('checkbox');
+  await cb.waitFor({ timeout: 30_000 });
+  await hold(page, 1200);
+  if (await cb.isDisabled()) {
+    await modal.getByRole('button', { name: 'Cancel' }).click();
+    return false;
+  }
+  await cb.check();
+  await hold(page, 1200);
+  await modal.getByRole('button', { name: 'Invite' }).click();
+  await expect(modal).toBeHidden({ timeout: 20_000 });
+  return true;
+}
+
+/** 조직 상세 Members 카드에 사용자 표시 */
+export const orgMembersCard = (page: Page) => page.locator('.card, div').filter({ has: page.locator('#btn-invite-member') }).last();
+
+// ---------------------------------------------------------------- 직접 URL 접근(Operations 메뉴)
+
+/**
+ * 권한 밖 Operations 메뉴 URL 직접 이동 결과 기록: 최종 경로, 401/403 응답, 토스트, 화면 제목.
+ * 기대결과가 '사전점검 후 확정'이라 판정은 호출 쪽에서 기록만 한다.
+ */
+export async function probeDirectUrl(page: Page, url: string) {
+  const denied: string[] = [];
+  const onResp = (r: Response) => {
+    if ([401, 403].includes(r.status())) denied.push(`${r.status()} ${r.request().method()} ${r.url().replace(/^https?:\/\/[^/]+/, '').slice(0, 120)}`);
+  };
+  page.on('response', onResp);
+  const nav = await page.goto(url).catch((e) => { denied.push(`goto 오류 ${String(e).split('\n')[0]}`); return null; });
+  await page.waitForLoadState('networkidle', { timeout: 20_000 }).catch(() => {});
+  await page.waitForTimeout(3000);
+  page.off('response', onResp);
+  const path = new URL(page.url()).pathname;
+  const toast = (await toasts(page)).join(' | ').replace(/\s+/g, ' ').trim().slice(0, 200);
+  const title = ((await page.locator('.page-title, h2.page-title, .page-header h2').first().innerText().catch(() => '')) || '').trim();
+  const redirected = !path.startsWith(url);
+  const blocked = redirected || denied.length > 0 || /permission|forbidden|unauthori/i.test(toast);
+  return { status: nav?.status(), path, redirected, denied, toast, title, blocked };
+}
+
+export { URL_USERS };
+````
+
 ## lib/data.ts
 
 해시 `3345b80b` · 138줄
@@ -586,13 +1376,14 @@ export const tid = (scn: string, csp?: Csp) => (csp ? `${scn}_${csp.code}` : scn
 
 ## lib/fixtures.ts
 
-해시 `300cd11b` · 86줄
+해시 `e217b310` · 96줄
 
 ````ts
 import { test as base, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { RUN_DIR, REC_PREFIX } from './runtag';
+import { patchInputPacing } from './pacing';
 
 /**
  * 공통 fixture
@@ -617,7 +1408,14 @@ function recordingName(id: string): string {
   return recNames[id] || id;
 }
 
-export const test = base.extend<{ dialogs: string[]; recording: void; netRetry: void }>({
+export const test = base.extend<{ dialogs: string[]; recording: void; netRetry: void; inputPacing: void }>({
+  inputPacing: [
+    async ({ page }, use) => {
+      patchInputPacing(page);
+      await use();
+    },
+    { auto: true },
+  ],
   // WSL 에서 Docker 브릿지 등 네트워크 인터페이스가 바뀌면 Chromium 이 로딩 중 ERR_NETWORK_CHANGED 로 끊는다(2026-10-01 관찰).
   // 환경 일시 오류이므로 page.goto / page.reload 를 최대 3회 재시도한다(reload 도 같은 오류로 실패, 2026-10-05).
   netRetry: [
@@ -658,6 +1456,8 @@ export const test = base.extend<{ dialogs: string[]; recording: void; netRetry: 
       await use();
       // 마지막 액션 결과가 녹화에 남도록 3초 뒤 종료(사용자 지시 2026-10-19, PASS/FAIL 공통)
       if (!page.isClosed()) await page.waitForTimeout(3000).catch(() => {});
+      // REC_CLIP=1 로 시작한 구간 녹화(lib/ui.ts recClipStart)를 마무리 — 결과 폴더의 clip.webm (2026-10-30 여정 재녹화)
+      if ((page as any).__recClip && !page.isClosed()) await page.screencast.stop().catch(() => {});
       const video = page.video();
       await page.close();
       if (!video) return;
@@ -871,7 +1671,7 @@ export async function showDownloadOverlay(page: Page, fileName: string, content:
 
 ## lib/groups.ts
 
-해시 `2f131f6e` · 207줄
+해시 `cbe25e0c` · 237줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -886,21 +1686,25 @@ import type { TestUser } from './data';
 //   Delete 팝업 #delete-group-modal: "Groups with child organizations or assigned users cannot be deleted."
 
 /** 녹화용 조직(실제 조직 mcmp/iam… 은 사용자 배정이 있어 수정·삭제 대상에서 제외, 2026-10-04 사용자 결정) */
-export const REC_ORG = 'recorg';
-export const REC_TEAM = 'recteam';
-export const REC_TEAM_EDITED = 'recteam2';
+export const REC_ORG = 'cloudops';        // 최상위 조직: 클라우드 운영본부 (2026-10-30 사용자 지시: 의미 있는 이름)
+export const REC_TEAM = 'migration';      // 하위 조직: 이전 전담팀
+export const REC_TEAM_EDITED = 'taskforce'; // 하위 조직 수정 후 이름: 전환 TF 로 개편 (사용자 할당 대상)
 
 /**
- * 녹화용 사용자(TC-IAM-013~S04). stage 는 사용자 삭제가 불가하므로 재녹화 때마다 접미사를 바꾼다(REC_SUFFIX, 기본 1004 = 2026-10-04).
- * 권한 최소화: 조직 monitor, 역할 viewer.
+ * 녹화용 사용자(TC-IAM-005·013 등). 권한 최소화: 역할 viewer, 조직은 여정에서 만든 taskforce(cloudops/migration → taskforce).
+ * 2026-10-30 사용자 지시: 여정 이름은 매번 같고 의미 있게 → staff01 = 관리자가 Add User 로 등록한 직원, applicant01 = 직접 Sign Up 한 가입 신청자.
+ *   다시 녹화할 때 같은 사용자가 있으면 삭제 후 다시 만든다(ensureRecUserAbsent). (이전 이름 rec1004a/rec1004b·rec{MMDD} 규칙은 폐지)
  */
-const REC_SUFFIX = process.env.REC_SUFFIX ?? '1004';
-const recUser = (id: string, via: TestUser['via']): TestUser => ({ id, first: 'rec', last: id.slice(3), email: `${id}@mcmp.test`, team: 'monitor', role: 'viewer', via });
-export const REC_ADMIN_USER = recUser(`rec${REC_SUFFIX}a`, 'admin');   // TC-IAM-013: 관리자가 Add User
-export const REC_SIGNUP_USER = recUser(`rec${REC_SUFFIX}b`, 'signup'); // TC-IAM-005 가입 → TC-IAM-006 승인
-/** TC-IAM-017 삭제 대상: 이름이 'rec' + 숫자로 시작하는 녹화용 사용자(Users 목록에서 동적으로 수집) */
-export const REC_USER_ID = /^rec\d{4}[a-z]{1,2}$/;
-export const recUserFromId = (id: string) => recUser(id, 'admin');
+const recUser = (id: string, first: string, last: string, via: TestUser['via']): TestUser => ({ id, first, last, email: `${id}@mcmp.test`, team: REC_TEAM_EDITED as TestUser['team'], role: 'viewer', via }); // team 타입은 실제 조직 목록이라 녹화용 조직은 캐스팅
+export const REC_ADMIN_USER = recUser('staff01', 'staff', '01', 'admin');           // TC-IAM-013: 관리자가 Add User
+export const REC_SIGNUP_USER = recUser('applicant01', 'applicant', '01', 'signup'); // TC-IAM-005 가입 → TC-IAM-006 승인
+/** TC-IAM-017 삭제 대상: 녹화용 사용자 */
+export const REC_USER_ID = /^(staff01|applicant01)$/;
+export const recUserFromId = (id: string) => (id === REC_SIGNUP_USER.id ? REC_SIGNUP_USER : REC_ADMIN_USER);
+/** 여정 녹화(REC_ONLY=1)에서는 녹화용 사용자만 처리하고 실제 계정(workflow01·iam01 …) 처리는 건너뛴다(2026-10-30: 영상에 다른 사용자가 섞이지 않게) */
+export const realUsersUnlessRecOnly = <T>(xs: T[]): T[] => (process.env.REC_ONLY === '1' ? [] : xs);
+/** 조직 경로: 녹화용 하위 조직은 cloudops 아래, 그 밖의 실제 조직은 mcmp 아래 */
+export const groupPath = (team: string) => ([REC_TEAM, REC_TEAM_EDITED].includes(team) ? `/${REC_ORG}/${team}` : `/mcmp/${team}`);
 
 /**
  * Users 목록을 열고 모든 사용자가 한 페이지에 보이게 한다.
@@ -973,10 +1777,36 @@ export async function deleteUserByRow(page: Page, u: TestUser) {
   return text;
 }
 
+/**
+ * 녹화용 사용자가 이미 있으면 지운다(재녹화 전 정리, 2026-10-30). Users 목록에 있으면 행 삭제, 승인 대기(Approvals)만 있으면 Reject.
+ * 지운 뒤 다시 확인해 남아 있으면 실패. 반환: 수행한 정리 내용
+ */
+export async function ensureRecUserAbsent(page: Page, u: TestUser): Promise<string> {
+  const done: string[] = [];
+  if (await userExistsAll(page, u)) {
+    await deleteUserByRow(page, u);
+    done.push(`Users 에서 ${u.id} 삭제`);
+    await expect.poll(async () => userExistsAll(page, u), { timeout: 60_000, intervals: [5000], message: `${u.id} 삭제 반영` }).toBe(false);
+  }
+  await page.goto(URL_APPROVALS);
+  const row = page.getByRole('row', { name: new RegExp(u.email) }).first();
+  if (await row.waitFor({ timeout: 5000 }).then(() => true, () => false)) {
+    const reject = row.getByRole('button', { name: /Reject|Deny|Delete/i }).first();
+    if (!(await reject.count())) throw new Error(`${u.id} 승인 대기 중 — Approvals 에서 지울 버튼이 없음(수동 정리 필요)`);
+    await reject.click();
+    const modal = page.locator('.modal.show').last();
+    if (await modal.isVisible({ timeout: 3000 }).catch(() => false)) await modal.getByRole('button', { name: /Confirm|OK|Yes|Reject/i }).last().click();
+    await page.waitForTimeout(3000);
+    done.push(`Approvals 에서 ${u.id} 거절`);
+  }
+  test.info().annotations.push({ type: 'rec-user-cleanup', description: done.join(' / ') || `${u.id} 없음(정리 불필요)` });
+  return done.join(' / ');
+}
+
 /** Groups > 조직 선택 > Invite Member: 사용자 체크 후 Invite → 멤버 목록에 표시(트리 로딩을 기다림) */
 export async function inviteToGroup(page: Page, u: TestUser) {
   await gotoGroups(page);
-  await openGroup(page, u.team, `/mcmp/${u.team}`);
+  await openGroup(page, u.team, groupPath(u.team));
   // 상세가 다 뜨기 전 클릭은 무시된다(2026-10-01 관찰, 2026-10-05 재발) → 팝업이 열릴 때까지 최대 3회 클릭
   const dlg = page.getByRole('dialog');
   for (let i = 1; ; i++) {
@@ -1130,14 +1960,14 @@ export const jwtExp = (token: string) => JSON.parse(Buffer.from(token.split('.')
 
 ## lib/infra.ts
 
-해시 `1223146e` · 516줄
+해시 `49fda767` · 560줄
 
 ````ts
 import { test, expect } from '@playwright/test';
 import type { Page, Locator } from '@playwright/test';
 import type { Csp } from './data';
 import { WORKSPACE, DEFAULT_PROJECT } from './data';
-import { selectWorkspaceProject, toasts } from './ui';
+import { selectWorkspaceProject, toasts, browseDetail } from './ui';
 
 // Infra Workloads 화면 셀렉터: 2026-10-02 IV3 프로브로 확인 (Add Infra 폼 id, Spec/Image 추천 팝업 id)
 export const INFRA_URL = '/webconsole/operations/manage/workloads/infraworkloads';
@@ -1161,7 +1991,8 @@ export const INFRA_INPUT: Record<string, InfraInput | undefined> = {
   GCP: { provider: 'gcp', region: 'asia-northeast3', spec: 'n1-standard-1', mem: 3.75, cpu: 1, os: 'ubuntu 22.04', priority: 'seoul' },
   // KT: 사용자 지시(2026-10-08) region kt-kr1, spec 1x1.itl, image edbd8ef7-f120-4657-8be7-1b3f3bf4fccc (ubuntu). mem/cpu 는 이름(1x1)에서 추정(1 vCPU, 1GB) — 추천 결과에 없으면 조정
   // 2026-10-12: edbd8ef7-… 는 GPU 서버용(ubuntu-24.04-64bit-gpusvr-cu130-260618)이라 1 vCPU/1GB 일반형 spec 과 맞지 않아 VM 생성 후 상태 조회 실패 → GPU 가 아닌 Ubuntu 24.04 이미지 56e47487-… (os-ubuntu24.04-image-20260929)로 변경
-  KT: { provider: 'kt', region: 'kr1', spec: '1x1.itl', mem: 1, cpu: 1, os: 'ubuntu', image: '56e47487-c6bb-4c7d-89f4-3bf4c294924c' },
+  // 2026-10-30: 56e47487-… 는 10-26 재설치 후 카탈로그에 없음 → 비-GPU Ubuntu 24.04 e55c5985-… (os-ubuntu24.04-image-20260515). 대안 22.04 3556e626-…
+  KT: { provider: 'kt', region: 'kr1', spec: process.env.KT_SPEC ?? '1x1.itl', mem: Number(process.env.KT_MEM ?? 1), cpu: Number(process.env.KT_CPU ?? 1), os: 'ubuntu', image: process.env.KT_IMAGE ?? 'e55c5985-b420-4a19-8c92-aa3461cda86e' }, // KT_SPEC/KT_MEM/KT_CPU/KT_IMAGE env 로 덮어쓰기 가능(2026-10-30, 2x2.itl·Ubuntu22.04 3556e626 병행 시험)
   // 2026-10-12 사전점검(Spec/Image 추천 팝업, Priority=Seoul + Provider 체크, 조회만) 결과로 추가 — mc2~mc8 (IV5 세션, 사용자 지시)
   //   Azure: 계획 Standard_B1s 는 koreacentral 추천 결과에 없음 → Standard_B1ms(1 vCPU, 1.95GB)
   Azure: { provider: 'azure', region: 'koreacentral', spec: 'Standard_B1ms', mem: 1.95, cpu: 1, os: 'ubuntu 22.04', image: 'Canonical:0001-com-ubuntu-server-jammy:22_04-lts-gen2', priority: 'seoul' },
@@ -1441,6 +2272,9 @@ export async function createInfra(page: Page, c: Csp, name: string, ngName: stri
   await addNodeGroup(page, c, ngName, 1);
   await page.getByRole('button', { name: 'Deploy', exact: true }).click();
   await confirmModal(page, 'Deploy', 10_000);
+  // 생성 검토(infraDynamicReview)가 Warning/Error 면 "Infra Deployment Warning … Deploy anyway?" 확인창이 한 번 더 뜬다(2026-11-05 KT 실패 이력 경고로 멈춤)
+  await page.waitForTimeout(1000);
+  await confirmModal(page, 'Deploy precheck', 30_000);
   await page.waitForTimeout(3000);
   const t = (await toasts(page)).map((s) => s.replace(/\s+/g, ' ')).filter(Boolean);
   if (t.length) test.info().annotations.push({ type: 'toast', description: t.join(' | ').slice(0, 300) });
@@ -1463,7 +2297,33 @@ export async function openNodeInfo(page: Page, ng: string, nodeId: string) {
   await page.waitForTimeout(2000);
   const body = await read();
   const i = body.indexOf(`Node Info [`);
+  // 사람처럼 Node Info 를 끝까지 스크롤해 본다(사용자 지적 2026-11-02: 018 영상에서 Node 클릭 후 스크롤 없이 끝남) — 모든 openNodeInfo 사용 spec 공통
+  if (process.env.REC_NODEINFO_BROWSE !== '0') await browseNodeInfo(page);
   return body.slice(i, i + 2500);
+}
+
+/** 녹화용: 열린 Node Info 를 사람이 보듯 끝(Block Device 등)까지 스크롤했다가 돌아온다(여정 재녹화 규칙 2026-10-30) */
+export async function browseNodeInfo(page: Page) {
+  // openNodeInfo 가 방금(10초 안) 스크롤했으면 다시 하지 않는다(중복 스크롤 방지, 2026-11-02)
+  const last = (page as any).__nodeInfoBrowsedAt as number | undefined;
+  if (last && Date.now() - last < 10_000) return;
+  const r = await browseDetail(page, page.getByText(/Node Info \[/).first());
+  (page as any).__nodeInfoBrowsedAt = Date.now();
+  return r;
+}
+
+/** 녹화용: Disks 목록에서 disk 행을 눌러 Data Disk Detail 을 열고 끝까지 스크롤(Zone·Attached To 확인). 반환: 상세 텍스트 */
+export async function browseDiskDetail(page: Page, disk: string) {
+  await gotoDisks(page);
+  await diskRow(page, disk).first().getByRole('gridcell', { name: disk, exact: true }).click();
+  const zone = page.locator('#detail-disk-zone');
+  await expect(zone, `${disk} Data Disk Detail`).toBeVisible({ timeout: 20_000 });
+  await page.waitForTimeout(1000);
+  await browseDetail(page, zone);
+  const card = zone.locator('xpath=ancestor::*[contains(@class,"card")][1]');
+  const text = ((await card.count()) ? await card.innerText() : await page.locator('body').innerText()).replace(/\s+/g, ' ');
+  test.info().annotations.push({ type: `disk-detail ${disk}`, description: text.slice(0, 400) });
+  return text;
 }
 
 /** Node Info 텍스트에서 라벨 다음 값 추출(다음 라벨 전까지 한 토큰~몇 토큰). */
@@ -1502,7 +2362,11 @@ export async function diskCells(page: Page, name: string) {
 }
 
 /** Create Data Disk. 이미 있으면 생성 생략(preexisting). */
-export async function createDisk(page: Page, conn: string, name: string, size = 10, diskType?: string) {
+/**
+ * zone: Create Data Disk 의 Zone(#create-disk-zone, web 0.7.2 부터). 지정하면 그 zone 을 고른다. 없으면 connection 기본 zone.
+ * 2026-10-30: 여정 재녹화 — node 와 같은 zone 에 만들어 attach 가 되게 함(AWS mc1 g1-1·g1-2 = ap-northeast-2d)
+ */
+export async function createDisk(page: Page, conn: string, name: string, size = 10, diskType?: string, zone?: string) {
   await gotoDisks(page);
   if (await diskRow(page, name).count()) {
     test.info().annotations.push({ type: 'preexisting', description: `disk ${name} 이미 존재 → 생성 건너뜀` });
@@ -1513,6 +2377,15 @@ export async function createDisk(page: Page, conn: string, name: string, size = 
   // Connection 목록은 비동기로 채워짐 — stage 지연 시 20초 초과(2026-10-05) → 옵션이 생길 때까지 대기
   await dlg.locator('#create-disk-connection option', { hasText: new RegExp(`^\\s*${conn}\\s*$`) }).first().waitFor({ state: 'attached', timeout: 90_000 });
   await dlg.locator('#create-disk-connection').selectOption({ label: conn });
+  const zoneSel = dlg.locator('#create-disk-zone');
+  if (zone && (await zoneSel.count())) {
+    await zoneSel.locator(`option[value="${zone}"]`).waitFor({ state: 'attached', timeout: 30_000 });
+    await zoneSel.selectOption(zone);
+    test.info().annotations.push({ type: 'disk-zone', description: `${name}: Zone ${zone}` });
+  } else if (await zoneSel.count()) {
+    test.info().annotations.push({ type: 'disk-zone', description: `${name}: Zone ${await zoneSel.inputValue() || 'Not specified'}(기본값)` });
+  }
+  await page.waitForTimeout(800); // 녹화: 입력값이 보이도록
   await dlg.locator('#create-disk-name').fill(name);
   if (diskType) { // Disk Type 은 'SSD|최소|최대|GB' 형식의 옵션 → 이름이 diskType 로 시작하는 옵션을 고른다
     await page.waitForTimeout(1500);
@@ -1629,14 +2502,15 @@ export async function pickRunningNode(page: Page, infra: string, prefer?: string
  * CSP 별 Disk 테스트 대상(TC-INFRA-039, S14~S16). infra = node 가 있는 Infra, node = 선호 node(Running 아니면 첫 Running node),
  * disk = S04(통합) 디스크, diskSplit = S14~S16(분리) 디스크. 확인된 CSP 만(AWS 2026-10-05).
  */
-export const DISK_TARGET: Record<string, { infra: string; node?: string; disk: string; diskSplit: string; diskNew?: string; size: number; diskType?: string } | undefined> = {
+export const DISK_TARGET: Record<string, { infra: string; node?: string; disk: string; diskSplit: string; diskNew?: string; size: number; diskType?: string; zone?: string } | undefined> = {
   // KT: 사용자 지시(2026-10-12) Disk 는 SSD 50GB, 대상 node 는 mc9 의 g9-1 (disk 이름은 CSP 번호 9)
   KT: { infra: 'mc9', node: 'g9-1', disk: 'disk9c', diskSplit: 'disk9d', diskNew: 'disk9e', size: 50, diskType: 'SSD' },
   // diskNew: TC-INFRA-042 에서 Attach 모달 'Create New' 로 node 와 같은 AZ 에 만들어 attach 하는 disk
   // 2026-10-12 사용자 지시: S04/S05/S15 재테스트는 TARGET_INFRA=mt1 TARGET_NODE=g1-1, disk 는 node 와 같은 AZ(2d) 것으로 TARGET_DISK / TARGET_DISK_SPLIT 지정
   //   (Disks 화면 Create Data Disk 는 Zone 선택이 없어 2a 에 생성됨 → 2d disk 는 Node Info 'Create New' 로 만든 뒤 detach 해서 준비)
-  AWS: { infra: process.env.TARGET_INFRA ?? 'mc1', node: process.env.TARGET_NODE ?? 'g1b-2', disk: process.env.TARGET_DISK ?? 'disk1c',
-    diskSplit: process.env.TARGET_DISK_SPLIT ?? 'disk1d', diskNew: 'disk1e', size: 10 },
+  // 2026-10-30 여정 기준 이름으로 정리(journeys/P2.json): node g1b-2 → g1-1 (stage 재설치 후 mc1 은 g1 만 존재)
+  AWS: { infra: process.env.TARGET_INFRA ?? 'mc1', node: process.env.TARGET_NODE ?? 'g1-1', disk: process.env.TARGET_DISK ?? 'disk1c',
+    diskSplit: process.env.TARGET_DISK_SPLIT ?? 'disk1d', diskNew: 'disk1e', size: 10, zone: process.env.TARGET_ZONE ?? 'ap-northeast-2d' }, // zone: g1-1·g1-2 와 같은 AZ(2026-10-30)
   // 2026-10-16 사용자 지시(TC-INFRA-011 미실행 CSP 진행): AWS·KT 와 같은 규칙(mc{n}/g{n}-1, disk{n}c/d/e), 크기는 CSP 최소값 차이(Alibaba cloud_essd 20GB 등)로 20GB 통일
   Azure: { infra: 'mc2', node: 'g2-1', disk: 'disk2c', diskSplit: 'disk2d', diskNew: 'disk2e', size: 20 },
   Alibaba: { infra: 'mc3', node: 'g3-1', disk: 'disk3c', diskSplit: 'disk3d', diskNew: 'disk3e', size: 20 },
@@ -1738,7 +2612,7 @@ export async function uiRegister(page: Page, holder: string, provider: string, v
 
 ## lib/iv3-k8s.ts
 
-해시 `98ee6fd2` · 329줄
+해시 `3ad8e6d7` · 358줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -1773,6 +2647,8 @@ export const clusterRow = (page: Page, name: string) =>
 /** 목록 행 셀 값(tabulator-field → 텍스트) */
 export async function clusterCells(page: Page, name: string): Promise<Record<string, string>> {
   const r = clusterRow(page, name);
+  // 2026-10-27(Azure default/k2s 재측정): 같은 ns 에 클러스터 여러 개가 Active 면 목록(GetAllK8sCluster, spider 실시간)이 3초 안에 안 그려져 {} 반복 → 행을 최대 45초 기다린다
+  await r.first().waitFor({ timeout: 45_000 }).catch(() => {});
   if (!(await r.count())) return {};
   return r.first().locator('[tabulator-field]').evaluateAll((els) =>
     Object.fromEntries(els.map((e) => [e.getAttribute('tabulator-field') ?? '', (e.textContent ?? '').replace(/\s+/g, ' ').trim()])));
@@ -1834,6 +2710,15 @@ export async function openCluster(page: Page, name: string) {
     test.info().annotations.push({ type: 'open-cluster-retry', description: `시도 ${k}` });
   }
   await page.waitForTimeout(3000);
+  // K8S_RESELECT_ROW=1(2026-10-27 Azure 재측정): 클릭 뒤 목록이 한 번 더 그려지면(GetAllK8sCluster 2회 응답) 행 선택이 풀린 채 상세만 남는다.
+  //   이 상태의 Add NodeGroup Spec 팝업은 Provider/Connection 필터가 비어 전 리전 스펙을 보여 준다(azure-centralindia 선택 → Deploy 'Spec / Connection Mismatch' 모달)
+  //   → 선택 행이 없으면 행을 한 번 더 클릭해 선택을 맞춘다
+  if (process.env.K8S_RESELECT_ROW && !(await page.locator('#pmklist-table .tabulator-row.tabulator-selected').count())) {
+    test.info().annotations.push({ type: 'reselect-row', description: `${name} 상세는 열렸으나 목록 행 선택 없음 → 다시 클릭` });
+    await cell.click();
+    await page.getByText('NodeGroup List').first().waitFor({ timeout: 20_000 }).catch(() => {});
+    await page.waitForTimeout(3000);
+  }
   const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
   const i = body.indexOf('Cluster Info');
   return body.slice(i, i + 2500);
@@ -1915,18 +2800,32 @@ export interface DynamicNodeGroupInput { name: string; spec: string; mem: number
 export async function pickSpecInModal(page: Page, ng: { spec: string; mem: number; cpu: number }): Promise<boolean> {
   const sm = page.locator('#spec-search-pmk');
   await sm.waitFor({ state: 'visible' });
+  // 2026-10-27(Azure 재측정) 선택 옵션 — 지정하지 않으면 기존 동작 그대로
+  //   K8S_NG_MEM_RANGE=30-34 : 메모리 최소-최대(Azure Standard_E4as_v6 memoryGiB=31.25 라 32 정확 검색은 0건)
+  //   K8S_SPEC_REGION=koreacentral : 결과가 여러 리전일 때 이 문자열을 포함한 행만 고른다(1000행 상한, 페이지 60까지)
+  const memRange = process.env.K8S_NG_MEM_RANGE?.split('-');
+  const region = process.env.K8S_SPEC_REGION;
+  if (memRange || region) {
+    await page.waitForTimeout(1500); // 팝업 'shown' 이벤트가 Connection 필터 값을 채운 뒤 검색
+    test.info().annotations.push({ type: 'spec-filter-hidden', description: await page.evaluate(() => ['spec-provider-value-pmk', 'spec-connection-value-pmk'].map((i) => `${i}=${(document.getElementById(i) as any)?.value}`).join(', ')
+      + ` selectedPmkObj=${JSON.stringify(((window as any).webconsolejs['pages/operation/manage/k8sworkloads']?.selectedPmkObj ?? []).map?.((o: any) => o.id + '/' + o.connectionName))}`) });
+    const onReq = (r: any) => { if (/RecommendSpec/i.test(r.url())) test.info().annotations.push({ type: 'spec-request', description: (r.postData() ?? '').slice(0, 600) }); };
+    page.on('request', onReq); setTimeout(() => page.off('request', onReq), 180_000);
+  }
   // mem/cpu 가 0 이면 조건 없이 검색하고 이름으로 찾는다(GCP 는 vCPU·메모리 정확 일치 검색이 0건, 2026-10-15)
-  await sm.locator('#assist_min_memory-pmk').fill(ng.mem ? String(ng.mem) : '');
-  await sm.locator('#assist_max_memory-pmk').fill(ng.mem ? String(ng.mem) : '');
+  await sm.locator('#assist_min_memory-pmk').fill(memRange ? memRange[0] : ng.mem ? String(ng.mem) : '');
+  await sm.locator('#assist_max_memory-pmk').fill(memRange ? memRange[1] : ng.mem ? String(ng.mem) : '');
   await sm.locator('#assist_min_cpu-pmk').fill(ng.cpu ? String(ng.cpu) : '');
   await sm.locator('#assist_max_cpu-pmk').fill(ng.cpu ? String(ng.cpu) : '');
   await sm.locator('a[onclick*="getRecommendVmInfoPmk"]').click();
   await sm.locator('.tabulator-row').first().waitFor({ timeout: 120_000 }).catch(() => {});
   const ps = sm.locator('.tabulator-page-size');
   if (await ps.count()) await ps.selectOption('20').catch(() => {});
-  const nameCell = sm.getByRole('gridcell', { name: ng.spec, exact: true });
+  const nameCell = region
+    ? sm.locator('.tabulator-row').filter({ has: page.getByRole('gridcell', { name: ng.spec, exact: true }) }).filter({ hasText: region })
+    : sm.getByRole('gridcell', { name: ng.spec, exact: true });
   const seen: string[] = [];
-  for (let p = 0; p < 30; p++) {
+  for (let p = 0; p < (region ? 60 : 30); p++) {
     await page.waitForTimeout(800);
     if (await nameCell.count()) break;
     seen.push(...(await sm.locator('.tabulator-row .tabulator-cell').allInnerTexts()).map((s) => s.trim()).filter((s) => /^[A-Za-z]+_[\w-]+$/.test(s)));
@@ -1995,9 +2894,13 @@ export async function selectNodeGroup(page: Page, cluster: string, ng: string) {
 export async function editScaling(page: Page, desired: number, opts: { autoscaling?: boolean; min?: number; max?: number } = {}) {
   const ngCard = page.locator('.card').filter({ hasText: 'NodeGroup List' }).last();
   await ngCard.locator('[data-bs-toggle="dropdown"]').first().click();
+  // 2026-11-06 여정 재구성(사용자 지시): ⌄ 메뉴에서 'Edit Scaling' 을 고르는 장면이 녹화에 보이도록 메뉴를 연 채 잠시 둔다(REC_MENU_PAUSE ms, 기본 2000)
+  await page.waitForTimeout(Number(process.env.REC_MENU_PAUSE ?? 2000));
   await page.locator('#nodegroup-edit-scaling-item').click();
   const m = page.locator('#nodegroup-scaling-modal');
   await expect(m).toBeVisible();
+  // 현재 값(Desired)을 먼저 보여 준 뒤 바꾼다(REC_MODAL_PAUSE ms, 기본 2000)
+  await page.waitForTimeout(Number(process.env.REC_MODAL_PAUSE ?? 2000));
   const current = (await m.innerText()).replace(/\s+/g, ' ').match(/Current:[^]*?node\(s\)/)?.[0] ?? '';
   const cur = Number(await m.locator('#ng-scaling-desired').inputValue());
   for (let k = cur; k < desired; k++) await m.locator('#ng-scaling-desired-inc').click();
@@ -3019,7 +3922,7 @@ export async function ensureInfra(page: Page, c: Csp) {
 
 ## lib/iv4-k8s.ts
 
-해시 `79088a81` · 84줄
+해시 `4fe42de8` · 85줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -3060,7 +3963,8 @@ export async function openCluster(page: Page, cluster: string) {
     if (await page.getByText('Cluster Info').first().isVisible({ timeout: 8000 }).catch(() => false)
       && (await page.locator('body').innerText()).includes(cluster)) break;
   }
-  await expect(page.getByText('NodeGroup List / Status').first()).toBeVisible({ timeout: 30_000 });
+  // K8S_DETAIL_TIMEOUT_MS(2026-10-27 Azure 재측정): NodeGroup 삭제 진행 중 상세(GetK8sCluster)가 30초 넘게 'Preparing Data' → 180000 으로 늘려 사용. 기본 30초
+  await expect(page.getByText('NodeGroup List / Status').first()).toBeVisible({ timeout: Number(process.env.K8S_DETAIL_TIMEOUT_MS || 30_000) });
   return page.locator('#cluster_info');
 }
 
@@ -3676,7 +4580,7 @@ export { expect, test };
 
 ## lib/iv5.ts
 
-해시 `7ae5fb5b` · 280줄
+해시 `9f89dd50` · 283줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -3684,6 +4588,7 @@ import type { Page, Frame, Locator } from '@playwright/test';
 import type { Csp } from './data';
 import { infraName, infraNodegroups, WORKSPACE, DEFAULT_PROJECT } from './data';
 import { selectWorkspaceProject } from './ui';
+import { browseNodeInfo } from './infra';
 
 // IV5(SW 설치) 화면 셀렉터: 2026-10-05 AWS mc1 사전점검(Playwright 프로브)으로 확인
 // - SW Catalogs: /webconsole/_view/swcatalogs, 본문은 iframe(:18084/web/applications/swcatalog)
@@ -3695,7 +4600,7 @@ export const INFRA_URL = '/webconsole/operations/manage/workloads/infraworkloads
 export const CATALOG_URL = '/webconsole/_view/swcatalogs';
 
 /** Infra 직접 생성 시 첫 node: g{n}-1 */
-export const firstNode = (c: Csp) => `${infraNodegroups(c)[0]}-1`;
+export const firstNode = (c: Csp) => process.env.APP_NODE ?? `${infraNodegroups(c)[0]}-1`; // APP_NODE=<node> 로 대상 지정(NodeGroup 은 node 이름에서 파생, 2026-10-30)
 
 const note = (type: string, description: string) => test.info().annotations.push({ type, description });
 
@@ -3720,11 +4625,13 @@ export async function openNode(page: Page, c: Csp) {
   const card = page.getByText(node, { exact: true }).first();
   await expect(card, `node ${node} 카드 표시`).toBeVisible({ timeout: 60_000 });
   await card.click();
-  await expect(page.getByText(`[ ${infraNodegroups(c)[0]} / ${node} ]`)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(`[ ${node.replace(/-\d+$/, "")} / ${node} ]`)).toBeVisible({ timeout: 30_000 });
   const status = (await page.getByText('Node Status', { exact: true }).locator('xpath=following-sibling::*[1]').first().innerText().catch(() => '?')).trim();
   // SW 설치는 SSH 로 Docker 를 준비하므로 Public IP 가 필요(2026-10-05: Public IP 없음 → 설치 Failed)
   const pip = (await page.getByText('Public IP(IPv4)', { exact: true }).locator('xpath=following-sibling::*[1]').first().innerText().catch(() => '?')).trim();
   note('node-status', `${infra}/${node}: ${status}, Public IP(IPv4)=${pip || '(없음)'}`);
+  // 2026-11-02 사용자 지적: Node 클릭 후 Node Info 를 끝까지 스크롤해 보여 준다(lib/infra.ts openNodeInfo 와 같은 규칙, REC_NODEINFO_BROWSE=0 이면 끔)
+  if (process.env.REC_NODEINFO_BROWSE !== '0') await browseNodeInfo(page);
   return status;
 }
 
@@ -4925,7 +5832,7 @@ export async function deleteRdb(page: Page, f: Frame, r: RdbSpec, api: () => str
 
 ## lib/iv9.ts
 
-해시 `dc57737b` · 237줄
+해시 `de661939` · 245줄
 
 ````ts
 import type { Locator, Page } from '@playwright/test';
@@ -4947,8 +5854,16 @@ export const URL_CLOUD_OVERVIEW = '/webconsole/settings/environment/cloudsps/clo
 export const IV9_WS = 'iv9ws';
 export const IV9_WS2 = 'iv9ws2';
 export const IV9_ROLE = 'iv9role';
-const DELETABLE_WS = [IV9_WS, IV9_WS2];
-const DELETABLE_ROLES = [IV9_ROLE];
+/**
+ * P1 여정용 고정 이름(2026-11-02 여정 기준 이름으로 정리, REVIEW-FLOW #2·#4).
+ *  - REC_ROLE  tfmember   : 전환 TF(taskforce) 구성원에게 주는 워크스페이스 역할 — TC-IAM-033 생성 → 034 목록 → 035 상세 → 051·038 할당
+ *  - REC_WS    transition : 클라우드 전환 TF 가 쓰는 워크스페이스 — TC-IAM-050 생성 → 051 staff01·038 applicant01 멤버 → 053 wave1 할당
+ * 같은 이름이 있으면 삭제 후 다시 만든다(새 이름 금지). 정리는 tests/iam/prereq-p1-ws-cleanup.spec.ts
+ */
+export const REC_ROLE = 'tfmember';
+export const REC_WS = 'transition';
+const DELETABLE_WS = [IV9_WS, IV9_WS2, REC_WS];
+const DELETABLE_ROLES = [IV9_ROLE, REC_ROLE];
 
 /**
  * 역할/멤버 할당에 쓰는 테스트 사용자.
@@ -5012,7 +5927,7 @@ async function checkRow(row: Locator) {
   await expect(cb).toBeChecked();
 }
 
-/** 체크 → 목록 카드 ⌄ → Delete → Confirm. iv9ws/iv9ws2 만 허용 */
+/** 체크 → 목록 카드 ⌄ → Delete → Confirm. iv9ws/iv9ws2/transition(여정) 만 허용 */
 export async function deleteWorkspace(page: Page, name: string) {
   if (!DELETABLE_WS.includes(name)) throw new Error(`삭제 금지 Workspace: ${name}`);
   await gotoWorkspaces(page);
@@ -5137,7 +6052,7 @@ export async function openRole(page: Page, name: string) {
   await expect(page.locator('#role-detail-rolename-text'), `Role Detail [${name}]`).toHaveText(name, { timeout: 20_000 });
 }
 
-/** 선택된 역할 Delete (iv9role 만 허용) */
+/** 선택된 역할 Delete (iv9role/tfmember(여정) 만 허용) */
 export async function deleteRole(page: Page, url: string, name: string) {
   if (!DELETABLE_ROLES.includes(name)) throw new Error(`삭제 금지 Role: ${name}`);
   await gotoRoles(page, url);
@@ -5247,9 +6162,196 @@ export async function deleteClusterFromList(page: Page, name: string): Promise<s
 }
 ````
 
+## lib/local-mock.ts
+
+해시 `43ec6295` · 132줄
+
+````ts
+// 로컬 front + 가짜 mc-infra-manager 로만 실행하는 테스트(TC-INFRA-065·066)의 안전 장치.
+// - requireLocalTarget(): BASE_URL 이 없거나 로컬이 아니면 브라우저를 열기 전에 실패(건너뛰지 않음)
+// - guardRoutes(): 허용 목록에 없는 요청을 모두 막고 기록. 원격 명령·파일 업로드는 가짜 서버가 응답할 때만 보낸다
+// 주의: 가짜 서버 응답 확인은 front 가 그 서버를 쓴다는 증거가 아니다. front 의 대상 주소는 기동 스크립트(start.mjs)가 확인한다.
+import { expect } from '@playwright/test';
+import type { BrowserContext, Page, Route } from '@playwright/test';
+
+const LOCAL_HOSTS = ['127.0.0.1', 'localhost'];
+const isLocal = (v: string | undefined) => {
+  try {
+    const u = new URL(v ?? '');
+    return u.protocol === 'http:' && LOCAL_HOSTS.includes(u.hostname) && !u.username && !u.password;
+  } catch {
+    return false;
+  }
+};
+
+/** test.use({ baseURL }) 용. BASE_URL 이 로컬이 아니면 아무것도 열리지 않는 주소를 쓴다(공통 config 기본값 stage 로 가지 않게). */
+export const LOCAL_BASE_URL = isLocal(process.env.BASE_URL) ? process.env.BASE_URL! : 'http://127.0.0.1:9';
+const FAKE_URL = process.env.FAKE_INFRA_URL ?? 'http://127.0.0.1:3039';
+
+export interface FakeStatus { service: string; run: string; cmd: number; file: number; blocked: string[] }
+
+/** 가짜 서버 상태. 로컬 주소가 아니거나 응답이 없으면 실패한다. */
+export async function fakeStatus(): Promise<FakeStatus> {
+  if (!isLocal(FAKE_URL)) throw new Error('FAKE_INFRA_URL 은 로컬 http 주소여야 합니다.');
+  const res = await fetch(`${FAKE_URL}/tumblebug/__fake/status`, { redirect: 'error', signal: AbortSignal.timeout(3000) });
+  const st = (await res.json()) as FakeStatus;
+  if (!res.ok || st.service !== 'fake-mc-infra-manager') throw new Error('가짜 mc-infra-manager 가 아닙니다.');
+  return st;
+}
+
+/** test.beforeAll 에서 호출한다(page fixture 보다 먼저 실행되므로 브라우저가 열리기 전). */
+export async function requireLocalTarget() {
+  if (!process.env.BASE_URL) throw new Error('BASE_URL 을 로컬 front 로 지정하세요(미지정 시 기본값이 stage).');
+  if (!isLocal(process.env.BASE_URL)) throw new Error('BASE_URL 이 로컬(127.0.0.1 또는 localhost)이 아니어서 실행하지 않습니다.');
+  await fakeStatus();
+}
+
+/** pass: 가짜 서버로 전달 / 401·503: 해당 응답을 돌려줌 / 401-once: 첫 요청만 401(토큰 갱신 뒤 재시도 확인) */
+export type Mode = 'pass' | '401' | '503' | '401-once';
+
+const TARGET = /^\/api\/mc-infra-manager\/(PostCmdInfra|PostFileToInfra)$/;
+const INFRA_READ = /^\/api\/mc-infra-manager\/(GetAllInfra|GetInfra|GetInfraNode|GetAllInfraPolicy|GetLabels|GetAllDataDisk)$/;
+// 화면 공통(메뉴·워크스페이스·프로젝트) 조회. 이름을 하나씩 적고 패턴은 쓰지 않는다
+const IAM_READ = new Set(
+  ['GetAllAvailableMenus', 'Getmenuresources', 'listWorkspaces', 'listUserWorkspaces', 'listUserProjectsByWorkspace'].map((s) => s.toLowerCase()),
+);
+
+export class RouteGuard {
+  mode: Mode = 'pass';
+  refresh: 'ok' | 'fail' = 'ok';
+  /** 명령·업로드 요청 수(브라우저 기준) / 가짜 서버로 보낸 수 / 갱신 요청 수 / 차단한 요청 */
+  seen = 0;
+  passed = 0;
+  refreshed = 0;
+  blocked: string[] = [];
+  /** 차단한 다른 주소(외부 CDN 등)의 개수. 주소는 남기지 않는다 */
+  external = 0;
+
+  constructor(private context: BrowserContext) {}
+
+  private error(route: Route, code: number, message: string) {
+    return route.fulfill({ status: code, contentType: 'application/json', body: JSON.stringify({ responseData: null, status: { code, message } }) });
+  }
+
+  async handle(route: Route) {
+    const req = route.request();
+    const u = new URL(req.url());
+    const get = ['GET', 'HEAD'].includes(req.method());
+    const post = req.method() === 'POST';
+    if (u.origin !== new URL(LOCAL_BASE_URL).origin) {
+      this.external++;
+      return route.abort('blockedbyclient');
+    }
+    if (!u.pathname.startsWith('/api/')) {
+      if (get) return route.continue();
+    } else if (post && u.pathname === '/api/auth/login') {
+      return route.continue();
+    } else if (post && u.pathname === '/api/auth/refresh') {
+      // 갱신은 서버로 보내지 않는다. 성공은 현재 쿠키 값을 그대로 돌려준다
+      this.refreshed++;
+      if (this.refresh === 'fail') return this.error(route, 401, 'Invalid refresh token');
+      const cookies = await this.context.cookies();
+      const value = (n: string) => cookies.find((c) => c.name === n)?.value;
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ access_token: value('Authorization'), refresh_token: value('RefreshToken') }) });
+    } else if (post && TARGET.test(u.pathname)) {
+      const n = ++this.seen;
+      if (this.mode === '401' || (this.mode === '401-once' && n === 1)) return this.error(route, 401, 'Invalid token');
+      if (this.mode === '503') return this.error(route, 503, 'Authentication service unavailable');
+      try {
+        await fakeStatus();
+      } catch {
+        this.blocked.push(`${u.pathname} (가짜 서버 확인 실패)`);
+        return route.abort('blockedbyclient');
+      }
+      this.passed++;
+      return route.continue();
+    } else if (post && INFRA_READ.test(u.pathname)) {
+      return route.continue();
+    } else if (post && u.pathname.startsWith('/api/mc-iam-manager/') && IAM_READ.has(u.pathname.split('/').pop()!.toLowerCase())) {
+      return route.continue();
+    } else if (get && u.pathname === '/api/async-requests') {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ responseData: [], status: { code: 200, message: 'OK' } }) });
+    }
+    this.blocked.push(`${req.method()} ${u.pathname}`);
+    return route.abort('blockedbyclient');
+  }
+
+  /** 단계 시작: 모드를 정하고 요청 수를 초기화한다. */
+  begin(mode: Mode, refresh: 'ok' | 'fail' = 'ok') {
+    this.mode = mode;
+    this.refresh = refresh;
+    this.seen = this.passed = this.refreshed = 0;
+  }
+}
+
+export async function guardRoutes(page: Page) {
+  const guard = new RouteGuard(page.context());
+  await page.context().route(/.*/, (route) => guard.handle(route));
+  return guard;
+}
+
+/** 단계 동안 가짜 서버에 도착한 명령·업로드 수가 기대와 같은지 확인한다. */
+export async function expectArrivals(kind: 'cmd' | 'file', want: number, act: () => Promise<void>) {
+  const before = await fakeStatus();
+  await act();
+  const after = await fakeStatus();
+  expect(after.run, '가짜 서버가 실행 중에 바뀌지 않음').toBe(before.run);
+  expect(after[kind] - before[kind], `가짜 서버 도착 건수(${kind})`).toBe(want);
+}
+````
+
+## lib/pacing.ts
+
+해시 `5d751bc2` · 44줄
+
+````ts
+/**
+ * 입력·선택 뒤 1초 쉬기(사용자 지시 2026-11-02: 녹화에서 입력·선택이 보이도록 1초씩 시간을 둔다).
+ * fixture(lib/fixtures.ts inputPacing)와 공통 로그인(lib/ui.ts login·loginExpectRejected)에서 켠다 — @playwright/test 를 직접 쓰는 spec 도 로그인 때 적용(2026-11-02).
+ * Locator/Page 의 입력·선택 메서드를 감싸 동작 뒤 REC_INPUT_PAUSE(ms, 기본 1000) 만큼 기다린다. 0 이면 끔.
+ */
+const INPUT_PAUSE = Number(process.env.REC_INPUT_PAUSE ?? 1000);
+const INPUT_METHODS = ['fill', 'type', 'pressSequentially', 'selectOption', 'check', 'uncheck', 'setChecked', 'setInputFiles'];
+// 클릭 전 쉬기 대상(사용자 지시 2026-11-02: Apply, 이어서 Add Role·Save 버튼도 클릭 전 1초) — locator 설명(toString)·selector 에 맞으면 클릭 전 REC_CLICK_PAUSE(ms, 기본 1000)
+const CLICK_PAUSE = Number(process.env.REC_CLICK_PAUSE ?? 1000);
+const CLICK_PAUSE_RE = new RegExp(process.env.REC_CLICK_PAUSE_RE ?? 'apply|add role|save', 'i');
+let pacingPatched = false;
+export function patchInputPacing(page: any) {
+  if (pacingPatched || INPUT_PAUSE <= 0) return;
+  pacingPatched = true;
+  for (const proto of [Object.getPrototypeOf(page.locator('body')), Object.getPrototypeOf(page)]) {
+    for (const m of INPUT_METHODS) {
+      const orig = proto[m];
+      if (typeof orig !== 'function') continue;
+      proto[m] = async function (this: any, ...args: any[]) {
+        const r = await orig.apply(this, args);
+        const p = typeof this.page === 'function' ? this.page() : this;
+        await p.waitForTimeout(INPUT_PAUSE).catch(() => {});
+        return r;
+      };
+    }
+  }
+  // Apply 등 확정 버튼: 클릭 직전 1초 — 무엇을 적용하는지 화면에 보이게
+  if (CLICK_PAUSE > 0) {
+    const lp = Object.getPrototypeOf(page.locator('body'));
+    const lclick = lp.click;
+    lp.click = async function (this: any, ...args: any[]) {
+      if (CLICK_PAUSE_RE.test(String(this))) await this.page().waitForTimeout(CLICK_PAUSE).catch(() => {});
+      return lclick.apply(this, args);
+    };
+    const pp = Object.getPrototypeOf(page);
+    const pclick = pp.click;
+    pp.click = async function (this: any, selector: string, ...rest: any[]) {
+      if (CLICK_PAUSE_RE.test(String(selector))) await this.waitForTimeout(CLICK_PAUSE).catch(() => {});
+      return pclick.call(this, selector, ...rest);
+    };
+  }
+}
+````
+
 ## lib/projects.ts
 
-해시 `511e5237` · 63줄
+해시 `36af6198` · 106줄
 
 ````ts
 import { test, expect } from './fixtures';
@@ -5263,6 +6365,8 @@ import { loginAsAdmin } from './ui';
 //  - 임시 Project 이름(테스트 전용). default / p1 / system 및 p{n} 은 건드리지 않는다.
 export const PROJECTS_URL = '/webconsole/operations/manage/workspaces/projects';
 export const TEMP_PROJECT = 'ptmp';
+/** P1 여정 Project(2026-11-02 여정 기준 이름으로 정리): wave1 = 클라우드 전환 1차 대상 묶음. TC-IAM-053 생성(transition 할당)·수정 → 054 할당 해제 → 056 삭제 */
+export const REC_PROJECT = 'wave1';
 export const PROTECTED = ['default', 'p1', 'system'];
 
 export const projectRow = (page: Page, name: string): Locator =>
@@ -5312,7 +6416,48 @@ export async function selectProject(page: Page, name: string) {
 }
 
 export async function protectedStillThere(page: Page) {
-  for (const keep of PROTECTED) expect(await projectRow(page, keep).count(), `${keep} 유지`).toBe(1);
+  // 2026-11-02: 10-26 재설치 후 Projects 목록에 system 이 없다(tumblebug ns 에만 존재) → default·p1 만 필수, 나머지는 기록만(판정 오류 수정)
+  for (const keep of PROTECTED) {
+    const n = await projectRow(page, keep).count();
+    if (keep === 'default' || keep === 'p1') expect(n, `${keep} 유지`).toBe(1);
+    else test.info().annotations.push({ type: 'protected', description: `${keep}: 목록 ${n}개` });
+  }
+}
+
+/**
+ * 여정 Project 정리(2026-11-02): 할당된 Workspace 를 모두 Unassign → Delete → 확인. 같은 이름이 남아 있을 때 '삭제 후 다시 만들기'용.
+ * default / p1 / system / p{n} 은 거부. 반환: 삭제했으면 true
+ */
+export async function removeProject(page: Page, name: string) {
+  if (PROTECTED.includes(name) || /^p\d+$/.test(name)) throw new Error(`삭제 금지 Project: ${name}`);
+  await page.goto(PROJECTS_URL);
+  await page.getByRole('gridcell', { name: 'default', exact: true }).first().waitFor({ timeout: 60_000 });
+  await projectsAllRows(page);
+  if (!(await projectRow(page, name).count())) return false;
+  await selectProject(page, name);
+  await expect(page.locator('#detail-name')).toHaveText(name);
+  const unassign = page.locator('#assign-list').getByRole('button', { name: 'Unassign', exact: true });
+  for (let i = 0; i < 5 && (await unassign.count()); i++) {
+    await unassign.first().click();
+    const um = page.locator('.modal.show').last();
+    if (await um.isVisible({ timeout: 3000 }).catch(() => false)) await um.getByRole('button', { name: /Confirm|Unassign|OK|Yes/i }).last().click();
+    await page.waitForTimeout(2500);
+  }
+  await expect(page.locator('#detail-name')).toHaveText(name);
+  await page.locator('#project-detail-panel').getByRole('button', { name: 'Delete', exact: true }).click();
+  const modal = page.locator('.modal.show').last();
+  await expect(modal).toBeVisible();
+  const msg = (await modal.innerText()).replace(/\s+/g, ' ').trim();
+  expect(msg, '삭제 거부 팝업이 아님').not.toMatch(/Cannot Delete Project/i);
+  expect(msg).toContain(name);
+  await modal.getByRole('button', { name: /Confirm|Delete|OK|Yes/i }).last().click();
+  await page.waitForTimeout(3000);
+  await page.goto(PROJECTS_URL);
+  await page.getByRole('gridcell', { name: 'default', exact: true }).first().waitFor({ timeout: 60_000 });
+  await projectsAllRows(page);
+  await expect(projectRow(page, name), `${name} 삭제됨`).toHaveCount(0, { timeout: 30_000 });
+  test.info().annotations.push({ type: 'project-removed', description: name });
+  return true;
 }
 ````
 
@@ -5635,7 +6780,7 @@ export async function filterByProvider(page: Page, prov: string, name: string) {
 
 ## lib/roles.ts
 
-해시 `715aed48` · 129줄
+해시 `b72ef08a` · 129줄
 
 ````ts
 import fs from 'node:fs';
@@ -5717,7 +6862,7 @@ export function menuTest(scn: keyof typeof MENU_USERS) {
 }
 
 /** 직접 URL 접근 점검 대상 화면과, 그 화면이 목록을 불러오는 API (mc-iam-manager) */
-const ACCESS_TARGETS: Record<string, { url: string; api: string }> = {
+export const ACCESS_TARGETS: Record<string, { url: string; api: string }> = {
   Groups: { url: URL_GROUPS, api: 'Getorganizations' },
   Users: { url: URL_USERS, api: 'Listusers' },
   Roles: { url: URL_ROLES, api: 'GetRoleList' },
@@ -5728,7 +6873,7 @@ const ACCESS_TARGETS: Record<string, { url: string; api: string }> = {
  * 토스트만으로 판단하면 API 요청이 네트워크 오류로 끊긴 경우(2026-10-02 Groups, status -1)를 '열림'으로 오판한다
  * → API 응답 코드로 판정하고, 응답이 없으면 환경 문제로 보고 다시 이동한다.
  */
-async function accessDenied(page: Page, url: string, api: string): Promise<{ denied: boolean; evidence: string }> {
+export async function accessDenied(page: Page, url: string, api: string): Promise<{ denied: boolean; evidence: string }> {
   for (let attempt = 1; attempt <= 3; attempt++) {
     const resp = page.waitForResponse((r) => r.url().includes(`/api/mc-iam-manager/${api}`), { timeout: 20_000 }).catch(() => null);
     await page.goto(url);
@@ -5917,7 +7062,7 @@ export async function listProviderRows(page: Page, url: string, prov: string) {
 
 ## lib/tc-map.ts
 
-해시 `561ec990` · 1604줄
+해시 `590f43a2` · 1694줄
 
 ````ts
 // spec 이름 TC-ID 통일(2026-10-22) 대응표 — docs/drive-sync/대응표_spec이름_TC통일_20261022.tsv 에서 생성. TC-ID → 구 번호·spec 경로
@@ -6434,7 +7579,7 @@ export const TC_MAP: Record<string, { old: string; file: string; oldFile: string
  },
  "TC-WF-011": {
   "old": "IV3_S13",
-  "file": "tests/wf/TC-WF-011.spec.ts",
+  "file": "tests/wf/TC-WF-011_AWS.spec.ts",
   "oldFile": "tests/iv3/IV3_S13.spec.ts",
   "fw": "mc-workflow-manager"
  },
@@ -7517,6 +8662,96 @@ export const TC_MAP: Record<string, { old: string; file: string; oldFile: string
   "file": "tests/iam/TC-IAM-053.spec.ts",
   "oldFile": "tests/iv9/IV9_S21.spec.ts",
   "fw": "mc-iam-manager"
+ },
+ "TC-IAM-063": {
+  "old": "IV1_S38",
+  "file": "tests/iam/TC-IAM-063.spec.ts",
+  "oldFile": "tests/iv1/IV1_S38.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-064": {
+  "old": "IV1_S39",
+  "file": "tests/iam/TC-IAM-064.spec.ts",
+  "oldFile": "tests/iv1/IV1_S39.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-065": {
+  "old": "IV1_S40",
+  "file": "tests/iam/TC-IAM-065.spec.ts",
+  "oldFile": "tests/iv1/IV1_S40.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-066": {
+  "old": "IV1_S41",
+  "file": "tests/iam/TC-IAM-066.spec.ts",
+  "oldFile": "tests/iv1/IV1_S41.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-067": {
+  "old": "IV1_S42",
+  "file": "tests/iam/TC-IAM-067.spec.ts",
+  "oldFile": "tests/iv1/IV1_S42.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-068": {
+  "old": "IV1_S43",
+  "file": "tests/iam/TC-IAM-068.spec.ts",
+  "oldFile": "tests/iv1/IV1_S43.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-069": {
+  "old": "IV1_S44",
+  "file": "tests/iam/TC-IAM-069.spec.ts",
+  "oldFile": "tests/iv1/IV1_S44.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-070": {
+  "old": "IV1_S45",
+  "file": "tests/iam/TC-IAM-070.spec.ts",
+  "oldFile": "tests/iv1/IV1_S45.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-071": {
+  "old": "IV1_S46",
+  "file": "tests/iam/TC-IAM-071.spec.ts",
+  "oldFile": "tests/iv1/IV1_S46.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-072": {
+  "old": "IV1_S47",
+  "file": "tests/iam/TC-IAM-072.spec.ts",
+  "oldFile": "tests/iv1/IV1_S47.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-073": {
+  "old": "IV1_S48",
+  "file": "tests/iam/TC-IAM-073.spec.ts",
+  "oldFile": "tests/iv1/IV1_S48.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-074": {
+  "old": "IV1_S49",
+  "file": "tests/iam/TC-IAM-074.spec.ts",
+  "oldFile": "tests/iv1/IV1_S49.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-IAM-075": {
+  "old": "IV1_S50",
+  "file": "tests/iam/TC-IAM-075.spec.ts",
+  "oldFile": "tests/iv1/IV1_S50.spec.ts",
+  "fw": "mc-iam-manager"
+ },
+ "TC-INFRA-065": {
+  "old": "IV4_S21",
+  "file": "tests/infra/TC-INFRA-065.spec.ts",
+  "oldFile": "tests/iv4/IV4_S21.spec.ts",
+  "fw": "mc-infra-manager"
+ },
+ "TC-INFRA-066": {
+  "old": "IV4_S22",
+  "file": "tests/infra/TC-INFRA-066.spec.ts",
+  "oldFile": "tests/iv4/IV4_S22.spec.ts",
+  "fw": "mc-infra-manager"
  }
 };
 /** TC-ID(또는 TC-ID_CSP) → 구 번호(같은 접미어 유지). 없으면 그대로 */
@@ -7527,11 +8762,12 @@ export const tcOf = (id: string) => { const m = id.match(/^((?:IV\d+|CL)_S\d+)(.
 
 ## lib/ui.ts
 
-해시 `0d6a702c` · 190줄
+해시 `97585256` · 282줄
 
 ````ts
 import { test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { patchInputPacing } from './pacing';
 import { ADMIN, WORKSPACE, DEFAULT_PROJECT } from './data';
 
 // 아래 셀렉터는 2026-10-01 IV1 사전점검에서 확인한 화면 기준이다.
@@ -7542,15 +8778,47 @@ import { ADMIN, WORKSPACE, DEFAULT_PROJECT } from './data';
  * 이어서 화면 상단에 '[녹화 메모] …' 띠로 문구를 표시한다(브라우저 대화상자는 Playwright 녹화에 찍히지 않음). log 에 'type: message' 를 쌓는다.
  * 2026-10-19 사용자 지적(TC-IAM-008·S11·S24: 영상에 alert 가 안 보임)
  */
-export function dialogsWithMemo(page: Page, log: string[], holdMs = 3000) {
+export function dialogsWithMemo(page: Page, log: string[], holdMs = 3000, mode: 'memo' | 'replica' = 'replica') { // 2026-10-30: 기본값을 alert 모양 재현으로(메모 띠는 mode 'memo' 로만)
   page.removeAllListeners('dialog');
   page.on('dialog', async (d) => {
+    if (mode === 'replica') {
+      // 2026-10-30 사용자 결정: 메모 띠 대신 브라우저 alert 모양을 재현해 보여 주고 OK 를 누르는 장면으로 닫는다
+      await d.accept().catch(() => {});
+      await showAlertReplica(page, d.message(), holdMs);
+      log.push(`${d.type()}: ${d.message()}`);
+      return;
+    }
     // 기록은 수락·메모 표시가 끝난 뒤에 남긴다 — 호출 쪽이 기록을 보고 다음 이동을 하면 열린 대화상자가 닫혀 accept 가 실패(2026-10-19 TC-IAM-016)
     await new Promise((r) => setTimeout(r, holdMs)); // 대화상자가 열려 있는 동안 페이지 스크립트가 멈추므로 메모는 수락 직후 표시
     await d.accept().catch(() => {});
     await recMemo(page, `[녹화 메모] 브라우저 ${d.type()} 표시 후 확인 클릭: ${d.message()}`);
     log.push(`${d.type()}: ${d.message()}`);
   });
+}
+
+/**
+ * 브라우저 기본 alert 창 모양 재현(녹화용). 네이티브 대화상자는 Playwright 녹화에 찍히지 않으므로 accept 직후 같은 문구로
+ * Chrome alert 와 비슷한 창('<host> says' / 문구 / OK)을 위쪽 가운데에 holdMs 동안 띄우고, OK 가 눌리는 모습으로 닫는다.
+ */
+export async function showAlertReplica(page: Page, message: string, holdMs = 3000) {
+  await page.evaluate((m) => {
+    document.getElementById('rec-alert')?.remove();
+    const wrap = document.createElement('div');
+    wrap.id = 'rec-alert';
+    wrap.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;justify-content:center;align-items:flex-start;padding-top:12px;pointer-events:none';
+    const box = document.createElement('div');
+    box.style.cssText = 'width:448px;background:#fff;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.28);padding:20px 24px 16px;font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#202124';
+    const t = document.createElement('div'); t.textContent = `${location.host} says`; t.style.cssText = 'font-size:15px;margin-bottom:12px';
+    const b = document.createElement('div'); b.textContent = m; b.style.cssText = 'white-space:pre-wrap;word-break:break-word;margin-bottom:20px;color:#3c4043';
+    const row = document.createElement('div'); row.style.cssText = 'display:flex;justify-content:flex-end';
+    const ok = document.createElement('div'); ok.id = 'rec-alert-ok'; ok.textContent = 'OK';
+    ok.style.cssText = 'background:#1a73e8;color:#fff;border-radius:16px;padding:7px 22px;font-weight:500;transition:filter .15s';
+    row.appendChild(ok); box.append(t, b, row); wrap.appendChild(box); document.body.appendChild(wrap);
+  }, message).catch(() => {});
+  await page.waitForTimeout(holdMs);
+  await page.evaluate(() => { const o = document.getElementById('rec-alert-ok'); if (o) o.style.filter = 'brightness(.8)'; }).catch(() => {});
+  await page.waitForTimeout(400);
+  await page.evaluate(() => document.getElementById('rec-alert')?.remove()).catch(() => {});
 }
 
 /**
@@ -7574,11 +8842,12 @@ export async function recMemo(page: Page, text: string) {
  * 공통 fixture 의 dialog 즉시 수락 리스너는 떼어낸다(2026-10-19 사용자 지적: 영상이 Login 클릭 직후 끊김). 반환: alert 목록·toast 문구.
  */
 export async function loginExpectRejected(page: Page, id: string, pw: string) {
+  patchInputPacing(page);
   await page.goto('/auth/login');
   await page.getByPlaceholder('Your ID').fill(id);
   await page.getByPlaceholder('Your password').fill(pw);
   const alerts: string[] = [];
-  dialogsWithMemo(page, alerts);
+  dialogsWithMemo(page, alerts, 3000, 'replica'); // 2026-10-30: 메모 띠 → alert 모양 재현
   await page.getByRole('button', { name: 'Login' }).click();
   for (let i = 0; i < 40 && !alerts.length; i++) await page.waitForTimeout(500);
   const toast = page.locator('[class*="toast"]:visible, [role="alert"]:visible').filter({ hasText: /\S/ }).first();
@@ -7592,6 +8861,7 @@ export async function loginExpectRejected(page: Page, id: string, pw: string) {
 
 /** 로그인. 비밀번호는 호출하는 쪽에서 {id}_password 규칙으로 전달한다. */
 export async function login(page: Page, id: string, pw: string) {
+  patchInputPacing(page); // 입력·선택 1초(2026-11-02) — fixture 를 거치지 않는 spec 도 적용
   await page.goto('/auth/login');
   await page.getByPlaceholder('Your ID').fill(id);
   await page.getByPlaceholder('Your password').fill(pw);
@@ -7628,6 +8898,20 @@ export async function loginAsAdmin(page: Page, workspace = WORKSPACE, project: s
   await loginAndSettle(page, ADMIN.id, ADMIN.pw);
   // admin 은 ws01 / default 가 기본 존재 → 드롭다운이 비어 있으면 비정상(strict): 새로고침 후 재시도, 끝내 없으면 실패
   await selectWorkspaceProject(page, workspace, project, true);
+  await recClipStart(page); // REC_CLIP=1 이면 여기(로그인·Workspace 선택 뒤)부터 구간 녹화
+}
+
+/**
+ * 구간 녹화 시작(2026-10-30 사용자 요청: 로그인부터가 아니라 원하는 시작점부터 녹화).
+ * REC_CLIP=1 일 때만 동작. page.screencast 로 결과 폴더에 clip.webm 을 따로 남기고(전체 video.webm 은 증적으로 그대로),
+ * 테스트 끝에 fixtures recording 이 stop 한다. 이미 시작했으면 무시. 원하는 다른 시점에서 직접 불러도 된다.
+ */
+export async function recClipStart(page: Page) {
+  if (process.env.REC_CLIP !== '1' || (page as any).__recClip) return;
+  const p = test.info().outputPath('clip.webm');
+  await page.screencast.start({ path: p, size: { width: 1920, height: 1080 } });
+  (page as any).__recClip = p;
+  test.info().annotations.push({ type: 'rec-clip', description: p });
 }
 
 /** 로그아웃: 세션 쿠키 삭제 후 로그인 화면으로 이동 (로그아웃 메뉴 위치는 미확인). */
@@ -7719,11 +9003,54 @@ export async function watchToasts(page: Page): Promise<() => Promise<string[]>> 
 
 /** 알럿이 발생할 때까지 대기하지 않고, fixtures 의 dialogs 로그를 검사한다. */
 export const lastDialog = (dialogs: string[]) => dialogs[dialogs.length - 1] ?? '';
+
+/**
+ * 사람이 보듯 상세 화면을 스크롤해 끝까지 보여준다(여정 재녹화 규칙, 2026-10-30 사용자 지시).
+ * - start: 상세 영역 안의 요소(예: Node Info 카드 제목). 그 요소의 가장 가까운 스크롤 컨테이너를 찾고, 없으면 문서 전체를 스크롤한다.
+ * - step 픽셀씩 pauseMs 간격으로 내려가 끝에서 holdMs 머문다. back=true 면 start 위치로 되돌아온다.
+ * - iframe 화면(Workflows·SW Catalogs 등)은 page.frameLocator(...) 대신 Frame 을 넘긴다(page.frame(...)).
+ * 반환: 실제 스크롤한 거리(px). 0 이면 스크롤할 내용이 없었던 것.
+ */
+export async function browseDetail(
+  target: Page | import('@playwright/test').Frame,
+  start?: import('@playwright/test').Locator,
+  opts: { step?: number; pauseMs?: number; holdMs?: number; back?: boolean } = {},
+) {
+  const { step = 250, pauseMs = 450, holdMs = 1500, back = true } = opts;
+  if (start) await start.scrollIntoViewIfNeeded().catch(() => {});
+  const handle = start ? await start.elementHandle().catch(() => null) : null;
+  const scroller = await target.evaluateHandle((el: Element | null) => {
+    const ok = (n: Element) => {
+      const s = getComputedStyle(n);
+      return n.scrollHeight > n.clientHeight + 4 && /(auto|scroll)/.test(s.overflowY);
+    };
+    for (let n = el; n && n !== document.body; n = n.parentElement) if (ok(n)) return n;
+    return document.scrollingElement || document.documentElement;
+  }, handle);
+  const startTop = await scroller.evaluate((s: Element) => s.scrollTop);
+  let moved = 0;
+  for (let i = 0; i < 80; i++) {
+    const d = await scroller.evaluate((s: Element, px: number) => {
+      const before = s.scrollTop;
+      s.scrollBy({ top: px, behavior: 'smooth' });
+      return new Promise<number>((r) => setTimeout(() => r(s.scrollTop - before), 300));
+    }, step);
+    if (d <= 0) break;
+    moved += d;
+    await new Promise((r) => setTimeout(r, pauseMs));
+  }
+  await new Promise((r) => setTimeout(r, holdMs));
+  if (back && moved > 0) {
+    await scroller.evaluate((s: Element, top: number) => s.scrollTo({ top, behavior: 'smooth' }), startTop);
+    await new Promise((r) => setTimeout(r, 800));
+  }
+  return moved;
+}
 ````
 
 ## lib/workflow.ts
 
-해시 `c7d75f31` · 164줄
+해시 `f7f43298` · 171줄
 
 ````ts
 import { test, expect } from '@playwright/test';
@@ -7803,7 +9130,7 @@ export const VM_DEPLOY_INPUT: Record<string, VmDeployInput | undefined> = {
   NHNCloud: { csp: 'nhn', specQuery: 'm2.c1m2', specOption: 'nhn+kr1+m2.c1m2', imageQuery: '0f07c795-2a46-44fc-a61b-fa0d96763ce2' },
   NCP: { csp: 'ncp', specQuery: 'ci2-g3', specOption: 'ncp+kr+ci2-g3', imageQuery: '23214590' },
   IBM: { csp: 'ibm', specQuery: 'bx2-2x8', specOption: 'ibm+jp-tok+bx2-2x8', imageQuery: 'r022-f1f5d21f-f498-45c2-8bb6-ce5cf0709bd0' },
-  KT: { csp: 'kt', specQuery: '1x1.itl', specOption: 'kt+kr1+1x1.itl /', imageQuery: 'img9' },
+  KT: { csp: 'kt', specQuery: '1x1.itl', specOption: 'kt+kr1+1x1.itl /', imageQuery: process.env.WF_KT_IMAGE ?? 'e55c5985-b420-4a19-8c92-aa3461cda86e' }, // 2026-10-30: img9(MyImage)는 10-26 재설치로 사라짐 → 비-GPU Ubuntu 24.04, WF_KT_IMAGE 로 변경 가능
 };
 
 /**
@@ -7823,6 +9150,13 @@ export async function runVmDeploy(page: Page, inp: VmDeployInput, infraId: strin
   await setParam(f, 'INFRA_NODEGROUP_PREFIX', ngPrefix);
   await setParam(f, 'INFRA_NODEGROUP_SIZE', size);
   const P = inp.csp.toUpperCase();
+  // WF_CLEAR_ZONE=1: 상단 선택기가 자동으로 채운 {CSP}_ZONE 을 파라미터 표에서 비운다(2026-10-30 KT 우회 시험).
+  // 선택기는 선택 변경 때만 ZONE 을 쓰고, KT Zone 드롭다운엔 빈 선택지가 없어 표에서 지우는 것이 유일한 UI 경로
+  if (process.env.WF_CLEAR_ZONE === '1') {
+    const before = await getParam(f, `${P}_ZONE`).catch(() => '?');
+    await setParam(f, `${P}_ZONE`, '');
+    test.info().annotations.push({ type: 'zone-cleared', description: `${P}_ZONE: '${before}' → ''` });
+  }
   const keys = ['NAMESPACE', 'INFRA_ID', 'INFRA_PREFIX', 'INFRA_NODEGROUP_PREFIX', 'INFRA_NODEGROUP_SIZE', 'PROVIDER', 'CSP', 'CSP_LIST',
     `${P}_REGION`, `${P}_CONNECTION_NAME`, `${P}_ZONE`, `${P}_SPEC_ID`, `${P}_IMAGE_ID`];
   const vals: string[] = [];

@@ -1,6 +1,6 @@
 # Test Cases — mc-iam-manager (TC-IAM)
 
-> 생성: 2026-10-15 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
+> 생성: 2026-12-15 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
 TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 · 📝 미작성 21 (판정 집계는 기능목록 제외 4개 제외)
@@ -147,7 +147,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S10_Login_WrongPassword_NG.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S10_Login_WrongPassword_NG.webm`
 
 ### TC-IAM-009
 
@@ -164,7 +164,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S11_Login_Unapproved_NG.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S11_Login_Unapproved_NG.webm`
 
 ### TC-IAM-013
 
@@ -198,7 +198,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S24_Users_ResetPassword.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S24_Users_ResetPassword.webm`
 
 ### TC-IAM-017
 
@@ -215,7 +215,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S22_Users_DeleteUser.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S22_Users_DeleteUser.webm`
 
 ### TC-IAM-021
 
@@ -232,7 +232,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S01_Groups_CreateTopOrg.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S01_Groups_CreateTopOrg.webm`
 
 ### TC-IAM-022
 
@@ -249,7 +249,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S25_Groups_CreateChildOrg.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S25_Groups_CreateChildOrg.webm`
 
 ### TC-IAM-023
 
@@ -266,7 +266,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S12_Groups_DuplicateName_NG.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S12_Groups_DuplicateName_NG.webm`
 
 ### TC-IAM-024
 
@@ -283,7 +283,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S29_Groups_RequiredName_NG.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S29_Groups_RequiredName_NG.webm`
 
 ### TC-IAM-025
 
@@ -300,7 +300,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S26_Groups_CheckOrgTree.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S26_Groups_CheckOrgTree.webm`
 
 ### TC-IAM-026
 
@@ -317,7 +317,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S20_Groups_EditOrg.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S20_Groups_EditOrg.webm`
 
 ### TC-IAM-027
 
@@ -334,7 +334,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S21_Groups_DeleteOrg.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S21_Groups_DeleteOrg.webm`
 
 ### TC-IAM-028
 
@@ -351,7 +351,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S30_Groups_DeleteWithChild_NG.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S30_Groups_DeleteWithChild_NG.webm`
 
 ### TC-IAM-029
 
@@ -368,7 +368,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-08) · 녹화 `v07_IV1_S17_Groups_ExportJSON.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S17_Groups_ExportJSON.webm`
 
 ### TC-IAM-030
 
@@ -385,7 +385,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S18_Groups_ImportJSON.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S18_Groups_ImportJSON.webm`
 
 ### TC-IAM-031
 
@@ -402,7 +402,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S19_Groups_ImportJSON-Invalid_NG.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S19_Groups_ImportJSON-Invalid_NG.webm`
 
 ### TC-IAM-032
 
@@ -419,7 +419,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S27_Groups_InviteMember.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S27_Groups_InviteMember.webm`
 
 ### TC-IAM-036
 
@@ -436,7 +436,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S28_Users_AssignRole.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S28_Users_AssignRole.webm`
 
 ### TC-IAM-037
 
@@ -453,7 +453,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S23_Users_AssignGroup-Role.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S23_Users_AssignGroup-Role.webm`
 
 ### TC-IAM-039
 
@@ -470,7 +470,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S05_Menu_admin.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S05_Menu_admin.webm`
 
 ### TC-IAM-040
 
@@ -487,7 +487,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S06_Menu_operator.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S06_Menu_operator.webm`
 
 ### TC-IAM-041
 
@@ -504,7 +504,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S07_Menu_viewer.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S07_Menu_viewer.webm`
 
 ### TC-IAM-042
 
@@ -521,7 +521,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S08_Menu_billviewer.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S08_Menu_billviewer.webm`
 
 ### TC-IAM-043
 
@@ -538,7 +538,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-06) · 녹화 `v07_IV1_S09_Menu_billadmin.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV1_S09_Menu_billadmin.webm`
 
 ### TC-IAM-044
 
@@ -623,7 +623,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-12) · 녹화 `v07_IV3_S12_Projects_ViewProject-CheckWorkspace.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV3_S12_Projects_ViewProject-CheckWorkspace.webm`
 
 ### TC-IAM-054
 
@@ -640,7 +640,7 @@ TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 �
 
 **Provider 결과 (v07)**
 
-- **공통** ✅ PASS (2026-10-08) · 녹화 `v07_IV3_S27_Projects_UnassignWorkspace.webm`
+- **공통** ✅ PASS (2026-10-19) · 녹화 `v07_IV3_S27_Projects_UnassignWorkspace.webm`
 
 ### TC-IAM-055
 

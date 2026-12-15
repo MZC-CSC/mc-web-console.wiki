@@ -1,6 +1,6 @@
 # Test Specs — COST (mc-cost-optimizer)
 
-> 생성: 2026-10-26 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
+> 생성: 2026-12-15 · 기준: v07 설치 후 통합 검증(IV) · 원본: 여정별 계획서(Excel)
 > [← Test Scenarios](Test-Scenarios) · [IV 허브](Test-Scenarios-IV) · [기능 TC](Test-Cases)
 
 mc-cost-optimizer 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절마다 앵커는 `#<TC-ID 소문자>`(예: `#tc-cost-001`)이고, 제목 끝 `(구 …)` 는 이전 시나리오 번호입니다. 공용 헬퍼는 [Test-Specs-Common](Test-Specs-Common). 비밀번호 등은 마스킹했습니다.
@@ -12,7 +12,7 @@ mc-cost-optimizer 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절
 | [TC-COST-003](#tc-cost-003) | IV6_S08 | `tests/cost/TC-COST-003.spec.ts` | 13 | 018b4066 |
 | [TC-COST-004](#tc-cost-004) | IV6_S09 | `tests/cost/TC-COST-004.spec.ts` | 13 | 5b74bc49 |
 | [TC-COST-005](#tc-cost-005) | IV6_S10 | `tests/cost/TC-COST-005.spec.ts` | 20 | 1f3aca20 |
-| [TC-COST-006](#tc-cost-006) | IV6_S11 | `tests/cost/TC-COST-006.spec.ts` | 29 | f41891ae |
+| [TC-COST-006](#tc-cost-006) | IV6_S11 | `tests/cost/TC-COST-006.spec.ts` | 104 | 70c2c6aa |
 | [TC-COST-007](#tc-cost-007) | IV6_S01 | `tests/cost/TC-COST-007.spec.ts` | 26 | 2f8138a3 |
 | [TC-COST-008](#tc-cost-008) | IV6_S03 | `tests/cost/TC-COST-008.spec.ts` | 21 | 96736857 |
 | [TC-COST-009](#tc-cost-009) | IV6_S04 | `tests/cost/TC-COST-009.spec.ts` | 11 | 8f983924 |
@@ -23,7 +23,7 @@ mc-cost-optimizer 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절
 | [TC-COST-014](#tc-cost-014) | IV6_S14 | `tests/cost/TC-COST-014.spec.ts` | 48 | 7d408dc1 |
 | [TC-COST-015](#tc-cost-015) | IV6_S15 | `tests/cost/TC-COST-015.spec.ts` | 87 | aee6a31e |
 | [TC-COST-016](#tc-cost-016) | IV6_S16 | `tests/cost/TC-COST-016.spec.ts` | 37 | 8b0303cf |
-| [TC-COST-017](#tc-cost-017) | IV6_S17 | `tests/cost/TC-COST-017.spec.ts` | 44 | 4183ceae |
+| [TC-COST-017](#tc-cost-017) | IV6_S17 | `tests/cost/TC-COST-017.spec.ts` | 57 | dab34164 |
 | [TC-COST-018](#tc-cost-018) | IV6_S18 | `tests/cost/TC-COST-018.spec.ts` | 29 | ec9c64f2 |
 | [TC-COST-019](#tc-cost-019) | IV6_S19 | `tests/cost/TC-COST-019.spec.ts` | 36 | 511d79c3 |
 | [TC-COST-020](#tc-cost-020) | IV6_S20 | `tests/cost/TC-COST-020.spec.ts` | 40 | 23a84918 |
@@ -161,36 +161,111 @@ test('TC-COST-005 Alarm: 알림 채널 설정 (Gmail / Slack) (구 IV6_S10)', as
 
 ## TC-COST-006 (구 IV6_S11)
 
-`tests/cost/TC-COST-006.spec.ts` · 29줄 · 해시 `f41891ae` · [시나리오 보기](Test-Scenarios-IV6#iv6_s11)
+`tests/cost/TC-COST-006.spec.ts` · 104줄 · 해시 `70c2c6aa` · [시나리오 보기](Test-Scenarios-IV6#iv6_s11)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
-import { openCost, costFrame } from '../../lib/cost';
+import { openCost, costFrame, llmKeyStatus } from '../../lib/cost';
 
-// TC-COST-006 : Alarm: LLM 채널 설정 (Gemini) → Recommendation [공통] (TC-COST-006)
-// 화면: Cost Analysis > Alarm > Resource Recommendation — '🔑 API Key Management' 모달(OpenAI / Anthropic / Google(Gemini))
-// 키 등록 상태는 화면이 부르는 GET /api/costopti/be/llm_recommender/apikey/google/status 로 확인한다.
-// Gemini 키가 등록돼 있지 않으면(사전 설정 없음) SKIP(사용자 지시 2026-10-14). 등록돼 있으면 Provider=Google 로 인스턴스 1개를 골라 Recommend → 결과 카드 확인.
-test('TC-COST-006 Alarm: LLM 채널 설정 (Gemini) → Recommendation (구 IV6_S11)', async ({ page }) => {
-  test.setTimeout(10 * 60_000);
-  const status = page.waitForResponse((r) => /llm_recommender\/apikey\/google\/status/.test(r.url()), { timeout: 60_000 }).then((r) => r.json()).catch(() => null);
+// TC-COST-006 : LLM API 키 등록과 자원 추천 실행 [정상, 공통] (TC-COST-006)
+// 시트 절차: ① Alarm > Resource Recommendation 진입 ② API Key Management → 해당 Provider 행에 키 입력 → Save
+//            ③ 모달 재오픈 시 ✓ + 입력칸 마스킹/비활성 ④ Provider 선택 → 인스턴스 선택 → Recommend → 결과 카드(recommendation/reasoning/confidence)
+// 테스트 데이터: "Claude, GPT, Gemini 각 항목에 맞는 api 키 등록" → Provider 는 COST_LLM_PROVIDER(기본 anthropic, 2026-10-29 Claude 키로 진행)
+// 키 값은 env(ANTHROPIC_API_KEY / OPENAI_API_KEY / GEMINI_API_KEY)로만 받고 어노테이션·trace 에 남기지 않는다(trace off)
+// 메트릭 없는 인스턴스는 백엔드가 LLM 호출 없이 INSUFFICIENT DATA 로 끝냄 → 실제 LLM 응답(confidence 카드) 1건 이상을 PASS 기준으로 둔다
+// Provider/Model 은 <select> 가 아니라 Bootstrap Dropdown(.dropdown-item) 이다
+const PROVIDER = process.env.COST_LLM_PROVIDER || 'anthropic';
+const LABEL: Record<string, string> = { openai: 'OpenAI (GPT)', anthropic: 'Anthropic (Claude)', google: 'Google (Gemini)' };
+const KEY_ENV: Record<string, string> = { openai: 'OPENAI_API_KEY', anthropic: 'ANTHROPIC_API_KEY', google: 'GEMINI_API_KEY' };
+test.use({ trace: 'off' });
+
+test('TC-COST-006 LLM API 키 등록과 자원 추천 실행 (구 IV6_S11)', async ({ page }) => {
+  test.setTimeout(15 * 60_000);
+  const note = (t: string, d: string) => test.info().annotations.push({ type: t, description: d.slice(0, 1500) });
+  const label = LABEL[PROVIDER];
+  const apiKey = process.env[KEY_ENV[PROVIDER]] || '';
+  note('provider', `${PROVIDER} (${label}) key-env=${KEY_ENV[PROVIDER]} len=${apiKey.length}`);
+  const st = llmKeyStatus(page);
+  const recs: string[] = [];
+  page.on('response', async (r) => {
+    if (/llm_recommender\/recommend/.test(r.url()) && r.request().method() === 'POST') {
+      const j = await r.json().catch(() => null);
+      const d = j?.Data ?? j;
+      recs.push(`${r.status()} ${d?.status ?? ''} ${d?.recommendation ?? ''} ${d?.errorCode ?? ''} ${String(d?.error ?? '').slice(0, 120)}`.trim());
+    }
+  });
   await openCost(page, 'alarm');
-  const st = await status;
+  await expect.poll(() => Object.keys(st).length, { timeout: 30_000 }).toBeGreaterThanOrEqual(3).catch(() => {});
+  note('key-status(before)', JSON.stringify(st));
   const f = costFrame(page);
-  await f.getByRole('button', { name: /API Key Management/i }).first().click();
-  const modal = f.locator('.modal.show, [role=dialog]').first();
+  const modal = f.locator('.modal.show').filter({ hasText: 'API Key Management' }).first();
+  const row = modal.locator('div.row').filter({ hasText: label });
+
+  // ② 키 등록
+  await f.getByRole('button', { name: /API Key Management/i }).click();
   await expect(modal, 'API Key Management 모달').toBeVisible({ timeout: 15_000 });
-  const mtext = (await modal.innerText()).replace(/\s+/g, ' ');
-  test.info().annotations.push({ type: 'api-key-modal', description: mtext.slice(0, 400) });
-  test.info().annotations.push({ type: 'google-status', description: JSON.stringify(st) });
-  expect(mtext, '모달에 Google (Gemini) 행').toMatch(/Google \(Gemini\)/);
-  await modal.getByRole('button', { name: /^Close$/ }).click().catch(() => page.keyboard.press('Escape'));
-  test.skip(!st?.registered, 'Gemini API 키 미등록 — LLM 키 사전 설정 없음(SKIP). 화면 안내: "No API key registered yet"');
-  // 키가 있을 때: Provider=Google → 첫 인스턴스 선택 → Recommend → 결과 카드
-  await f.locator('select').filter({ hasText: /Google|Gemini/i }).first().selectOption({ label: /Google|gemini/i as any }).catch(() => {});
-  await f.locator('table tbody tr input[type=checkbox]').first().check({ force: true });
-  await f.getByRole('button', { name: /^Recommend/ }).click();
-  await expect(f.locator('body'), '추천 결과 카드').toContainText(/confidence|reasoning|recommend/i, { timeout: 5 * 60_000 });
+  if (st[PROVIDER]) {
+    note('register', `${label} 이미 등록됨 — 입력 생략`);
+    await modal.getByRole('button', { name: /^Close$/ }).last().click();
+  } else {
+    expect(apiKey.length, `${KEY_ENV[PROVIDER]} env 필요`).toBeGreaterThan(20);
+    await row.locator('input').fill(apiKey);
+    await modal.getByRole('button', { name: /^Save$/ }).click();
+    await expect(f.locator('body'), '저장 성공 토스트').toContainText(/API key has been saved successfully/i, { timeout: 60_000 });
+    await expect(modal).toBeHidden({ timeout: 15_000 });
+  }
+
+  // ③ 등록 확인: ✓ + 마스킹/비활성
+  await f.getByRole('button', { name: /API Key Management/i }).click();
+  await expect(modal).toBeVisible({ timeout: 15_000 });
+  await expect(row, `${label} ✓ 표시`).toContainText('✓', { timeout: 15_000 });
+  const input = row.locator('input');
+  await expect(input, '입력칸 비활성').toBeDisabled();
+  await expect(input, '입력칸 마스킹').toHaveAttribute('placeholder', /•+/);
+  await expect(input, '원래 값 미노출').toHaveValue('');
+  await expect(row.getByRole('button', { name: /^Delete$/ }), 'Delete 버튼').toBeVisible();
+  await page.waitForTimeout(1500);
+  await modal.getByRole('button', { name: /^Close$/ }).last().click();
+  await expect(modal).toBeHidden();
+
+  // ④ Provider/Model 선택 → 인스턴스 선택 → Recommend
+  const dd = (name: string) => f.locator('div').filter({ has: f.locator('> label.form-label', { hasText: new RegExp(`^${name}$`) }) }).locator('.dropdown').first();
+  const provDd = dd('Provider');
+  await expect(provDd, 'Provider 드롭다운').toBeVisible({ timeout: 30_000 });
+  await provDd.locator('button.dropdown-toggle').click();
+  await provDd.locator('.dropdown-item', { hasText: label }).click();
+  await expect(provDd.locator('button.dropdown-toggle'), 'Provider 선택').toHaveText(label);
+  const modelDd = dd('Model');
+  const model = (await modelDd.locator('button.dropdown-toggle').innerText()).trim();
+  const models = (await modelDd.locator('.dropdown-item').allTextContents()).map((s) => s.trim());
+  note('model', `selected=${model} | options=${models.join(',')}`);
+
+  const boxes = f.locator('table tbody tr input[type=checkbox]');
+  await expect(boxes.first(), '인스턴스 목록').toBeVisible({ timeout: 60_000 });
+  // COST_REC_INSTANCES(콤마) — 메트릭(asset_compute_metric cpu 최근 30일)이 있는 인스턴스를 지정. 없으면 앞에서 5개
+  const want = (process.env.COST_REC_INSTANCES || '').split(',').map((s) => s.trim()).filter(Boolean);
+  let n = 0;
+  if (want.length) {
+    for (const id of want) {
+      const box = f.locator('table tbody tr').filter({ hasText: id }).locator('input[type=checkbox]');
+      if (await box.count()) { await box.first().check({ force: true }); n++; }
+    }
+    expect(n, `지정 인스턴스(${want.join(',')}) 목록에 있음`).toBeGreaterThan(0);
+  } else {
+    n = Math.min(await boxes.count(), 5);
+    for (let i = 0; i < n; i++) await boxes.nth(i).check({ force: true });
+  }
+  const rec = f.getByRole('button', { name: /^Recommend/ });
+  await expect(rec, 'Recommend 활성').toBeEnabled();
+  await rec.click();
+  await expect(rec, '추천 완료').toHaveText(/^\s*Recommend\s*$/, { timeout: 10 * 60_000 });
+  await page.waitForTimeout(2000);
+  await f.getByText('Recommendation Result', { exact: true }).scrollIntoViewIfNeeded().catch(() => {});
+  const rtext = (await f.locator('body').innerText()).replace(/\s+/g, ' ');
+  note('recommend-api', `instances=${n} | ${recs.join(' || ')}`);
+  note('result', rtext.match(/Recommendation Result.{0,1200}/)?.[0] ?? '(결과 영역 없음)');
+  await page.waitForTimeout(3000);
+  expect(rtext, 'LLM 추천 결과 카드(confidence) 1건 이상').toMatch(/confidence:\s*\S+/i);
 });
 ````
 
@@ -614,50 +689,63 @@ test('TC-COST-016 리소스 추천 요청 (LLM Recommend) (구 IV6_S16)', async 
 
 ## TC-COST-017 (구 IV6_S17)
 
-`tests/cost/TC-COST-017.spec.ts` · 44줄 · 해시 `4183ceae` · [시나리오 보기](Test-Scenarios-IV6#iv6_s17)
+`tests/cost/TC-COST-017.spec.ts` · 57줄 · 해시 `dab34164` · [시나리오 보기](Test-Scenarios-IV6#iv6_s17)
 
 ````ts
 import { test, expect } from '../../lib/fixtures';
 import { openCost, costFrame, llmKeyStatus } from '../../lib/cost';
 
 // TC-COST-017 : API Key 삭제 [정상, 공통] (TC-COST-017)
-// 시트 절차: 1.Alarm > API Key Management 2.Google (Gemini) 행 Delete 3.확인 모달 Cancel 4.다시 Delete → 확인 모달 Delete 5.Close 후 Provider 드롭다운 확인
+// 시트 절차: 1.Alarm > API Key Management 2.등록된 Provider 행 Delete 3.확인 모달 Cancel 4.다시 Delete → 확인 모달 Delete 5.Close 후 Provider 드롭다운 확인
 // 기대: Cancel 시 변화 없음, 확인 시 Success 토스트·입력란 재활성·Provider 드롭다운에서 빠짐(마지막 키였다면 미등록 안내로 전환)
-// 선행: TC-COST-006 으로 Gemini 키 등록 상태. 키가 없으면 사전 설정 없음 → 모달에서 상태만 기록하고 SKIP
-// 키 값은 다루지 않는다(삭제만). 등록·마스킹 확인은 TC-COST-006)
+// 선행: TC-COST-006 으로 키 등록 상태. Provider 는 COST_LLM_PROVIDER(기본 anthropic, 2026-10-29 Claude 키로 진행). 키가 없으면 SKIP
+// 키 값은 다루지 않는다(삭제만). 등록·마스킹 확인은 TC-COST-006. Provider/Model 은 <select> 가 아니라 Bootstrap Dropdown(.dropdown-item)
+const PROVIDER = process.env.COST_LLM_PROVIDER || 'anthropic';
+const LABEL: Record<string, string> = { openai: 'OpenAI (GPT)', anthropic: 'Anthropic (Claude)', google: 'Google (Gemini)' };
+
 test('TC-COST-017 API Key 삭제 (구 IV6_S17)', async ({ page }) => {
   test.setTimeout(10 * 60_000);
   const note = (t: string, d: string) => test.info().annotations.push({ type: t, description: d.slice(0, 1500) });
+  const label = LABEL[PROVIDER];
   const st = llmKeyStatus(page);
   await openCost(page, 'alarm');
-  await expect.poll(() => Object.keys(st).length, { timeout: 30_000 }).toBeGreaterThan(0).catch(() => {});
+  await expect.poll(() => Object.keys(st).length, { timeout: 30_000 }).toBeGreaterThanOrEqual(3).catch(() => {});
   note('key-status', JSON.stringify(st));
   const f = costFrame(page);
   await f.getByRole('button', { name: /API Key Management/i }).click();
-  const modal = f.locator('.modal.show').filter({ hasText: /Google \(Gemini\)/ }).first();
+  const modal = f.locator('.modal.show').filter({ hasText: 'API Key Management' }).first();
   await expect(modal, 'API Key Management 모달').toBeVisible({ timeout: 15_000 });
-  const row = modal.locator('tr, .row, li, div.d-flex').filter({ hasText: /Google \(Gemini\)/ }).last();
+  const row = modal.locator('div.row').filter({ hasText: label });
   note('modal', (await modal.innerText()).replace(/\s+/g, ' ').slice(0, 500));
-  if (!st.google) {
-    await modal.getByRole('button', { name: /^Close$/ }).click().catch(() => page.keyboard.press('Escape'));
-    test.skip(true, 'Google(Gemini) API 키 미등록 — 사전 설정(TC-COST-006 키 등록) 없음(SKIP)');
+  if (!st[PROVIDER]) {
+    await modal.getByRole('button', { name: /^Close$/ }).last().click().catch(() => page.keyboard.press('Escape'));
+    test.skip(true, `${label} API 키 미등록 — 사전 설정(TC-COST-006 키 등록) 없음(SKIP)`);
   }
   const del = row.getByRole('button', { name: /^Delete$/ });
+  const confirm = f.locator('.modal.show').filter({ hasText: 'Delete API Key' });
   await del.click();
-  const confirm = f.locator('.modal.show').filter({ hasText: /delete/i }).last();
+  await expect(confirm, '삭제 확인 모달').toBeVisible();
+  await expect(confirm, '확인 모달에 Provider 명').toContainText(label);
+  await page.waitForTimeout(1000);
   await confirm.getByRole('button', { name: /^Cancel$/ }).click();
+  await expect(confirm).toBeHidden();
   await page.waitForTimeout(1000);
   await expect(del, 'Cancel 후 변화 없음(Delete 그대로)').toBeVisible();
+  await expect(row, 'Cancel 후 ✓ 유지').toContainText('✓');
   await del.click();
   await confirm.getByRole('button', { name: /^Delete$/ }).click();
   await expect(f.locator('body'), 'Success 토스트').toContainText(/success/i, { timeout: 15_000 });
   await expect(row.locator('input').first(), '입력란 재활성').toBeEnabled();
-  await modal.getByRole('button', { name: /^Close$/ }).click().catch(() => page.keyboard.press('Escape'));
+  await expect(row, '✓ 사라짐').not.toContainText('✓');
+  await page.waitForTimeout(1500);
+  await modal.getByRole('button', { name: /^Close$/ }).last().click().catch(() => page.keyboard.press('Escape'));
+  await page.waitForTimeout(1500);
   const body = (await f.locator('body').innerText()).replace(/\s+/g, ' ');
-  const providers = await f.locator('select option').allInnerTexts().catch(() => [] as string[]);
-  note('after', `providers=${providers.join('|')} | ${body.match(/Provider[^]{0,120}/)?.[0] ?? ''}`);
-  const others = Object.entries(st).filter(([k, v]) => k !== 'google' && v).length;
-  if (others) expect(providers.join('|'), 'Provider 드롭다운에서 Google 제외').not.toMatch(/Google|Gemini/i);
+  const provDd = f.locator('div').filter({ has: f.locator('> label.form-label', { hasText: /^Provider$/ }) }).locator('.dropdown').first();
+  const providers = (await provDd.count()) ? (await provDd.locator('.dropdown-item').allTextContents()).map((s) => s.trim()) : [];
+  note('after', `providers=${providers.join('|') || '(드롭다운 없음)'} | ${body.match(/Provider.{0,140}/)?.[0] ?? ''}`);
+  const others = Object.entries(st).filter(([k, v]) => k !== PROVIDER && v).length;
+  if (others) expect(providers.join('|'), `Provider 드롭다운에서 ${label} 제외`).not.toContain(label);
   else expect(body, '마지막 키 삭제 → 미등록 안내').toMatch(/No API key registered yet/i);
 });
 ````
