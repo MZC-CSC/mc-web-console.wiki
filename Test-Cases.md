@@ -21,14 +21,14 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | Framework | TC | 시나리오 있음 | ✅ PASS | ❌ FAIL | 🚧 BLOCKED | ⏭️ SKIP | ⬜ 미실행 | 📝 미작성 | 페이지 |
 |---|---|---|---|---|---|---|---|---|---|
 | mc-admin-cli | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | [Test-Cases-ADMIN](Test-Cases-ADMIN) |
-| mc-iam-manager | 65 | 44 | 43 | 0 | 0 | 0 | 1 | 21 | [Test-Cases-IAM](Test-Cases-IAM) |
+| mc-iam-manager | 65 | 44 | 44 | 0 | 0 | 0 | 0 | 21 | [Test-Cases-IAM](Test-Cases-IAM) |
 | mc-infra-manager | 63 | 63 | 59 | 3 | 0 | 1 | 0 | 0 | [Test-Cases-INFRA](Test-Cases-INFRA) |
 | mc-application-manager | 29 | 29 | 28 | 1 | 0 | 0 | 0 | 0 | [Test-Cases-APP](Test-Cases-APP) |
 | mc-workflow-manager | 19 | 19 | 19 | 0 | 0 | 0 | 0 | 0 | [Test-Cases-WF](Test-Cases-WF) |
 | mc-data-manager | 21 | 20 | 20 | 0 | 0 | 0 | 0 | 1 | [Test-Cases-DATA](Test-Cases-DATA) |
 | mc-observability | 34 | 34 | 30 | 2 | 1 | 1 | 0 | 0 | [Test-Cases-OBS](Test-Cases-OBS) |
 | mc-cost-optimizer | 20 | 20 | 14 | 1 | 0 | 5 | 0 | 0 | [Test-Cases-COST](Test-Cases-COST) |
-| **합계** | 277 | 229 | 213 | 7 | 1 | 7 | 1 | 48 | |
+| **합계** | 277 | 229 | 214 | 7 | 1 | 7 | 0 | 48 | |
 
 ## 분류 (명칭 > 대분류 > 중분류 > 소분류)
 
@@ -46,7 +46,7 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 조직(그룹) | [TC-IAM-021 ~ 032](Test-Cases-IAM) | 12/12 | ✅ 12 | 12/12 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 역할·권한 | [TC-IAM-033 ~ 043<br>TC-IAM-048](Test-Cases-IAM) | 7/12 | ✅ 7 📝 5 | 7/7 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 워크스페이스·프로젝트 | [TC-IAM-049 ~ 056](Test-Cases-IAM) | 4/8 | ✅ 4 📝 4 | 4/4 |
-| C2 | [운영자]환경구성 | 플랫폼 온보딩 | CSP Role·정책 | [TC-IAM-063 ~ 071<br>TC-IAM-073](Test-Cases-IAM) | 10/10 | ✅ 9 ⬜ 1 | 9/10 |
+| C2 | [운영자]환경구성 | 플랫폼 온보딩 | CSP Role·정책 | [TC-IAM-063 ~ 071<br>TC-IAM-073](Test-Cases-IAM) | 10/10 | ✅ 10 | 10/10 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | CSP Credential | [TC-INFRA-001 ~ 006](Test-Cases-INFRA) | 6/6 | ✅ 5 ⏭️ 1 | 12/13 |
 | C3 | [사용자]서비스 생성 및 활용 (WF 활용) | WF 등록 | Workflow | [TC-WF-002 ~ 003](Test-Cases-WF) | 2/2 | ✅ 2 | 2/2 |
 | C3 | [사용자]서비스 생성 및 활용 (WF 활용) | 등록된 WF 조회 및 수정 | Workflow | [TC-WF-004 ~ 006](Test-Cases-WF) | 3/3 | ✅ 3 | 3/3 |

@@ -54,7 +54,7 @@
 | [IV1_S45](#iv1_s45) | [TC-IAM-070](Test-Cases-IAM#tc-iam-070) | Import Policies(Local): mciam-* 고객 관리형만 들어옴 | 정상 | ✅ AWS | [TC-IAM-070](Test-Specs-IAM#tc-iam-070) |
 | [IV1_S46](#iv1_s46) | [TC-IAM-071](Test-Cases-IAM#tc-iam-071) | 정리: 해제·정책 삭제 → Roles 매핑 해제·플랫폼 역할 삭제 → CSP Role 삭제, AWS mciam-t045-<sfx>-* 0건 | 정상 | ✅ AWS | [TC-IAM-071](Test-Specs-IAM#tc-iam-071) |
 | [IV1_S47](#iv1_s47) | [TC-IAM-072](Test-Cases-IAM#tc-iam-072) | 웹 콘솔 API 토큰 확인: POST /api/auth/validate · GET /api/auth/userinfo · POST /api/auth/logout 이 정상 IAM 토큰에 200, 토큰 없으면 401 | 정상 | ✅ 공통 | [TC-IAM-072](Test-Specs-IAM#tc-iam-072) |
-| [IV1_S48](#iv1_s48) | [TC-IAM-073](Test-Cases-IAM#tc-iam-073) | CSP Roles 정책 문서 표시: 문서 조회 API 의 새 응답 형식·이전 형식·오류(400·404·502)를 편집기와 상세 패널에 표시 [조회 전용] | 정상 | ⬜ 공통 | [TC-IAM-073](Test-Specs-IAM#tc-iam-073) |
+| [IV1_S48](#iv1_s48) | [TC-IAM-073](Test-Cases-IAM#tc-iam-073) | CSP Roles 정책 문서 표시: 문서 조회 API 의 새 응답 형식·이전 형식·오류(400·404·502)를 편집기와 상세 패널에 표시 [조회 전용] | 정상 | ✅ 공통 | [TC-IAM-073](Test-Specs-IAM#tc-iam-073) |
 | [IV1_S49](#iv1_s49) | [TC-IAM-074](Test-Cases-IAM#tc-iam-074) | 화면 진입 토큰 확인과 토큰 갱신 화면 [격리 환경, 9건]: 만료 토큰 → 갱신 화면 → 원래 경로 복귀, 갱신 실패·멈춤 → 로그인, API·공개키 장애 시 동작 | 예상실패 | ✅ 공통 | [TC-IAM-074](Test-Specs-IAM#tc-iam-074) |
 | [IV1_S50](#iv1_s50) | [TC-IAM-075](Test-Cases-IAM#tc-iam-075) | 화면 진입 토큰 확인 — 정상 계정: 로그인 → 화면 확인 통과 → 새로고침 → 로그아웃 [조회 전용] | 정상 | ✅ 공통 | [TC-IAM-075](Test-Specs-IAM#tc-iam-075) |
 
@@ -1214,6 +1214,10 @@ verifytoken 204. 세 API 200, validate·userinfo 의 user_id 는 로그인 ID �
 **기대결과**
 
 DB 문서는 목록·단건 조회의 문서와 같고 문서 조회 API 를 부르지 않음. managed 는 새 형식(Version·Statement) 그대로 읽기 전용 표시. 오류는 문구·HTTP 상태·errorCode 표시, 문서 빈 값, 이전 문서나 {} 가 남지 않음
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-12-15) — v07 PASS(3 passed, 6.3m, 2026-12-15, 최종 spec sha256 c9dab42bf47e4670, 로컬 web develop 4025d824(v0.7.7 동일) + dev mc-iam-manager): DEV — custom·inline 은 DB 문서 그대로 편집기·상세 패널 표시, 문서 조회 API 0회 / AWS managed(ReadOnlyAccess)는 문서 API 200 새 형식(Version·Statement) 읽기 전용 표시. MOCK_EDITOR 8/8,… · 녹화 `~/mcmp-e2e-iam066/results/tc-iam-073/results.json, recordings/tc-iam-073_TC-IAM-073_{DEV,MOCK_EDITOR,MOCK_DETAIL}.webm`
 
 ### IV1_S49
 
