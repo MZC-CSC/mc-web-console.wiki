@@ -3,7 +3,7 @@
 > 생성: 2026-10-16 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭️ SKIP 1 (판정 집계는 기능목록 제외 1개 제외)
+TC 64개 · 테스트 시나리오 있음 64 · ✅ PASS 57 · ❌ FAIL 5 · ⏭️ SKIP 1 (판정 집계는 기능목록 제외 1개 제외)
 
 ## 목록
 
@@ -71,6 +71,8 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭
 | [TC-INFRA-060](#tc-infra-060) | Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 | 예외 | C5 인프라 자원 운용 / Data Disk | [IV3_S31](Test-Scenarios-IV3#iv3_s31) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-INFRA-061](#tc-infra-061) | NLB 삭제 | 정상 | C5 인프라 자원 운용 / NLB | [IV3_S32](Test-Scenarios-IV3#iv3_s32) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-INFRA-062](#tc-infra-062) | Disks 화면 action item 에서 Data Disk attach — disk 와 node 의 AZ 가 다를 때 거부 | 예외 | C5 인프라 자원 운용 / Data Disk | [IV3_S47](Test-Scenarios-IV3#iv3_s47) | ✅ PASS | 1/1 | ✅ AWS |
+| [TC-INFRA-065](#tc-infra-065) | 원격 명령 실행 — 사용자 토큰 확인 결과에 따른 화면 표시 (정상·401 재시도·401 계속·503·갱신 실패) | 예외 | C5 서비스 확인 및 확장 / Infra | [IV4_S21](Test-Scenarios-IV4#iv4_s21) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-INFRA-066](#tc-infra-066) | 파일 업로드 — 사용자 토큰 확인 결과에 따른 화면 표시 (정상·401 재시도·401 계속·503·갱신 실패) | 예외 | C5 서비스 확인 및 확장 / Infra | [IV4_S22](Test-Scenarios-IV4#iv4_s22) | ✅ PASS | 1/1 | ✅ 공통 |
 
 ## 상세 (테스트 시나리오가 있는 TC)
 
@@ -1434,3 +1436,37 @@ TC 62개 · 테스트 시나리오 있음 62 · ✅ PASS 55 · ❌ FAIL 5 · ⏭
 **Provider 결과 (v07)**
 
 - **AWS** ✅ PASS (2026-10-14) · 녹화 `v07_IV3_S47_Disks_AttachDisk-AZMismatch_AWS_NG.webm`
+
+### TC-INFRA-065
+
+**원격 명령 실행 — 사용자 토큰 확인 결과에 따른 화면 표시 (정상·401 재시도·401 계속·503·갱신 실패)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C5 운용 중 서비스 관리1 / 서비스 확인 및 확장 / Infra |
+| 유형 | 예외 |
+| 테스트 시나리오 | [IV4_S21](Test-Scenarios-IV4#iv4_s21) 원격 명령 실행 — 사용자 토큰 확인 결과에 따른 화면 표시 [로컬 가짜 서버]: 정상·401 재시도·401 계속·503·갱신 실패 |
+| spec | [IV4_S21](Test-Specs-IV4#iv4_s21) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-11-30) · 녹화 `~/mcmp-e2e-web124/results/web124/recordings/web124_TC-INFRA-065.webm`
+
+### TC-INFRA-066
+
+**파일 업로드 — 사용자 토큰 확인 결과에 따른 화면 표시 (정상·401 재시도·401 계속·503·갱신 실패)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C5 운용 중 서비스 관리1 / 서비스 확인 및 확장 / Infra |
+| 유형 | 예외 |
+| 테스트 시나리오 | [IV4_S22](Test-Scenarios-IV4#iv4_s22) 파일 업로드 — 사용자 토큰 확인 결과에 따른 화면 표시 [로컬 가짜 서버]: 정상·401 재시도·401 계속·503·갱신 실패 |
+| spec | [IV4_S22](Test-Specs-IV4#iv4_s22) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-11-30) · 녹화 `~/mcmp-e2e-web124/results/web124/recordings/web124_TC-INFRA-066.webm`

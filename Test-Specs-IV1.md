@@ -53,6 +53,10 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV1_S44](#iv1_s44) | → [TC-IAM-069](Test-Specs-IAM#tc-iam-069) | | |
 | [IV1_S45](#iv1_s45) | → [TC-IAM-070](Test-Specs-IAM#tc-iam-070) | | |
 | [IV1_S46](#iv1_s46) | → [TC-IAM-071](Test-Specs-IAM#tc-iam-071) | | |
+| [IV1_S47](#iv1_s47) | → [TC-IAM-072](Test-Specs-IAM#tc-iam-072) | | |
+| [IV1_S48](#iv1_s48) | → [TC-IAM-073](Test-Specs-IAM#tc-iam-073) | | |
+| [IV1_S49](#iv1_s49) | → [TC-IAM-074](Test-Specs-IAM#tc-iam-074) | | |
+| [IV1_S50](#iv1_s50) | → [TC-IAM-075](Test-Specs-IAM#tc-iam-075) | | |
 
 ## IV1_S01
 
@@ -237,3 +241,19 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 ## IV1_S46
 
 → [Test-Specs-IAM#tc-iam-071](Test-Specs-IAM#tc-iam-071) — spec 이 `tests/iam/TC-IAM-071.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
+
+## IV1_S47
+
+→ [Test-Specs-IAM#tc-iam-072](Test-Specs-IAM#tc-iam-072) — spec 이 `tests/iam/TC-IAM-072.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
+
+## IV1_S48
+
+→ [Test-Specs-IAM#tc-iam-073](Test-Specs-IAM#tc-iam-073) — spec 이 `tests/iam/TC-IAM-073.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
+
+## IV1_S49
+
+→ [Test-Specs-IAM#tc-iam-074](Test-Specs-IAM#tc-iam-074) — spec 이 `tests/iam/TC-IAM-074.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
+
+## IV1_S50
+
+→ [Test-Specs-IAM#tc-iam-075](Test-Specs-IAM#tc-iam-075) — spec 이 `tests/iam/TC-IAM-075.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).

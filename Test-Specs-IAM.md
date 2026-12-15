@@ -72,6 +72,10 @@ mc-iam-manager 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절마
 | [TC-IAM-069](#tc-iam-069) | IV1_S44 | `tests/iam/TC-IAM-069.spec.ts` | 95 | d3c59a78 |
 | [TC-IAM-070](#tc-iam-070) | IV1_S45 | `tests/iam/TC-IAM-070.spec.ts` | 45 | 139727ed |
 | [TC-IAM-071](#tc-iam-071) | IV1_S46 | `tests/iam/TC-IAM-071.spec.ts` | 124 | 788a4e2d |
+| [TC-IAM-072](#tc-iam-072) | IV1_S47 | `tests/iam/TC-IAM-072.spec.ts` | 106 | c6919fb7 |
+| [TC-IAM-073](#tc-iam-073) | IV1_S48 | `tests/iam/TC-IAM-073.spec.ts` | 416 | c9dab42b |
+| [TC-IAM-074](#tc-iam-074) | IV1_S49 | `tests/iam/TC-IAM-074.spec.ts` | 396 | 09654695 |
+| [TC-IAM-075](#tc-iam-075) | IV1_S50 | `tests/iam/TC-IAM-075.spec.ts` | 137 | 25f0eb0d |
 
 <a id="tc-iam-001"></a>
 
@@ -2994,5 +2998,1092 @@ test(`TC-IAM-071_AWS CSP Role 정책 테스트 정리: 해제·정책 삭제 →
     expect(left.policies).toEqual([]);
   });
   finished = true;
+});
+````
+
+<a id="tc-iam-072"></a>
+
+## TC-IAM-072 (구 IV1_S47)
+
+`tests/iam/TC-IAM-072.spec.ts` · 106줄 · 해시 `c6919fb7` · [시나리오 보기](Test-Scenarios-IV1#iv1_s47)
+
+````ts
+// TC-IAM-072: 웹 콘솔 API 의 토큰 확인·사용자 정보·로그아웃 [정상 + 토큰 없음, 로컬 전용, 브라우저 없음]  (WEB-BUG-125 / BAR-2099)
+// ※ 확정 전 번호. 계획 엑셀·scenarios.json·run-order.json 에 등록하지 않았다(정식 등록은 사용자 결정). Drive 시트는 확인하지 않았다.
+// 대상: mc-web-console API 의 POST /api/auth/validate, GET /api/auth/userinfo, POST /api/auth/logout (IAM 모드).
+//   TC-IAM-012 는 mc-iam-manager 자체의 /api/auth/validate(refresh_token 본문, 재발급 포함)를 확인하므로 대상이 다르다.
+// 시작 상태: 로컬 API(MC_WEB_CONSOLE_USE_IAM=true). 로그인과 공개키 조회만 dev IAM 을 사용한다.
+// 절차·기대결과: 아래 test.step. 변조·만료 토큰은 mc-web-console 의 Go 테스트와 로컬 통합 테스트에서 확인한다.
+// 실행: BASE_URL=http://127.0.0.1:3019 RUN_TAG=web125 STAGE_IP=off npx playwright test tests/iam/TC-IAM-072.spec.ts
+// 토큰이 결과에 남지 않도록 한다: trace 를 끄고, 응답을 첨부하지 않고, 값 비교는 참/거짓으로만 한다.
+//   Playwright 의 request 는 연결 오류 메시지에 요청 헤더(토큰)를 적을 수 있어 Node fetch 를 쓴다.
+
+import { test, expect } from '@playwright/test';
+import { ADMIN } from '../../lib/data';
+
+test.use({ trace: 'off' });
+
+type Res = { status: number; body: any };
+let target = '';
+
+async function send(method: 'GET' | 'POST', path: string, opts: { token?: string; data?: unknown } = {}): Promise<Res> {
+  if (!target) throw new Error('대상 주소를 확인하기 전에는 요청을 보내지 않습니다.');
+  let res: Response;
+  try {
+    res = await fetch(target + path, {
+      method,
+      redirect: 'manual', // 리다이렉트를 따라가지 않는다
+      signal: AbortSignal.timeout(30_000),
+      headers: {
+        ...(opts.token ? { Authorization: `Bearer ${opts.token}` } : {}),
+        ...(opts.data ? { 'Content-Type': 'application/json' } : {}),
+      },
+      body: opts.data ? JSON.stringify(opts.data) : undefined,
+    });
+  } catch {
+    throw new Error(`${method} ${path} 요청 실패(연결 오류 또는 시간 초과)`);
+  }
+  return { status: res.status, body: await res.json().catch(() => null) };
+}
+
+// 첫 요청 전에 확인한다. 공통 config 의 baseURL(기본값 stage)은 쓰지 않는다.
+test.beforeAll(async () => {
+  if (!process.env.BASE_URL) throw new Error('BASE_URL 을 로컬 API 로 지정하세요(미지정 시 실행하지 않음).');
+  let u: URL | undefined;
+  try { u = new URL(process.env.BASE_URL); } catch { /* 아래에서 실패 처리 */ }
+  if (!u || u.protocol !== 'http:' || !['127.0.0.1', 'localhost'].includes(u.hostname) || !u.port || u.username || u.password || u.pathname !== '/' || u.search || u.hash) {
+    throw new Error('BASE_URL 이 로컬 API 주소(http://127.0.0.1:<port>)가 아니어서 실행하지 않습니다.');
+  }
+  target = u.origin;
+  const ready = await send('GET', '/readyz');
+  if (ready.status !== 200 || ready.body?.framework !== 'Echo v4' || ready.body?.mciam_use !== true) {
+    target = '';
+    throw new Error('대상이 IAM 모드의 mc-web-console API 가 아닙니다.');
+  }
+});
+
+test('TC-IAM-072 웹 콘솔 API 토큰 확인·사용자 정보·로그아웃(로컬 API)', async () => {
+  let token = '';
+  let claims: Record<string, unknown> = {};
+
+  const checkProfile = (d: any, keys: string[]) => {
+    expect(Object.keys(d ?? {}).sort().join(','), '응답 필드').toBe(keys.sort().join(','));
+    for (const k of ['user_id', 'user_name', 'email', 'role']) expect(typeof d[k], `${k} 자료형`).toBe('string');
+    expect(d.user_id === ADMIN.id, 'user_id 가 로그인 계정과 같다').toBe(true);
+    expect(d.user_name === (claims.name ?? ''), 'user_name 이 토큰과 같다').toBe(true);
+    expect(d.email === (claims.email ?? ''), 'email 이 토큰과 같다').toBe(true);
+    expect(d.role === '', 'IAM 모드의 role 은 빈 문자열이다').toBe(true);
+  };
+
+  await test.step('1. 토큰 없이 호출 → 세 API 모두 401', async () => {
+    for (const [m, p] of [['POST', '/api/auth/validate'], ['GET', '/api/auth/userinfo'], ['POST', '/api/auth/logout']] as const) {
+      const r = await send(m, p);
+      expect(r.status, `${m} ${p}`).toBe(401);
+      expect(r.body?.responseData === null, '응답 데이터가 없다').toBe(true);
+    }
+  });
+
+  await test.step('2. 로그인 → 200, access_token 있음', async () => {
+    const r = await send('POST', '/api/auth/login', { data: { request: { id: ADMIN.id, password: ADMIN.pw } } });
+    expect(r.status).toBe(200);
+    token = r.body?.access_token ?? '';
+    expect(token.split('.').length === 3, 'access_token 이 있다').toBe(true);
+    claims = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString());
+  });
+
+  await test.step('3. POST /api/auth/validate → 200, valid: true 와 로그인한 사용자 정보', async () => {
+    const r = await send('POST', '/api/auth/validate', { token });
+    expect(r.status).toBe(200);
+    expect(r.body?.status?.code).toBe(200);
+    expect(r.body?.responseData?.valid === true, 'valid 가 true 다').toBe(true);
+    checkProfile(r.body?.responseData, ['valid', 'user_id', 'user_name', 'email', 'role']);
+  });
+
+  await test.step('4. GET /api/auth/userinfo → 200, 로그인한 사용자 정보', async () => {
+    const r = await send('GET', '/api/auth/userinfo', { token });
+    expect(r.status).toBe(200);
+    expect(r.body?.status?.code).toBe(200);
+    checkProfile(r.body?.responseData, ['user_id', 'user_name', 'email', 'role']);
+  });
+
+  await test.step('5. POST /api/auth/logout → 200, 안내 메시지', async () => {
+    const r = await send('POST', '/api/auth/logout', { token });
+    expect(r.status).toBe(200);
+    expect(r.body?.status?.code).toBe(200);
+    expect(typeof r.body?.responseData?.message, 'message 자료형').toBe('string');
+  });
+});
+````
+
+<a id="tc-iam-073"></a>
+
+## TC-IAM-073 (구 IV1_S48)
+
+`tests/iam/TC-IAM-073.spec.ts` · 416줄 · 해시 `c9dab42b` · [시나리오 보기](Test-Scenarios-IV1#iv1_s48)
+
+````ts
+// TC-IAM-073: CSP Roles 정책 문서 표시 — 문서 조회 API 의 새 응답 형식·이전 형식·오류 [조회 전용, 로컬 전용]  (IAM-BUG-066 web 확인)
+// ※ 확정 전 번호. 계획 엑셀·scenarios.json·run-order.json 에 등록하지 않았다(정식 등록은 사용자 결정). Drive 시트는 확인하지 않았다.
+// 화면: Workspaces > CSP Roles → Role → Policies 탭 → 정책 상세 패널(Context JSON)·편집기(Policy Document)
+// 시작 상태: 로컬 front + API(IAM 모드). API 의 원격 대상은 dev mc-iam-manager 하나이고, 로컬 읽기 전용 게이트를 거친다.
+//   dev 에 (1) DB 문서가 있는 custom·inline 이 함께 연결된 Role, (2) DB 문서가 없는 managed 정책이 이미 있어야 한다(만들지 않음).
+// 테스트 구분: _DEV = dev 실제 조회 / _MOCK_EDITOR·_MOCK_DETAIL = 정책 행·문서 응답을 브라우저에서 mock(로그인·Role 목록은 dev)
+// 안전: Save·Create·Delete·Attach·Unbind·Retry·Import·Sync 를 누르지 않는다. 허용 목록에 없는 /api 요청은 모두 막고 기록한다.
+// 값 보호: 로그인 값은 step 제목에 남지 않게 evaluate 로 넣고, 문서는 참/거짓과 개수로만 비교한다. 비교가 끝나기 전에는 문서를 숨기고,
+//   비교 뒤 12자리 번호를 가리고 보여 준다. trace·screenshot 은 끈다.
+// 실행: BASE_URL=http://127.0.0.1:3029 RUN_TAG=iam066 STAGE_IP=off node_modules/.bin/playwright test tests/iam/TC-IAM-073.spec.ts
+import { test, expect } from '../../lib/fixtures';
+import { browseDetail, dismissWorkspaceCheck } from '../../lib/ui';
+import { ADMIN } from '../../lib/data';
+import type { Page, Route } from '@playwright/test';
+
+const localOrigin = (v?: string) => {
+  try {
+    const u = new URL(v ?? '');
+    const ok = u.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(u.hostname) && u.port && !u.username && !u.password && u.pathname === '/' && !u.search && !u.hash;
+    return ok ? u.origin : '';
+  } catch { return ''; }
+};
+const ORIGIN = localOrigin(process.env.BASE_URL);
+const GATE = 'http://127.0.0.1:3049/__gate/status';
+// 로컬이 아니면 아무것도 열리지 않는 주소를 쓴다(공통 config 기본값 stage 로 가지 않게)
+test.use({ baseURL: ORIGIN || 'http://127.0.0.1:9', trace: 'off', screenshot: 'off' });
+test.setTimeout(8 * 60_000);
+
+// page fixture 보다 먼저 실행된다(브라우저 페이지를 열기 전).
+const requireLocal = async () => {
+  if (!process.env.BASE_URL) throw new Error('BASE_URL 을 로컬 front 로 지정하세요(미지정 시 실행하지 않음).');
+  if (!ORIGIN) throw new Error('BASE_URL 이 로컬 front 주소(http://127.0.0.1:<port>)가 아니어서 실행하지 않습니다.');
+  const get = (u: string) => fetch(u, { redirect: 'manual', signal: AbortSignal.timeout(3000) }).catch(() => null);
+  const gate = await get(GATE).then((r) => r?.json()).catch(() => null);
+  if (gate?.service !== 'iam066-read-gate') throw new Error('로컬 읽기 전용 게이트가 응답하지 않습니다.');
+  if ((await get(`${ORIGIN}/readyz`))?.status !== 200) throw new Error('로컬 front 가 응답하지 않습니다.');
+};
+// 파일 전체의 beforeAll 이 실패하면 나머지 테스트는 건너뜀이 되므로, 테스트마다 describe 를 나눠 각각 실패하게 한다
+const localTest = (name: string, fn: Parameters<typeof test>[2]) => test.describe(() => {
+  test.beforeAll(requireLocal);
+  test(name, fn as any);
+});
+
+type Doc = { Version?: unknown; Statement?: unknown };
+interface Policy { id: number; name: string; policy_type: string; policy_arn?: string; policy_doc?: Doc | null; description?: string; csp_account_id?: number; aws_status?: string }
+interface Reply { status: number; body: unknown; delay?: number }
+
+// IAM 에서 조회만 하는 것을 코드로 확인한 operation(mc-iam-manager 716dfcef)
+const READ = new Set(['GetAllAvailableMenus', 'Getmenuresources', 'listWorkspaces', 'listUserWorkspaces', 'listUserProjectsByWorkspace', 'listCSPRoles',
+  'listCspPolicies', 'GetPoliciesByRoleId', 'GetCspPolicyById'].map((s) => s.toLowerCase()));
+const REASON: Record<number, string> = { 200: 'OK', 400: 'Bad Request', 404: 'Not Found', 502: 'Bad Gateway' };
+const reply = (route: Route, status: number, body: unknown) => // API 서버 프록시의 응답 형식(dev 성공 응답으로 확인: {responseData, status:{code,message}})
+  route.fulfill({ status, contentType: 'application/json', body: JSON.stringify({ responseData: body, status: { code: status, message: REASON[status] } }) });
+
+class Guard {
+  sent: Record<string, number> = {};
+  mocked: Record<string, number> = {};
+  blocked: Record<string, number> = {};
+  external = 0;
+  realDocs = new Set<string>(); // 실제로 조회해도 되는 정책 id
+  rows: Policy[] | null = null; // 있으면 GetPoliciesByRoleId 를 이 행으로 대신한다
+  byId = new Map<string, Policy>();
+  docs = new Map<string, Reply>();
+  constructor(private page: Page) {}
+  private add(o: Record<string, number>, k: string) { o[k] = (o[k] ?? 0) + 1; }
+  docRequests() { return (this.sent['getpolicydocument'] ?? 0) + (this.mocked['getpolicydocument'] ?? 0); }
+  async handle(route: Route) {
+    const req = route.request();
+    const u = new URL(req.url());
+    const method = req.method();
+    if (u.origin !== ORIGIN) { this.external++; return route.abort('blockedbyclient'); }
+    if (!u.pathname.startsWith('/api/')) return method === 'GET' ? route.continue() : route.abort('blockedbyclient');
+    if (method === 'POST' && u.pathname === '/api/auth/login') { this.add(this.sent, 'login'); return route.continue(); }
+    if (method === 'POST' && u.pathname === '/api/auth/refresh') { // 서버로 보내지 않고 현재 쿠키 값을 돌려준다
+      this.add(this.mocked, 'refresh');
+      const cookies = await this.page.context().cookies();
+      const v = (n: string) => cookies.find((c) => c.name === n)?.value;
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ access_token: v('Authorization'), refresh_token: v('RefreshToken') }) });
+    }
+    if (method === 'GET' && u.pathname === '/api/async-requests') { this.add(this.mocked, 'async-requests'); return reply(route, 200, []); }
+    const op = /^\/api\/mc-iam-manager\/([A-Za-z]+)$/.exec(u.pathname)?.[1].toLowerCase();
+    if (method === 'POST' && op) {
+      const id = String((req.postDataJSON() ?? {})?.pathParams?.policyId ?? '');
+      if (op === 'getpoliciesbyroleid' && this.rows) { this.add(this.mocked, op); return reply(route, 200, this.rows); }
+      if (op === 'getcsppolicybyid' && this.byId.has(id)) { this.add(this.mocked, op); return reply(route, 200, this.byId.get(id)); }
+      if (op === 'getpolicydocument' && this.docs.has(id)) {
+        this.add(this.mocked, op);
+        const m = this.docs.get(id)!;
+        if (m.delay) await new Promise((r) => setTimeout(r, m.delay));
+        return reply(route, m.status, m.body).catch(() => {});
+      }
+      if (op === 'getpolicydocument' ? this.realDocs.has(id) : READ.has(op)) { this.add(this.sent, op); return route.continue(); }
+    }
+    this.add(this.blocked, `${method} ${u.pathname}`);
+    return route.abort('blockedbyclient');
+  }
+}
+
+// ---------------------------------------------------------------- 문서 비교(값은 출력하지 않는다)
+const canon = (v: any): string => Array.isArray(v) ? `[${v.map(canon).join()}]` : v && typeof v === 'object' ? `{${Object.keys(v).sort().map((k) => JSON.stringify(k) + ':' + canon(v[k])).join()}}` : JSON.stringify(v);
+const parse = (t: string): any => { try { return JSON.parse(t); } catch { return undefined; } };
+const stmtCount = (d: any) => (Array.isArray(d?.Statement) ? d.Statement.length : d?.Statement ? 1 : 0);
+function expectSameDoc(shown: string, want: any, where: string) {
+  const got = parse(shown);
+  expect(!!got && canon(got) === canon(want), `${where}: 표시된 문서가 응답과 같다`).toBe(true);
+  expect(typeof got.Version === 'string' && got.Version === want.Version, `${where}: Version 이 있다`).toBe(true);
+  expect(stmtCount(got) > 0 && stmtCount(got) === stmtCount(want), `${where}: Statement 개수가 같다`).toBe(true);
+}
+const note = (type: string, description: string) => { test.info().annotations.push({ type, description }); console.log(`[${type}] ${description}`); };
+
+// ---------------------------------------------------------------- 화면
+const PREVIEW = '#policy-context-preview';
+const CONTEXT = '#policy-detail-context';
+const EDITOR = '#policyEditorModal';
+const EDOC = '#policyEditorDocument';
+const setDocs = (page: Page, hidden: boolean) => page.evaluate(([sels, v]) => (sels as string[]).forEach((x) =>
+  (document.querySelector(x) as HTMLElement | null)?.style.setProperty('visibility', v as string)), [[EDOC, PREVIEW], hidden ? 'hidden' : 'visible'] as const);
+const hideDocs = (page: Page) => setDocs(page, true);
+/** 편집기 ARN 입력칸은 값이 그대로 보이므로 글자를 투명하게 둔다(값은 바꾸지 않음). 적용되지 않았으면 정책을 열기 전에 실패한다 */
+async function hideArn(page: Page) {
+  const color = await page.locator('#policyEditorArn').evaluate((e) => {
+    (e as HTMLElement).style.setProperty('color', 'transparent', 'important');
+    (e as HTMLElement).style.setProperty('text-shadow', 'none', 'important');
+    (e as HTMLElement).style.setProperty('transition', 'none', 'important');
+    return getComputedStyle(e).color;
+  });
+  expect(color === 'rgba(0, 0, 0, 0)', '편집기 ARN 입력칸이 가려져 있다').toBe(true);
+}
+/** 비교를 마친 뒤에 부른다: 문서의 12자리 번호를 가리고 보이게 한다(저장하지 않으므로 화면 표시에만 영향) */
+async function reveal(page: Page) {
+  await page.evaluate(([e, p]) => {
+    const m = (s: string) => s.replace(/\d{12}/g, '************');
+    const t = document.querySelector(e) as HTMLTextAreaElement | null;
+    if (t && /\d{12}/.test(t.value)) t.value = m(t.value);
+    const pre = document.querySelector(`${p} pre`);
+    if (pre && /\d{12}/.test(pre.textContent ?? '')) pre.textContent = m(pre.textContent ?? '');
+  }, [EDOC, PREVIEW]);
+  await setDocs(page, false);
+  await page.waitForTimeout(1500);
+}
+
+async function open(page: Page) {
+  const guard = new Guard(page);
+  await page.context().route(/.*/, (r) => guard.handle(r));
+  await page.addInitScript(() => {
+    const mask = (n: Node) => {
+      if (n.nodeType === 3) { if (/\d{12}/.test(n.nodeValue ?? '') && !n.parentElement?.closest('#policy-context-preview, textarea, script')) n.nodeValue = n.nodeValue!.replace(/\d{12}/g, '************'); return; }
+      if (n instanceof Element) for (const a of ['title', 'data-bs-original-title']) { const v = n.getAttribute(a); if (v && /\d{12}/.test(v)) n.setAttribute(a, v.replace(/\d{12}/g, '************')); }
+      n.childNodes.forEach(mask);
+    };
+    new MutationObserver((l) => l.forEach((x) => { if (x.type === 'characterData') mask(x.target); x.addedNodes.forEach(mask); })).observe(document, { subtree: true, childList: true, characterData: true });
+  });
+  await page.goto('/auth/login');
+  for (const [sel, v] of [['#id', ADMIN.id], ['#password', ADMIN.pw]] as const) {
+    await page.locator(sel).evaluate((el, x) => { (el as HTMLInputElement).value = x; }, v);
+    await page.waitForTimeout(1000);
+  }
+  await page.locator('#loginbtn').click();
+  await page.waitForURL((u) => !u.pathname.startsWith('/auth/'), { timeout: 60_000 });
+  await dismissWorkspaceCheck(page);
+  await page.goto('/webconsole/operations/manage/workspaces/csproles');
+  await dismissWorkspaceCheck(page);
+  await expect(page.locator('#csp-roles-table .tabulator-row').first()).toBeVisible({ timeout: 30_000 });
+  await hideArn(page);
+  await page.waitForTimeout(1000);
+  return guard;
+}
+async function clickRole(page: Page, i: number) {
+  await page.locator('#csp-roles-table .tabulator-row').nth(i).locator('.tabulator-cell[tabulator-field="name"]').click();
+  await expect(page.locator('#csp_role_info')).toBeVisible();
+  await page.locator('a[href="#tabs-csprole-policies"]').click();
+  await page.waitForTimeout(1500);
+}
+async function openDetail(page: Page, p: Policy) {
+  await hideDocs(page);
+  const row = page.locator('#csp_role_policies_list .tabulator-row').filter({ has: page.locator('.tabulator-cell[tabulator-field="id"]', { hasText: new RegExp(`^${p.id}$`) }) });
+  await row.locator('.tabulator-cell[tabulator-field="name"]').click();
+  await expect(page.locator('#policy-detail-id')).toHaveText(String(p.id));
+  await expect(page.locator('#policy-detail-panel')).toBeVisible();
+  await page.waitForTimeout(1000);
+}
+async function openEditorFromDetail(page: Page, p: Policy) {
+  await hideDocs(page);
+  await page.locator('#policy-detail-panel a:has-text("Edit Policy")').click();
+  await expect(page.locator(EDITOR)).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('#policyEditorId')).toHaveValue(String(p.id));
+  await page.waitForTimeout(800);
+}
+async function closeEditor(page: Page) {
+  await page.locator(`${EDITOR} .modal-footer button:has-text("Close")`).click();
+  await expect(page.locator(EDITOR)).toBeHidden();
+  await page.waitForTimeout(600);
+}
+const readOnly = (page: Page, sel: string) => page.locator(sel).evaluate((e) => (e as HTMLTextAreaElement).readOnly);
+async function showDetail(page: Page) { await reveal(page); await browseDetail(page, page.locator(PREVIEW)); await page.locator(PREVIEW).evaluate((e) => e.scrollTo({ top: e.scrollHeight, behavior: 'smooth' })); await page.waitForTimeout(1500); }
+async function showEditor(page: Page) { await reveal(page); await browseDetail(page, page.locator(EDOC)); }
+function finish(guard: Guard) {
+  note('requests-to-local-api', JSON.stringify(guard.sent));
+  note('mocked', JSON.stringify(guard.mocked));
+  note('blocked', JSON.stringify(guard.blocked));
+  note('blocked-external-count', String(guard.external));
+  const changing = Object.keys(guard.blocked).filter((k) => /create|update|delete|attach|detach|sync|import|save|assign|remove|validate|init/i.test(k));
+  expect(changing.join(', '), '화면이 변경 요청을 보내려 하지 않았다').toBe('');
+}
+
+// ================================================================ dev 실제 조회
+localTest('TC-IAM-073_DEV [dev 실제 조회] 정책 문서 표시: DB 문서(custom·inline), AWS managed', async ({ page }) => {
+  const guard = await test.step('1. 로그인 → CSP Roles 화면이 열리고 목록이 보인다', () => open(page));
+  let linked: Policy[] = [];
+  await test.step('2. Role 을 차례로 선택 → DB 문서가 있는 custom·inline 이 함께 연결된 Role 을 찾는다(조회만)', async () => {
+    const n = await page.locator('#csp-roles-table .tabulator-row').count();
+    for (let i = 0; i < n; i++) {
+      const res = page.waitForResponse((r) => r.url().endsWith('/GetPoliciesByRoleId'));
+      await clickRole(page, i);
+      linked = (await (await res).json()).responseData ?? [];
+      if (['custom', 'inline'].every((t) => linked.some((p) => p.policy_type === t && stmtCount(p.policy_doc) > 0))) return;
+    }
+    throw new Error('조건에 맞는 Role 이 없습니다(만들지 않음).');
+  });
+  for (const type of ['custom', 'inline']) {
+    const p = linked.find((x) => x.policy_type === type && stmtCount(x.policy_doc) > 0)!;
+    await test.step(`3-${type}. DB 문서가 있는 ${type}: 상세 패널·편집기 → 같은 문서가 보이고 문서 조회 API 는 부르지 않는다`, async () => {
+      const before = guard.docRequests();
+      await openDetail(page, p);
+      const ctx = page.locator(CONTEXT);
+      expectSameDoc(await ctx.inputValue(), p.policy_doc, `${type} 상세(값)`);
+      expectSameDoc(await page.locator(PREVIEW).evaluate((e) => e.textContent ?? ''), p.policy_doc, `${type} 상세(미리보기)`);
+      expect(await readOnly(page, CONTEXT), '상세 문서는 읽기 전용').toBe(true);
+      await showDetail(page);
+      const res = page.waitForResponse((r) => r.url().endsWith('/GetCspPolicyById'));
+      await openEditorFromDetail(page, p);
+      const one = (await (await res).json()).responseData as Policy;
+      expectSameDoc(await page.locator(EDOC).inputValue(), one.policy_doc, `${type} 편집기`);
+      expect(await readOnly(page, EDOC), 'inline 과 mciam-* custom 은 편집할 수 있다').toBe(false);
+      await expect(page.locator('#policyEditorError')).toBeHidden();
+      expect(guard.docRequests() - before, '문서 조회 API 호출 수').toBe(0);
+      note(`dev-db-${type}`, `Version=${one.policy_doc?.Version} Statement=${stmtCount(one.policy_doc)} 상세=같음 편집기=같음 문서API호출=0`);
+      await showEditor(page);
+      await closeEditor(page);
+    });
+  }
+  let managed: Policy | undefined;
+  await test.step('4. [편집기, 문서·목록 모두 실제] Attach 모달에서 DB 문서가 없는 managed 선택 → Edit Selected Policy → Version·Statement 가 보이고 읽기 전용', async () => {
+    const list = page.waitForResponse((r) => r.url().endsWith('/listCspPolicies'));
+    const toggle = page.locator('#tabs-csprole-policies .dropdown:has([onclick^="showAddPolicyModal"]) > a.btn-action');
+    await toggle.scrollIntoViewIfNeeded();
+    await toggle.click();
+    await page.locator('#tabs-csprole-policies [onclick^="showAddPolicyModal"]').click();
+    managed = ((await (await list).json()).responseData as Policy[]).find((p) => p.policy_type === 'managed' && p.policy_arn && !stmtCount(p.policy_doc));
+    if (!managed) throw new Error('DB 문서가 없는 managed 정책이 없습니다(만들지 않음).');
+    guard.realDocs.add(String(managed.id));
+    await hideDocs(page);
+    await page.locator(`input[name="selectedPolicy"][value="${managed.id}"]`).check();
+    const res = page.waitForResponse((r) => r.url().endsWith('/getPolicyDocument'), { timeout: 60_000 });
+    await page.locator('#addPolicyEditBtn').click();
+    const r = await res;
+    const body = (await r.json()).responseData;
+    const isOld = typeof body?.document === 'string';
+    note('dev-managed-format', `HTTP ${r.status()} document키=${!!body && 'document' in body} Version키=${!!body && 'Version' in body} Statement키=${!!body && 'Statement' in body} errorCode=${body?.errorCode ?? '-'}`);
+    expect(r.status(), '문서 조회 성공').toBe(200);
+    const want = isOld ? JSON.parse(decodeURIComponent(body.document)) : body;
+    await expect(page.locator(EDITOR)).toBeVisible();
+    await expect(page.locator('#policyEditorId')).toHaveValue(String(managed.id));
+    expectSameDoc(await page.locator(EDOC).inputValue(), want, 'managed 편집기');
+    expect(await readOnly(page, EDOC), 'managed 문서는 읽기 전용').toBe(true);
+    await expect(page.locator('#policyEditorReadonlyNotice')).toBeVisible();
+    await expect(page.locator('#policyEditorError')).toBeHidden();
+    note('dev-managed-editor', `형식=${isOld ? '이전' : '새'} Version=${want.Version} Statement=${stmtCount(want)} 배열=${Array.isArray(want.Statement)} 표시=같음 읽기전용=true`);
+    await showEditor(page);
+    await closeEditor(page);
+  });
+  await test.step('5. [상세 패널, 문서는 실제 / 연결 목록의 행만 mock] managed 행 선택 → Version·Statement 가 보이고 읽기 전용', async () => {
+    guard.rows = [{ ...managed!, aws_status: 'applied' }];
+    await page.locator('[onclick^="refreshPoliciesList"]').click();
+    const res = page.waitForResponse((r) => r.url().endsWith('/getPolicyDocument'), { timeout: 60_000 });
+    await expect(page.locator('#csp_role_policies_list .tabulator-row')).toHaveCount(1);
+    await openDetail(page, managed!);
+    const r = await res;
+    const body = (await r.json()).responseData;
+    expect(r.status(), '문서 조회 성공').toBe(200);
+    const isOld = typeof body?.document === 'string';
+    const want = isOld ? JSON.parse(decodeURIComponent(body.document)) : body;
+    await page.waitForTimeout(500);
+    expectSameDoc(await page.locator(CONTEXT).inputValue(), want, 'managed 상세(값)');
+    expectSameDoc(await page.locator(PREVIEW).evaluate((e) => e.textContent ?? ''), want, 'managed 상세(미리보기)');
+    expect(await readOnly(page, CONTEXT), '상세 문서는 읽기 전용').toBe(true);
+    note('dev-managed-detail', `형식=${isOld ? '이전' : '새'} Version=${want.Version} Statement=${stmtCount(want)} 표시=같음 읽기전용=true (연결 목록 행은 mock)`);
+    await showDetail(page);
+  });
+  finish(guard);
+});
+
+// ================================================================ mock
+const st = (sid: string) => ({ Sid: sid, Effect: 'Allow', Action: ['s3:Get*', 's3:List*'], Resource: 'arn:aws:s3:::mock-bucket/a+b c/*' });
+const doc = (sid: string, single = false) => ({ Version: '2012-10-17', Statement: single ? st(sid) : [st(sid), st(sid + '2')] });
+const mk = (n: number, label: string, type = 'managed'): Policy => ({
+  id: 990000 + n, name: type === 'custom' ? `mciam-mock-${label}` : `mock-${label}`, policy_type: type, csp_account_id: 1, description: `MOCK ${label}`, aws_status: 'applied',
+  policy_arn: type === 'custom' ? `arn:aws:iam::<ACCOUNT_ID>:policy/mciam-mock-${label}` : `arn:aws:iam::aws:policy/mock-${label}`,
+});
+interface Case { p: Policy; r: Reply; want?: Doc; err?: { msg: string; code: string }; editable?: boolean }
+// 오류 문구: 400 은 accountPolicyClient(716dfcef)의 형식, 404 는 "policy document not available", 502 는 앞부분만 코드와 같고 뒤(mock failure)는 mock 에서 정한 값.
+//   IAM-BUG-066 커밋(b5e86392)의 디코딩·파싱 실패 문구는 로컬에서 볼 수 없어 쓰지 않았다.
+const E400 = 'CSP account 1 needs exactly one active OIDC IdP config with role_arn (found 0); add or activate one, or set its role_arn (SAML and SECRET_KEY configs are not used)';
+const ok = (n: number, label: string, want: Doc, body: unknown = want, type = 'managed'): Case => ({ p: mk(n, label, type), r: { status: 200, body }, want, editable: type === 'custom' });
+const bad = (n: number, label: string, status: number, code: string, msg: string, type = 'managed'): Case => ({ p: mk(n, label, type), r: { status, body: { error: msg, errorCode: code } }, err: { msg, code } });
+const oldDoc = doc('OldFormat');
+// 성공 → 오류 순서로 번갈아 열어 이전 문서가 남지 않는지 확인한다
+const CASES: Case[] = [
+  ok(1, 'old-string', oldDoc, { document: encodeURIComponent(JSON.stringify(oldDoc)) }),
+  bad(2, 'error-400', 400, 'invalid_request', E400),
+  ok(3, 'new-array', doc('NewArray')),
+  bad(4, 'error-404', 404, 'not_found', 'policy document not available'),
+  ok(5, 'new-single', doc('NewSingle', true)),
+  bad(6, 'error-502', 502, 'csp_error', 'failed to get policy version: mock failure'),
+  ok(7, 'custom-new', doc('CustomNew'), undefined, 'custom'),
+  bad(8, 'custom-502', 502, 'csp_error', 'failed to get policy version: mock failure', 'custom'),
+];
+const SLOW = ok(9, 'slow', doc('SlowDoc'));
+async function openMock(page: Page) {
+  const guard = await open(page);
+  guard.rows = [...CASES, SLOW].map((c) => c.p);
+  for (const c of [...CASES, SLOW]) { guard.byId.set(String(c.p.id), c.p); guard.docs.set(String(c.p.id), c.r); }
+  await clickRole(page, 0);
+  await expect(page.locator('#csp_role_policies_list .tabulator-row').first()).toBeVisible();
+  return guard;
+}
+const title = (c: Case) => `${c.p.policy_type} ${c.p.name} (HTTP ${c.r.status}) → ${c.want ? '문서가 응답과 같고 오류가 없다' : '오류가 보이고 문서는 비어 있다'}`;
+
+localTest('TC-IAM-073_MOCK_EDITOR [mock] 편집기: 이전·새 형식, 400·404·502', async ({ page }) => {
+  const guard = await test.step('1. 로그인 → CSP Roles → Role 선택(정책 행은 mock)', () => openMock(page));
+  for (const [i, c] of CASES.entries()) {
+    await test.step(`2-${i + 1}. [mock] 편집기: ${title(c)}`, async () => {
+      await openDetail(page, c.p);
+      await openEditorFromDetail(page, c.p);
+      const value = await page.locator(EDOC).inputValue();
+      const error = page.locator('#policyEditorError');
+      if (c.want) {
+        expectSameDoc(value, c.want, '편집기');
+        await expect(error).toBeHidden();
+        expect(await readOnly(page, EDOC), 'mciam-* custom 만 편집할 수 있다').toBe(!c.editable);
+      } else {
+        expect(value, '문서 영역이 비어 있다({} 나 이전 문서가 아님)').toBe('');
+        await expect(error).toBeVisible();
+        await expect(error).toHaveText(`Failed to load policy document: ${c.err!.msg} (HTTP ${c.r.status}, ${c.err!.code})`);
+        expect(await readOnly(page, EDOC), '문서 영역은 읽기 전용').toBe(true);
+      }
+      const save = await page.locator(`${EDITOR} button:has-text("Save Changes")`).isEnabled();
+      note('mock-editor', `${c.p.name}: HTTP ${c.r.status} ${c.want ? `표시=같음 Statement=${stmtCount(c.want)}` : '오류 표시, 문서 빈 값'} 읽기전용=${await readOnly(page, EDOC)} Save버튼활성=${save}(누르지 않음)`);
+      await showEditor(page);
+      await closeEditor(page);
+    });
+  }
+  await test.step('3. [mock, 관찰만] 느린 정책의 편집기를 연 뒤 다른 정책의 편집기를 열고 기다린다 → 먼저 누른 정책의 내용으로 바뀌는지 기록', async () => {
+    guard.docs.set(String(SLOW.p.id), { ...SLOW.r, delay: 9000 });
+    const other = CASES[6];
+    await openDetail(page, SLOW.p);
+    await page.locator('#policy-detail-panel a:has-text("Edit Policy")').click();
+    await page.waitForTimeout(500);
+    await openDetail(page, other.p);
+    await openEditorFromDetail(page, other.p);
+    const first = await page.locator('#policyEditorId').inputValue();
+    await page.waitForTimeout(11_000);
+    const later = await page.locator('#policyEditorId').inputValue();
+    const docNow = parse(await page.locator(EDOC).inputValue());
+    note('observe-editor-race', `나중에 연 정책=${first === String(other.p.id)} 기다린 뒤 편집기가 먼저 누른 정책으로 바뀜=${later === String(SLOW.p.id)} 문서도 먼저 누른 정책=${canon(docNow) === canon(SLOW.want)}`);
+    await showEditor(page);
+    await closeEditor(page);
+  });
+  finish(guard);
+});
+
+localTest('TC-IAM-073_MOCK_DETAIL [mock] 상세 패널: 이전·새 형식, 400·404·502', async ({ page }) => {
+  const guard = await test.step('1. 로그인 → CSP Roles → Role 선택(정책 행은 mock)', () => openMock(page));
+  for (const [i, c] of CASES.entries()) {
+    await test.step(`2-${i + 1}. [mock] 상세 패널: ${title(c)}`, async () => {
+      await openDetail(page, c.p);
+      const value = await page.locator(CONTEXT).inputValue();
+      const shown = await page.locator(PREVIEW).evaluate((e) => e.textContent ?? '');
+      expect(await readOnly(page, CONTEXT), '상세 문서는 읽기 전용').toBe(true);
+      if (c.want) {
+        expectSameDoc(value, c.want, '상세(값)');
+        expectSameDoc(shown, c.want, '상세(미리보기)');
+        await expect(page.locator('.policy-doc-error')).toHaveCount(0);
+      } else {
+        expect(value, '문서 값이 비어 있다({} 나 이전 문서가 아님)').toBe('');
+        expect(shown.trim(), '오류만 보인다').toBe(`Document not available: ${c.err!.msg} (HTTP ${c.r.status}, ${c.err!.code})`);
+        await setDocs(page, false);
+        await expect(page.locator('.policy-doc-error')).toBeVisible();
+      }
+      note('mock-detail', `${c.p.name}: HTTP ${c.r.status} ${c.want ? `표시=같음 Statement=${stmtCount(c.want)}` : '오류만 표시, 문서 빈 값'}`);
+      await showDetail(page);
+    });
+  }
+  await test.step('3. [mock, 관찰만] 응답이 느린 정책 선택 → 기다리는 동안 무엇이 보이는지 기록하고, 응답 뒤에는 문서가 보인다', async () => {
+    guard.docs.set(String(SLOW.p.id), { ...SLOW.r, delay: 6000 });
+    await openDetail(page, SLOW.p);
+    const during = (await page.locator(PREVIEW).evaluate((e) => e.textContent ?? '')).trim();
+    note('observe-detail-loading', `응답을 기다리는 동안 {} 표시=${during === '{}'} 이전 정책의 오류·문서 표시=${/mock|Sid/.test(during)}`);
+    await setDocs(page, false);
+    await page.waitForTimeout(2000);
+    await expect.poll(async () => stmtCount(parse(await page.locator(CONTEXT).inputValue())), { timeout: 15_000 }).toBe(2);
+    expectSameDoc(await page.locator(CONTEXT).inputValue(), SLOW.want, '느린 응답 뒤 상세');
+  });
+  await test.step('4. [mock] 느린 정책을 선택하고 바로 오류 정책을 선택 → 늦게 온 문서가 오류 화면을 바꾸지 않는다', async () => {
+    const e = CASES[5];
+    await openDetail(page, SLOW.p);
+    await openDetail(page, e.p);
+    await page.waitForTimeout(8000);
+    expect(await page.locator(CONTEXT).inputValue(), '문서 값이 비어 있다').toBe('');
+    await expect(page.locator('.policy-doc-error')).toContainText('HTTP 502, csp_error');
+    note('mock-detail-race', '늦게 온 문서가 오류 화면을 바꾸지 않음');
+    await showDetail(page);
+  });
+  finish(guard);
+});
+````
+
+<a id="tc-iam-074"></a>
+
+## TC-IAM-074 (구 IV1_S49)
+
+`tests/iam/TC-IAM-074.spec.ts` · 396줄 · 해시 `09654695` · [시나리오 보기](Test-Scenarios-IV1#iv1_s49)
+
+````ts
+// TC-IAM-074: 화면 진입 토큰 확인과 토큰 갱신 화면 — 격리 환경 [정상 + 예상실패, 격리 전용]  (WEB-BUG-026 / BAR-2343)
+// ※ 확정 전 번호. 로컬 spec 의 마지막 번호가 TC-IAM-073 이라 074 를 썼다. 계획 엑셀·scenarios.json·run-order.json·wiki 에 등록하지 않았고
+//   Drive 시트는 확인하지 않았다(정식 등록은 사용자 결정).
+// 시작 상태: 외부 연결이 없는 네트워크 네임스페이스(loopback 만) 안에서 lab.mjs 가 실제 front·API 바이너리와 가짜 mc-iam-manager·mc-infra-manager 를 띄운다.
+//   계정·토큰·키는 모두 가짜이며 실행마다 새로 만든다. dev·stage 에는 연결할 수 없다(네임스페이스에 외부 경로 없음).
+// 화면: Infra Workloads(메뉴 화면), 토큰 갱신 화면(같은 URL, 레이아웃 없음, 401), 로그인 화면, Remote Terminal(Transfer a file)
+// 절차·기대결과: 아래 test 와 test.step
+// 안전: trace·screenshot 끔, storageState·콘솔 본문 저장 안 함. 토큰 값은 step 제목·annotation 에 쓰지 않는다. 다른 origin 요청은 모두 막고 센다.
+// 실행(사본에서, 네임스페이스 안): results/server/run-074.sh 참고
+//   BASE_URL=http://127.0.0.1:4000 RUN_TAG=web026 STAGE_IP=off node_modules/.bin/playwright test tests/iam/TC-IAM-074.spec.ts
+import os from 'node:os';
+import { test, expect } from '../../lib/fixtures';
+import { login, dismissWorkspaceCheck, selectWorkspaceProject, browseDetail } from '../../lib/ui';
+import { openInfraDetail, readNodeInfo, openNodeTerminal, termTransferFile } from '../../lib/iv4-infra';
+import type { Page, BrowserContext, Request } from '@playwright/test';
+
+const localOrigin = (v?: string) => {
+  try {
+    const u = new URL(v ?? '');
+    const ok = u.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(u.hostname) && u.port && !u.username && !u.password && u.pathname === '/' && !u.search && !u.hash;
+    return ok ? u.origin : '';
+  } catch { return ''; }
+};
+const ORIGIN = localOrigin(process.env.BASE_URL);
+const LAB = 'http://127.0.0.1:4099/__lab';
+test.use({ baseURL: ORIGIN || 'http://127.0.0.1:9', trace: 'off', screenshot: 'off' });
+
+// page fixture 보다 먼저 실행된다(브라우저를 열기 전)
+const requireIsolatedLab = async () => {
+  if (!process.env.BASE_URL) throw new Error('BASE_URL 을 격리 lab 의 front 로 지정하세요(미지정 시 실행하지 않음).');
+  if (!ORIGIN) throw new Error('BASE_URL 이 로컬 front 주소(http://127.0.0.1:<port>)가 아니어서 실행하지 않습니다.');
+  if (Object.values(os.networkInterfaces()).flat().some((a) => a && !a.internal)) throw new Error('loopback 만 있는 네트워크 네임스페이스에서만 실행합니다.');
+  const st = await fetch(`${LAB}/status`, { signal: AbortSignal.timeout(3000) }).then((r) => r.json()).catch(() => null);
+  if (st?.service !== 'web026-lab') throw new Error('격리 lab(lab.mjs) 이 응답하지 않습니다.');
+  if ((await fetch(`${ORIGIN}/readyz`, { signal: AbortSignal.timeout(3000) }).catch(() => null))?.status !== 200) throw new Error('lab front 가 응답하지 않습니다.');
+};
+const labTest = (name: string, fn: Parameters<typeof test>[2], opts?: Parameters<typeof test.use>[0]) => test.describe(() => {
+  if (opts) test.use(opts);
+  test.beforeAll(requireIsolatedLab);
+  test(name, fn as any);
+});
+
+// ---------------------------------------------------------------- lab 제어(토큰은 메모리에서만 쓴다)
+const labGet = (p: string) => fetch(`${LAB}${p}`).then((r) => r.json());
+const set = (o: Record<string, string | number | boolean>) => labGet('/set?' + new URLSearchParams(Object.entries(o).map(([k, v]) => [k, String(v)])));
+const token = async (kind: 'valid' | 'expired' | 'forgedKid' | 'refresh'): Promise<string> => (await labGet(`/token?kind=${kind}`)).token;
+const status = () => labGet('/status');
+const resetLab = async () => { await labGet('/reset'); await set({ apiMode: 'normal', certsMode: 'ok', refreshMode: 'ok', refreshDelayMs: 1500, singleUseRefresh: false }); };
+const note = (type: string, description: string) => { test.info().annotations.push({ type, description }); console.log(`[${type}] ${description}`); };
+
+const INFRA = '/webconsole/operations/manage/workloads/infraworkloads';
+const REFRESH = '#session-refresh';
+const setTokens = async (ctx: BrowserContext, access: 'valid' | 'expired' | 'forgedKid' | null, withRefresh = true) => {
+  const cookies: { name: string; value: string; url: string }[] = [];
+  if (access) cookies.push({ name: 'Authorization', value: await token(access), url: ORIGIN });
+  if (withRefresh) cookies.push({ name: 'RefreshToken', value: await token('refresh'), url: ORIGIN });
+  await ctx.addCookies(cookies);
+};
+const dropAccessCookie = async (ctx: BrowserContext) => {
+  const keep = (await ctx.cookies()).filter((c) => c.name !== 'Authorization');
+  await ctx.clearCookies(); await ctx.addCookies(keep);
+};
+
+/** 브라우저 요청 기록(경로만). 다른 origin 은 막는다 */
+class Watch {
+  paths: string[] = []; external = 0;
+  constructor(ctx: BrowserContext) {
+    ctx.route('**/*', (route) => {
+      const u = new URL(route.request().url());
+      if (u.origin !== ORIGIN) { this.external++; return route.abort('blockedbyclient'); }
+      return route.continue();
+    });
+    ctx.on('request', (r: Request) => { const u = new URL(r.url()); if (u.origin === ORIGIN) this.paths.push(`${r.method()} ${u.pathname}`); });
+  }
+  mark() { return this.paths.length; }
+  since(m: number) { return this.paths.slice(m); }
+}
+const apiCalls = (paths: string[]) => paths.filter((p) => / \/api\//.test(p));
+const docLoads = (paths: string[], path: string) => paths.filter((p) => p === `GET ${path}`).length;
+
+async function loginLab(page: Page) {
+  await login(page, 'labuser', 'lab-password'); // 가짜 IAM: 어떤 값이든 받는다
+  await page.waitForURL((u) => !u.pathname.startsWith('/auth/'), { timeout: 30_000 });
+  await dismissWorkspaceCheck(page);
+}
+async function showRefreshPage(page: Page) {
+  await expect(page.locator(REFRESH)).toBeVisible();
+  await expect(page.getByText('Refreshing your session')).toBeVisible();
+  await page.waitForTimeout(800); // 녹화용
+}
+const expectInfraPage = async (page: Page) => {
+  await expect(page.locator(REFRESH)).toHaveCount(0);
+  await expect(page.getByText('Infra Workloads').first()).toBeVisible({ timeout: 20_000 });
+};
+
+// ---------------------------------------------------------------- 1. 갱신 성공
+labTest('TC-IAM-074-1 만료된 토큰으로 화면 진입 → 갱신 화면 → 원래 경로·query·fragment 로 복귀', async ({ page, context }) => {
+  test.setTimeout(3 * 60_000);
+  const w = new Watch(context); await resetLab();
+  await test.step('가짜 계정으로 로그인한다', async () => { await loginLab(page); });
+  await test.step('access token 을 만료된 값으로 바꾸고 Infra Workloads 를 query·fragment 와 함께 연다 → 같은 URL 의 갱신 화면(401)', async () => {
+    await setTokens(context, 'expired');
+    const m = w.mark(); const before = (await status()).counts;
+    const resp = await page.goto(`${INFRA}?view=list#index`);
+    expect(resp?.status(), '첫 응답은 갱신 화면 401').toBe(401);
+    await showRefreshPage(page);
+    await page.waitForURL((u) => u.pathname === INFRA, { timeout: 20_000 });
+    await expect.poll(async () => docLoads(w.since(m), INFRA), { timeout: 20_000 }).toBe(2);
+    await expectInfraPage(page);
+    const u = new URL(page.url());
+    expect([u.pathname, u.search, u.hash], '경로·query·fragment 유지').toEqual([INFRA, '?view=list', '#index']);
+    const after = (await status()).counts;
+    expect(after.refreshOk - before.refreshOk, '갱신 1회').toBe(1);
+    const seq = w.since(m); const reload = seq.lastIndexOf(`GET ${INFRA}`);
+    const beforeReload = apiCalls(seq.slice(0, reload));
+    note('requests-before-reload', beforeReload.join(' | '));
+    expect(beforeReload, '갱신 전 메뉴·데이터 API 0건: 갱신과 확인만').toEqual(['POST /api/auth/refresh', 'POST /api/verifytoken']);
+    const attempts = await page.evaluate(() => JSON.parse(sessionStorage.getItem('mcwcSessionRefreshAttempts') || '[]').length);
+    expect(attempts, '탭의 자동 시도 기록 1회').toBe(1);
+  });
+  await test.step('복귀한 화면을 끝까지 본다', async () => {
+    await selectWorkspaceProject(page, 'ws01', 'default');
+    await browseDetail(page, page.locator('body'));
+  });
+  expect(w.external, '다른 origin 요청').toBe(0);
+});
+
+// ---------------------------------------------------------------- 2. 갱신 실패·멈춤
+labTest('TC-IAM-074-2 갱신 실패 → 로그인, 갱신 멈춤 → 15초 뒤 로그인', async ({ page, context }) => {
+  test.setTimeout(3 * 60_000);
+  const w = new Watch(context); await resetLab();
+  await test.step('갱신 실패(가짜 IAM 401): 갱신 화면 → 로그인 화면', async () => {
+    await set({ refreshMode: 'fail' }); await setTokens(context, 'expired');
+    const t0 = Date.now(); const resp = await page.goto(INFRA);
+    expect(resp?.status()).toBe(401); await showRefreshPage(page);
+    await page.waitForURL('**/auth/login', { timeout: 20_000 });
+    note('refresh-fail-to-login-ms', String(Date.now() - t0));
+    await expect(page.getByPlaceholder('Your ID')).toBeVisible();
+    await page.waitForTimeout(1000);
+  });
+  await test.step('갱신 응답 없음: 15초가 지나면 로그인 화면', async () => {
+    await page.evaluate(() => sessionStorage.clear());
+    await set({ refreshMode: 'hang', refreshDelayMs: 0 }); await setTokens(context, 'expired');
+    const t0 = Date.now(); await page.goto(INFRA); await showRefreshPage(page);
+    await page.waitForURL('**/auth/login', { timeout: 30_000 });
+    const ms = Date.now() - t0; note('refresh-hang-to-login-ms', String(ms));
+    expect(ms).toBeGreaterThanOrEqual(14_000);
+    await set({ refreshMode: 'ok' });
+  });
+  expect(w.external).toBe(0);
+});
+
+labTest('TC-IAM-074-3 JavaScript 를 끄면 안내와 로그인 링크만 보인다', async ({ page, context }) => {
+  await resetLab(); await setTokens(context, 'expired');
+  await test.step('갱신 화면: noscript 안내와 Back to Login', async () => {
+    const resp = await page.goto(INFRA);
+    expect(resp?.status()).toBe(401);
+    await expect(page.locator(REFRESH)).toBeVisible();
+    await expect(page.locator('#session-refresh-login')).toBeVisible();
+    // Playwright 의 JS 끄기는 HTML 파서의 scripting 설정을 바꾸지 않아 noscript 내용이 화면에 그려지지 않는다 → 응답 HTML 로 확인
+    expect(await resp!.text(), 'noscript 안내가 응답에 있다').toMatch(/<noscript>[\s\S]*JavaScript is required to refresh your session[\s\S]*<\/noscript>/);
+    note('noscript', 'checked in the response HTML (not rendered under Playwright JS-off emulation)');
+    await page.waitForTimeout(1500);
+  });
+  await test.step('Back to Login 링크로 로그인 화면', async () => {
+    await page.locator('#session-refresh-login').click();
+    await page.waitForURL('**/auth/login');
+    expect((await status()).counts.refresh, '갱신 요청 0').toBe(0);
+  });
+}, { javaScriptEnabled: false });
+
+// ---------------------------------------------------------------- 3. 새 토큰도 401, 쿠키 저장 실패, 서버마다 다른 응답
+labTest('TC-IAM-074-4 새 토큰도 401·쿠키 저장 실패 → 로그인, 서버마다 다른 응답 → 자동 갱신 최대 2회', async ({ page, context }) => {
+  test.setTimeout(4 * 60_000);
+  const w = new Watch(context); await resetLab();
+  await test.step('새 토큰도 401(다른 키로 서명된 토큰): 새로고침하지 않고 로그인', async () => {
+    await set({ refreshMode: 'badtoken' }); await setTokens(context, 'expired');
+    const m = w.mark(); await page.goto(INFRA); await showRefreshPage(page);
+    await page.waitForURL('**/auth/login', { timeout: 20_000 });
+    expect(docLoads(w.since(m), INFRA), '화면 다시 요청 없음').toBe(1);
+    expect(apiCalls(w.since(m)).filter((p) => !p.includes('/auth/login'))).toEqual(['POST /api/auth/refresh', 'POST /api/verifytoken']);
+  });
+  await test.step('쿠키 저장 실패(Authorization 쓰기를 무시): 확인 401 → 로그인', async () => {
+    await page.evaluate(() => sessionStorage.clear());
+    await set({ refreshMode: 'ok' }); await setTokens(context, 'expired');
+    await page.addInitScript(() => {
+      const d = Object.getOwnPropertyDescriptor(Document.prototype, 'cookie')!;
+      Object.defineProperty(document, 'cookie', { get() { return d.get!.call(document); }, set(v: string) { if (!/^\s*Authorization=/.test(v)) d.set!.call(document, v); }, configurable: true });
+    });
+    const m = w.mark(); await page.goto(INFRA); await showRefreshPage(page);
+    await page.waitForURL('**/auth/login', { timeout: 20_000 });
+    expect(docLoads(w.since(m), INFRA)).toBe(1);
+  });
+  await test.step('서버마다 다른 응답(화면 확인은 401, 브라우저 확인은 204): 자동 갱신 2회 뒤 로그인', async () => {
+    await page.close().catch(() => {});
+  });
+  const p2 = await context.newPage(); // init script 없는 새 탭(탭별 기록도 새로)
+  await set({ apiMode: 'pageDeny' }); await setTokens(context, 'valid');
+  const before = (await status()).counts.refreshOk; const m = w.mark();
+  await p2.goto(INFRA);
+  await p2.waitForURL('**/auth/login', { timeout: 60_000 });
+  const n = (await status()).counts.refreshOk - before;
+  note('mixed-servers', `refresh=${n} page-loads=${docLoads(w.since(m), INFRA)}`);
+  expect(n, '자동 갱신 최대 2회').toBe(2);
+  expect(docLoads(w.since(m), INFRA), '화면 요청 3회(첫 진입 + 새로고침 2회)').toBe(3);
+  await p2.waitForTimeout(1500);
+  await set({ apiMode: 'normal' });
+  expect(w.external).toBe(0);
+});
+
+// ---------------------------------------------------------------- 4. 탭 2개 동시 갱신
+labTest('TC-IAM-074-5 탭 2개 동시 갱신 → 둘 다 원래 화면(한쪽 갱신 실패 시 쿠키 변경 확인)', async ({ page, context }) => {
+  test.setTimeout(3 * 60_000);
+  const w = new Watch(context); await resetLab();
+  const p2 = await context.newPage();
+  for (const single of [false, true]) {
+    await test.step(single ? '갱신 토큰 1회용: 한쪽은 실패하고 2초 안에 다른 탭이 바꾼 쿠키로 복귀' : '둘 다 갱신 성공', async () => {
+      await set({ singleUseRefresh: single, refreshDelayMs: 1500 }); await labGet('/reset');
+      await setTokens(context, 'expired');
+      for (const p of [page, p2]) await p.goto('/auth/login').then(() => p.evaluate(() => sessionStorage.clear()));
+      await Promise.all([page.goto(INFRA), p2.goto(INFRA)]);
+      for (const p of [page, p2]) await p.waitForURL((u) => u.pathname === INFRA, { timeout: 30_000 });
+      for (const p of [page, p2]) await expectInfraPage(p);
+      const c = (await status()).counts;
+      note(single ? 'two-tabs-single-use' : 'two-tabs', `refresh=${c.refresh} ok=${c.refreshOk}`);
+      expect(c.refresh, '두 탭 모두 갱신 요청').toBe(2);
+      expect(c.refreshOk).toBe(single ? 1 : 2);
+    });
+  }
+  await browseDetail(page, page.locator('body'));
+  expect(w.external).toBe(0);
+});
+
+// ---------------------------------------------------------------- 5. iframe, 뒤로 가기
+labTest('TC-IAM-074-6 iframe 은 그 frame 만 이동, 로그인에서 뒤로 가기를 눌러도 자동 갱신이 반복되지 않음', async ({ page, context }) => {
+  test.setTimeout(3 * 60_000);
+  const w = new Watch(context); await resetLab();
+  await loginLab(page);
+  await page.goto(INFRA); await expectInfraPage(page);
+  const top = page.url();
+  await test.step('iframe(같은 origin)에서 만료 토큰 → frame 만 갱신 후 화면 복귀, 상위 URL 그대로', async () => {
+    await setTokens(context, 'expired');
+    await page.evaluate((src) => { const f = document.createElement('iframe'); f.id = 'lab-frame'; f.src = src; f.style.cssText = 'position:fixed;right:10px;bottom:10px;width:900px;height:500px;z-index:99999;border:4px solid #f59f00;background:#fff'; document.body.appendChild(f); }, INFRA + '?in=frame');
+    const frame = page.frameLocator('#lab-frame');
+    await expect(frame.locator(REFRESH)).toBeVisible({ timeout: 10_000 });
+    // 작은 frame 에서는 사이드바 글자가 숨겨지므로 화면 요소(Infra 목록 영역)가 붙었는지와 갱신 화면이 없어졌는지로 본다
+    await expect(frame.locator('#sidebar_workloads_infraworkloads')).toHaveCount(1, { timeout: 30_000 });
+    await expect(frame.locator(REFRESH)).toHaveCount(0);
+    const f = page.frames().find((x) => x.url().includes('?in=frame'));
+    expect(f && new URL(f.url()).pathname, 'frame 은 원래 화면 경로').toBe(INFRA);
+    expect(page.url(), '상위 화면 URL 그대로').toBe(top);
+    await page.waitForTimeout(1500);
+  });
+  await test.step('iframe 갱신 실패 → frame 만 로그인 화면', async () => {
+    await set({ refreshMode: 'fail' }); await setTokens(context, 'expired');
+    await page.evaluate(() => { document.getElementById('lab-frame')?.remove(); sessionStorage.clear(); });
+    await page.evaluate((src) => { const f = document.createElement('iframe'); f.id = 'lab-frame2'; f.src = src; f.style.cssText = 'position:fixed;right:10px;bottom:10px;width:900px;height:500px;z-index:99999;border:4px solid #d63939;background:#fff'; document.body.appendChild(f); }, INFRA + '?in=frame2');
+    await expect(page.frameLocator('#lab-frame2').getByPlaceholder('Your ID')).toBeVisible({ timeout: 30_000 });
+    expect(page.url()).toBe(top);
+    await page.waitForTimeout(1500);
+  });
+  await test.step('뒤로 가기: 갱신 실패 → 로그인 → 뒤로 → 자동 갱신은 탭당 5분에 2회까지', async () => {
+    await page.evaluate(() => sessionStorage.clear());
+    const before = (await status()).counts.refresh; const m = w.mark();
+    await page.goto('/webconsole/operations/manage/workloads/k8sworkloads');
+    await page.waitForURL('**/auth/login', { timeout: 20_000 });
+    for (let i = 0; i < 3; i++) {
+      await page.goBack().catch(() => {});
+      await page.waitForURL('**/auth/login', { timeout: 20_000 }).catch(() => {});
+      await page.waitForTimeout(1000);
+    }
+    const n = (await status()).counts.refresh - before;
+    note('back-navigation', `refresh=${n} url=${new URL(page.url()).pathname} loads=${w.since(m).filter((p) => p.startsWith('GET /webconsole')).length}`);
+    expect(n, '자동 갱신 최대 2회').toBeLessThanOrEqual(2);
+  });
+  await test.step('정상 화면의 bfcache 결과 기록', async () => {
+    await set({ refreshMode: 'ok' }); await setTokens(context, 'valid');
+    await page.goto(INFRA); await expectInfraPage(page);
+    await page.goto('/auth/unauthorized');
+    await setTokens(context, 'expired', false);
+    const m = w.mark(); await page.goBack();
+    await page.waitForTimeout(2000);
+    note('bfcache', `server requests for the page after back = ${docLoads(w.since(m), INFRA)} refresh-page=${await page.locator(REFRESH).count()}`);
+  });
+  expect(w.external).toBe(0);
+});
+
+// ---------------------------------------------------------------- 6. API·IAM 장애
+labTest('TC-IAM-074-7 API 연결 거부·무응답·공개키 503 → 화면은 열림, 데이터 API 503 에 갱신 0회, 주기 갱신 실패는 로그인', async ({ page, context }) => {
+  test.setTimeout(6 * 60_000);
+  const w = new Watch(context); await resetLab();
+  await loginLab(page);
+  for (const mode of ['off', 'hang'] as const) {
+    await test.step(`API ${mode === 'off' ? '연결 거부' : '무응답'}: 화면은 열린다(시간 기록)`, async () => {
+      await set({ apiMode: mode }); const r0 = (await status()).counts.refresh;
+      const t0 = Date.now(); const resp = await page.goto(INFRA, { timeout: 60_000 });
+      note(`api-${mode}-page-ms`, String(Date.now() - t0));
+      expect(resp?.status()).toBe(200);
+      await expect(page.locator(REFRESH)).toHaveCount(0);
+      await page.waitForTimeout(2000);
+      await set({ apiMode: 'normal' });
+      note(`api-${mode}-refresh-calls`, String((await status()).counts.refresh - r0));
+    });
+  }
+  await test.step('공개키를 한 번도 받지 못한 API(503): 화면은 열리고 데이터 API 503 에는 갱신하지 않는다', async () => {
+    await set({ certsMode: '500' }); await labGet('/restart-api');
+    await page.evaluate(() => sessionStorage.clear());
+    const m = w.mark(); const r0 = (await status()).counts.refresh;
+    const resp = await page.goto(INFRA); expect(resp?.status()).toBe(200);
+    await expect(page.locator(REFRESH)).toHaveCount(0);
+    await page.waitForTimeout(4000);
+    const api = apiCalls(w.since(m));
+    note('no-keys-api-calls', api.slice(0, 12).join(' | '));
+    expect(api.filter((p) => p.endsWith('/api/auth/refresh')), '브라우저 갱신 요청 0').toHaveLength(0);
+    expect((await status()).counts.refresh - r0).toBe(0);
+    expect(new URL(page.url()).pathname).toBe(INFRA);
+    await set({ certsMode: 'ok' }); await labGet('/restart-api');
+  });
+  await test.step('5분 주기 갱신(시험에서는 4초)이 IAM 장애로 실패하면 로그인 화면(기존 동작, 범위 밖)', async () => {
+    await page.addInitScript(() => { (window as any).__MCWC_TOKEN_REFRESH_INTERVAL_MS = 4000; });
+    await set({ refreshMode: 'fail' }); await setTokens(context, 'valid');
+    await page.goto(INFRA); await expectInfraPage(page);
+    const t0 = Date.now(); await page.waitForURL('**/auth/login', { timeout: 30_000 });
+    note('periodic-refresh-fail-to-login-ms', String(Date.now() - t0));
+  });
+  expect(w.external).toBe(0);
+});
+
+// ---------------------------------------------------------------- 7. 로그아웃 후 다른 탭
+labTest('TC-IAM-074-8 로그아웃하면 두 쿠키가 지워지고 다른 탭의 다음 API 요청은 갱신 없이 로그인 화면', async ({ page, context }) => {
+  test.setTimeout(3 * 60_000);
+  const w = new Watch(context); await resetLab();
+  await loginLab(page);
+  await page.goto(INFRA); await selectWorkspaceProject(page, 'ws01', 'default'); await expectInfraPage(page);
+  const other = await context.newPage();
+  await other.addInitScript(() => { (window as any).__MCWC_TOKEN_REFRESH_INTERVAL_MS = 60 * 60 * 1000; });
+  await other.goto(INFRA); await expectInfraPage(other);
+  await test.step('첫 탭에서 Logout', async () => {
+    await page.bringToFront();
+    await page.locator('#logoutbtn').evaluate((el: HTMLElement) => el.click());
+    await page.waitForURL('**/auth/logout');
+    await expect(page.getByText('Logout').first()).toBeVisible();
+    const names = (await context.cookies()).map((c) => c.name);
+    expect(names.filter((n) => n === 'Authorization' || n === 'RefreshToken'), '두 토큰 쿠키 없음').toEqual([]);
+    await page.waitForTimeout(1000);
+  });
+  await test.step('다른 탭에서 API 요청(Workspace 새로고침) → 갱신 없이 로그인 화면', async () => {
+    await other.bringToFront();
+    const r0 = (await status()).counts.refresh; const m = w.mark();
+    await dismissWorkspaceCheck(other);
+    await other.locator('#refresh-user-ws-prj').evaluate((el: HTMLElement) => el.click());
+    await other.waitForURL('**/auth/login', { timeout: 20_000 });
+    expect((await status()).counts.refresh - r0, '갱신 요청 0').toBe(0);
+    expect(apiCalls(w.since(m)).filter((p) => p.endsWith('/api/auth/refresh'))).toHaveLength(0);
+    await other.waitForTimeout(1000);
+  });
+  expect(w.external).toBe(0);
+});
+
+// ---------------------------------------------------------------- 8. 쿠키 없는 업로드
+labTest('TC-IAM-074-9 쿠키 없는 파일 업로드 → 갱신 성공이면 1건 도착, 실패면 0건·로그인', async ({ page, context }) => {
+  test.setTimeout(5 * 60_000);
+  const w = new Watch(context); await resetLab(); await set({ refreshDelayMs: 0 });
+  const file = (n: number) => ({ name: `web026_${n}.txt`, mimeType: 'text/plain', buffer: Buffer.from(`lab ${n}\n`) });
+  await test.step('Infra demo026 의 node g1-1 에서 Terminal 을 연다', async () => {
+    await loginLab(page);
+    await page.goto(INFRA); await selectWorkspaceProject(page, 'ws01', 'default', true);
+    await openInfraDetail(page, 'demo026');
+    await readNodeInfo(page, 'g1', 'g1-1');
+    await browseDetail(page, page.locator('#server_info'));
+    await openNodeTerminal(page);
+  });
+  await test.step('Authorization 쿠키를 지우고 업로드: JSON 401 → 갱신 성공 → 다시 보내 1건 도착', async () => {
+    await dropAccessCookie(context);
+    const a0 = (await status()).counts.file;
+    const text = await termTransferFile(page, '/tmp/', file(1), 'g1-1');
+    expect(text).toMatch(/\b1\s*\/\s*1\b/);
+    expect((await status()).counts.file - a0, '가짜 서버 도착 1건').toBe(1);
+    const result = page.locator('#transferResultModal');
+    await browseDetail(page, result.locator('.modal-footer'));
+    await result.locator('.modal-footer button').click();
+    await expect(result).toBeHidden({ timeout: 10_000 });
+  });
+  await test.step('다시 쿠키를 지우고 갱신 실패: 도착 0건, 초록색 0/0 없음, 로그인 화면', async () => {
+    if (!(await page.locator('#cmdtestmodal').isVisible())) await openNodeTerminal(page);
+    await dropAccessCookie(context); await set({ refreshMode: 'fail' });
+    const a0 = (await status()).counts.file;
+    const moved = page.waitForURL('**/auth/login', { timeout: 60_000 });
+    void termTransferFile(page, '/tmp/', file(2), 'g1-1').catch(() => {});
+    await moved;
+    expect((await status()).counts.file - a0, '도착 0건').toBe(0);
+    await page.waitForTimeout(1000);
+  });
+  expect(w.external).toBe(0);
+});
+````
+
+<a id="tc-iam-075"></a>
+
+## TC-IAM-075 (구 IV1_S50)
+
+`tests/iam/TC-IAM-075.spec.ts` · 137줄 · 해시 `25f0eb0d` · [시나리오 보기](Test-Scenarios-IV1#iv1_s50)
+
+````ts
+// TC-IAM-075: 화면 진입 토큰 확인 — 정상 계정으로 로그인·화면 조회·새로고침·로그아웃 [정상, 로컬 전용·조회 전용]  (WEB-BUG-026 / BAR-2343)
+// ※ 확정 전 번호. TC-IAM-074 다음 번호. 계획 엑셀·scenarios.json·run-order.json·wiki 에 등록하지 않았고 Drive 시트는 확인하지 않았다.
+// 시작 상태: 로컬 front(WEB-BUG-026 front) + API(WEB-BUG-026 API). API 의 원격 대상은 dev mc-iam-manager 하나이며 로컬 읽기 전용 게이트를 거친다
+//   (로그인·공개키·메뉴·워크스페이스/프로젝트 조회만 통과). mc-infra-manager 는 로컬 가짜 서버(demo026).
+// 화면: 로그인 → Infra Workloads(query·fragment 포함) → K8s Workloads → Infra Workloads 새로고침 → Logout
+// 안전: 정상 refresh token 으로 실제 갱신하지 않는다(/api/auth/refresh 는 막고 요청이 생기면 실패). 5분 주기 갱신은 첫 화면 전에
+//   window.__MCWC_TOKEN_REFRESH_INTERVAL_MS 로 미룬다. 생성·저장·삭제 버튼은 누르지 않고, 허용 목록 밖의 /api 요청은 막고 센다.
+//   로그인 값은 step 제목에 남지 않게 evaluate 로 넣는다. trace·screenshot 끔.
+// 실행: BASE_URL=http://127.0.0.1:3026 RUN_TAG=web026-dev STAGE_IP=off node_modules/.bin/playwright test tests/iam/TC-IAM-075.spec.ts
+import { test, expect } from '../../lib/fixtures';
+import { dismissWorkspaceCheck, browseDetail } from '../../lib/ui';
+import { gotoInfraList, openInfraDetail } from '../../lib/iv4-infra';
+import { ADMIN } from '../../lib/data';
+import type { BrowserContext } from '@playwright/test';
+
+const localOrigin = (v?: string) => {
+  try {
+    const u = new URL(v ?? '');
+    const ok = u.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(u.hostname) && u.port && !u.username && !u.password && u.pathname === '/' && !u.search && !u.hash;
+    return ok ? u.origin : '';
+  } catch { return ''; }
+};
+const ORIGIN = localOrigin(process.env.BASE_URL);
+const GATE = 'http://127.0.0.1:3046/__gate/status';
+const FAKE = 'http://127.0.0.1:3036/__fake/status';
+test.use({ baseURL: ORIGIN || 'http://127.0.0.1:9', trace: 'off', screenshot: 'off' });
+test.setTimeout(6 * 60_000);
+
+const getJson = (u: string) => fetch(u, { redirect: 'manual', signal: AbortSignal.timeout(3000) }).then((r) => r.json()).catch(() => null);
+test.beforeAll(async () => {
+  if (!process.env.BASE_URL) throw new Error('BASE_URL 을 로컬 front 로 지정하세요(미지정 시 실행하지 않음).');
+  if (!ORIGIN) throw new Error('BASE_URL 이 로컬 front 주소(http://127.0.0.1:<port>)가 아니어서 실행하지 않습니다.');
+  if ((await getJson(GATE))?.service !== 'web026-read-gate') throw new Error('로컬 읽기 전용 게이트가 응답하지 않습니다.');
+  if ((await getJson(FAKE))?.service !== 'fake-mc-infra-manager') throw new Error('로컬 가짜 mc-infra-manager 가 응답하지 않습니다.');
+  if ((await fetch(`${ORIGIN}/readyz`, { signal: AbortSignal.timeout(3000) }).catch(() => null))?.status !== 200) throw new Error('로컬 front 가 응답하지 않습니다.');
+});
+
+// 조회만 하는 operation (IAM 은 게이트도 같은 범위만 통과시킨다)
+const READ_IAM = new Set(['getallavailablemenus', 'getmenuresources', 'listuserworkspaces', 'listuserprojectsbyworkspace']);
+class Guard {
+  sent: Record<string, number> = {}; blocked: Record<string, number> = {}; external = 0; refresh = 0;
+  constructor(ctx: BrowserContext) {
+    ctx.route('**/*', (route) => {
+      const req = route.request(); const u = new URL(req.url()); const m = req.method();
+      const add = (o: Record<string, number>, k: string) => { o[k] = (o[k] ?? 0) + 1; };
+      if (u.origin !== ORIGIN) { this.external++; return route.abort('blockedbyclient'); }
+      if (!u.pathname.startsWith('/api/')) return m === 'GET' ? route.continue() : route.abort('blockedbyclient');
+      if (u.pathname === '/api/auth/refresh') { this.refresh++; return route.abort('blockedbyclient'); }
+      if (m === 'POST' && u.pathname === '/api/auth/login') { add(this.sent, 'login'); return route.continue(); }
+      if (m === 'POST' && u.pathname === '/api/verifytoken') { add(this.sent, 'verifytoken'); return route.continue(); }
+      if (m === 'GET' && u.pathname === '/api/async-requests') { add(this.sent, 'async-requests'); return route.continue(); }
+      const iam = /^\/api\/mc-iam-manager\/([A-Za-z]+)$/.exec(u.pathname)?.[1].toLowerCase();
+      if (m === 'POST' && iam && READ_IAM.has(iam)) { add(this.sent, iam); return route.continue(); }
+      const infra = /^\/api\/mc-infra-manager\/(Get[A-Za-z0-9]+|List[A-Za-z0-9]+)$/.exec(u.pathname)?.[1];
+      if (m === 'POST' && infra) { add(this.sent, 'infra:' + infra); return route.continue(); } // 로컬 가짜 서버(조회 이름만)
+      add(this.blocked, `${m} ${u.pathname}`);
+      if (this.blocked[`${m} ${u.pathname}`] === 1) console.log(`[blocked] ${m} ${u.pathname}`);
+      return route.abort('blockedbyclient');
+    });
+  }
+}
+const note = (type: string, description: string) => { test.info().annotations.push({ type, description }); console.log(`[${type}] ${description}`); };
+const INFRA = '/webconsole/operations/manage/workloads/infraworkloads';
+const K8S = '/webconsole/operations/manage/workloads/k8sworkloads';
+
+test('TC-IAM-075 정상 계정: 로그인 → 화면 확인 통과 → 새로고침 → 로그아웃(dev IAM 조회 전용)', async ({ page, context }) => {
+  const guard = new Guard(context);
+  const gate0 = await getJson(GATE);
+  await page.addInitScript(() => { (window as any).__MCWC_TOKEN_REFRESH_INTERVAL_MS = 60 * 60 * 1000; });
+  const docs: { path: string; status: number }[] = [];
+  page.on('response', (r) => { if (r.request().resourceType() === 'document') docs.push({ path: new URL(r.url()).pathname, status: r.status() }); });
+
+  await test.step('로그인한다(계정 값은 기록하지 않는다)', async () => {
+    await page.goto('/auth/login');
+    await page.evaluate(([id, pw]) => {
+      (document.getElementById('id') as HTMLInputElement).value = id;
+      (document.getElementById('password') as HTMLInputElement).value = pw;
+    }, [ADMIN.id, ADMIN.pw]);
+    await page.waitForTimeout(1000);
+    await page.getByRole('button', { name: 'Login' }).click();
+    await page.waitForURL((u) => !u.pathname.startsWith('/auth/'), { timeout: 45_000 });
+    await dismissWorkspaceCheck(page);
+  });
+
+  await test.step('Infra Workloads 를 query·fragment 와 함께 연다 → 갱신 화면 없이 열리고 주소가 유지된다', async () => {
+    const resp = await page.goto(`${INFRA}?view=list#index`);
+    expect(resp?.status()).toBe(200);
+    await expect(page.locator('#session-refresh')).toHaveCount(0);
+    const u = new URL(page.url());
+    expect([u.pathname, u.search, u.hash]).toEqual([INFRA, '?view=list', '#index']);
+    await gotoInfraList(page); // ws01/default 선택 후 목록(로컬 가짜 데이터)
+    await openInfraDetail(page, 'demo026');
+    await browseDetail(page, page.getByText('Infra Info [ demo026 ]'));
+  });
+
+  await test.step('다른 메뉴(K8s Workloads)를 연다', async () => {
+    const resp = await page.goto(K8S);
+    expect(resp?.status()).toBe(200);
+    await expect(page.locator('#session-refresh')).toHaveCount(0);
+    await browseDetail(page, page.locator('body'));
+  });
+
+  await test.step('Infra Workloads 에서 새로고침 → 같은 화면', async () => {
+    await page.goto(INFRA);
+    await page.waitForTimeout(1000);
+    const resp = await page.reload();
+    expect(resp?.status()).toBe(200);
+    expect(new URL(page.url()).pathname).toBe(INFRA);
+    await expect(page.locator('#session-refresh')).toHaveCount(0);
+    await page.waitForTimeout(1500);
+  });
+
+  await test.step('Logout → 두 토큰 쿠키가 지워지고 화면 주소는 로그인 안내로 간다', async () => {
+    await page.locator('#logoutbtn').evaluate((el: HTMLElement) => el.click());
+    await page.waitForURL('**/auth/logout');
+    const names = (await context.cookies()).map((c) => c.name);
+    expect(names.filter((n) => n === 'Authorization' || n === 'RefreshToken')).toEqual([]);
+    await page.waitForTimeout(1500);
+    const resp = await page.goto(INFRA);
+    expect(new URL(page.url()).pathname, '쿠키 없는 화면 요청은 기존처럼 안내 화면').toMatch(/^\/auth\//);
+    note('after-logout', `${resp?.status()} ${new URL(page.url()).pathname}`);
+    await page.waitForTimeout(1500);
+  });
+
+  const gate1 = await getJson(GATE);
+  const fwd: Record<string, number> = {};
+  for (const [k, v] of Object.entries(gate1.forwarded as Record<string, number>)) fwd[k] = v - ((gate0.forwarded as Record<string, number>)[k] ?? 0);
+  note('dev-requests (gate forwarded during this test)', JSON.stringify(fwd));
+  note('gate-blocked', JSON.stringify(gate1.blocked));
+  note('browser', `sent=${JSON.stringify(guard.sent)} blocked=${JSON.stringify(guard.blocked)} external=${guard.external} refresh=${guard.refresh}`);
+  note('documents', docs.map((d) => `${d.status} ${d.path}`).join(' | '));
+  expect(guard.refresh, '갱신 요청 0').toBe(0);
+  expect(guard.external, '다른 origin 요청 0').toBe(0);
+  expect(docs.filter((d) => d.status === 401).length, '갱신 화면(401) 0').toBe(0);
+  expect(fwd.Login ?? 0, 'dev 로그인 1건').toBe(1);
 });
 ````

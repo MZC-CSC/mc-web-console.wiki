@@ -27,6 +27,8 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 | [IV4_S18](#iv4_s18) | → [TC-INFRA-027](Test-Specs-INFRA#tc-infra-027) | | |
 | [IV4_S19](#iv4_s19) | → [TC-INFRA-037](Test-Specs-INFRA#tc-infra-037) | | |
 | [IV4_S20](#iv4_s20) | → [TC-INFRA-038](Test-Specs-INFRA#tc-infra-038) | | |
+| [IV4_S21](#iv4_s21) | → [TC-INFRA-065](Test-Specs-INFRA#tc-infra-065) | | |
+| [IV4_S22](#iv4_s22) | → [TC-INFRA-066](Test-Specs-INFRA#tc-infra-066) | | |
 
 ## IV4_S01
 
@@ -107,3 +109,11 @@ Playwright(TypeScript) spec 소스입니다. 시나리오마다 `## <시나리�
 ## IV4_S20
 
 → [Test-Specs-INFRA#tc-infra-038](Test-Specs-INFRA#tc-infra-038) — spec 이 `tests/infra/TC-INFRA-038.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
+
+## IV4_S21
+
+→ [Test-Specs-INFRA#tc-infra-065](Test-Specs-INFRA#tc-infra-065) — spec 이 `tests/infra/TC-INFRA-065.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).
+
+## IV4_S22
+
+→ [Test-Specs-INFRA#tc-infra-066](Test-Specs-INFRA#tc-infra-066) — spec 이 `tests/infra/TC-INFRA-066.spec.ts` 로 옮겨졌습니다(TC-ID 통일, 2026-10-22).

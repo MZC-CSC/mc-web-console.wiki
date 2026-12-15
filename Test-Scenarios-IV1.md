@@ -53,6 +53,10 @@
 | [IV1_S44](#iv1_s44) | [TC-IAM-069](Test-Cases-IAM#tc-iam-069) | 정책 거부: AdministratorAccess 403 · Action "*" 403 · 연결된 inline 이름 변경 409 · custom 이름 변경 400 · 연결 중 삭제 409 | 예상실패 | ✅ AWS | [TC-IAM-069](Test-Specs-IAM#tc-iam-069) |
 | [IV1_S45](#iv1_s45) | [TC-IAM-070](Test-Cases-IAM#tc-iam-070) | Import Policies(Local): mciam-* 고객 관리형만 들어옴 | 정상 | ✅ AWS | [TC-IAM-070](Test-Specs-IAM#tc-iam-070) |
 | [IV1_S46](#iv1_s46) | [TC-IAM-071](Test-Cases-IAM#tc-iam-071) | 정리: 해제·정책 삭제 → Roles 매핑 해제·플랫폼 역할 삭제 → CSP Role 삭제, AWS mciam-t045-<sfx>-* 0건 | 정상 | ✅ AWS | [TC-IAM-071](Test-Specs-IAM#tc-iam-071) |
+| [IV1_S47](#iv1_s47) | [TC-IAM-072](Test-Cases-IAM#tc-iam-072) | 웹 콘솔 API 토큰 확인: POST /api/auth/validate · GET /api/auth/userinfo · POST /api/auth/logout 이 정상 IAM 토큰에 200, 토큰 없으면 401 | 정상 | ✅ 공통 | [TC-IAM-072](Test-Specs-IAM#tc-iam-072) |
+| [IV1_S48](#iv1_s48) | [TC-IAM-073](Test-Cases-IAM#tc-iam-073) | CSP Roles 정책 문서 표시: 문서 조회 API 의 새 응답 형식·이전 형식·오류(400·404·502)를 편집기와 상세 패널에 표시 [조회 전용] | 정상 | ⬜ 공통 | [TC-IAM-073](Test-Specs-IAM#tc-iam-073) |
+| [IV1_S49](#iv1_s49) | [TC-IAM-074](Test-Cases-IAM#tc-iam-074) | 화면 진입 토큰 확인과 토큰 갱신 화면 [격리 환경, 9건]: 만료 토큰 → 갱신 화면 → 원래 경로 복귀, 갱신 실패·멈춤 → 로그인, API·공개키 장애 시 동작 | 예상실패 | ✅ 공통 | [TC-IAM-074](Test-Specs-IAM#tc-iam-074) |
+| [IV1_S50](#iv1_s50) | [TC-IAM-075](Test-Cases-IAM#tc-iam-075) | 화면 진입 토큰 확인 — 정상 계정: 로그인 → 화면 확인 통과 → 새로고침 → 로그아웃 [조회 전용] | 정상 | ✅ 공통 | [TC-IAM-075](Test-Specs-IAM#tc-iam-075) |
 
 ## 상세
 
@@ -1182,3 +1186,95 @@ a.403 forbidden_policy, AWS 연결 없음 b.403 forbidden_policy c.409 conflict 
 **결과 (v07)**
 
 - **AWS** ✅ PASS (2026-11-24) — IAM develop 머지본(#221) 재확인 PASS(183s, 2026-11-26, dev IAM mc-iam-manager:0.7.4-051a(feat-iam-051-saml-client-env, develop 머지 #221 ccc402df 포함) + web worktree 255c650b, TC-IAM-066 뒤 정리): CSP Role 삭제 토스트·AWS mciam-t045-e2e* 0건. 이전: v07 PASS(203s, 2026-11-24 dev IAM 0.7.3-052b + web… · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-071_CSPRoles_Cleanup_AWS.webm`
+
+### IV1_S47
+
+**웹 콘솔 API 토큰 확인: POST /api/auth/validate · GET /api/auth/userinfo · POST /api/auth/logout 이 정상 IAM 토큰에 200, 토큰 없으면 401**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-IAM-072](Test-Cases-IAM#tc-iam-072) 웹 콘솔 API 토큰 확인·사용자 정보·로그아웃 (POST /api/auth/validate · GET /api/auth/userinfo · POST /api/auth/logout, IAM 토큰) |
+| 화면 | 화면 없음(mc-web-console API 직접 호출, 브라우저 없음) |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | 로컬 mc-web-console API(MC_WEB_CONSOLE_USE_IAM=true, DB 없음). 로그인·공개키 조회만 dev mc-iam-manager, 나머지 서비스 주소는 로컬. BASE_URL 이 로컬 API 가 아니면 요청 전에 실패 / 선행 없음 |
+| 자동화 | [TC-IAM-072](Test-Specs-IAM#tc-iam-072) |
+
+**절차**
+
+1.IAM 로그인으로 access token 받기 2.POST /api/verifytoken 3.POST /api/auth/validate 4.GET /api/auth/userinfo 5.토큰 없이 세 API 호출 6.POST /api/auth/logout 7.logout 뒤 verifytoken
+
+**기대결과**
+
+verifytoken 204. 세 API 200, validate·userinfo 의 user_id 는 로그인 ID 와 같고 이름·이메일은 토큰과 같으며 role 은 빈 값. 토큰 없으면 세 API 401. logout 200(토큰은 만료까지 유효해 verifytoken 204)
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-11-30) — v07 PASS(1 passed, 2026-11-30, 로컬 API 041dcf3c(develop 머지 #333 전 수정본) + dev mc-iam-manager 로그인): 세 API 200·토큰 없음 401·logout 200. 출처 RUN_TAG=web125, ~/mcmp-e2e-web125/results/web125-recheck(작업관리자 재실행, 첫 실행 results/web125 도 1 passed)
+
+### IV1_S48
+
+**CSP Roles 정책 문서 표시: 문서 조회 API 의 새 응답 형식·이전 형식·오류(400·404·502)를 편집기와 상세 패널에 표시 [조회 전용]**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-IAM-073](Test-Cases-IAM#tc-iam-073) CSP Roles 정책 문서 표시 — 문서 조회 API 새 응답 형식·이전 형식·오류(400·404·502) |
+| 화면 | Workspaces > CSP Roles → Role → Policies 탭 → 정책 상세 패널(Context JSON) · 편집기(Policy Document) |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | 로컬 front + API(IAM 모드), API 의 원격 대상은 dev mc-iam-manager 하나이며 로컬 읽기 전용 게이트 경유. dev 에 DB 문서가 있는 custom·inline 이 연결된 Role 과 DB 문서가 없는 managed 정책이 이미 있어야 함(만들지 않음) / 선행 없음 |
+| 자동화 | [TC-IAM-073](Test-Specs-IAM#tc-iam-073) |
+
+**절차**
+
+1.(DEV) 로그인 → CSP Roles → custom·inline 정책의 편집기·상세 패널 문서 확인 2.(DEV) managed 정책의 편집기·상세 패널 문서 확인 3.(MOCK_EDITOR) 편집기에 이전 형식·새 형식·400·404·502 응답 4.(MOCK_DETAIL) 상세 패널에 같은 응답
+
+**기대결과**
+
+DB 문서는 목록·단건 조회의 문서와 같고 문서 조회 API 를 부르지 않음. managed 는 새 형식(Version·Statement) 그대로 읽기 전용 표시. 오류는 문구·HTTP 상태·errorCode 표시, 문서 빈 값, 이전 문서나 {} 가 남지 않음
+
+### IV1_S49
+
+**화면 진입 토큰 확인과 토큰 갱신 화면 [격리 환경, 9건]: 만료 토큰 → 갱신 화면 → 원래 경로 복귀, 갱신 실패·멈춤 → 로그인, API·공개키 장애 시 동작**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-IAM-074](Test-Cases-IAM#tc-iam-074) 화면 진입 토큰 확인·토큰 갱신 화면 — 만료·갱신 실패·API 장애 (격리 환경) |
+| 화면 | Infra Workloads(메뉴 화면), 토큰 갱신 화면(같은 URL, 레이아웃 없음, 401), 로그인 화면, Remote Terminal(Transfer a file) |
+| 구분 | 예상실패 · 공통 |
+| 사전 조건 | 외부 경로가 없는 네트워크 네임스페이스(loopback 만)에서 lab.mjs 가 실제 front·API 바이너리와 가짜 mc-iam-manager·mc-infra-manager 를 띄움. 계정·토큰·키는 실행마다 새로 만든 가짜 / 선행 없음 |
+| 자동화 | [TC-IAM-074](Test-Specs-IAM#tc-iam-074) |
+
+**절차**
+
+1.만료 토큰으로 화면 진입 → 갱신 화면 → 원래 경로·query·fragment 복귀 2.갱신 실패 → 로그인, 갱신 멈춤 → 15초 뒤 로그인 3.JavaScript 끔 → 안내·로그인 링크 4.새 토큰도 401·쿠키 저장 실패·서버마다 다른 응답 → 자동 갱신 최대 2회 5.탭 2개 동시 갱신 6.iframe·뒤로 가기 7.API 연결 거부·무응답·공개키 503 8.로그아웃 쿠키 삭제·다른 탭 9.쿠키 없는 파일 업로드
+
+**기대결과**
+
+만료·무효 토큰이면 화면 대신 갱신 화면(401, no-store), 갱신 성공 시 원래 화면, 실패·반복 시 로그인. API 장애면 화면은 열리고 데이터 API 503·명령/업로드 도착 0건. 로그아웃하면 두 쿠키 삭제
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-12-14) — v07 PASS(9 passed, 5.6m, 2026-12-14, 격리 lab, front 4f011ca9 + API aecfdfaf): 9건 모두 통과. 출처 RUN_TAG=web026, ~/mcmp-e2e-web026/results/server/pw-074-final.txt
+
+### IV1_S50
+
+**화면 진입 토큰 확인 — 정상 계정: 로그인 → 화면 확인 통과 → 새로고침 → 로그아웃 [조회 전용]**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-IAM-075](Test-Cases-IAM#tc-iam-075) 화면 진입 토큰 확인 — 정상 계정 로그인·화면 조회·새로고침·로그아웃 |
+| 화면 | 로그인 → Infra Workloads(query·fragment 포함) → K8s Workloads → Infra Workloads 새로고침 → Logout |
+| 구분 | 정상 · 공통 |
+| 사전 조건 | 로컬 front(WEB-BUG-026 front) + API(WEB-BUG-026 API). API 의 원격 대상은 dev mc-iam-manager 하나이며 로컬 읽기 전용 게이트 경유(로그인·공개키·메뉴·워크스페이스/프로젝트 조회만), mc-infra-manager 는 로컬 가짜 서버 / 선행 없음 |
+| 자동화 | [TC-IAM-075](Test-Specs-IAM#tc-iam-075) |
+
+**절차**
+
+1.로그인 2.Infra Workloads(query·fragment) 진입·상세 3.K8s Workloads 4.Infra Workloads 새로고침 5.Logout
+
+**기대결과**
+
+모든 화면 200 으로 열리고 갱신 화면·로그인 이동 없음. refresh 요청 0, 허용 목록 밖 /api 요청 0, 외부 요청 0. Logout 뒤 로그아웃 화면
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-12-14) — v07 PASS(1 passed, 41.2s, 2026-12-14, front 4f011ca9 + API aecfdfaf + dev mc-iam-manager 조회 게이트): 화면 200, refresh 0, 차단 0, 외부 0. 출처 RUN_TAG=web026-dev, ~/mcmp-e2e-web026/results/server/pw-075-final.txt

@@ -14,21 +14,21 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 
 - TC 판정: 커버리지 항목 중 FAIL 1건 이상 → ❌ FAIL / 아니면 PASS 1건 이상 → ✅ PASS / BLOCKED → 🚧 / 전부 SKIP → ⏭️ / 그 밖 → ⬜ 미실행 / 테스트 시나리오 없음 → 📝 미작성
 - 커버리지 = PASS·FAIL 이 난 Provider 수 / 대상 Provider 수
-- 아래 표는 기능목록 제외 TC 5개(TC-IAM-044, TC-IAM-045, TC-IAM-046, TC-IAM-047, TC-INFRA-020)를 뺀 271개 기준입니다. 제외 TC 도 Framework 페이지에는 있습니다.
+- 아래 표는 기능목록 제외 TC 5개(TC-IAM-044, TC-IAM-045, TC-IAM-046, TC-IAM-047, TC-INFRA-020)를 뺀 277개 기준입니다. 제외 TC 도 Framework 페이지에는 있습니다.
 
 ## Framework 별
 
 | Framework | TC | 시나리오 있음 | ✅ PASS | ❌ FAIL | 🚧 BLOCKED | ⏭️ SKIP | ⬜ 미실행 | 📝 미작성 | 페이지 |
 |---|---|---|---|---|---|---|---|---|---|
 | mc-admin-cli | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 26 | [Test-Cases-ADMIN](Test-Cases-ADMIN) |
-| mc-iam-manager | 61 | 40 | 40 | 0 | 0 | 0 | 0 | 21 | [Test-Cases-IAM](Test-Cases-IAM) |
-| mc-infra-manager | 61 | 61 | 55 | 5 | 0 | 1 | 0 | 0 | [Test-Cases-INFRA](Test-Cases-INFRA) |
+| mc-iam-manager | 65 | 44 | 43 | 0 | 0 | 0 | 1 | 21 | [Test-Cases-IAM](Test-Cases-IAM) |
+| mc-infra-manager | 63 | 63 | 57 | 5 | 0 | 1 | 0 | 0 | [Test-Cases-INFRA](Test-Cases-INFRA) |
 | mc-application-manager | 29 | 29 | 20 | 6 | 2 | 1 | 0 | 0 | [Test-Cases-APP](Test-Cases-APP) |
 | mc-workflow-manager | 19 | 19 | 17 | 1 | 1 | 0 | 0 | 0 | [Test-Cases-WF](Test-Cases-WF) |
 | mc-data-manager | 21 | 20 | 20 | 0 | 0 | 0 | 0 | 1 | [Test-Cases-DATA](Test-Cases-DATA) |
 | mc-observability | 34 | 34 | 26 | 6 | 1 | 1 | 0 | 0 | [Test-Cases-OBS](Test-Cases-OBS) |
 | mc-cost-optimizer | 20 | 20 | 12 | 1 | 0 | 7 | 0 | 0 | [Test-Cases-COST](Test-Cases-COST) |
-| **합계** | 271 | 223 | 190 | 19 | 4 | 10 | 0 | 48 | |
+| **합계** | 277 | 229 | 195 | 19 | 4 | 10 | 1 | 48 | |
 
 ## 분류 (명칭 > 대분류 > 중분류 > 소분류)
 
@@ -40,13 +40,13 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C1 | 환경구성 | 시스템 구동 및 환경 설정 | CLI REST 클라이언트 (mcc rest) | [TC-ADMIN-014 ~ 018](Test-Cases-ADMIN) | 0/5 | 📝 5 | 0/0 |
 | C1 | 환경구성 | 시스템 구동 및 환경 설정 | CLI 서비스 API 호출 (mcc api) | [TC-ADMIN-019 ~ 023](Test-Cases-ADMIN) | 0/5 | 📝 5 | 0/0 |
 | C1 | 환경구성 | 시스템 구동 및 환경 설정 | 초기화 (INIT) | [TC-ADMIN-024 ~ 026](Test-Cases-ADMIN)<br>[TC-IAM-001 ~ 004](Test-Cases-IAM)<br>[TC-WF-001](Test-Cases-WF) | 1/8 | ✅ 1 📝 7 | 1/1 |
-| C2 | [운영자]환경구성 | 플랫폼 온보딩 | 인증 | [TC-IAM-005 ~ 012](Test-Cases-IAM) | 5/8 | ✅ 5 📝 3 | 5/5 |
+| C2 | [운영자]환경구성 | 플랫폼 온보딩 | 인증 | [TC-IAM-005 ~ 012<br>TC-IAM-072<br>TC-IAM-074 ~ 075](Test-Cases-IAM) | 8/11 | ✅ 8 📝 3 | 8/8 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 사용자 | [TC-IAM-013 ~ 018](Test-Cases-IAM) | 3/6 | ✅ 3 📝 3 | 3/3 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 회사(법인) | [TC-IAM-019 ~ 020](Test-Cases-IAM) | 0/2 | 📝 2 | 0/0 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 조직(그룹) | [TC-IAM-021 ~ 032](Test-Cases-IAM) | 12/12 | ✅ 12 | 12/12 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 역할·권한 | [TC-IAM-033 ~ 043<br>TC-IAM-048](Test-Cases-IAM) | 7/12 | ✅ 7 📝 5 | 7/7 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | 워크스페이스·프로젝트 | [TC-IAM-049 ~ 056](Test-Cases-IAM) | 4/8 | ✅ 4 📝 4 | 4/4 |
-| C2 | [운영자]환경구성 | 플랫폼 온보딩 | CSP Role·정책 | [TC-IAM-063 ~ 071](Test-Cases-IAM) | 9/9 | ✅ 9 | 9/9 |
+| C2 | [운영자]환경구성 | 플랫폼 온보딩 | CSP Role·정책 | [TC-IAM-063 ~ 071<br>TC-IAM-073](Test-Cases-IAM) | 10/10 | ✅ 9 ⬜ 1 | 9/10 |
 | C2 | [운영자]환경구성 | 플랫폼 온보딩 | CSP Credential | [TC-INFRA-001 ~ 006](Test-Cases-INFRA) | 6/6 | ✅ 5 ⏭️ 1 | 12/13 |
 | C3 | [사용자]서비스 생성 및 활용 (WF 활용) | WF 등록 | Workflow | [TC-WF-002 ~ 003](Test-Cases-WF) | 2/2 | ✅ 2 | 2/2 |
 | C3 | [사용자]서비스 생성 및 활용 (WF 활용) | 등록된 WF 조회 및 수정 | Workflow | [TC-WF-004 ~ 006](Test-Cases-WF) | 3/3 | ✅ 3 | 3/3 |
@@ -61,7 +61,7 @@ TC 는 **기능 테스트** 단위입니다. Provider(AWS, Azure, GCP …) 별 �
 | C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | SW Catalog | [TC-APP-006 ~ 012](Test-Cases-APP) | 7/7 | ✅ 5 🚧 2 | 5/7 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | VM | [TC-APP-013 ~ 015](Test-Cases-APP) | 3/3 | ❌ 3 | 19/19 |
 | C4 | 서비스 생성 및 활용 (WF 미활용) | 애플리케이션 배포 | K8s | [TC-APP-016](Test-Cases-APP) | 1/1 | ❌ 1 | 8/9 |
-| C5 | 운용 중 서비스 관리1 | 서비스 확인 및 확장 | Infra | [TC-INFRA-026 ~ 032](Test-Cases-INFRA) | 7/7 | ✅ 4 ❌ 3 | 48/48 |
+| C5 | 운용 중 서비스 관리1 | 서비스 확인 및 확장 | Infra | [TC-INFRA-026 ~ 032<br>TC-INFRA-065 ~ 066](Test-Cases-INFRA) | 9/9 | ✅ 6 ❌ 3 | 50/50 |
 | C5 | 운용 중 서비스 관리1 | 서비스 확인 및 확장 | K8s | [TC-INFRA-033 ~ 038](Test-Cases-INFRA) | 6/6 | ✅ 5 ❌ 1 | 31/40 |
 | C5 | 운용 중 서비스 관리1 | 인프라 자원 운용 | Data Disk | [TC-INFRA-039 ~ 044<br>TC-INFRA-060<br>TC-INFRA-062](Test-Cases-INFRA) | 8/8 | ✅ 8 | 48/48 |
 | C5 | 운용 중 서비스 관리1 | 인프라 자원 운용 | NLB | [TC-INFRA-045 ~ 046<br>TC-INFRA-061](Test-Cases-INFRA) | 3/3 | ✅ 2 ❌ 1 | 4/11 |

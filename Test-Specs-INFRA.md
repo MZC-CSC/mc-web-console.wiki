@@ -69,6 +69,8 @@ mc-infra-manager 기능 TC 의 Playwright(TypeScript) spec 소스입니다. 절�
 | [TC-INFRA-060](#tc-infra-060) | IV3_S31 | `tests/infra/TC-INFRA-060.spec.ts` | 70 | a3271353 |
 | [TC-INFRA-061](#tc-infra-061) | IV3_S32 | `tests/infra/TC-INFRA-061.spec.ts` | 48 | 57484512 |
 | [TC-INFRA-062](#tc-infra-062) | IV3_S47 | `tests/infra/TC-INFRA-062.spec.ts` | 95 | dfcd896e |
+| [TC-INFRA-065](#tc-infra-065) | IV4_S21 | `tests/infra/TC-INFRA-065.spec.ts` | 97 | 5316e184 |
+| [TC-INFRA-066](#tc-infra-066) | IV4_S22 | `tests/infra/TC-INFRA-066.spec.ts` | 90 | cb14d9f6 |
 
 <a id="tc-infra-001"></a>
 
@@ -4385,4 +4387,207 @@ for (const c of activeCsps(["AWS"])) {
     }
   });
 }
+````
+
+<a id="tc-infra-065"></a>
+
+## TC-INFRA-065 (구 IV4_S21)
+
+`tests/infra/TC-INFRA-065.spec.ts` · 97줄 · 해시 `5316e184` · [시나리오 보기](Test-Scenarios-IV4#iv4_s21)
+
+````ts
+// TC-INFRA-065: 원격 명령 실행 — 사용자 토큰 확인 결과에 따른 화면 표시 [정상 + 예상실패, 로컬 전용]  (WEB-BUG-124 / BAR-2049)
+// ※ 확정 전 번호. 계획 엑셀·scenarios.json·run-order.json 에 등록하지 않았다(정식 등록은 사용자 결정). 064 는 2026-11-05 Drive 시트에 등록된 기록(docs/테스트_메모.md)이 있어 065 부터 썼다. Drive 시트 자체는 확인하지 않았다.
+// 화면: Infra Workloads > Infra 선택 > node 선택 > Node Info 'Terminal' > Remote Terminal(Command)
+// 시작 상태: 로컬 front(수정 브랜치) + 로컬 가짜 mc-infra-manager(Infra demo124, node g1-1). 로그인·메뉴 조회만 dev IAM 사용.
+//   실제 노드에 명령을 보내는 TC-INFRA-028 과 달리 명령은 가짜 서버로만 간다.
+// 절차·기대결과: 아래 test.step
+//   정상 → 결과 표시, 도착 1건 / 401 1회 → 토큰 갱신 후 재시도 1번, 도착 1건 / 401 계속 → 오류 표시, 도착 0건
+//   503(토큰 확인 서버 장애) → 오류 표시, 도착 0건 / 401 + 갱신 실패 → 로그인 화면, 도착 0건
+// 실행: BASE_URL=http://localhost:3029 RUN_TAG=web124 STAGE_IP=off npx playwright test tests/infra/TC-INFRA-065.spec.ts
+// 서버 쪽 검증(서명·만료, 경로, 캐시)은 mc-web-console 의 Go 테스트와 로컬 통합 테스트에서 확인한다.
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin, browseDetail } from '../../lib/ui';
+import { gotoInfraList, openInfraDetail, readNodeInfo, openNodeTerminal } from '../../lib/iv4-infra';
+import { LOCAL_BASE_URL, expectArrivals, fakeStatus, guardRoutes, requireLocalTarget } from '../../lib/local-mock';
+
+// trace 에는 쿠키·헤더가 남으므로 공통 설정(retain-on-failure)과 달리 끈다
+test.use({ baseURL: LOCAL_BASE_URL, trace: 'off' });
+test.beforeAll(requireLocalTarget);
+
+test('TC-INFRA-065 원격 명령 실행 — 토큰 확인 결과에 따른 화면 표시(로컬 가짜 서버)', async ({ page }) => {
+  test.setTimeout(6 * 60_000);
+  const guard = await guardRoutes(page);
+  const blockedBefore = (await fakeStatus()).blocked.length;
+  const rows = page.locator('#cmdtestmodal .xterm-rows');
+  const count = async (s: string) => (await rows.innerText()).replace(/ /g, ' ').split(s).length - 1;
+  const run = async (cmd: string) => {
+    await page.locator('#cmdtestmodal .xterm').click();
+    await page.keyboard.type(cmd, { delay: 40 });
+    await page.waitForTimeout(1000); // 녹화용
+    await page.keyboard.press('Enter');
+  };
+
+  await test.step('로그인하고 Infra demo124 의 node g1-1 상세를 연다', async () => {
+    await loginAsAdmin(page);
+    await gotoInfraList(page);
+    await openInfraDetail(page, 'demo124');
+    const info = await readNodeInfo(page, 'g1', 'g1-1');
+    expect(info.status).toMatch(/^Running/i);
+    await browseDetail(page, page.locator('#server_info'));
+  });
+
+  await test.step('Terminal 을 연다 → 접속 명령 1건이 가짜 서버에 도착하고 출력이 보인다', async () => {
+    guard.begin('pass');
+    await expectArrivals('cmd', 1, async () => {
+      await openNodeTerminal(page);
+      await expect(rows).toContainText('LOCAL FAKE OUTPUT');
+    });
+  });
+
+  await test.step('정상: 명령 실행 → 결과 표시, 도착 1건', async () => {
+    guard.begin('pass');
+    const n = await count('LOCAL FAKE OUTPUT');
+    await expectArrivals('cmd', 1, async () => {
+      await run('hostname');
+      await expect.poll(() => count('LOCAL FAKE OUTPUT'), { timeout: 20_000 }).toBe(n + 1);
+    });
+  });
+
+  await test.step('401 1회: 토큰을 갱신하고 한 번만 다시 보낸다 → 결과 표시, 도착 1건', async () => {
+    guard.begin('401-once');
+    const n = await count('LOCAL FAKE OUTPUT');
+    await expectArrivals('cmd', 1, async () => {
+      await run('uptime');
+      await expect.poll(() => count('LOCAL FAKE OUTPUT'), { timeout: 20_000 }).toBe(n + 1);
+    });
+    expect([guard.seen, guard.refreshed, guard.passed]).toEqual([2, 1, 1]);
+  });
+
+  for (const code of ['401', '503'] as const) {
+    await test.step(`예상 실패 ${code}: 오류를 표시하고 성공 결과는 표시하지 않는다, 도착 0건`, async () => {
+      guard.begin(code);
+      const n = await count('LOCAL FAKE OUTPUT');
+      await expectArrivals('cmd', 0, async () => {
+        await run('whoami');
+        await expect(rows).toContainText(`Error: Request failed with status code ${code}`, { timeout: 20_000 });
+        await page.waitForTimeout(1500);
+      });
+      expect(await count('LOCAL FAKE OUTPUT'), '새 결과 없음').toBe(n);
+      expect(guard.seen).toBe(code === '401' ? 2 : 1);
+    });
+  }
+
+  await test.step('예상 실패 401 + 토큰 갱신 실패: 로그인 화면으로 이동, 도착 0건', async () => {
+    guard.begin('401', 'fail');
+    await expectArrivals('cmd', 0, async () => {
+      await run('id');
+      await page.waitForURL('**/auth/login', { timeout: 20_000 });
+    });
+    expect(guard.seen).toBe(1);
+  });
+
+  test.info().annotations.push({ type: 'blocked', description: `${JSON.stringify(guard.blocked)} external=${guard.external}` });
+  console.log(`[TC-INFRA-065] blocked=${JSON.stringify(guard.blocked)} external=${guard.external}`);
+  expect((await fakeStatus()).blocked.length - blockedBefore, '가짜 서버가 막은 쓰기 요청').toBe(0);
+});
+````
+
+<a id="tc-infra-066"></a>
+
+## TC-INFRA-066 (구 IV4_S22)
+
+`tests/infra/TC-INFRA-066.spec.ts` · 90줄 · 해시 `cb14d9f6` · [시나리오 보기](Test-Scenarios-IV4#iv4_s22)
+
+````ts
+// TC-INFRA-066: 파일 업로드 — 사용자 토큰 확인 결과에 따른 화면 표시 [정상 + 예상실패, 로컬 전용]  (WEB-BUG-124 / BAR-2049)
+// ※ 확정 전 번호. 계획 엑셀·scenarios.json·run-order.json 에 등록하지 않았다(정식 등록은 사용자 결정). 번호 근거는 TC-INFRA-065 머리말 참고.
+// 화면: Infra Workloads > Infra 선택 > node 선택 > Node Info 'Terminal' > Remote Terminal(Transfer a file) > File Transfer Result
+// 시작 상태: TC-INFRA-065 와 같다. 실제 노드에 파일을 보내는 TC-INFRA-029 와 달리 파일은 가짜 서버로만 간다.
+// 절차·기대결과: 아래 test.step
+//   정상 → 1/1 성공, 도착 1건 / 401 1회 → 갱신 후 재시도 1번, 1/1 성공, 도착 1건
+//   401 계속·503(토큰 확인 서버 장애) → 성공 색(초록)·성공 배지 없이 Failed 표시, 도착 0건 / 401 + 갱신 실패 → 로그인 화면, 도착 0건
+// 실행: BASE_URL=http://localhost:3029 RUN_TAG=web124 STAGE_IP=off npx playwright test tests/infra/TC-INFRA-066.spec.ts
+
+import { test, expect } from '../../lib/fixtures';
+import { loginAsAdmin, browseDetail } from '../../lib/ui';
+import { gotoInfraList, openInfraDetail, readNodeInfo, openNodeTerminal, termTransferFile } from '../../lib/iv4-infra';
+import { LOCAL_BASE_URL, expectArrivals, fakeStatus, guardRoutes, requireLocalTarget } from '../../lib/local-mock';
+
+// trace 에는 쿠키·헤더가 남으므로 공통 설정(retain-on-failure)과 달리 끈다
+test.use({ baseURL: LOCAL_BASE_URL, trace: 'off' });
+test.beforeAll(requireLocalTarget);
+
+test('TC-INFRA-066 파일 업로드 — 토큰 확인 결과에 따른 화면 표시(로컬 가짜 서버)', async ({ page }) => {
+  test.setTimeout(8 * 60_000);
+  const guard = await guardRoutes(page);
+  const blockedBefore = (await fakeStatus()).blocked.length;
+  const result = page.locator('#transferResultModal');
+  let seq = 0;
+  const transfer = () =>
+    termTransferFile(page, '/tmp/', { name: `web124_${++seq}.txt`, mimeType: 'text/plain', buffer: Buffer.from(`local test ${seq}\n`) }, 'g1-1');
+
+  // 결과 모달을 끝까지 보여주고 닫은 뒤 터미널이 닫혔으면 다시 연다
+  const closeResult = async () => {
+    await browseDetail(page, result.locator('.modal-footer'));
+    await result.locator('.modal-footer button').click();
+    await expect(result).toBeHidden({ timeout: 10_000 });
+    if (!(await page.locator('#cmdtestmodal').isVisible())) {
+      guard.begin('pass');
+      await openNodeTerminal(page);
+    }
+  };
+
+  await test.step('로그인하고 Infra demo124 의 node g1-1 에서 Terminal 을 연다', async () => {
+    await loginAsAdmin(page);
+    await gotoInfraList(page);
+    await openInfraDetail(page, 'demo124');
+    const info = await readNodeInfo(page, 'g1', 'g1-1');
+    expect(info.status).toMatch(/^Running/i);
+    await browseDetail(page, page.locator('#server_info'));
+    guard.begin('pass');
+    await openNodeTerminal(page);
+  });
+
+  for (const mode of ['pass', '401-once'] as const) {
+    await test.step(mode === 'pass' ? '정상: 업로드 → 1/1 성공, 도착 1건' : '401 1회: 갱신 후 한 번만 다시 보낸다 → 1/1 성공, 도착 1건', async () => {
+      guard.begin(mode);
+      await expectArrivals('file', 1, async () => {
+        expect(await transfer()).toMatch(/\b1\s*\/\s*1\b/);
+      });
+      await expect(result.locator('.badge.bg-success')).toHaveCount(1);
+      expect([guard.seen, guard.refreshed, guard.passed]).toEqual(mode === 'pass' ? [1, 0, 1] : [2, 1, 1]);
+      await closeResult();
+    });
+  }
+
+  for (const code of ['401', '503'] as const) {
+    await test.step(`예상 실패 ${code}: 성공으로 표시하지 않고 Failed 를 표시한다, 도착 0건`, async () => {
+      guard.begin(code);
+      await expectArrivals('file', 0, async () => {
+        await transfer();
+      });
+      expect(guard.seen).toBe(code === '401' ? 2 : 1);
+      await expect.soft(result.locator('.text-success, .border-success, .bg-success'), '성공 색·성공 배지 없음').toHaveCount(0, { timeout: 2000 });
+      await expect.soft(result.locator('.badge.bg-danger'), 'Failed 배지').toHaveText('Failed', { timeout: 2000 });
+      await expect.soft(result, '실패 사유').toContainText(`status code ${code}`, { timeout: 2000 });
+      await closeResult();
+    });
+  }
+
+  await test.step('예상 실패 401 + 토큰 갱신 실패: 로그인 화면으로 이동, 도착 0건', async () => {
+    guard.begin('401', 'fail');
+    await expectArrivals('file', 0, async () => {
+      const moved = page.waitForURL('**/auth/login', { timeout: 60_000 });
+      void transfer().catch(() => {}); // 로그인 화면으로 이동하면 결과 모달이 나오지 않으므로 기다리지 않는다
+      await moved;
+    });
+    expect(guard.seen).toBe(1);
+  });
+
+  test.info().annotations.push({ type: 'blocked', description: `${JSON.stringify(guard.blocked)} external=${guard.external}` });
+  console.log(`[TC-INFRA-066] blocked=${JSON.stringify(guard.blocked)} external=${guard.external}`);
+  expect((await fakeStatus()).blocked.length - blockedBefore, '가짜 서버가 막은 쓰기 요청').toBe(0);
+});
 ````

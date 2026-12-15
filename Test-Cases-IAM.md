@@ -3,7 +3,7 @@
 > 생성: 2026-10-15 · 기준: v07 · 원본: 매칭표 `docs/plans/tc_v07_master.json` + 여정별 계획서(Excel) 판정
 > [← Test Scenarios](Test-Scenarios) · [기능 TC 허브](Test-Cases) · [IV 허브](Test-Scenarios-IV)
 
-TC 65개 · 테스트 시나리오 있음 44 · ✅ PASS 40 · 📝 미작성 21 (판정 집계는 기능목록 제외 4개 제외)
+TC 69개 · 테스트 시나리오 있음 48 · ✅ PASS 43 · ⬜ 미실행 1 · 📝 미작성 21 (판정 집계는 기능목록 제외 4개 제외)
 
 ## 목록
 
@@ -74,6 +74,10 @@ TC 65개 · 테스트 시나리오 있음 44 · ✅ PASS 40 · 📝 미작성 21
 | [TC-IAM-069](#tc-iam-069) | 정책 거부 규칙 (거부 정책 403 · Action * 403 · 연결 중 변경·삭제 409 · Customer managed 이름 변경 400) | 예외 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S44](Test-Scenarios-IV1#iv1_s44) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-IAM-070](#tc-iam-070) | Import Policies from CSP (Local) — mciam-* 고객 관리형만 가져옴 | 정상 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S45](Test-Scenarios-IV1#iv1_s45) | ✅ PASS | 1/1 | ✅ AWS |
 | [TC-IAM-071](#tc-iam-071) | CSP Role 정책 테스트 정리 (해제·정책 삭제 · 플랫폼 역할 매핑 해제·삭제 · CSP Role 삭제 · AWS 잔존 0건) | 정상 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S46](Test-Scenarios-IV1#iv1_s46) | ✅ PASS | 1/1 | ✅ AWS |
+| [TC-IAM-072](#tc-iam-072) | 웹 콘솔 API 토큰 확인·사용자 정보·로그아웃 (POST /api/auth/validate · GET /api/auth/userinfo · POST /api/auth/logout, IAM 토큰) | 정상 | C2 플랫폼 온보딩 / 인증 | [IV1_S47](Test-Scenarios-IV1#iv1_s47) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-IAM-073](#tc-iam-073) | CSP Roles 정책 문서 표시 — 문서 조회 API 새 응답 형식·이전 형식·오류(400·404·502) | 정상 | C2 플랫폼 온보딩 / CSP Role·정책 | [IV1_S48](Test-Scenarios-IV1#iv1_s48) | ⬜ 미실행 | 0/1 | ⬜ 공통 |
+| [TC-IAM-074](#tc-iam-074) | 화면 진입 토큰 확인·토큰 갱신 화면 — 만료·갱신 실패·API 장애 (격리 환경) | 예외 | C2 플랫폼 온보딩 / 인증 | [IV1_S49](Test-Scenarios-IV1#iv1_s49) | ✅ PASS | 1/1 | ✅ 공통 |
+| [TC-IAM-075](#tc-iam-075) | 화면 진입 토큰 확인 — 정상 계정 로그인·화면 조회·새로고침·로그아웃 | 정상 | C2 플랫폼 온보딩 / 인증 | [IV1_S50](Test-Scenarios-IV1#iv1_s50) | ✅ PASS | 1/1 | ✅ 공통 |
 
 ## 상세 (테스트 시나리오가 있는 TC)
 
@@ -824,3 +828,71 @@ TC 65개 · 테스트 시나리오 있음 44 · ✅ PASS 40 · 📝 미작성 21
 **Provider 결과 (v07)**
 
 - **AWS** ✅ PASS (2026-11-24) · 녹화 `results-v07/tc-iam-csppolicy/v07_TC-IAM-071_CSPRoles_Cleanup_AWS.webm`
+
+### TC-IAM-072
+
+**웹 콘솔 API 토큰 확인·사용자 정보·로그아웃 (POST /api/auth/validate · GET /api/auth/userinfo · POST /api/auth/logout, IAM 토큰)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / 인증 |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV1_S47](Test-Scenarios-IV1#iv1_s47) 웹 콘솔 API 토큰 확인: POST /api/auth/validate · GET /api/auth/userinfo · POST /api/auth/logout 이 정상 IAM 토큰에 200, 토큰 없으면 401 |
+| spec | [IV1_S47](Test-Specs-IV1#iv1_s47) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-11-30)
+
+### TC-IAM-073
+
+**CSP Roles 정책 문서 표시 — 문서 조회 API 새 응답 형식·이전 형식·오류(400·404·502)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / CSP Role·정책 |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV1_S48](Test-Scenarios-IV1#iv1_s48) CSP Roles 정책 문서 표시: 문서 조회 API 의 새 응답 형식·이전 형식·오류(400·404·502)를 편집기와 상세 패널에 표시 [조회 전용] |
+| spec | [IV1_S48](Test-Specs-IV1#iv1_s48) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ⬜ 미실행 · 0/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ⬜ 미실행
+
+### TC-IAM-074
+
+**화면 진입 토큰 확인·토큰 갱신 화면 — 만료·갱신 실패·API 장애 (격리 환경)**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / 인증 |
+| 유형 | 예외 |
+| 테스트 시나리오 | [IV1_S49](Test-Scenarios-IV1#iv1_s49) 화면 진입 토큰 확인과 토큰 갱신 화면 [격리 환경, 9건]: 만료 토큰 → 갱신 화면 → 원래 경로 복귀, 갱신 실패·멈춤 → 로그인, API·공개키 장애 시 동작 |
+| spec | [IV1_S49](Test-Specs-IV1#iv1_s49) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-12-14)
+
+### TC-IAM-075
+
+**화면 진입 토큰 확인 — 정상 계정 로그인·화면 조회·새로고침·로그아웃**
+
+| 항목 | 내용 |
+|---|---|
+| 분류 | C2 [운영자]환경구성 / 플랫폼 온보딩 / 인증 |
+| 유형 | 정상 |
+| 테스트 시나리오 | [IV1_S50](Test-Scenarios-IV1#iv1_s50) 화면 진입 토큰 확인 — 정상 계정: 로그인 → 화면 확인 통과 → 새로고침 → 로그아웃 [조회 전용] |
+| spec | [IV1_S50](Test-Specs-IV1#iv1_s50) |
+| v0.6 TC-ID | — |
+| 판정 · 커버리지 | ✅ PASS · 1/1 |
+
+**Provider 결과 (v07)**
+
+- **공통** ✅ PASS (2026-12-14)

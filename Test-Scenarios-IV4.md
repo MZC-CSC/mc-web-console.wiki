@@ -27,6 +27,8 @@
 | [IV4_S18](#iv4_s18) | [TC-INFRA-027](Test-Cases-INFRA#tc-infra-027) | SSH 클라이언트로 노드 접속 | 정상 | ✅ AWS | [IV4_S18](Test-Specs-IV4#iv4_s18) |
 | [IV4_S19](#iv4_s19) | [TC-INFRA-037](Test-Cases-INFRA#tc-infra-037) | [K8s] kubectl 접속 정보 획득 (kubeconfig / token) | 정상 | ✅ AWS, GCP | [IV4_S19](Test-Specs-IV4#iv4_s19) |
 | [IV4_S20](#iv4_s20) | [TC-INFRA-038](Test-Cases-INFRA#tc-infra-038) | [K8s] kubectl 로 앱 배포 | 정상 | ✅ AWS, GCP | [IV4_S20](Test-Specs-IV4#iv4_s20) |
+| [IV4_S21](#iv4_s21) | [TC-INFRA-065](Test-Cases-INFRA#tc-infra-065) | 원격 명령 실행 — 사용자 토큰 확인 결과에 따른 화면 표시 [로컬 가짜 서버]: 정상·401 재시도·401 계속·503·갱신 실패 | 예상실패 | ✅ 공통 | [TC-INFRA-065](Test-Specs-INFRA#tc-infra-065) |
+| [IV4_S22](#iv4_s22) | [TC-INFRA-066](Test-Cases-INFRA#tc-infra-066) | 파일 업로드 — 사용자 토큰 확인 결과에 따른 화면 표시 [로컬 가짜 서버]: 정상·401 재시도·401 계속·503·갱신 실패 | 예상실패 | ✅ 공통 | [TC-INFRA-066](Test-Specs-INFRA#tc-infra-066) |
 
 ## 상세
 
@@ -628,3 +630,51 @@ deployment·pod 생성 성공, pod Running
 
 - **AWS** ✅ PASS (2026-10-15) — [2026-10-15 p1/k1s] PASS: nginx Pod Running 확인 후 삭제 · 녹화 `v07_IV4_S20_AWS.webm`
 - **GCP** ✅ PASS (2026-10-15) — [2026-10-15 p4/k4s] PASS: nginx Pod Running 확인 후 삭제 · 녹화 `v07_IV4_S20_GCP.webm`
+
+### IV4_S21
+
+**원격 명령 실행 — 사용자 토큰 확인 결과에 따른 화면 표시 [로컬 가짜 서버]: 정상·401 재시도·401 계속·503·갱신 실패**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-INFRA-065](Test-Cases-INFRA#tc-infra-065) 원격 명령 실행 — 사용자 토큰 확인 결과에 따른 화면 표시 (정상·401 재시도·401 계속·503·갱신 실패) |
+| 화면 | Infra Workloads > Infra 선택 > node 선택 > Node Info 'Terminal' > Remote Terminal(Command) |
+| 구분 | 예상실패 · 공통 |
+| 사전 조건 | 로컬 front + API + 로컬 가짜 mc-infra-manager(Infra demo124, node g1-1). 로그인·메뉴 조회만 dev mc-iam-manager. BASE_URL 이 로컬이 아니거나 가짜 서버가 응답하지 않으면 시작 전 실패 / 선행 없음 |
+| 자동화 | [TC-INFRA-065](Test-Specs-INFRA#tc-infra-065) |
+
+**절차**
+
+1.로그인 → Infra demo124 → node g1-1 상세 → Terminal 2.정상 명령 3.첫 요청 401(mock) → 토큰 갱신 후 재시도 4.401 계속(mock) 5.503(mock, 토큰 확인 서버 장애) 6.401 + 갱신 실패(mock) 7.각 단계 가짜 서버 도착 건수 확인
+
+**기대결과**
+
+정상 → 결과 표시·도착 1건 / 401 1회 → 갱신 후 재시도 1번·도착 1건 / 401 계속 → 오류 표시·도착 0건 / 503 → 오류 표시·도착 0건 / 401 + 갱신 실패 → 로그인 화면·도착 0건
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-11-30) — v07 PASS(2026-11-30, 로컬 front·API 9dbdc395(develop 머지 #332 전 수정본) + 가짜 mc-infra-manager + dev mc-iam-manager 로그인): 5개 흐름 모두 기대대로, 차단 0·외부 요청 0. 출처 RUN_TAG=web124, ~/mcmp-e2e-web124/results/web124(2 passed, TC-INFRA-066 과 함께) · 녹화 `~/mcmp-e2e-web124/results/web124/recordings/web124_TC-INFRA-065.webm`
+
+### IV4_S22
+
+**파일 업로드 — 사용자 토큰 확인 결과에 따른 화면 표시 [로컬 가짜 서버]: 정상·401 재시도·401 계속·503·갱신 실패**
+
+| 항목 | 내용 |
+|---|---|
+| 기능 TC | [TC-INFRA-066](Test-Cases-INFRA#tc-infra-066) 파일 업로드 — 사용자 토큰 확인 결과에 따른 화면 표시 (정상·401 재시도·401 계속·503·갱신 실패) |
+| 화면 | Infra Workloads > Infra 선택 > node 선택 > Node Info 'Terminal' > Remote Terminal(Transfer a file) > File Transfer Result |
+| 구분 | 예상실패 · 공통 |
+| 사전 조건 | IV4_S21 과 같음(로컬 front + API + 로컬 가짜 mc-infra-manager, 로그인·메뉴 조회만 dev mc-iam-manager) / 선행 없음 |
+| 자동화 | [TC-INFRA-066](Test-Specs-INFRA#tc-infra-066) |
+
+**절차**
+
+1.로그인 → Infra demo124 → node g1-1 → Terminal 2.Transfer a file 로 /tmp/ 에 작은 .txt 전송(정상) 3.401 1회(mock) → 갱신 후 재시도 4.401 계속(mock) 5.503(mock) 6.401 + 갱신 실패(mock) 7.결과 모달·가짜 서버 도착 건수 확인
+
+**기대결과**
+
+정상 → 1/1 성공·도착 1건 / 401 1회 → 갱신 후 재시도 1번·1/1 성공·도착 1건 / 401 계속·503 → 성공 색(초록)·성공 배지 없이 Failed(0/1) 표시·도착 0건 / 401 + 갱신 실패 → 로그인 화면·도착 0건
+
+**결과 (v07)**
+
+- **공통** ✅ PASS (2026-11-30) — v07 PASS(2026-11-30, 로컬 front·API 9dbdc395(develop 머지 #332 전 수정본) + 가짜 mc-infra-manager + dev mc-iam-manager 로그인): 401·503 이 주황 0/1·빨간 실패 행으로 표시, 차단 0·외부 요청 0. 출처 RUN_TAG=web124, ~/mcmp-e2e-web124/results/web124(2 passed, TC-INFRA-065 와 함께) · 녹화 `~/mcmp-e2e-web124/results/web124/recordings/web124_TC-INFRA-066.webm`
